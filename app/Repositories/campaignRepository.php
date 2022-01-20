@@ -1,0 +1,143 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: Anupam
+ * Date: 1/10/2022
+ * Time: 1:59 PM
+ */
+
+namespace App\Repositories;
+
+
+use App\Repositories\Interfaces\campaignRepositoryInterface;
+use App\Model\Campaign;
+use Auth;
+
+class campaignRepository implements campaignRepositoryInterface
+{
+
+    public function saveCampaign($request)
+    {
+        // TODO: Implement saveCampaign() method.
+        try {
+            $user = Auth::user();
+            if($request->hasFile('campaign_image')) {
+                $file = $request->file('campaign_image');
+                $fileName = time() . '.' . $file->extension();
+                $path = '/campaign_uploads/';
+//        $fileName = time().'.'.$request->dis_file->getClientOriginalName();
+                $file->move(public_path($path), $fileName);
+            }
+            $file_name = isset($path)?$path:'';
+
+            $campaign = new Campaign();
+            $campaign->campaign_title = $request->campaign_title;
+            $campaign->campaign_name = $request->campaign_title;
+            $campaign->campaign_name_slug = $request->campaign_title;
+            $campaign->campaign_requester_name = $user->name;
+            $campaign->campaign_requester_id = $user->id;
+            $campaign->campaign_requester_mobile = $user->user_mobile;
+            $campaign->campaign_category = $request->campaign_category;
+            $campaign->campaign_create_date = date("Y-m-d");
+            $campaign->campaign_start_date = $request->campaign_start_date;
+            $campaign->campaign_total_cost = 0;
+            $campaign->campaign_total_cost_paid = 0;
+            $campaign->campaign_end_date = $request->campaign_end_date;
+            $campaign->campaign_num_of_days = $request->campaign_num_of_days;
+            $campaign->campaign_total_cost = $request->campaign_total_cost;
+            $campaign->campaign_for = $request->campaign_for;
+            $campaign->target_user_type = $request->target_user_type;
+            $campaign->campaign_target_user = $request->campaign_target_user;
+            $campaign->campaign_physical_prize = $request->campaign_physical_prize;
+            $campaign->campaign_zone = $request->campaign_zone;
+            $campaign->campaign_total_num_of_zone = $request->campaign_total_num_of_zone;
+            $campaign->is_conditional_question = isset($request->is_conditional_question)?$request->is_conditional_question:0;
+            $campaign->is_paid_campaign = isset($request->is_paid_campaign)?$request->is_paid_campaign:0;
+            $campaign->is_hidden_campaign = isset($request->is_hidden_campaign)?$request->is_hidden_campaign:0;
+            $campaign->campaign_is_in_general = isset($request->campaign_is_in_general)?$request->campaign_is_in_general:0;
+            $campaign->is_kiosk = isset($request->is_kiosk)?$request->is_kiosk:0;
+            $campaign->campaign_payment_status = 0;
+            $campaign->campaign_published_status = 0;
+            $campaign->campaign_status = 0;
+            $campaign->campaign_description = $request->campaign_description;
+            $campaign->campaign_image = $file_name;
+            $campaign->save();
+            return $campaign;
+        } catch (Exception $e) {
+            echo 'Caught exception: ', $e->getMessage(), "\n";
+        }
+    }
+
+    public function getCampaignList(){
+        $user = Auth::user();
+        $campaign = Campaign::where('campaign_requester_id',$user->id)->get();
+        return $campaign;
+    }
+
+    public function updateCampaignDetail($request)
+    {
+        // TODO: Implement saveCampaign() method.
+        try {
+            $user = Auth::user();
+            if($request->hasFile('campaign_image')) {
+                $file = $request->file('campaign_image');
+                $fileName = time() . '.' . $file->extension();
+                $path = '/campaign_uploads/';
+//        $fileName = time().'.'.$request->dis_file->getClientOriginalName();
+                $file->move(public_path($path), $fileName);
+            }
+            $file_name = isset($path)?$path:'';
+//            Post::find(3);
+            $campaign = Campaign::find($request->campaign_id);
+            $campaign->campaign_title = $request->campaign_title;
+            $campaign->campaign_name = $request->campaign_title;
+            $campaign->campaign_name_slug = $request->campaign_title;
+            $campaign->campaign_requester_name = $user->name;
+            $campaign->campaign_requester_id = $user->id;
+            $campaign->campaign_requester_mobile = $user->user_mobile;
+            $campaign->campaign_category = $request->campaign_category;
+            $campaign->campaign_create_date = date("Y-m-d");
+            $campaign->campaign_start_date = $request->campaign_start_date;
+            $campaign->campaign_total_cost = 0;
+            $campaign->campaign_total_cost_paid = 0;
+            $campaign->campaign_end_date = $request->campaign_end_date;
+            $campaign->campaign_num_of_days = $request->campaign_num_of_days;
+            $campaign->campaign_total_cost = $request->campaign_total_cost;
+            $campaign->campaign_for = $request->campaign_for;
+            $campaign->target_user_type = $request->target_user_type;
+            $campaign->campaign_target_user = $request->campaign_target_user;
+            $campaign->campaign_physical_prize = $request->campaign_physical_prize;
+            $campaign->campaign_zone = $request->campaign_zone;
+            $campaign->campaign_total_num_of_zone = $request->campaign_total_num_of_zone;
+            $campaign->is_conditional_question = isset($request->is_conditional_question)?$request->is_conditional_question:0;
+            $campaign->is_paid_campaign = isset($request->is_paid_campaign)?$request->is_paid_campaign:0;
+            $campaign->is_hidden_campaign = isset($request->is_hidden_campaign)?$request->is_hidden_campaign:0;
+            $campaign->campaign_is_in_general = isset($request->campaign_is_in_general)?$request->campaign_is_in_general:0;
+            $campaign->is_kiosk = isset($request->is_kiosk)?$request->is_kiosk:0;
+            $campaign->campaign_payment_status = 0;
+            $campaign->campaign_published_status = 0;
+            $campaign->campaign_status = 0;
+            $campaign->campaign_description = $request->campaign_description;
+            $campaign->campaign_image = $file_name;
+            $campaign->save();
+            return $campaign;
+        } catch (Exception $e) {
+            echo 'Caught exception: ', $e->getMessage(), "\n";
+        }
+    }
+
+    public function activeCampaign($id,$request){
+        if($request->active == 1){
+            $campaign = Campaign::find($id);
+            $campaign->campaign_status = 0;
+            $campaign->save();
+        }else{
+            $campaign = Campaign::find($id);
+            $campaign->campaign_status = 1;
+            $campaign->save();
+        }
+
+        return $campaign;
+    }
+
+}

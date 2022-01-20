@@ -1,0 +1,112 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Model\Campaign;
+use App\Repositories\Interfaces\campaignRepositoryInterface;
+use App\Model\Category;
+
+class campaignController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function __construct(campaignRepositoryInterface $campaignRepository)
+    {
+        $this->campaign = $campaignRepository;
+    }
+
+    public function index()
+    {
+        $campaigns = $this->campaign->getCampaignList();
+//        echo '<pre>';
+////        print_r($campaigns);
+////        exit;
+        return view('pages/campaign/campaign',compact('campaigns'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        $categorys = Category::where('category_status',1)->get();
+        return view('pages/campaign/create',compact('categorys'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        $success = $this->campaign->saveCampaign($request);
+        return back()->with('success', 'Campaign Create Successfully!');
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id,Request $request)
+    {
+        $success = $this->campaign->activeCampaign($id,$request);
+        return back()->with('success', 'Campaign Status Update Successfully!');
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        //        return $request->active;
+        $categorys = Category::where('category_status',1)->get();
+        $campaign = Campaign::where('id',$id)->first();
+        return view('pages/campaign/edit',compact('categorys','campaign'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        $success = $this->campaign->updateCampaignDetail($request);
+        return back()->with('success', 'Campaign Updated Successfully!');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //        return $id;
+//        $success = $this->campaign->activeCampaign($id,$request);
+        $campaign = Campaign::find($id);
+        $campaign->delete();
+        return back()->with('success', 'Campaign Delete Successfully!');
+    }
+
+    public function storeCampaign(Request $request){
+        $success = $this->campaign->saveCampaign($request);
+        return $success;
+    }
+}

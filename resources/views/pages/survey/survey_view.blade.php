@@ -1,0 +1,467 @@
+@extends('layouts_login.master')
+@section('css')
+    <link rel="stylesheet" href="{{asset('plugins/daterangepicker/daterangepicker.css')}}">
+@endsection
+@section('content')
+    {{--<div class="content-wrapper">--}}
+    <!-- Content Header (Page header) -->
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid col-md-8 card" style="margin-top: 150px">
+
+
+            <!-- /.row -->
+            <div class="row">
+                <div class="col-md-12">
+                    <p style="text-align: center; margin-top: 10px">Create a survey</p>
+                    <p style="text-align: center"><b>How would you like to get start?</b></p>
+
+                </div>
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-4">
+                    <a href="#" data-toggle="modal" data-target="#modal-primary">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fas fa-text-width"></i>
+                                    Create Your Survey
+                                </h3>
+                            </div>
+                            <!-- /.card-header -->
+                            <div class="card-body">
+                                <p>
+                                    <span>A wonderful serenity has taken possession of my entire soul,
+                                        like these sweet mornings of spring which I enjoy with my whole heart.</span>
+                                </p>
+                                {{--<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modal-primary">
+                                    Launch Primary Modal
+                                </button>--}}
+                            </div>
+                            <!-- /.card-body -->
+                        </div>
+                    </a>
+                    <!-- /.card -->
+                </div>
+                <!-- ./col -->
+                <div class="col-md-4">
+                    <a href="#">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fas fa-text-width"></i>
+                                    View template
+                                </h3>
+                            </div>
+                            <!-- /.card-header -->
+                            <div class="card-body">
+                                <p>
+                                    <span>A wonderful serenity has taken possession of my entire soul,
+                                        like these sweet mornings of spring which I enjoy with my whole heart.</span>
+                                </p>
+                            </div>
+                            <!-- /.card-body -->
+                        </div>
+                    </a>
+                    <!-- /.card -->
+                </div>
+                <!-- ./col -->
+                <div class="col-md-4">
+                    <a href="#">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fas fa-text-width"></i>
+                                    Build it for me
+                                </h3>
+                            </div>
+                            <!-- /.card-header -->
+                            <div class="card-body">
+                                <p>
+                                    <span>A wonderful serenity has taken possession of my entire soul,
+                                        like these sweet mornings of spring which I enjoy with my whole heart.</span>
+                                </p>
+
+                            </div>
+                            <!-- /.card-body -->
+                        </div>
+                    </a>
+                    <!-- /.card -->
+                </div>
+                <!-- ./col -->
+            </div>
+            <!-- /.row -->
+
+
+            <!-- /.row -->
+
+            <!-- /.row -->
+            <!-- END TYPOGRAPHY -->
+        </div><!-- /.container-fluid -->
+    </section>
+
+    {{--Modal--}}
+
+    <div class="modal fade" id="modal-primary" style="overflow-y:scroll;">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" style="text-align: center">CREATE SURVEY</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form>
+                    <div class="modal-body">
+                        {!! csrf_field() !!}
+                        <div class="form-group row">
+                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Title </label>
+                            <div class="col-sm-8">
+                                <input type="text" value="" name="campaign_title" class="form-control" id="campaign_title" placeholder="Campaign Title" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group row">
+                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Category </label>
+                            <div class="col-sm-8">
+                                <select class="custom-select" name="campaign_category" id="campaign_category">
+                                    <option>Select</option>
+                                    @foreach($categorys as $category)
+                                    <option value="{{$category->id}}">{{$category->category_name}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <!-- text input -->
+                                <div class="form-group row">
+                                    <label class="col-sm-4">Start Date</label>
+                                    <div class="col-sm-8">
+                                        <div class="input-group date" id="reservationdate" data-target-input="nearest">
+                                            <input type="text" value="" name="campaign_start_date" id="campaign_start_date" class="form-control datetimepicker-input" data-target="#reservationdate"/>
+                                            <div class="input-group-append datepicker" data-target="#reservationdate" data-toggle="datetimepicker">
+                                                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                            </div>
+                                        </div>
+
+                                    </div></div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group row">
+                                    <label class="col-sm-4">End Date</label>
+                                    <div class="col-sm-8">
+                                        <div class="input-group date" id="reservationdate" data-target-input="nearest">
+                                        <input type="text" value="" name="campaign_end_date" id="campaign_end_date" class="form-control datetimepicker-input" data-target="#reservationdate"/>
+                                        <div class="input-group-append datepicker" data-target="#reservationdate" data-toggle="datetimepicker">
+                                            <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- input states -->
+
+                        <div class="form-group row">
+                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Number Of Days </label>
+                            <div class="col-sm-8">
+                                <input type="number" value="" name="campaign_num_of_days" class="form-control " id="campaign_num_of_days" placeholder="Campaign Number Of Days" required>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign Total Cost </label>
+                            <div class="col-sm-8">
+                                <input type="text" value="" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign Total Cost" required>
+
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign For </label>
+                            <div class="col-sm-8">
+                                <select class="custom-select" name="campaign_for" id="campaign_for">
+                                    <option value="1">Both</option>
+                                    <option value="2">Surveyor</option>
+                                    <option value="3">Individual</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Targer User Type </label>
+                            <div class="col-sm-8">
+                                <select class="custom-select" name="target_user_type" id="target_user_type">
+                                    <option value="1">All</option>
+                                    <option value="2">Msisdn</option>
+                                    <option value="3">Verified Msisdn</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Target User </label>
+                            <div class="col-sm-8">
+                                <input type="number" value="" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign Physical Price </label>
+                            <div class="col-sm-8">
+                                <input type="text" value="" name="campaign_physical_prize" class="form-control " id="campaign_physical_prize" placeholder="Campaign Physical Price" required>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class=" col-sm-4 col-form-label" for="inputSuccess"> Campaign Zone Detail </label>
+                            <div class="col-sm-8">
+                                <input type="text" value="" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail" required>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class=" col-sm-4 col-form-label" for="inputSuccess"> Campaign Number Of Zone </label>
+                            <div class="col-sm-8">
+                                <input type="number" value="" name="campaign_total_num_of_zone" class="form-control " id="campaign_total_num_of_zone" placeholder="Campaign Number Of Zone" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer justify-content-between">
+                        <button type="button" id="survey_info" class="btn btn-primary float-right">Next</button>
+                    </div>
+                </form>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+    <!-- /.content -->
+    {{--</div>--}}
+
+    {{-- modal for data submit--}}
+
+    <div class="modal fade" id="modalDescription">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" style="text-align: center">CREATE SURVEY</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form id="campaign_data" action="campaign-store" method="post" enctype="multipart/form-data">
+                    <div class="modal-body">
+                        {!! csrf_field() !!}
+
+                        <input type="hidden" value="" name="campaign_title"  id="campaign_title2">
+                        <input type="hidden" value="" name="campaign_category"  id="campaign_category2">
+                        <input type="hidden" value="" name="campaign_start_date"  id="campaign_start_date2">
+                        <input type="hidden" value="" name="campaign_end_date"  id="campaign_end_date2" >
+                        <input type="hidden" value="" name="campaign_num_of_days"  id="campaign_num_of_days2" >
+                        <input type="hidden" value="" name="campaign_total_cost"  id="campaign_total_cost2" >
+                        <input type="hidden" value="" name="campaign_for"  id="campaign_for2" >
+                        <input type="hidden" value="" name="target_user_type"  id="target_user_type2" >
+                        <input type="hidden" value="" name="campaign_target_user"  id="campaign_target_user2" >
+                        <input type="hidden" value="" name="campaign_physical_prize"  id="campaign_physical_prize2" >
+                        <input type="hidden" value="" name="campaign_zone"  id="campaign_zone2" >
+                        <input type="hidden" value="" name="campaign_total_num_of_zone"  id="campaign_total_num_of_zone2">
+
+                        <div class="form-group row">
+                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Description </label>
+                            <div class="col-sm-8">
+                                <textarea class="form-control" name="campaign_description" id="campaign_description" placeholder="Campaign Title"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Image </label>
+                            <div class="col-sm-8">
+                                <input type="file" name="campaign_image" class="form-control" id="campaign_image" placeholder="Campaign Title" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label class="col-form-label col-sm-4" for="inputSuccess"> </label>
+                            <div class="col-sm-8">
+                                <div class="col-sm-4">
+                                    <!-- checkbox -->
+                                    <div class="form-group">
+                                        <div class="form-check">
+                                            <input name="is_conditional_question" class="form-check-input" value="1" type="checkbox">
+                                            <label class="form-check-label">Conditional?</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" name="is_paid_campaign" value="1" type="checkbox">
+                                            <label class="form-check-label">Paid Campaign?</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" name="is_hidden_campaign" value="1" type="checkbox">
+                                            <label class="form-check-label">Hidden Campaign?</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" name="campaign_is_in_general" value="1" type="checkbox">
+                                            <label class="form-check-label">in general</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox">
+                                            <label class="form-check-label">anonymous?</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" name="is_kiosk" value="1" type="checkbox">
+                                            <label class="form-check-label">For Kiosk?</label>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="modal-footer justify-content-between">
+                        <button type="button" id="survey_info_back" class="btn btn-primary" data-dismiss="modal">Back</button>
+                        <button type="submit" class="btn btn-primary">Creat</button>
+                    </div>
+                </form>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+
+{{--Success Modal--}}
+
+    <div class="modal fade" id="modalSuccess">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="form-group row">
+                            <div class="col-sm-8">
+                                <h3 style="margin-top: 20px;margin-left: 130px;">Campaign Created Successfully</h3>
+                            </div>
+                            <a href="/question-create" style="margin-top: 24px; margin-left: 295px;"><button class="btn btn-primary">OK</button></a>
+                        </div>
+                    </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+
+@endsection
+
+@section('js')
+    <script src="{{asset('plugins/daterangepicker/daterangepicker.js')}}"></script>
+    <script src="{{asset('plugins/select2/js/select2.full.min.js')}}"></script>
+    <script src="{{asset('plugins/bootstrap4-duallistbox/jquery.bootstrap-duallistbox.min.js')}}"></script>
+    <script src="{{asset('plugins/inputmask/jquery.inputmask.min.js')}}"></script>
+    <script src="{{asset('plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.min.js')}}"></script>
+    <script src="{{asset('plugins/bootstrap-switch/js/bootstrap-switch.min.js')}}"></script>
+    <script src="{{asset('plugins/bs-stepper/js/bs-stepper.min.js')}}"></script>
+    <script src="{{asset('plugins/dropzone/min/dropzone.min.js')}}"></script>
+    <script src="{{asset('dist/js/adminlte.min.js')}}"></script>
+    <script src="{{asset('dist/js/demo.js')}}"></script>
+
+
+
+
+    <script type="text/javascript">
+
+        $(document).ready(function(){
+            /*window.campaign_title = $("#campaign_title").val();
+        var campaign_category = $("#campaign_category").val();
+        var campaign_start_date = $("#campaign_start_date").val();
+        var campaign_end_date = $("#campaign_end_date").val();
+        var campaign_num_of_days = $("#campaign_num_of_days").val();
+        var campaign_total_cost = $("#campaign_total_cost").val();
+        var campaign_for = $("#campaign_for").val();
+        var target_user_type = $("#target_user_type").val();
+        var campaign_target_user = $("#campaign_target_user").val();
+            window.campaign_physical_prize = $("#campaign_physical_prize").val();
+        var campaign_zone = $("#campaign_zone").val();
+        var campaign_total_num_of_zone = $("#campaign_total_num_of_zone").val();*/
+
+            $('button#survey_info').on('click', function () {
+                var campaign_title = $("#campaign_title").val();
+                var campaign_category = $('#campaign_category :selected').val();
+                var campaign_start_date = $("#campaign_start_date").val();
+                var campaign_end_date = $("#campaign_end_date").val();
+                var campaign_num_of_days = $("#campaign_num_of_days").val();
+                var campaign_total_cost = $("#campaign_total_cost").val();
+                var campaign_for = $('#campaign_for :selected').val();
+                var target_user_type = $('#target_user_type :selected').val();
+                var campaign_target_user = $("#campaign_target_user").val();
+                var campaign_physical_prize = $("#campaign_physical_prize").val();
+                var campaign_zone = $("#campaign_zone").val();
+                var campaign_total_num_of_zone = $("#campaign_total_num_of_zone").val();
+
+
+                $('#modal-primary').modal('hide');
+
+                $("#campaign_title2").val(campaign_title);
+                $("#campaign_category2").val(campaign_category);
+                $("#campaign_start_date2").val(campaign_start_date);
+                $("#campaign_end_date2").val(campaign_end_date);
+                $("#campaign_num_of_days2").val(campaign_num_of_days);
+                $("#campaign_total_cost2").val(campaign_total_cost);
+                $("#campaign_for2").val(campaign_for);
+                $("#target_user_type2").val(target_user_type);
+                $("#campaign_target_user2").val(campaign_target_user);
+                $("#campaign_physical_prize2").val(campaign_physical_prize);
+                $("#campaign_zone2").val(campaign_zone);
+                $("#campaign_total_num_of_zone2").val(campaign_total_num_of_zone);
+
+                $('#modalDescription').modal('show');
+            });
+
+            $('button#survey_info_back').on('click', function () {
+                $('#modalDescription').modal('hide');
+                $('#modal-primary').modal('show');
+            });
+
+            $("#campaign_data").submit(function(e) {
+                e.preventDefault(); // avoid to execute the actual submit of the form.
+                var form = $(this);
+                var actionUrl = form.attr('action');
+                var formData = new FormData(this);
+
+                $.ajax({
+                    type: "POST",
+                    url: actionUrl,
+                    data: formData, // serializes the form's elements.
+                    success: function(data)
+                    {
+                        console.log(data); // show response from the php script.
+                        $('#modalDescription').modal('hide');
+                        $('#modalSuccess').modal('show');
+                    },
+                    cache: false,
+                    contentType: false,
+                    processData: false
+                });
+
+            });
+
+
+
+        });
+
+
+
+        $('.datepicker').datepicker({
+            format: 'mm/dd/yyyy',
+            startDate: '-3d'
+        });
+
+        $('#sandbox-container .input-daterange').datepicker({
+        });
+
+        // $('#reservationdate').datepicker({
+        //     format: 'L'
+        // });
+    </script>
+
+@endsection
+
+

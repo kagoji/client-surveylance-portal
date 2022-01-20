@@ -1,0 +1,15 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: Anupam
+ * Date: 1/17/2022
+ * Time: 4:08 PM
+ */
+
+namespace App\Repositories\Interfaces;
+
+
+interface questionRepositoryInterface
+{
+
+}

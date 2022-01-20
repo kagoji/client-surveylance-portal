@@ -1,0 +1,53 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+
+//Route::get('/', function () {
+//    return view('dashboard');
+//});
+
+    Route::get('/welcome', function () {
+        return view('pages/welcome_user');
+    });
+    Route::get('logout', 'userLoginController@logout');
+//    Route::get('/admin-login', 'userLoginController@adminUser')->name('admin-login');
+    Route::get('/', 'userRegistrationController@registrationUser')->name('/')->middleware(['check_url']);;
+    Route::post('/user-insert', 'userRegistrationController@saveRegistarUser')->name('user-insert');
+    Route::get('/otp', 'userRegistrationController@otp')->name('otp');
+    Route::post('/otp-verify', 'userRegistrationController@otpVarify')->name('otp-verify');
+//Route::get('/registration-user', 'userRegistrationController@registrationUser')->name('registration-user');
+
+
+Auth::routes();
+
+Route::group(['middleware' => ['auth']], function() {
+//    Route::get('/home', 'HomeController@index')->name('home');
+    Route::get('/home', function () {
+        return view('dashboard');
+    });
+    Route::get('/welcome', 'userRegistrationController@welcome')->name('/welcome');
+    Route::get('/survey', 'surveyController@survey')->name('survey');
+    Route::resource('/campaign', 'campaignController')->name('*','/campaign');
+    Route::post('/campaign-store', 'campaignController@storeCampaign')->name('campaign-store');
+
+    Route::resource('/question', 'questionController')->name('*','question');
+    Route::get('/question-edit/{id}', 'questionController@questionEdit')->name('question-edit');
+    Route::post('/question_update', 'questionController@questionUpdate')->name('question_update');
+    Route::get('/question-create', 'questionController@questionCreateType')->name('question-create');
+    Route::get('/question-campaign', 'questionController@questionCampaign')->name('question-campaign');
+    Route::get('/publish-question', 'questionController@publishQuestion')->name('publish-question');
+});
+
+

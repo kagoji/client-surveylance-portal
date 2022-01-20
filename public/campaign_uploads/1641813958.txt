@@ -1,0 +1,37 @@
+customer:==
+
+traking 5 item
+
+recent case 5 ta->lincable->new page to discussion
+
+case menu: <= notification and discussion
+
+all case list <- with accept and reject button
+-> if cotation then view button
+
+discussion:
+
+all order:
+
+order list
+in cullops order detail
+
+on click-> chalan histry, payment histry
+
+
+
+Vendor:==
+
+rfq list 5 item -> live rfq if no rfq then quetetion submit form, when quetetion submit then entry to discussion
+traking
+recent case 5 ta ->lincable->new page to discussion
+
+discussion:
+
+all order:
+
+order list
+in cullops order detail
+
+on click-> chalan histry, payment histry
+

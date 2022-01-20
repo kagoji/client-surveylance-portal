@@ -1,0 +1,95 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: Anupam
+ * Date: 1/4/2022
+ * Time: 5:12 PM
+ */
+namespace App\Repositories;
+
+use App\Model\Client;
+use App\Model\userModel;
+use App\Model\OTP;
+use App\Repositories\Interfaces\userRepositoryInterface;
+use Validator;
+
+class userRepository implements userRepositoryInterface{
+
+    public function userValidation($request){
+//        return $request->all();
+        $validator = Validator::make($request->all(), [
+            'name' => 'required',
+            'name_slug' => 'required',
+            'user_mobile' => 'required|regex:/(01)[0-9]/|max:11|min:11',
+            'email' => 'required',
+            'password' => 'min:6|regex:/[0-9]/|required_with:confirm_password|same:confirm_password',
+            'confirm_password' => 'required',
+        ],
+            [
+                'name.required' => "First Name is Required",
+                'name_slug.required' => "Last Name is Required",
+                'email.required' => "Email is Required",
+                'user_mobile.required' => "Mobile Number is Required",
+                'user_mobile.regex' => "Mobile Number not valid",
+//                'user_mobile.max' => "Mobile Number not valid",
+                'password.required' => "Password is Required",
+                'password.regex' => "Password should contain at least a number",
+                'password.same' => "Password and confirm password not match",
+                'confirm_password.required' => "Confirm Password is Required",
+            ]
+        );
+
+        return $validator;
+
+    }
+
+    public function otpSave($request)
+    {
+        $random_num = rand(1000,10000);
+
+        $user_otp = new OTP();
+        $user_otp->msisdn = $request->user_mobile;
+        $user_otp->otp_for = 'registration';
+        $user_otp->secret_key = $random_num;
+        $user_otp->verify_status = 0;
+        $user_otp->save();
+        return $user_otp;
+    }
+
+    public function userSave($data){
+        $user = new userModel();
+        $user->name = $data[0]['name'];
+        $user->name_slug = $data[0]['name_slug'];
+        $user->email = $data[0]['email'];
+        $user->user_mobile = $data[0]['user_mobile'];
+        $user->user_type = 'app';
+        $user->user_role = 'app';
+        $user->login_status = '1';
+        $user->status = 'active';
+        $user->password = bcrypt($data[0]['password']);
+        $user->save();
+        return $user;
+    }
+
+    public function clientSave($data){
+        $client = new Client();
+        $client->client_name = $data[0]['name'];
+        $client->client_name_slug = $data[0]['name_slug'];
+        $client->client_email = $data[0]['email'];
+        $client->client_mobile = $data[0]['user_mobile'];
+        $client->client_status = '1';
+        $client->save();
+        return $client;
+    }
+
+    public function checkOtp($mobile,$otp_number){
+
+        $otp = OTP::where('secret_key',$otp_number)->where('msisdn',$mobile)->orderBy('msisdn', 'desc')->first();
+
+        if($otp!=null){
+            return true;
+        }else{
+            return false;
+        }
+    }
+}

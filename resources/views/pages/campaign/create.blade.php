@@ -1,0 +1,246 @@
+@extends('layouts.master')
+@section('css')
+    <link rel="stylesheet" href="{{asset('plugins/daterangepicker/daterangepicker.css')}}">
+@endsection
+@section('content')
+
+    <div class="content-wrapper">
+        <!-- Content Header (Page header) -->
+        <section class="content-header">
+            <div class="container-fluid">
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Campaign</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="#">Home</a></li>
+                            <li class="breadcrumb-item active">Campaign</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Bordered Table</h3>
+                                <button class="form-control bg-success float-right col-md-2">Create New</button>
+                            </div>
+
+                        @include('layouts.msg')
+
+                            <!-- /.card-header -->
+                            <div class="card-body">
+                                <form id="campaign_data" action="/campaign" method="post" enctype="multipart/form-data">
+                                    <div class="modal-body">
+                                        {!! csrf_field() !!}
+                                        <div class="form-group row">
+                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Title </label>
+                                            <div class="col-sm-8">
+                                                <input type="text" value="" name="campaign_title" class="form-control" id="campaign_title" placeholder="Campaign Title" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Category </label>
+                                            <div class="col-sm-8">
+                                                <select class="custom-select" name="campaign_category" id="campaign_category">
+                                                    <option>Select</option>
+                                                    @foreach($categorys as $category)
+                                                        <option value="{{$category->id}}">{{$category->category_name}}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-6">
+                                                <!-- text input -->
+                                                <div class="form-group row">
+                                                    <label class="col-sm-4">Start Date</label>
+                                                    <div class="col-sm-8">
+                                                        <div class="input-group date" id="reservationdate" data-target-input="nearest">
+                                                            <input type="text" name="campaign_start_date" class="form-control datetimepicker-input" data-target="#reservationdate" required/>
+                                                            <div class="input-group-append" data-target="#reservationdate" data-toggle="datetimepicker">
+                                                                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div></div>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <div class="form-group row">
+                                                    <label class="col-sm-4">End Date</label>
+                                                    <div class="col-sm-8">
+                                                        <div class="input-group date" id="reservationdate2" data-target-input="nearest">
+                                                            <input type="text" value="" name="campaign_end_date" id="campaign_end_date" class="form-control datetimepicker-input" data-target="#reservationdate2" required/>
+                                                            <div class="input-group-append datepicker" data-target="#reservationdate2" data-toggle="datetimepicker">
+                                                                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <!-- input states -->
+
+                                        <div class="form-group row">
+                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Number Of Days </label>
+                                            <div class="col-sm-8">
+                                                <input type="number" value="" name="campaign_num_of_days" class="form-control " id="campaign_num_of_days" placeholder="Campaign Number Of Days" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign Total Cost </label>
+                                            <div class="col-sm-8">
+                                                <input type="text" value="" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign Total Cost" required>
+
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign For </label>
+                                            <div class="col-sm-8">
+                                                <select class="custom-select" name="campaign_for" id="campaign_for">
+                                                    <option value="1">Both</option>
+                                                    <option value="2">Surveyor</option>
+                                                    <option value="3">Individual</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Targer User Type </label>
+                                            <div class="col-sm-8">
+                                                <select class="custom-select" name="target_user_type" id="target_user_type">
+                                                    <option value="1">All</option>
+                                                    <option value="2">Msisdn</option>
+                                                    <option value="3">Verified Msisdn</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Target User </label>
+                                            <div class="col-sm-8">
+                                                <input type="number" value="" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign Physical Price </label>
+                                            <div class="col-sm-8">
+                                                <input type="text" value="" name="campaign_physical_prize" class="form-control " id="campaign_physical_prize" placeholder="Campaign Physical Price" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label class=" col-sm-4 col-form-label" for="inputSuccess"> Campaign Zone Detail </label>
+                                            <div class="col-sm-8">
+                                                <input type="text" value="" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label class=" col-sm-4 col-form-label" for="inputSuccess"> Campaign Number Of Zone </label>
+                                            <div class="col-sm-8">
+                                                <input type="number" value="" name="campaign_total_num_of_zone" class="form-control " id="campaign_total_num_of_zone" placeholder="Campaign Number Of Zone" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Description </label>
+                                            <div class="col-sm-8">
+                                                <textarea class="form-control" name="campaign_description" id="campaign_description" placeholder="Campaign Title"></textarea>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Image </label>
+                                            <div class="col-sm-8">
+                                                <input type="file" name="campaign_image" class="form-control" id="campaign_image" placeholder="Campaign Title" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <label class="col-form-label col-sm-4" for="inputSuccess"> </label>
+                                            <div class="col-sm-8">
+                                                <div class="col-sm-4">
+                                                    <!-- checkbox -->
+                                                    <div class="form-group">
+                                                        <div class="form-check">
+                                                            <input name="is_conditional_question" class="form-check-input" value="1" type="checkbox">
+                                                            <label class="form-check-label">Conditional?</label>
+                                                        </div>
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" name="is_paid_campaign" value="1" type="checkbox">
+                                                            <label class="form-check-label">Paid Campaign?</label>
+                                                        </div>
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" name="is_hidden_campaign" value="1" type="checkbox">
+                                                            <label class="form-check-label">Hidden Campaign?</label>
+                                                        </div>
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" name="campaign_is_in_general" value="1" type="checkbox">
+                                                            <label class="form-check-label">in general</label>
+                                                        </div>
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            <label class="form-check-label">anonymous?</label>
+                                                        </div>
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" name="is_kiosk" value="1" type="checkbox">
+                                                            <label class="form-check-label">For Kiosk?</label>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer justify-content-between">
+                                        <button type="submit" id="survey_info" class="btn btn-primary float-right">Create</button>
+                                    </div>
+                                </form>
+                            </div>
+                            <!-- /.card-body -->
+
+                        </div>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+        <!-- /.content -->
+    </div>
+
+@endsection
+
+@section('js')
+
+    <script src="{{asset('plugins/select2/js/select2.full.min.js')}}"></script>
+    <script src="{{asset('plugins/daterangepicker/daterangepicker.js')}}"></script>
+    {{--<script src="{{asset('plugins/bootstrap4-duallistbox/jquery.bootstrap-duallistbox.min.js')}}"></script>
+    <script src="{{asset('plugins/inputmask/jquery.inputmask.min.js')}}"></script>
+    <script src="{{asset('plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.min.js')}}"></script>
+    <script src="{{asset('plugins/bootstrap-switch/js/bootstrap-switch.min.js')}}"></script>
+    <script src="{{asset('plugins/bs-stepper/js/bs-stepper.min.js')}}"></script>
+    <script src="{{asset('plugins/dropzone/min/dropzone.min.js')}}"></script>
+    <script src="{{asset('dist/js/adminlte.min.js')}}"></script>
+    <script src="{{asset('dist/js/demo.js')}}"></script>--}}
+
+    <script type="text/javascript">
+
+        $('#reservationdate').datetimepicker({
+            format: 'L'
+        });
+        $('#reservationdate2').datetimepicker({
+            format: 'L'
+        });
+
+    </script>
+
+
+@endsection

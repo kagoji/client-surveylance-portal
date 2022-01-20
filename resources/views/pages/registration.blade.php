@@ -1,0 +1,90 @@
+@extends('layouts_login.master')
+
+@section('content')
+    <section class="content" style="margin-top: 100px">
+        <div class="container-fluid">
+            <!-- COLOR PALETTE -->
+            @include('layouts.msg')
+            <div class="card card-warning">
+                <div class="card-header" >
+                    <h3 style="text-align: center">Create a free account</h3>
+                    <p style="text-align: center">Allrady have account <a href="/login" style="color: #0a53be">login</a></p>
+                </div>
+                <!-- /.card-header -->
+                <div class="card-body">
+                    <form action="/user-insert" method="post" role="form">
+                        {!! csrf_field() !!}
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <!-- text input -->
+                                <div class="form-group">
+                                    <label>Name</label>
+                                    <input type="text" name="name" class="form-control is-valid" placeholder="Fast Name" value="{{ old('name') }}" required>
+                                    @error('name')
+                                    <p class="alert alert-danger">{{ $message }}</p>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Name Slug</label>
+                                    <input type="text" name="name_slug" class="form-control is-valid" value="{{ old('name_slug') }}" placeholder="Last Name">
+                                    @error('name_slug')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                    @enderror
+                                    <small class="form-text text-muted"></small>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- input states -->
+                        <div class="form-group">
+                            <label class="col-form-label" for="inputSuccess"> Email </label>
+                            <input type="email" name="email" class="form-control is-valid" id="inputSuccess" value="{{ old('email') }}" placeholder="Email" required>
+                            @error('email')
+                            <div class="alert alert-danger">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="form-group">
+                            <label class="col-form-label" for="inputSuccess"> Mobile Number </label>
+                            <input type="number" name="user_mobile" class="form-control is-valid" id="user_mobile" value="{{ old('user_mobile') }}" placeholder="Mobile Number" required>
+                            @error('user_mobile')
+                            <div class="alert alert-danger">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="form-group">
+                            <label class="col-form-label" for="inputWarning">Password</label>
+                            <input type="password" name="password" class="form-control is-valid" id="inputWarning" value="{{ old('password') }}" placeholder="Password" required>
+                            @error('password')
+                            <div class="alert alert-danger">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="form-group">
+                            <label class="col-form-label" for="inputError">Confirm Password</label>
+                            <input type="password" name="confirm_password" class="form-control is-valid" id="inputError" value="{{ old('confirm_password') }}" placeholder="Confirm Password" required>
+                            @error('confirm_password')
+                            <div class="alert alert-danger">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="text-center form-group mt-3"><button class="form-control bg-success" type="submit">Create Account</button></div>
+
+
+
+
+
+
+                    </form>
+                </div>
+                <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+
+            <!-- END TYPOGRAPHY -->
+        </div><!-- /.container-fluid -->
+    </section>
+
+@endsection
+
+

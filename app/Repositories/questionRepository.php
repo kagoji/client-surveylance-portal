@@ -1,0 +1,145 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: Anupam
+ * Date: 1/17/2022
+ * Time: 4:08 PM
+ */
+
+namespace App\Repositories;
+use Auth;
+use App\Model\Question;
+use Illuminate\Support\Facades\Session;
+
+
+class questionRepository
+{
+    public function saveQuestion($request)
+    {
+        // TODO: Implement saveCampaign() method.
+        try {
+            $user = Auth::user();
+            if($request->hasFile('question_image')) {
+                $file = $request->file('question_image');
+                $fileName = time() . '.' . $file->extension();
+                $path = '/question_uploads/';
+//        $fileName = time().'.'.$request->dis_file->getClientOriginalName();
+                $file->move(public_path($path), $fileName);
+            }
+            $file_name = isset($path)?$path:'';
+
+            $question = new Question();
+            $question->question_campaign_name = $request->question_campaign_name;
+            $question->question_campaign_id = $request->question_campaign_id;
+            $question->question_type = $request->question_type;
+            $question->answer_type = $request->answer_type;
+            $question->question_title = $request->question_title;
+            $question->question_points = $request->question_points;
+            $question->question_position = $request->question_position;
+            $question->question_option_1 = isset($request->question_option_1)?$request->question_option_1:'';
+            $question->question_option_2 = isset($request->question_option_2)?$request->question_option_2:'';
+            $question->question_option_3 = isset($request->question_option_3)?$request->question_option_3:'';
+            $question->question_option_4 = isset($request->question_option_4)?$request->question_option_4:'';
+            $question->question_option_5 = isset($request->question_option_5)?$request->question_option_5:'';
+            $question->question_option_6 = isset($request->question_option_6)?$request->question_option_6:'';
+            $question->question_option_7 = isset($request->question_option_7)?$request->question_option_7:'';
+            $question->question_option_8 = isset($request->question_option_8)?$request->question_option_8:'';
+            $question->question_option_9 = isset($request->question_option_9)?$request->question_option_9:'';
+            $question->question_option_10 = isset($request->question_option_10)?$request->question_option_10:'';
+            $question->question_option_11 = isset($request->question_option_11)?$request->question_option_11:'';
+            $question->is_nps = isset($request->is_nps)?$request->is_nps:0;
+            $question->is_ces = isset($request->is_ces)?$request->is_ces:0;
+            $question->is_csat = isset($request->is_csat)?$request->is_csat:0;
+            $question->question_image = $file_name;
+            $question->save();
+            return $question;
+        } catch (Exception $e) {
+            echo 'Caught exception: ', $e->getMessage(), "\n";
+        }
+    }
+
+    public function updateQuestionDetail($request,$id){
+        try {
+            $user = Auth::user();
+            if($request->hasFile('question_image')) {
+                $file = $request->file('question_image');
+                $fileName = time() . '.' . $file->extension();
+                $path = '/question_uploads/';
+//        $fileName = time().'.'.$request->dis_file->getClientOriginalName();
+                $file->move(public_path($path), $fileName);
+            }
+            $file_name = isset($path)?$path:'';
+
+            $question = new Question();
+            $question = Question::find($id);
+            $question->question_campaign_name = $request->question_campaign_name;
+            $question->question_campaign_id = $request->question_campaign_id;
+            $question->question_type = $request->question_type;
+            $question->answer_type = $request->answer_type;
+            $question->question_title = $request->question_title;
+            $question->question_points = $request->question_points;
+            $question->question_position = $request->question_position;
+            $question->question_option_1 = isset($request->question_option_1)?$request->question_option_1:'';
+            $question->question_option_2 = isset($request->question_option_2)?$request->question_option_2:'';
+            $question->question_option_3 = isset($request->question_option_3)?$request->question_option_3:'';
+            $question->question_option_4 = isset($request->question_option_4)?$request->question_option_4:'';
+            $question->question_option_5 = isset($request->question_option_5)?$request->question_option_5:'';
+            $question->question_option_6 = isset($request->question_option_6)?$request->question_option_6:'';
+            $question->question_option_7 = isset($request->question_option_7)?$request->question_option_7:'';
+            $question->question_option_8 = isset($request->question_option_8)?$request->question_option_8:'';
+            $question->question_option_9 = isset($request->question_option_9)?$request->question_option_9:'';
+            $question->question_option_10 = isset($request->question_option_10)?$request->question_option_10:'';
+            $question->question_option_11 = isset($request->question_option_11)?$request->question_option_11:'';
+            $question->is_nps = isset($request->is_nps)?$request->is_nps:0;
+            $question->is_ces = isset($request->is_ces)?$request->is_ces:0;
+            $question->is_csat = isset($request->is_csat)?$request->is_csat:0;
+            $question->question_image = $file_name;
+            $question->save();
+            return $question;
+        } catch (Exception $e) {
+            echo 'Caught exception: ', $e->getMessage(), "\n";
+        }
+    }
+
+    public function questionSession($success){
+        session()->forget('last_question');
+        Session::push('last_question',$success->id);
+        Session::push('question_array',$success->id);
+    }
+
+    public function questionEditSession($id){
+        $question_array = Session::get('question_array')== null?0:Session::get('question_array');
+        $last_question = Session::get('last_question')== null?0:Session::get('last_question');
+        $key = array_search($id, $question_array);
+
+        if($key!=0){
+            session()->forget('last_question');
+            Session::push('last_question',$question_array[$key-1]);
+        }
+    }
+
+    public function activeQuestion($id,$current_status){
+        if($current_status == 1){
+            $question = Question::find($id);
+            $question->question_published_status = 0;
+            $question->save();
+        }else{
+            $question = Question::find($id);
+            $question->question_published_status = 1;
+            $question->save();
+        }
+        return $question;
+    }
+
+    public function publishAllQuestion(){
+        $question_array = Session::get('question_array')== null?0:Session::get('question_array');
+        if($question_array != null){
+            $question = Question::whereIn('id', $question_array)->update(['question_published_status' => 1]);
+//            session()->forget('last_question');
+//            session()->forget('question_array');
+            return $question;
+        }else{
+            $question = null;
+        }
+    }
+}

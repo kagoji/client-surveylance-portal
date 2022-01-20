@@ -1,0 +1,80 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Repositories\userRepository;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Session;
+use Auth;
+use DB;
+
+
+
+class userRegistrationController extends Controller
+{
+    public function __construct(userRepository $userRepository)
+    {
+        $this->user = $userRepository;
+//        $this->middleware('check_url');
+    }
+
+    public function registrationUser(){
+//        return 'dsds';
+//        Session::push('url','');
+//        $url =  Session::get('_previous');
+//        Session::push('url',$url['url']);
+//        return Session::get('url');
+        return view('pages.registration');
+    }
+
+    public function welcome(){
+        return view('pages/welcome_user');
+    }
+
+    public function otp(){
+        return view('pages.otp_varify');
+    }
+
+    public function saveRegistarUser(Request $request){
+//        return 'ok';
+        $validation = $this->user->userValidation($request);
+        if($validation->fails()){
+            return back()->withErrors($validation)->withInput();
+        }
+        $request->session()->forget('user_date');
+        $user_date = array();
+        $user_date['name']=$request->name;
+        $user_date['name_slug']=$request->name_slug;
+        $user_date['email']=$request->email;
+        $user_date['user_mobile']=$request->user_mobile;
+        $user_date['password']=$request->password;
+        Session::push('user_date',$user_date);
+
+        $save_otp = $this->user->otpSave($request);
+
+        return redirect("/otp")->with('success', 'OTP is:'.$save_otp->secret_key);
+
+    }
+
+    public function otpVarify(Request $request){
+        $data = Session::get('user_date');
+        $check_otp = $this->user->checkOtp($data[0]['user_mobile'],$request->otp_number);
+
+        if($check_otp == true){
+            $register_user = $this->user->userSave($data);
+            $register_client = $this->user->clientSave($data);
+            $credentials = array('email'=>$data[0]['email'],'password'=>$data[0]['password']);
+//            $credentials = $request->only('email', 'password');
+            if (Auth::attempt($credentials)) {
+                return view('pages.welcome_user');
+            }
+            return redirect("/");
+        }else{
+            return back()->with('error', 'OTP Not Match!');;
+        }
+    }
+
+
+
+
+}
