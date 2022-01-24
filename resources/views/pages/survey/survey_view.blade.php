@@ -114,13 +114,14 @@
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
-                <form>
+                <form name="newModalForm" id="newModalForm">
                     <div class="modal-body">
                         {!! csrf_field() !!}
                         <div class="form-group row">
                             <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Title </label>
                             <div class="col-sm-8">
                                 <input type="text" value="" name="campaign_title" class="form-control" id="campaign_title" placeholder="Campaign Title" required>
+                                <span id="campaign_title_status" style="color: red"></span>
                             </div>
                         </div>
                         
@@ -142,21 +143,17 @@
                                 <div class="form-group row">
                                     <label class="col-sm-4">Start Date</label>
                                     <div class="col-sm-8">
-                                        <div class="input-group date" id="reservationdate" data-target-input="nearest">
                                             <input type="date" value="" name="campaign_start_date" id="campaign_start_date" class="form-control datetimepicker-input" data-target="#reservationdate"/>
+                                            <span id="campaign_start_date_status" style="color: red"></span>
 
-                                        </div>
-
-                                    </div></div>
+                                    </div>
+                                </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="form-group row">
                                     <label class="col-sm-4">End Date</label>
                                     <div class="col-sm-8">
-                                        <div class="input-group date" id="reservationdate" data-target-input="nearest">
                                         <input type="date" value="" name="campaign_end_date" id="campaign_end_date" class="form-control datetimepicker-input" data-target="#reservationdate"/>
-                                        
-                                    </div>
                                     </div>
                                 </div>
                             </div>
@@ -170,6 +167,7 @@
                             <div class="col-sm-8">
                                 <input type="number" value="" name="campaign_num_of_days" class="form-control " id="campaign_num_of_days" placeholder="Campaign Number Of Days" required>
                             </div>
+
                         </div>
                         <div class="form-group row">
                             <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign Total Cost </label>
@@ -348,6 +346,7 @@
 @endsection
 
 @section('js')
+    <script src="http://ajax.aspnetcdn.com/ajax/jquery.validate/1.11.1/jquery.validate.min.js"></script>
     <script src="{{asset('plugins/daterangepicker/daterangepicker.js')}}"></script>
     <script src="{{asset('plugins/select2/js/select2.full.min.js')}}"></script>
     <script src="{{asset('plugins/bootstrap4-duallistbox/jquery.bootstrap-duallistbox.min.js')}}"></script>
@@ -365,6 +364,14 @@
     <script type="text/javascript">
 
         $(document).ready(function(){
+
+            $("#campaign_start_date").change(function(){
+                var campaign_start_date = $("#campaign_start_date").val();
+                $("#campaign_end_date").attr("min", campaign_start_date);
+            });
+
+
+
             /*window.campaign_title = $("#campaign_title").val();
         var campaign_category = $("#campaign_category").val();
         var campaign_start_date = $("#campaign_start_date").val();
@@ -379,6 +386,34 @@
         var campaign_total_num_of_zone = $("#campaign_total_num_of_zone").val();*/
 
             $('button#survey_info').on('click', function () {
+
+
+                /*$("#newModalForm").validate({
+                    rules: {
+                        campaign_title: {
+                            // minlength: 6,
+                            required: true
+                        },
+                        campaign_start_date: {
+                            required: true
+                            // email: true
+                        },
+                    },
+
+
+                    highlight: function(element) {
+                        console.log(element);
+                        $(element).closest(element).removeClass('success').addClass('error');
+                    },
+                    success: function(element) {
+                        element
+                            .text('OK!').addClass('valid')
+                            .closest(element).removeClass('error').addClass('success');
+                    }
+
+                });*/
+
+
                 var campaign_title = $("#campaign_title").val();
                 var campaign_category = $('#campaign_category :selected').val();
                 var campaign_start_date = $("#campaign_start_date").val();
@@ -393,7 +428,26 @@
                 var campaign_total_num_of_zone = $("#campaign_total_num_of_zone").val();
 
 
-                $('#modal-primary').modal('hide');
+
+
+
+
+
+                alert(campaign_start_date);
+
+
+                if (campaign_title === "") {
+                    $("#campaign_title").css({"border": "2px solid red"});
+                    $("#campaign_title_status").text('This Field Is Required');
+                }else if (campaign_start_date === ""){
+                    $("#campaign_start_date").css({"border": "2px solid red"});
+                    $("#campaign_start_date_status").text('This Field Is Required');
+                }else if (campaign_category === ""){
+                    $("#campaign_category").css({"border": "2px solid red"});
+                }else{
+                    $('#modal-primary').modal('hide');
+                }
+
 
                 $("#campaign_title2").val(campaign_title);
                 $("#campaign_category2").val(campaign_category);
@@ -408,7 +462,9 @@
                 $("#campaign_zone2").val(campaign_zone);
                 $("#campaign_total_num_of_zone2").val(campaign_total_num_of_zone);
 
-                $('#modalDescription').modal('show');
+                if (campaign_title !== "" && campaign_start_date !== "") {
+                    $('#modalDescription').modal('show');
+                }
             });
 
             $('button#survey_info_back').on('click', function () {

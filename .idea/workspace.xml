@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="c755077f-2776-4da9-86cd-1039cc3de86d" name="Default Changelist" comment="" />
+    <list default="true" id="c755077f-2776-4da9-86cd-1039cc3de86d" name="Default Changelist" comment="">
+      <change beforePath="$PROJECT_DIR$/resources/views/pages/survey/survey_view.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/survey/survey_view.blade.php" afterDir="false" />
+    </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -28,8 +30,12 @@
       <file pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/resources/views/pages/survey/survey_view.blade.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="468">
-              <caret line="157" column="40" selection-start-line="157" selection-start-column="40" selection-end-line="157" selection-end-column="40" />
+            <state relative-caret-position="293">
+              <caret line="369" selection-start-line="369" selection-end-line="369" />
+              <folding>
+                <element signature="e#5489#5507#0#HTML" expanded="true" />
+                <element signature="e#7076#7094#0#HTML" expanded="true" />
+              </folding>
             </state>
           </provider>
         </entry>
@@ -135,7 +141,6 @@
       <find>is-valid</find>
       <find>first_name</find>
       <find>last_name</find>
-      <find>campaign_title</find>
       <find>campaign_start_date</find>
       <find>modalSuccess</find>
       <find>surveyer</find>
@@ -148,6 +153,7 @@
       <find>myBtn</find>
       <find>expire_on_close</find>
       <find>name_slug</find>
+      <find>campaign_title</find>
     </findStrings>
     <replaceStrings>
       <replace>email</replace>
@@ -485,12 +491,12 @@
       <workItem from="1642661505942" duration="42000" />
       <workItem from="1642661574453" duration="88000" />
       <workItem from="1642662285234" duration="10061000" />
-      <workItem from="1642998174262" duration="2759000" />
+      <workItem from="1642998174262" duration="11260000" />
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="237742000" />
+    <option name="totallyTimeSpent" value="246243000" />
   </component>
   <component name="TodoView">
     <todo-panel id="selected-file">
@@ -924,8 +930,12 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/resources/views/pages/survey/survey_view.blade.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="468">
-          <caret line="157" column="40" selection-start-line="157" selection-start-column="40" selection-end-line="157" selection-end-column="40" />
+        <state relative-caret-position="293">
+          <caret line="369" selection-start-line="369" selection-end-line="369" />
+          <folding>
+            <element signature="e#5489#5507#0#HTML" expanded="true" />
+            <element signature="e#7076#7094#0#HTML" expanded="true" />
+          </folding>
         </state>
       </provider>
     </entry>
