@@ -18,16 +18,16 @@ class userRepository implements userRepositoryInterface{
     public function userValidation($request){
 //        return $request->all();
         $validator = Validator::make($request->all(), [
-            'name' => 'required',
-            'name_slug' => 'required',
+            'fast_name' => 'required',
+            'last_name' => 'required',
             'user_mobile' => 'required|regex:/(01)[0-9]/|max:11|min:11',
             'email' => 'required',
             'password' => 'min:6|regex:/[0-9]/|required_with:confirm_password|same:confirm_password',
             'confirm_password' => 'required',
         ],
             [
-                'name.required' => "First Name is Required",
-                'name_slug.required' => "Last Name is Required",
+                'fast_name.required' => "First Name is Required",
+                'last_name.required' => "Last Name is Required",
                 'email.required' => "Email is Required",
                 'user_mobile.required' => "Mobile Number is Required",
                 'user_mobile.regex' => "Mobile Number not valid",

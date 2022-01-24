@@ -143,10 +143,8 @@
                                     <label class="col-sm-4">Start Date</label>
                                     <div class="col-sm-8">
                                         <div class="input-group date" id="reservationdate" data-target-input="nearest">
-                                            <input type="text" value="" name="campaign_start_date" id="campaign_start_date" class="form-control datetimepicker-input" data-target="#reservationdate"/>
-                                            <div class="input-group-append datepicker" data-target="#reservationdate" data-toggle="datetimepicker">
-                                                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                                            </div>
+                                            <input type="date" value="" name="campaign_start_date" id="campaign_start_date" class="form-control datetimepicker-input" data-target="#reservationdate"/>
+
                                         </div>
 
                                     </div></div>
@@ -156,10 +154,8 @@
                                     <label class="col-sm-4">End Date</label>
                                     <div class="col-sm-8">
                                         <div class="input-group date" id="reservationdate" data-target-input="nearest">
-                                        <input type="text" value="" name="campaign_end_date" id="campaign_end_date" class="form-control datetimepicker-input" data-target="#reservationdate"/>
-                                        <div class="input-group-append datepicker" data-target="#reservationdate" data-toggle="datetimepicker">
-                                            <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                                        </div>
+                                        <input type="date" value="" name="campaign_end_date" id="campaign_end_date" class="form-control datetimepicker-input" data-target="#reservationdate"/>
+                                        
                                     </div>
                                     </div>
                                 </div>

@@ -43,8 +43,8 @@ class userRegistrationController extends Controller
         }
         $request->session()->forget('user_date');
         $user_date = array();
-        $user_date['name']=$request->name;
-        $user_date['name_slug']=$request->name_slug;
+        $user_date['name']=$request->fast_name.' '.$request->last_name;
+        $user_date['name_slug']=$request->fast_name.'_'.$request->last_name;
         $user_date['email']=$request->email;
         $user_date['user_mobile']=$request->user_mobile;
         $user_date['password']=$request->password;

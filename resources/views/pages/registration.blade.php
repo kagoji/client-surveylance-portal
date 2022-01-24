@@ -18,18 +18,18 @@
                             <div class="col-sm-6">
                                 <!-- text input -->
                                 <div class="form-group">
-                                    <label>Name</label>
-                                    <input type="text" name="name" class="form-control is-valid" placeholder="Fast Name" value="{{ old('name') }}" required>
-                                    @error('name')
+                                    <label>Fast Name</label>
+                                    <input type="text" name="fast_name" class="form-control is-valid" placeholder="Fast Name" value="{{ old('fast_name') }}" required>
+                                    @error('fast_name')
                                     <p class="alert alert-danger">{{ $message }}</p>
                                     @enderror
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="form-group">
-                                    <label>Name Slug</label>
-                                    <input type="text" name="name_slug" class="form-control is-valid" value="{{ old('name_slug') }}" placeholder="Last Name">
-                                    @error('name_slug')
+                                    <label>Last Name</label>
+                                    <input type="text" name="last_name" class="form-control is-valid" value="{{ old('last_name') }}" placeholder="Last Name">
+                                    @error('last_name')
                                     <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
                                     <small class="form-text text-muted"></small>
