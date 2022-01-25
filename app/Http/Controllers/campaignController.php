@@ -22,9 +22,6 @@ class campaignController extends Controller
     public function index()
     {
         $campaigns = $this->campaign->getCampaignList();
-//        echo '<pre>';
-////        print_r($campaigns);
-////        exit;
         return view('pages/campaign/campaign',compact('campaigns'));
     }
 
@@ -71,7 +68,6 @@ class campaignController extends Controller
      */
     public function edit($id)
     {
-        //        return $request->active;
         $categorys = Category::where('category_status',1)->get();
         $campaign = Campaign::where('id',$id)->first();
         return view('pages/campaign/edit',compact('categorys','campaign'));
@@ -98,14 +94,13 @@ class campaignController extends Controller
      */
     public function destroy($id)
     {
-        //        return $id;
-//        $success = $this->campaign->activeCampaign($id,$request);
         $campaign = Campaign::find($id);
         $campaign->delete();
         return back()->with('success', 'Campaign Delete Successfully!');
     }
 
-    public function storeCampaign(Request $request){
+    public function storeCampaign(Request $request)
+    {
         $success = $this->campaign->saveCampaign($request);
         return $success;
     }

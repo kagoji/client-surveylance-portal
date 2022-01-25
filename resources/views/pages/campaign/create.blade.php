@@ -90,7 +90,7 @@
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign Total Cost </label>
+                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign Total Cost (Bdt)</label>
                                             <div class="col-sm-8">
                                                 <input type="text" value="" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign Total Cost" required>
 
@@ -123,7 +123,7 @@
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign Physical Price </label>
+                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign Physical Price <span title="What Is This" style="color: red">?</span></label>
                                             <div class="col-sm-8">
                                                 <input type="text" value="" name="campaign_physical_prize" class="form-control " id="campaign_physical_prize" placeholder="Campaign Physical Price" required>
                                             </div>
@@ -150,7 +150,7 @@
                                         <div class="form-group row">
                                             <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Image </label>
                                             <div class="col-sm-8">
-                                                <input type="file" name="campaign_image" class="form-control" id="campaign_image" placeholder="Campaign Title" required>
+                                                <input type="file" name="campaign_image" class="form-control" id="campaign_image" placeholder="Campaign Title">
                                             </div>
                                         </div>
 

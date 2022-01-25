@@ -44,7 +44,7 @@
                                                 <div class="form-group row">
                                                     <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign </label>
                                                     <div class="col-sm-8">
-                                                        <select class="custom-select" name="campaign_category" id="campaign_category">
+                                                        <select class="custom-select" name="campaign_category" id="campaign_category" required>
                                                             <option>Select</option>
                                                             @foreach($campaigns as $campaign)
                                                                 <option value="{{$campaign->id}}">{{$campaign->campaign_title}}</option>

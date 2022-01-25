@@ -62,7 +62,6 @@ class questionController extends Controller
      */
     public function store(Request $request)
     {
-//        return $request->all();
         $success = $this->question->saveQuestion($request);
         $session = $this->question->questionSession($success);
         $campaign_detail = Campaign::where('id',$request->question_campaign_id)->first();
@@ -146,17 +145,20 @@ class questionController extends Controller
         return view('pages.question.campaign', compact('campaigns'));
     }
 
-    public function questionEdit($id){
+    public function questionEdit($id)
+    {
         $question_detail = Question::where('id',$id)->first();
         return view('pages.question.single_edit', compact('question_detail'));
     }
 
-    public function questionUpdate(Request $request){
+    public function questionUpdate(Request $request)
+    {
         $success = $this->question->updateQuestionDetail($request,$request->question_id);
         return redirect('/question')->with('success', 'Question Update Successfully!');
     }
 
-    public function publishQuestion(){
+    public function publishQuestion()
+    {
         $success = $this->question->publishAllQuestion();
         return $success;
     }

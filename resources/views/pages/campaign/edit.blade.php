@@ -100,7 +100,7 @@
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign Total Cost </label>
+                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign Total Cost (Bdt) </label>
                                             <div class="col-sm-8">
                                                 <input type="text" value="{{$campaign->campaign_total_cost}}" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign Total Cost" required>
 
@@ -160,7 +160,7 @@
                                         <div class="form-group row">
                                             <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Image </label>
                                             <div class="col-sm-4">
-                                                <input type="file" name="campaign_image" class="form-control" id="campaign_image" placeholder="Campaign Title" required>
+                                                <input type="file" name="campaign_image" class="form-control" id="campaign_image" placeholder="Campaign Title">
                                             </div>
                                         <div class="col-sm-4">
                                                 <div class="image" >
