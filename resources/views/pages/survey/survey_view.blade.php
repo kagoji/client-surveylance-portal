@@ -429,13 +429,6 @@
 
 
 
-
-
-
-
-                alert(campaign_start_date);
-
-
                 if (campaign_title === "") {
                     $("#campaign_title").css({"border": "2px solid red"});
                     $("#campaign_title_status").text('This Field Is Required');

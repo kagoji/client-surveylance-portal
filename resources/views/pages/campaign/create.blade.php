@@ -14,7 +14,7 @@
                     </div>
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Home</a></li>
+                            <li class="breadcrumb-item"><a href="/home">Home</a></li>
                             <li class="breadcrumb-item active">Campaign</li>
                         </ol>
                     </div>
@@ -31,8 +31,7 @@
                     <div class="col-md-12">
                         <div class="card">
                             <div class="card-header">
-                                <h3 class="card-title">Bordered Table</h3>
-                                <button class="form-control bg-success float-right col-md-2">Create New</button>
+                                <h3 class="card-title">Campaign Create</h3>
                             </div>
 
                         @include('layouts.msg')
@@ -67,12 +66,7 @@
                                                 <div class="form-group row">
                                                     <label class="col-sm-4">Start Date</label>
                                                     <div class="col-sm-8">
-                                                        <div class="input-group date" id="reservationdate" data-target-input="nearest">
-                                                            <input type="text" name="campaign_start_date" class="form-control datetimepicker-input" data-target="#reservationdate" required/>
-                                                            <div class="input-group-append" data-target="#reservationdate" data-toggle="datetimepicker">
-                                                                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                                                            </div>
-                                                        </div>
+                                                        <input type="date" value="" name="campaign_start_date" id="campaign_start_date" class="form-control" required/>
 
                                                     </div></div>
                                             </div>
@@ -80,12 +74,7 @@
                                                 <div class="form-group row">
                                                     <label class="col-sm-4">End Date</label>
                                                     <div class="col-sm-8">
-                                                        <div class="input-group date" id="reservationdate2" data-target-input="nearest">
-                                                            <input type="text" value="" name="campaign_end_date" id="campaign_end_date" class="form-control datetimepicker-input" data-target="#reservationdate2" required/>
-                                                            <div class="input-group-append datepicker" data-target="#reservationdate2" data-toggle="datetimepicker">
-                                                                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                                                            </div>
-                                                        </div>
+                                                        <input type="date" value="" name="campaign_end_date" id="campaign_end_date" class="form-control" required/>
                                                     </div>
                                                 </div>
                                             </div>
@@ -238,6 +227,14 @@
         });
         $('#reservationdate2').datetimepicker({
             format: 'L'
+        });
+
+        $(document).ready(function() {
+
+            $("#campaign_start_date").change(function () {
+                var campaign_start_date = $("#campaign_start_date").val();
+                $("#campaign_end_date").attr("min", campaign_start_date);
+            });
         });
 
     </script>

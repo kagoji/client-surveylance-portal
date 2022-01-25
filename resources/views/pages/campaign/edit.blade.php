@@ -14,7 +14,7 @@
                     </div>
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="#">Home</a></li>
+                            <li class="breadcrumb-item"><a href="/home">Home</a></li>
                             <li class="breadcrumb-item active">Campaign</li>
                         </ol>
                     </div>
@@ -29,8 +29,7 @@
                     <div class="col-md-12">
                         <div class="card">
                             <div class="card-header">
-                                <h3 class="card-title">Bordered Table</h3>
-                                <button class="form-control bg-success float-right col-md-2">Create New</button>
+                                <h3 class="card-title">Campaign Edit</h3>
                             </div>
 
                         @include('layouts.msg')
@@ -65,14 +64,14 @@
                                             <div class="col-sm-6">
                                                 <!-- text input -->
                                                 <div class="form-group row">
-                                                    <label class="col-sm-4">Start Date</label>
+                                                    <label class="col-sm-4">Start Date{{$campaign->campaign_start_date}}</label>
                                                     <div class="col-sm-8">
-                                                        <div class="input-group date" id="reservationdate" data-target-input="nearest">
-                                                            <input type="text" value="{{$campaign->campaign_start_date}}" name="campaign_start_date" class="form-control datetimepicker-input" data-target="#reservationdate" required/>
-                                                            <div class="input-group-append" data-target="#reservationdate" data-toggle="datetimepicker">
+                                                        {{--<div class="input-group date" id="reservationdate" data-target-input="nearest">--}}
+                                                            <input type="date" value="<?php echo date('Y-m-d',strtotime($campaign->campaign_start_date)); ?>" name="campaign_start_date" id="campaign_start_date" class="form-control" required/>
+                                                            {{--<div class="input-group-append" data-target="#reservationdate" data-toggle="datetimepicker">
                                                                 <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                                                            </div>
-                                                        </div>
+                                                            </div>--}}
+                                                        {{--</div>--}}
 
                                                     </div></div>
                                             </div>
@@ -80,12 +79,12 @@
                                                 <div class="form-group row">
                                                     <label class="col-sm-4">End Date</label>
                                                     <div class="col-sm-8">
-                                                        <div class="input-group date" id="reservationdate2" data-target-input="nearest">
-                                                            <input type="text" value="{{$campaign->campaign_end_date}}" name="campaign_end_date" id="campaign_end_date" class="form-control datetimepicker-input" data-target="#reservationdate2" required/>
-                                                            <div class="input-group-append datepicker" data-target="#reservationdate2" data-toggle="datetimepicker">
-                                                                <div class="input-group-text"><i class="fa fa-calendar"></i></div>
-                                                            </div>
-                                                        </div>
+                                                        {{--<div class="input-group date" id="reservationdate2" data-target-input="nearest">--}}
+                                                            <input type="date" value="{{date('Y-m-d',strtotime($campaign->campaign_end_date))}}" name="campaign_end_date" id="campaign_end_date" class="form-control" required/>
+                                                            {{--<div class="input-group-append datepicker" data-target="#reservationdate2" data-toggle="datetimepicker">--}}
+                                                                {{--<div class="input-group-text"><i class="fa fa-calendar"></i></div>--}}
+                                                            {{--</div>--}}
+                                                        {{--</div>--}}
                                                     </div>
                                                 </div>
                                             </div>
@@ -160,8 +159,13 @@
 
                                         <div class="form-group row">
                                             <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Image </label>
-                                            <div class="col-sm-8">
+                                            <div class="col-sm-4">
                                                 <input type="file" name="campaign_image" class="form-control" id="campaign_image" placeholder="Campaign Title" required>
+                                            </div>
+                                        <div class="col-sm-4">
+                                                <div class="image" >
+                                                    <img src="{{asset($campaign->campaign_image)}}" height="80px" width="80px" class="img-circle elevation-2" alt="User Image">
+                                                </div>
                                             </div>
                                         </div>
 
@@ -238,6 +242,14 @@
         });
         $('#reservationdate2').datetimepicker({
             format: 'L'
+        });
+
+        $(document).ready(function() {
+
+            $("#campaign_start_date").change(function () {
+                var campaign_start_date = $("#campaign_start_date").val();
+                $("#campaign_end_date").attr("min", campaign_start_date);
+            });
         });
 
     </script>

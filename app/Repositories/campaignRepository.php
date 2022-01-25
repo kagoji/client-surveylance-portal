@@ -25,10 +25,11 @@ class campaignRepository implements campaignRepositoryInterface
                 $file = $request->file('campaign_image');
                 $fileName = time() . '.' . $file->extension();
                 $path = '/campaign_uploads/';
+                $file_path = '/campaign_uploads/'.$fileName;
 //        $fileName = time().'.'.$request->dis_file->getClientOriginalName();
                 $file->move(public_path($path), $fileName);
             }
-            $file_name = isset($path)?$path:'';
+            $file_name = isset($file_path)?$file_path:'';
 
             $campaign = new Campaign();
             $campaign->campaign_title = $request->campaign_title;
@@ -83,10 +84,11 @@ class campaignRepository implements campaignRepositoryInterface
                 $file = $request->file('campaign_image');
                 $fileName = time() . '.' . $file->extension();
                 $path = '/campaign_uploads/';
+                $file_path = '/campaign_uploads/'.$fileName;
 //        $fileName = time().'.'.$request->dis_file->getClientOriginalName();
                 $file->move(public_path($path), $fileName);
             }
-            $file_name = isset($path)?$path:'';
+            $file_name = isset($file_path)?$file_path:'';
 //            Post::find(3);
             $campaign = Campaign::find($request->campaign_id);
             $campaign->campaign_title = $request->campaign_title;
