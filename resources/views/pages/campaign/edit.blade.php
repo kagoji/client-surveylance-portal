@@ -64,7 +64,7 @@
                                             <div class="col-sm-6">
                                                 <!-- text input -->
                                                 <div class="form-group row">
-                                                    <label class="col-sm-4">Start Date{{$campaign->campaign_start_date}}</label>
+                                                    <label class="col-sm-4">Start Date</label>
                                                     <div class="col-sm-8">
                                                         {{--<div class="input-group date" id="reservationdate" data-target-input="nearest">--}}
                                                             <input type="date" value="<?php echo date('Y-m-d',strtotime($campaign->campaign_start_date)); ?>" name="campaign_start_date" id="campaign_start_date" class="form-control" required/>
