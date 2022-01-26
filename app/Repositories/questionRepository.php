@@ -122,10 +122,12 @@ class questionRepository
         if($current_status == 1){
             $question = Question::find($id);
             $question->question_published_status = 0;
+            $question->question_status = 0;
             $question->save();
         }else{
             $question = Question::find($id);
             $question->question_published_status = 1;
+            $question->question_status = 1;
             $question->save();
         }
         return $question;
@@ -134,7 +136,7 @@ class questionRepository
     public function publishAllQuestion(){
         $question_array = Session::get('question_array')== null?0:Session::get('question_array');
         if($question_array != null){
-            $question = Question::whereIn('id', $question_array)->update(['question_published_status' => 1]);
+            $question = Question::whereIn('id', $question_array)->update(['question_published_status' => 1,'question_status'=>1]);
 //            session()->forget('last_question');
 //            session()->forget('question_array');
             return $question;

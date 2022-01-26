@@ -150,9 +150,9 @@ $new_possition = Session::get('question_array')== null?1:$position+1;
                                                         <!-- input states -->
 
                                                         <div class="form-group row">
-                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Question Type </label>
+                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Answer Type </label>
                                                             <div class="col-sm-8">
-                                                                <select class="custom-select" name="question_type" id="question_type" required>
+                                                                <select class="custom-select" name="answer_type" id="answer_type" required>
                                                                     <option value="">Select</option>
                                                                     <option value="mcq">MCQ</option>
                                                                     <option value="rating">Rating</option>
@@ -165,9 +165,9 @@ $new_possition = Session::get('question_array')== null?1:$position+1;
                                                             </div>
                                                         </div>
                                                         <div class="form-group row">
-                                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Answer Type </label>
+                                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Question Type </label>
                                                             <div class="col-sm-8">
-                                                                <select class="custom-select" name="answer_type" id="answer_type" required>
+                                                                <select class="custom-select" name="question_type" id="question_type" required>
                                                                     <option value="">Select</option>
                                                                     <option value="multi">Multi</option>
                                                                     <option value="single">Single</option>

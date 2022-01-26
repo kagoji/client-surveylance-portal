@@ -145,27 +145,27 @@
                                                         <!-- input states -->
 
                                                         <div class="form-group row">
-                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Question Type </label>
+                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Answer Type </label>
                                                             <div class="col-sm-8">
-                                                                <select class="custom-select" name="question_type" id="question_type" required>
+                                                                <select class="custom-select" name="answer_type" id="answer_type" required>
                                                                     <option value="">Select</option>
-                                                                    <option value="mcq" {{ $question_detail->question_type == 'mcq' ? 'selected' : '' }}>MCQ</option>
-                                                                    <option value="rating" {{ $question_detail->question_type == 'rating' ? 'selected' : '' }}>Rating</option>
-                                                                    <option value="matrix" {{ $question_detail->question_type == 'matrix' ? 'selected' : '' }}>Matrix</option>
-                                                                    <option value="dropdown" {{ $question_detail->question_type == 'dropdown' ? 'selected' : '' }}>Dropdown</option>
-                                                                    <option value="image" {{ $question_detail->question_type == 'image' ? 'selected' : '' }}>Image</option>
-                                                                    <option value="flash_image" {{ $question_detail->question_type == 'flash_image' ? 'selected' : '' }}>Flash Image</option>
-                                                                    <option value="slider" {{ $question_detail->question_type == 'slider' ? 'selected' : '' }}>Slider</option>
+                                                                    <option value="mcq" {{ $question_detail->answer_type == 'mcq' ? 'selected' : '' }}>MCQ</option>
+                                                                    <option value="rating" {{ $question_detail->answer_type == 'rating' ? 'selected' : '' }}>Rating</option>
+                                                                    <option value="matrix" {{ $question_detail->answer_type == 'matrix' ? 'selected' : '' }}>Matrix</option>
+                                                                    <option value="dropdown" {{ $question_detail->answer_type == 'dropdown' ? 'selected' : '' }}>Dropdown</option>
+                                                                    <option value="image" {{ $question_detail->answer_type == 'image' ? 'selected' : '' }}>Image</option>
+                                                                    <option value="flash_image" {{ $question_detail->answer_type == 'flash_image' ? 'selected' : '' }}>Flash Image</option>
+                                                                    <option value="slider" {{ $question_detail->answer_type == 'slider' ? 'selected' : '' }}>Slider</option>
                                                                 </select>
                                                             </div>
                                                         </div>
                                                         <div class="form-group row">
-                                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Answer Type </label>
+                                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Question Type </label>
                                                             <div class="col-sm-8">
-                                                                <select class="custom-select" name="answer_type" id="answer_type" required>
+                                                                <select class="custom-select" name="question_type" id="question_type" required>
                                                                     <option value="">Select</option>
-                                                                    <option value="multi" {{ $question_detail->answer_type == 'multi' ? 'selected' : '' }}>Multi</option>
-                                                                    <option value="single" {{ $question_detail->answer_type == 'single' ? 'selected' : '' }}>Single</option>
+                                                                    <option value="multi" {{ $question_detail->question_type == 'multi' ? 'selected' : '' }}>Multi</option>
+                                                                    <option value="single" {{ $question_detail->question_type == 'single' ? 'selected' : '' }}>Single</option>
                                                                 </select>
                                                             </div>
                                                         </div>
