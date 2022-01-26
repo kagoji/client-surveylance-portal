@@ -44,6 +44,10 @@ class campaignController extends Controller
      */
     public function store(Request $request)
     {
+        $validation = $this->campaign->campaignValidation($request);
+        if($validation->fails()){
+            return back()->withErrors($validation)->withInput();
+        }
         $success = $this->campaign->saveCampaign($request);
         return back()->with('success', 'Campaign Create Successfully!');
     }
@@ -82,6 +86,10 @@ class campaignController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $validation = $this->campaign->campaignValidation($request);
+        if($validation->fails()){
+            return back()->withErrors($validation)->withInput();
+        }
         $success = $this->campaign->updateCampaignDetail($request);
         return back()->with('success', 'Campaign Updated Successfully!');
     }

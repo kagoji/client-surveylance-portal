@@ -11,6 +11,7 @@ namespace App\Repositories\Interfaces;
 
 interface campaignRepositoryInterface
 {
+    public function campaignValidation($request);
     public function saveCampaign($request);
     public function getCampaignList();
     public function updateCampaignDetail($request);

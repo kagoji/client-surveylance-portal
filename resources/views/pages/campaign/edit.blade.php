@@ -42,21 +42,27 @@
                                         {{ method_field('PUT') }}
                                         <input type="hidden" name="campaign_id" value="{{$campaign->id}}">
                                         <div class="form-group row">
-                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Title </label>
+                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Title <span style="color: red">*</span></label>
                                             <div class="col-sm-8">
-                                                <input type="text" value="{{$campaign->campaign_title}}" name="campaign_title" class="form-control" id="campaign_title" placeholder="Campaign Title" required>
+                                                <input type="text" value="{{ old('campaign_title',$campaign->campaign_title) }}" name="campaign_title" class="form-control" id="campaign_title" placeholder="Campaign Title" required>
+                                                @error('campaign_title')
+                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                @enderror
                                             </div>
                                         </div>
 
                                         <div class="form-group row">
-                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Category </label>
+                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Category <span style="color: red">*</span></label>
                                             <div class="col-sm-8">
-                                                <select class="custom-select" name="campaign_category" id="campaign_category">
+                                                <select class="custom-select" name="campaign_category" id="campaign_category" required>
                                                     <option>Select</option>
                                                     @foreach($categorys as $category)
-                                                        <option value="{{$category->id}}" {{ $campaign->campaign_category == $category->id ? 'selected' : '' }}>{{$category->category_name}}</option>
+                                                        <option value="{{ old('campaign_category',$category->id) }}" {{ $campaign->campaign_category == $category->id ? 'selected' : '' }}>{{$category->category_name}}</option>
                                                     @endforeach
                                                 </select>
+                                                @error('campaign_category')
+                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                @enderror
                                             </div>
 
                                         </div>
@@ -64,7 +70,7 @@
                                             <div class="col-sm-6">
                                                 <!-- text input -->
                                                 <div class="form-group row">
-                                                    <label class="col-sm-4">Start Date</label>
+                                                    <label class="col-sm-4">Start Date <span style="color: red">*</span></label>
                                                     <div class="col-sm-8">
                                                         {{--<div class="input-group date" id="reservationdate" data-target-input="nearest">--}}
                                                             <input type="date" value="<?php echo date('Y-m-d',strtotime($campaign->campaign_start_date)); ?>" name="campaign_start_date" id="campaign_start_date" class="form-control" required/>
@@ -72,12 +78,15 @@
                                                                 <div class="input-group-text"><i class="fa fa-calendar"></i></div>
                                                             </div>--}}
                                                         {{--</div>--}}
+                                                        @error('campaign_start_date')
+                                                        <div class="alert alert-danger">{{ $message }}</div>
+                                                        @enderror
 
                                                     </div></div>
                                             </div>
                                             <div class="col-sm-6">
                                                 <div class="form-group row">
-                                                    <label class="col-sm-4">End Date</label>
+                                                    <label class="col-sm-4">End Date <span style="color: red">*</span></label>
                                                     <div class="col-sm-8">
                                                         {{--<div class="input-group date" id="reservationdate2" data-target-input="nearest">--}}
                                                             <input type="date" value="{{date('Y-m-d',strtotime($campaign->campaign_end_date))}}" name="campaign_end_date" id="campaign_end_date" class="form-control" required/>
@@ -85,6 +94,9 @@
                                                                 {{--<div class="input-group-text"><i class="fa fa-calendar"></i></div>--}}
                                                             {{--</div>--}}
                                                         {{--</div>--}}
+                                                        @error('campaign_end_date')
+                                                        <div class="alert alert-danger">{{ $message }}</div>
+                                                        @enderror
                                                     </div>
                                                 </div>
                                             </div>
@@ -94,66 +106,92 @@
                                         <!-- input states -->
 
                                         <div class="form-group row">
-                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Number Of Days </label>
+                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Number Of Days <span style="color: red">*</span></label>
                                             <div class="col-sm-8">
-                                                <input type="number" value="{{$campaign->campaign_num_of_days}}" name="campaign_num_of_days" class="form-control " id="campaign_num_of_days" placeholder="Campaign Number Of Days" required>
+                                                <input type="number" value="{{ old('campaign_num_of_days',$campaign->campaign_num_of_days) }}" name="campaign_num_of_days" class="form-control " id="campaign_num_of_days" placeholder="Campaign Number Of Days" required>
+                                                @error('campaign_num_of_days')
+                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                @enderror
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign Total Cost (Bdt) </label>
+                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign Total Cost <span style="color: red">*</span></label>
                                             <div class="col-sm-8">
-                                                <input type="text" value="{{$campaign->campaign_total_cost}}" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign Total Cost" required>
-
+                                                <input type="text" value="{{ old('campaign_total_cost',$campaign->campaign_total_cost) }}" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign total cost in BDT" required>
+                                                @error('campaign_total_cost')
+                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                @enderror
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign For </label>
+                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign For <span style="color: red">*</span></label>
                                             <div class="col-sm-8">
-                                                <select class="custom-select" name="campaign_for" id="campaign_for">
-                                                    <option value="1" {{ $campaign->campaign_for == 1 ? 'selected' : '' }}>Both</option>
-                                                    <option value="2"{{ $campaign->campaign_for == 2 ? 'selected' : '' }}>Surveyor</option>
-                                                    <option value="3"{{ $campaign->campaign_for == 3 ? 'selected' : '' }}>Individual</option>
+                                                <select class="custom-select" name="campaign_for" id="campaign_for" required>
+                                                    <option value="{{ old('campaign_for',1) }}" {{ $campaign->campaign_for == 1 ? 'selected' : '' }}>Both</option>
+                                                    <option value="{{ old('campaign_for',2) }}"{{ $campaign->campaign_for == 2 ? 'selected' : '' }}>Surveyor</option>
+                                                    <option value="{{ old('campaign_for',3) }}"{{ $campaign->campaign_for == 3 ? 'selected' : '' }}>Individual</option>
                                                 </select>
+                                                @error('campaign_image')
+                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                @enderror
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Targer User Type </label>
+                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Targer User Type <span style="color: red">*</span></label>
                                             <div class="col-sm-8">
-                                                <select class="custom-select" name="target_user_type" id="target_user_type">
-                                                    <option value="1" {{ $campaign->target_user_type == 1 ? 'selected' : '' }}>All</option>
-                                                    <option value="2" {{ $campaign->target_user_type == 2 ? 'selected' : '' }}>Msisdn</option>
-                                                    <option value="3" {{ $campaign->target_user_type == 3 ? 'selected' : '' }}>Verified Msisdn</option>
+                                                <select class="custom-select" name="target_user_type" id="target_user_type" required>
+                                                    <option value="{{ old('target_user_type',1) }}" {{ $campaign->target_user_type == 1 ? 'selected' : '' }}>All</option>
+                                                    <option value="{{ old('target_user_type',2) }}" {{ $campaign->target_user_type == 2 ? 'selected' : '' }}>Msisdn</option>
+                                                    <option value="{{ old('target_user_type',3) }}" {{ $campaign->target_user_type == 3 ? 'selected' : '' }}>Verified Msisdn</option>
                                                 </select>
+                                                @error('campaign_image')
+                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                @enderror
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Target User </label>
+                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Target User <span style="color: red">*</span></label>
                                             <div class="col-sm-8">
-                                                <input type="number" value="{{$campaign->campaign_target_user}}" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
+                                                <input type="number" value="{{ old('campaign_target_user',$campaign->campaign_target_user) }}" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
+                                                @error('campaign_target_user')
+                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                @enderror
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign Physical Price </label>
                                             <div class="col-sm-8">
-                                                <input type="text" value="{{$campaign->campaign_physical_prize}}" name="campaign_physical_prize" class="form-control " id="campaign_physical_prize" placeholder="Campaign Physical Price" required>
+                                                <input type="text" value="{{ old('campaign_physical_prize',$campaign->campaign_physical_prize) }}" name="campaign_physical_prize" class="form-control " id="campaign_physical_prize" placeholder="Cap/Mug/T-Shirt etc...." >
+                                                @error('campaign_physical_prize')
+                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                @enderror
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <label class=" col-sm-4 col-form-label" for="inputSuccess"> Campaign Zone Detail </label>
                                             <div class="col-sm-8">
-                                                <input type="text" value="{{$campaign->campaign_zone}}" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail" required>
+                                                <input type="text" value="{{ old('campaign_zone',$campaign->campaign_zone) }}" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail">
+                                                @error('campaign_zone')
+                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                @enderror
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <label class=" col-sm-4 col-form-label" for="inputSuccess"> Campaign Number Of Zone </label>
                                             <div class="col-sm-8">
-                                                <input type="number" value="{{$campaign->campaign_total_num_of_zone}}" name="campaign_total_num_of_zone" class="form-control " id="campaign_total_num_of_zone" placeholder="Campaign Number Of Zone" required>
+                                                <input type="number" value="{{ old('campaign_total_num_of_zone',$campaign->campaign_total_num_of_zone) }}" name="campaign_total_num_of_zone" class="form-control " id="campaign_total_num_of_zone" placeholder="Campaign Number Of Zone">
+                                                @error('campaign_image')
+                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                @enderror
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <label class="col-sm-4 col-form-label" for="inputSuccess"> Description </label>
                                             <div class="col-sm-8">
                                                 <textarea class="form-control" name="campaign_description" id="campaign_description" placeholder="Campaign Title">{{$campaign->campaign_description}}</textarea>
+                                                @error('campaign_description')
+                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                @enderror
                                             </div>
                                         </div>
 
@@ -161,10 +199,14 @@
                                             <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Image </label>
                                             <div class="col-sm-4">
                                                 <input type="file" name="campaign_image" class="form-control" id="campaign_image" placeholder="Campaign Title">
+                                                @error('campaign_image')
+                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                @enderror
                                             </div>
                                         <div class="col-sm-4">
                                                 <div class="image" >
                                                     <img src="{{asset($campaign->campaign_image)}}" height="80px" width="80px" class="img-circle elevation-2" alt="User Image">
+
                                                 </div>
                                             </div>
                                         </div>

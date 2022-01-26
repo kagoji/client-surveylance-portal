@@ -13,7 +13,7 @@
                 <img src="{{asset('dist/img/user2-160x160.jpg')}}" class="img-circle elevation-2" alt="User Image">
             </div>
             <div class="info">
-                <a href="/home" class="d-block">Admin</a>
+                <span class="d-block" style="color: white">Admin <a href="/logout">(LOGOUT)</a></span><span></span>
             </div>
         </div>
 

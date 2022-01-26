@@ -118,7 +118,7 @@
                     <div class="modal-body">
                         {!! csrf_field() !!}
                         <div class="form-group row">
-                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Title </label>
+                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Title <span style="color: red">*</span></label>
                             <div class="col-sm-8">
                                 <input type="text" value="" name="campaign_title" class="form-control" id="campaign_title" placeholder="Campaign Title" required>
                                 <span id="campaign_title_status" style="color: red"></span>
@@ -126,14 +126,15 @@
                         </div>
                         
                         <div class="form-group row">
-                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Category </label>
-                            <div class="col-sm-8">
-                                <select class="custom-select" name="campaign_category" id="campaign_category">
-                                    <option>Select</option>
+                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Category <span style="color: red">*</span></label>
+                            <div class="col-sm-8 camp">
+                                <select class="custom-select campaign_category" name="campaign_category" id="campaign_category" required>
+                                    <option value="">Select</option>
                                     @foreach($categorys as $category)
                                     <option value="{{$category->id}}">{{$category->category_name}}</option>
                                     @endforeach
                                 </select>
+                                <span id="campaign_category_status" style="color: red"></span>
                             </div>
 
                         </div>
@@ -141,7 +142,7 @@
                             <div class="col-sm-6">
                                 <!-- text input -->
                                 <div class="form-group row">
-                                    <label class="col-sm-4">Start Date</label>
+                                    <label class="col-sm-4">Start Date <span style="color: red">*</span></label>
                                     <div class="col-sm-8">
                                             <input type="date" value="" name="campaign_start_date" id="campaign_start_date" class="form-control datetimepicker-input" data-target="#reservationdate"/>
                                             <span id="campaign_start_date_status" style="color: red"></span>
@@ -151,9 +152,10 @@
                             </div>
                             <div class="col-sm-6">
                                 <div class="form-group row">
-                                    <label class="col-sm-4">End Date</label>
+                                    <label class="col-sm-4">End Date <span style="color: red">*</span></label>
                                     <div class="col-sm-8">
-                                        <input type="date" value="" name="campaign_end_date" id="campaign_end_date" class="form-control datetimepicker-input" data-target="#reservationdate"/>
+                                        <input type="date" value="" disabled name="campaign_end_date" disabled id="campaign_end_date" class="form-control datetimepicker-input" data-target="#reservationdate"/>
+                                        <span id="campaign_end_date_status" style="color: red"></span>
                                     </div>
                                 </div>
                             </div>
@@ -163,49 +165,55 @@
                         <!-- input states -->
 
                         <div class="form-group row">
-                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Number Of Days </label>
+                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Number Of Days <span style="color: red">*</span></label>
                             <div class="col-sm-8">
                                 <input type="number" value="" name="campaign_num_of_days" class="form-control " id="campaign_num_of_days" placeholder="Campaign Number Of Days" required>
+                                <span id="campaign_num_of_days_status" style="color: red"></span>
                             </div>
 
                         </div>
                         <div class="form-group row">
-                            <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign Total Cost </label>
+                            <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign Total Cost <span style="color: red">*</span></label>
                             <div class="col-sm-8">
-                                <input type="text" value="" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign Total Cost" required>
-
+                                <input type="text" value="" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign total cost in BDT" required>
+                                <span id="campaign_total_cost_status" style="color: red"></span>
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign For </label>
+                            <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign For <span style="color: red">*</span></label>
                             <div class="col-sm-8">
-                                <select class="custom-select" name="campaign_for" id="campaign_for">
+                                <select class="custom-select campaign_for" name="campaign_for" id="campaign_for">
+                                    <option value="">Select</option>
                                     <option value="1">Both</option>
                                     <option value="2">Surveyor</option>
                                     <option value="3">Individual</option>
                                 </select>
+                                <span id="campaign_for_status" style="color: red"></span>
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Targer User Type </label>
+                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Targer User Type <span style="color: red">*</span></label>
                             <div class="col-sm-8">
-                                <select class="custom-select" name="target_user_type" id="target_user_type">
+                                <select class="custom-select target_user_type" name="target_user_type" id="target_user_type">
+                                    <option value="">Select</option>
                                     <option value="1">All</option>
                                     <option value="2">Msisdn</option>
                                     <option value="3">Verified Msisdn</option>
                                 </select>
+                                <span id="target_user_type_status" style="color: red"></span>
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Target User </label>
+                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Target User <span style="color: red">*</span></label>
                             <div class="col-sm-8">
                                 <input type="number" value="" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
+                                <span id="campaign_target_user_status" style="color: red"></span>
                             </div>
                         </div>
                         <div class="form-group row">
                             <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign Physical Price </label>
                             <div class="col-sm-8">
-                                <input type="text" value="" name="campaign_physical_prize" class="form-control " id="campaign_physical_prize" placeholder="Campaign Physical Price" required>
+                                <input type="text" value="" name="campaign_physical_prize" class="form-control " id="campaign_physical_prize" placeholder="Cap/Mug/T-Shirt etc...." required>
                             </div>
                         </div>
                         <div class="form-group row">
@@ -218,6 +226,7 @@
                             <label class=" col-sm-4 col-form-label" for="inputSuccess"> Campaign Number Of Zone </label>
                             <div class="col-sm-8">
                                 <input type="number" value="" name="campaign_total_num_of_zone" class="form-control " id="campaign_total_num_of_zone" placeholder="Campaign Number Of Zone" required>
+                                <span id="campaign_total_num_of_zone_status" style="color: red"></span>
                             </div>
                         </div>
                     </div>
@@ -367,6 +376,7 @@
 
             $("#campaign_start_date").change(function(){
                 var campaign_start_date = $("#campaign_start_date").val();
+                $("#campaign_end_date").prop('disabled', false);
                 $("#campaign_end_date").attr("min", campaign_start_date);
             });
 
@@ -427,16 +437,56 @@
                 var campaign_zone = $("#campaign_zone").val();
                 var campaign_total_num_of_zone = $("#campaign_total_num_of_zone").val();
 
+                // removeAttr( 'style' );
+                $("#campaign_title").css({"border": "1px solid #ced4da"});
+                $("#campaign_title_status").text('');
+                $(".campaign_category").css({"border": "1px solid #ced4da"});
+                $("#campaign_category_status").text('');
+                $("#campaign_start_date").css({"border": "1px solid #ced4da"});
+                $("#campaign_start_date_status").text('');
+                $("#campaign_end_date").css({"border": "1px solid #ced4da"});
+                $("#campaign_end_date_status").text('');
+                $(".campaign_for").css({"border": "1px solid #ced4da"});
+                $("#campaign_for_status").text('');
+                $(".target_user_type").css({"border": "1px solid #ced4da"});
+                $("#target_user_type_status").text('');
+                $("#campaign_num_of_days").css({"border": "1px solid #ced4da"});
+                $("#campaign_num_of_days_status").text('');
+                $("#campaign_target_user").css({"border": "1px solid #ced4da"});
+                $("#campaign_target_user_status").text('');
+                $("#campaign_total_cost").css({"border": "1px solid #ced4da"});
+                $("#campaign_total_cost_status").text('');
+
+
 
 
                 if (campaign_title === "") {
                     $("#campaign_title").css({"border": "2px solid red"});
                     $("#campaign_title_status").text('This Field Is Required');
+                }else if (campaign_category === ""){
+                    $(".campaign_category").css({"border": "2px solid red"});
+                    $("#campaign_category_status").text('This Field Is Required');
                 }else if (campaign_start_date === ""){
                     $("#campaign_start_date").css({"border": "2px solid red"});
                     $("#campaign_start_date_status").text('This Field Is Required');
-                }else if (campaign_category === ""){
-                    $("#campaign_category").css({"border": "2px solid red"});
+                }else if (campaign_end_date === ""){
+                    $("#campaign_end_date").css({"border": "2px solid red"});
+                    $("#campaign_end_date_status").text('This Field Is Required');
+                }else if (campaign_num_of_days === ""){
+                    $("#campaign_num_of_days").css({"border": "2px solid red"});
+                    $("#campaign_num_of_days_status").text('This Field Is Required');
+                }else if (campaign_for === ""){
+                    $(".campaign_for").css({"border": "2px solid red"});
+                    $("#campaign_for_status").text('This Field Is Required');
+                }else if (target_user_type === ""){
+                    $(".target_user_type").css({"border": "2px solid red"});
+                    $("#target_user_type_status").text('This Field Is Required');
+                }else if (campaign_target_user === ""){
+                    $("#campaign_target_user").css({"border": "2px solid red"});
+                    $("#campaign_target_user_status").text('This Field Is Required');
+                }else if (campaign_total_cost === ""){
+                    $("#campaign_total_cost").css({"border": "2px solid red"});
+                    $("#campaign_total_cost_status").text('This Field Is Required');
                 }else{
                     $('#modal-primary').modal('hide');
                 }
@@ -455,7 +505,7 @@
                 $("#campaign_zone2").val(campaign_zone);
                 $("#campaign_total_num_of_zone2").val(campaign_total_num_of_zone);
 
-                if (campaign_title !== "" && campaign_start_date !== "") {
+                if (campaign_title !== "" && campaign_start_date !== "" && campaign_end_date !== "" && campaign_category !== "" && campaign_num_of_days !== "" && campaign_for !== "" && target_user_type !== "" && campaign_target_user !== "" && campaign_total_cost !== "") {
                     $('#modalDescription').modal('show');
                 }
             });

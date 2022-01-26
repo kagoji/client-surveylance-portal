@@ -12,9 +12,40 @@ namespace App\Repositories;
 use App\Repositories\Interfaces\campaignRepositoryInterface;
 use App\Model\Campaign;
 use Auth;
+use Validator;
 
 class campaignRepository implements campaignRepositoryInterface
 {
+    public function campaignValidation($request){
+//        return $request->all();
+        $validator = Validator::make($request->all(), [
+            'campaign_title' => 'required',
+            'campaign_category' => 'required',
+            'campaign_start_date' => 'required',
+            'campaign_end_date' => 'required',
+            'campaign_num_of_days' => 'required',
+            'campaign_total_cost' => 'required',
+            'campaign_for' => 'required',
+            'target_user_type' => 'required',
+            'campaign_target_user' => 'required',
+        ],
+            [
+                'campaign_title.required' => "Campaign Title is Required",
+                'campaign_category.required' => "Campaign Category is Required",
+                'campaign_start_date.required' => "Campaign Start Date is Required",
+                'campaign_end_date.required' => "Campaign End Date is Required",
+                'campaign_num_of_days.required' => "Campaign Num Of Days is Required",
+                'campaign_total_cost.required' => "Campaign Total Cost is Required",
+                'campaign_for.required' => "Campaign For is Required",
+                'target_user_type.required' => "Target User Type is Required",
+                'campaign_target_user.required' => "Campaign Target User is Required",
+
+            ]
+        );
+
+        return $validator;
+
+    }
 
     public function saveCampaign($request)
     {
