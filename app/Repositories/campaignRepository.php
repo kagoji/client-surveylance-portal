@@ -102,7 +102,7 @@ class campaignRepository implements campaignRepositoryInterface
 
     public function getCampaignList(){
         $user = Auth::user();
-        $campaign = Campaign::where('campaign_requester_id',$user->id)->get();
+        $campaign = Campaign::where('campaign_requester_id',$user->id)->paginate(15);
         return $campaign;
     }
 
@@ -170,6 +170,15 @@ class campaignRepository implements campaignRepositoryInterface
             $campaign->save();
         }
 
+        return $campaign;
+    }
+    public function getSelectedCampaignList($request){
+        $user = Auth::user();
+        $campaign = Campaign::where('campaign_requester_id',$user->id);
+        if($request->campaign_status!=null){
+            $campaign = $campaign->where('campaign_status',$request->campaign_status);
+        }
+        $campaign = $campaign->paginate(15);
         return $campaign;
     }
 

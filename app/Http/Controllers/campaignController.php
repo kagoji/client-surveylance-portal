@@ -112,4 +112,9 @@ class campaignController extends Controller
         $success = $this->campaign->saveCampaign($request);
         return $success;
     }
+    public function searchCampaign(Request $request)
+    {
+        $campaigns = $this->campaign->getSelectedCampaignList($request);
+        return view('pages/campaign/campaign',compact('campaigns'));
+    }
 }

@@ -214,12 +214,7 @@
                                                                 <div class="col-sm-5">
                                                                     <input type="text" value="{{$question_detail->question_option_1}}" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required>
                                                                 </div>
-                                                                <div class="col-md-2">
-                                                                    <button type="button" class="btn btn-success addnewOption" id="mydiv" data-myval="{{$btn_value}}">Add</button>
-                                                                </div>
-                                                                <div class="col-md-1">
-                                                                    <button type="button" class="btn btn-danger removeButton" id="mydiv" data-myval="{{$btn_value}}">X</button>
-                                                                </div>
+
                                                             </div>
                                                             @if($question_detail->question_option_2!=null)
 
@@ -304,6 +299,15 @@
                                                             @endif
 
 
+                                                        </div>
+                                                        <div class="row ">
+                                                            <div class="col-sm-4"></div>
+                                                            <div class="col-md-2">
+                                                                <button type="button" class="btn btn-success addnewOption" id="mydiv" data-myval="{{$btn_value}}">Add</button>
+                                                            </div>
+                                                            <div class="col-md-1">
+                                                                <button type="button" class="btn btn-danger float-right removeButton" id="mydiv" data-myval="{{$btn_value}}">X</button>
+                                                            </div>
                                                         </div>
 
                                                     </div>

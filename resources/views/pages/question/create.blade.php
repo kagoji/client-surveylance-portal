@@ -182,13 +182,16 @@ $new_possition = Session::get('question_array')== null?1:$position+1;
                                                             <div class="col-sm-5">
                                                                 <input type="text" value="" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required>
                                                             </div>
+                                                        </div>
+                                                        </div>
+                                                        <div class="row ">
+                                                            <div class="col-sm-4"></div>
                                                             <div class="col-md-2">
                                                                 <button type="button" class="btn btn-success addnewOption" id="mydiv" data-myval="1">Add</button>
                                                             </div>
                                                             <div class="col-md-1">
-                                                                <button type="button" class="btn btn-danger removeButton" id="mydiv" data-myval="1">X</button>
+                                                                <button type="button" class="btn btn-danger float-right removeButton" id="mydiv" data-myval="1">X</button>
                                                             </div>
-                                                        </div>
                                                         </div>
 
                                                     </div>

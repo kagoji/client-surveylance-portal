@@ -13,9 +13,24 @@
                 <img src="{{asset('dist/img/user2-160x160.jpg')}}" class="img-circle elevation-2" alt="User Image">
             </div>
             <div class="info">
-                <span class="d-block" style="color: white">Admin <a href="/logout">(LOGOUT)</a></span><span></span>
+                <span class="d-block" style="color: white"><a href="/view-profile">Admin</a> <br><a href="/logout">(LOGOUT)</a></span><span></span>
+                {{--<div class="btn-group">
+                    <button type="button" class="btn btn-danger dropdown-toggle dropdown-toggle-split" data-toggle="dropdown" aria-haspopup="true" >
+                        <span class="sr-only">Toggle Dropdown</span>
+                    </button>
+                    <div class="dropdown-menu" style="top: 70px !important;left: 205px !important;position: fixed !important;">
+                        <a class="dropdown-item" href="#">Action</a>
+                        <a class="dropdown-item" href="#">Another action</a>
+                        <a class="dropdown-item" href="#">Something else here</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="#">Separated link</a>
+                    </div>
+                </div>--}}
             </div>
-        </div>
+
+            </div>
+
+
 
         <!-- SidebarSearch Form -->
 

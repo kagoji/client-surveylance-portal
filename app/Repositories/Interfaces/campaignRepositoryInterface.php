@@ -16,4 +16,5 @@ interface campaignRepositoryInterface
     public function getCampaignList();
     public function updateCampaignDetail($request);
     public function activeCampaign($id,$request);
+    public function getSelectedCampaignList($request);
 }

@@ -1,0 +1,152 @@
+@extends('layouts.master')
+@section('css')
+    <link rel="stylesheet" href="{{asset('plugins/daterangepicker/daterangepicker.css')}}">
+@endsection
+@section('content')
+
+    <div class="content-wrapper">
+        <!-- Content Header (Page header) -->
+        <section class="content-header">
+            <div class="container-fluid">
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Campaign</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="/home">Home</a></li>
+                            <li class="breadcrumb-item active">Campaign</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Campaign Edit</h3>
+                            </div>
+
+                        @include('layouts.msg')
+
+                            <!-- /.card-header -->
+                            <div class="card-body">
+                                <form id="campaign_data" action="/profile-update" method="post" enctype="multipart/form-data">
+                                    <div class="modal-body">
+                                        {!! csrf_field() !!}
+                                        {{--<input type="hidden" name="campaign_id" value="{{$user->id}}">--}}
+                                        <div class="form-group row">
+                                            <?php $myName = explode(' ', $user->name); ?>
+                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Fast Name <span style="color: red">*</span></label>
+                                            <div class="col-sm-8">
+                                                <input type="text" value="{{ old('fast_name',isset($myName[0])?$myName[0]:'') }}" name="fast_name" class="form-control" id="fast_name" placeholder="Fast Name" required>
+                                                @error('fast_name')
+                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                @enderror
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Last Name <span style="color: red">*</span></label>
+                                            <div class="col-sm-8">
+                                                <input type="text" value="{{ old('last_name',isset($myName[1])?$myName[1]:'') }}" name="last_name" class="form-control " id="last_name" placeholder="Last Name" required>
+                                                @error('last_name')
+                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                @enderror
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Email <span style="color: red">*</span></label>
+                                            <div class="col-sm-8">
+                                                <input type="text" value="{{ old('email',$user->email) }}" name="email" class="form-control " id="email" placeholder="Email" required>
+                                                @error('email')
+                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                @enderror
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Mobile Number <span style="color: red">*</span></label>
+                                            <div class="col-sm-8">
+                                                <input type="number" value="{{ old('user_mobile',$user->user_mobile) }}" name="user_mobile" class="form-control " id="user_mobile" placeholder="Mobile Number" required>
+                                                @error('user_mobile')
+                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                @enderror
+                                            </div>
+                                        </div>
+
+
+                                        <div class="form-group row">
+                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Image </label>
+                                            <div class="col-sm-4">
+                                                <input type="file" name="user_profile_image" class="form-control" id="user_profile_image" placeholder="Campaign Title">
+                                                @error('user_profile_image')
+                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                @enderror
+                                            </div>
+                                        <div class="col-sm-4">
+                                                <div class="image" >
+                                                    <img src="{{asset($user->user_profile_image)}}" height="80px" width="80px" class="img-circle elevation-2" alt="User Image">
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                    <div class="modal-footer justify-content-between">
+                                        <button type="submit" id="survey_info" class="btn btn-primary float-right">Update</button>
+                                    </div>
+                                </form>
+                            </div>
+                            <!-- /.card-body -->
+
+                        </div>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+        <!-- /.content -->
+    </div>
+
+@endsection
+
+@section('js')
+
+    <script src="{{asset('plugins/select2/js/select2.full.min.js')}}"></script>
+    <script src="{{asset('plugins/daterangepicker/daterangepicker.js')}}"></script>
+    {{--<script src="{{asset('plugins/bootstrap4-duallistbox/jquery.bootstrap-duallistbox.min.js')}}"></script>
+    <script src="{{asset('plugins/inputmask/jquery.inputmask.min.js')}}"></script>
+    <script src="{{asset('plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.min.js')}}"></script>
+    <script src="{{asset('plugins/bootstrap-switch/js/bootstrap-switch.min.js')}}"></script>
+    <script src="{{asset('plugins/bs-stepper/js/bs-stepper.min.js')}}"></script>
+    <script src="{{asset('plugins/dropzone/min/dropzone.min.js')}}"></script>
+    <script src="{{asset('dist/js/adminlte.min.js')}}"></script>
+    <script src="{{asset('dist/js/demo.js')}}"></script>--}}
+
+    <script type="text/javascript">
+
+        $('#reservationdate').datetimepicker({
+            format: 'L'
+        });
+        $('#reservationdate2').datetimepicker({
+            format: 'L'
+        });
+
+        $(document).ready(function() {
+
+            $("#campaign_start_date").change(function () {
+                var campaign_start_date = $("#campaign_start_date").val();
+                $("#campaign_end_date").attr("min", campaign_start_date);
+            });
+        });
+
+    </script>
+
+
+@endsection

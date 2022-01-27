@@ -9,6 +9,7 @@
 namespace App\Repositories;
 use Auth;
 use App\Model\Question;
+use App\Model\Campaign;
 use Illuminate\Support\Facades\Session;
 
 
@@ -65,10 +66,11 @@ class questionRepository
                 $file = $request->file('question_image');
                 $fileName = time() . '.' . $file->extension();
                 $path = '/question_uploads/';
+                $new_file = '/question_uploads/'.$fileName;
 //        $fileName = time().'.'.$request->dis_file->getClientOriginalName();
                 $file->move(public_path($path), $fileName);
             }
-            $file_name = isset($path)?$path:'';
+            $file_name = isset($new_file)?$new_file:'';
 
             $question = new Question();
             $question = Question::find($id);
@@ -143,5 +145,25 @@ class questionRepository
         }else{
             $question = null;
         }
+    }
+
+    public function getSelectedQuestionList($request){
+
+        $user = Auth::user();
+        $campaigns = Campaign::where('campaign_requester_id',$user->id)->get();
+        $campaign_array = array();
+        foreach ($campaigns as $campaign){
+            array_push($campaign_array,$campaign->id);
+        }
+        $questions = Question::select('*');
+        if($request->campaign_id != null){
+            $questions = $questions->where('question_campaign_id',$request->campaign_id);
+        }if($request->campaign_id == null){
+            $questions = $questions->whereIn('question_campaign_id',$campaign_array);
+        }if($request->question_published_status!=null){
+            $questions = $questions->where('question_published_status',$request->question_published_status);
+        }
+        $questions = $questions->orderBy('question_campaign_id')->paginate(10);
+        return $questions;
     }
 }

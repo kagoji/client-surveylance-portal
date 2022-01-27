@@ -38,9 +38,13 @@ Route::group(['middleware' => ['auth']], function() {
         return view('dashboard');
     });
     Route::get('/welcome', 'userRegistrationController@welcome')->name('/welcome');
+    Route::get('/view-profile', 'userRegistrationController@viewProfile')->name('view-profile');
+    Route::get('/edit-profile/{id}', 'userRegistrationController@editProfile')->name('edit-profile');
+    Route::post('/profile-update', 'userRegistrationController@updateProfile')->name('edit-profile');
     Route::get('/survey', 'surveyController@survey')->name('survey');
     Route::resource('/campaign', 'campaignController')->name('*','/campaign');
     Route::post('/campaign-store', 'campaignController@storeCampaign')->name('campaign-store');
+    Route::get('/campaign-search', 'campaignController@searchCampaign')->name('campaign-search');
 
     Route::resource('/question', 'questionController')->name('*','question');
     Route::get('/question-edit/{id}', 'questionController@questionEdit')->name('question-edit');
@@ -48,6 +52,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/question-create', 'questionController@questionCreateType')->name('question-create');
     Route::get('/question-campaign', 'questionController@questionCampaign')->name('question-campaign');
     Route::get('/publish-question', 'questionController@publishQuestion')->name('publish-question');
+    Route::get('/search-question', 'questionController@searchQuestion')->name('search-question');
 });
 
 

@@ -31,6 +31,22 @@ class userRegistrationController extends Controller
         return view('pages/welcome_user');
     }
 
+    public function viewProfile(){
+        $user = Auth::user();
+        return view('pages.user.profile',compact('user'));
+    }
+    public function editProfile($id){
+        $user = Auth::user();
+        return view('pages.user.edit',compact('user'));
+    }
+    public function updateProfile(Request $request){
+        $validation = $this->user->updateUserValidation($request);
+        if($validation->fails()){
+            return back()->withErrors($validation)->withInput();
+        }
+        $user = $this->user->updateUser($request);
+        return redirect("/view-profile")->with('success', 'Profile Update Successfully');
+    }
     public function otp(){
         return view('pages.otp_varify');
     }

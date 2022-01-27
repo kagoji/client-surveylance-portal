@@ -27,8 +27,36 @@
                     <div class="col-md-12">
                         <div class="card">
                             <div class="card-header">
-                                <h3 class="card-title">Campaign List</h3>
-                                <a href="/campaign/create"><button class="form-control bg-success float-right col-md-2">Create New</button></a>
+                                <div class="row">
+                                <div class="col-md-6">
+                                    <div class="card-body">
+                                        <form id="campaign_data" action="/campaign-search" method="get" enctype="multipart/form-data">
+                                                {!! csrf_field() !!}
+
+                                                <div class="form-group row">
+                                                    <?php
+                                                    $status = isset($_GET['campaign_status'])?$_GET['campaign_status']:'' ;
+                                                    ?>
+                                                    <div class="col-sm-4">
+                                                        <select class="custom-select" name="campaign_status" id="campaign_status">
+                                                            <option value="">All</option>
+                                                            <option value="{{ old('campaign_status','1') }}" {{ $status == '1' ? 'selected' : '' }}>Published</option>
+                                                            <option value="{{ old('campaign_status','0') }}" {{ $status == '0' ? 'selected' : '' }}>Unpublished</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-sm-2">
+                                                        <button type="submit" id="survey_info" class="btn btn-primary float-right">Search</button>
+                                                    </div>
+                                                </div>
+
+                                        </form>
+                                    </div>
+                                </div>
+                                    <div class="col-md-6">
+                                        <a href="/campaign/create"><button class="form-control bg-success float-right col-md-2">Create New</button></a>
+                                    </div>
+                                </div>
+
                             </div>
                         @include('layouts.msg')
                             <!-- /.card-header -->
@@ -88,6 +116,10 @@
                                     </tbody>
                                 </table>
                             </div>
+                            <div class="card-footer clearfix">
+                                {{ $campaigns->links() }}
+                            </div>
+
                             <!-- /.card-body -->
                             {{--<div class="card-footer clearfix">
                                 <ul class="pagination pagination-sm m-0 float-right">
@@ -98,6 +130,14 @@
                                     <li class="page-item"><a class="page-link" href="#">&raquo;</a></li>
                                 </ul>
                             </div>--}}
+                        </div>
+
+                        <div class="col-md-4">
+                            <a href="/question-create">
+                                <div class="card">
+                                    <button class="btn btn-primary float-left">Create Questionnaire</button>
+                                </div>
+                            </a>
                         </div>
                     </div>
                 </div>

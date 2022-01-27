@@ -30,8 +30,8 @@ class questionController extends Controller
         foreach ($campaigns as $campaign){
             array_push($campaign_array,$campaign->id);
         }
-        $questions = Question::whereIn('question_campaign_id',$campaign_array)->orderBy('question_campaign_id')->get();
-        return view('pages.question.question_list', compact('questions'));
+        $questions = Question::whereIn('question_campaign_id',$campaign_array)->orderBy('question_campaign_id')->paginate(10);
+        return view('pages.question.question_list', compact('questions','campaigns'));
     }
 
     /**
@@ -161,5 +161,15 @@ class questionController extends Controller
     {
         $success = $this->question->publishAllQuestion();
         return $success;
+    }
+    public function searchQuestion(Request $request)
+    {
+//        return $request->all();
+        $user = Auth::user();
+        $campaigns = Campaign::where('campaign_requester_id',$user->id)->get();
+
+        $questions = $this->question->getSelectedQuestionList($request);
+
+        return view('pages.question.question_list', compact('questions','campaigns'));
     }
 }
