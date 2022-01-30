@@ -131,6 +131,14 @@
                         </p>
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a href="/question/campaign/participate/countdown" class="nav-link">
+                        <i class="nav-icon fas fa-columns"></i>
+                        <p>
+                            Report
+                        </p>
+                    </a>
+                </li>
 
 
             </ul>
