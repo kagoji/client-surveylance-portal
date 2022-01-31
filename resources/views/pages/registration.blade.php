@@ -19,7 +19,7 @@
                                 <!-- text input -->
                                 <div class="form-group">
                                     <label>Fast Name <span style="color: red">*</span></label>
-                                    <input type="text" name="fast_name" class="form-control is-valid" placeholder="Fast Name" value="{{ old('fast_name') }}" required>
+                                    <input type="text" name="fast_name" class="form-control" placeholder="Fast Name" value="{{ old('fast_name') }}" required>
                                     @error('fast_name')
                                     <p class="alert alert-danger">{{ $message }}</p>
                                     @enderror
@@ -28,7 +28,7 @@
                             <div class="col-sm-6">
                                 <div class="form-group">
                                     <label>Last Name <span style="color: red">*</span></label>
-                                    <input type="text" name="last_name" class="form-control is-valid" value="{{ old('last_name') }}" placeholder="Last Name" required>
+                                    <input type="text" name="last_name" class="form-control" value="{{ old('last_name') }}" placeholder="Last Name" required>
                                     @error('last_name')
                                     <div class="alert alert-danger">{{ $message }}</div>
                                     @enderror
@@ -41,28 +41,28 @@
                         <!-- input states -->
                         <div class="form-group">
                             <label class="col-form-label" for="inputSuccess"> Email <span style="color: red">*</span></label>
-                            <input type="email" name="email" class="form-control is-valid" id="inputSuccess" value="{{ old('email') }}" placeholder="Email" required>
+                            <input type="email" name="email" class="form-control" id="inputSuccess" value="{{ old('email') }}" placeholder="Email" required>
                             @error('email')
                             <div class="alert alert-danger">{{ $message }}</div>
                             @enderror
                         </div>
                         <div class="form-group">
                             <label class="col-form-label" for="inputSuccess"> Mobile Number <span style="color: red">*</span></label>
-                            <input type="number" name="user_mobile" class="form-control is-valid" id="user_mobile" value="{{ old('user_mobile') }}" placeholder="Mobile Number" required>
+                            <input type="number" name="user_mobile" class="form-control" id="user_mobile" value="{{ old('user_mobile') }}" placeholder="Mobile Number" required>
                             @error('user_mobile')
                             <div class="alert alert-danger">{{ $message }}</div>
                             @enderror
                         </div>
                         <div class="form-group">
                             <label class="col-form-label" for="inputWarning">Password <span style="color: red">*</span></label>
-                            <input type="password" name="password" class="form-control is-valid" id="inputWarning" value="{{ old('password') }}" placeholder="Password" required>
+                            <input type="password" name="password" class="form-control" id="inputWarning" value="{{ old('password') }}" placeholder="Password" required>
                             @error('password')
                             <div class="alert alert-danger">{{ $message }}</div>
                             @enderror
                         </div>
                         <div class="form-group">
                             <label class="col-form-label" for="inputError">Confirm Password <span style="color: red">*</span></label>
-                            <input type="password" name="confirm_password" class="form-control is-valid" id="inputError" value="{{ old('confirm_password') }}" placeholder="Confirm Password" required>
+                            <input type="password" name="confirm_password" class="form-control" id="inputError" value="{{ old('confirm_password') }}" placeholder="Confirm Password" required>
                             @error('confirm_password')
                             <div class="alert alert-danger">{{ $message }}</div>
                             @enderror

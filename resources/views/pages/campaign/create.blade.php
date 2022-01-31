@@ -177,7 +177,7 @@
                                         <div class="form-group row">
                                             <label class="col-sm-4 col-form-label" for="inputSuccess"> Description </label>
                                             <div class="col-sm-8">
-                                                <textarea class="form-control" name="campaign_description" id="campaign_description" placeholder="Campaign Title"></textarea>
+                                                <textarea class="form-control" name="campaign_description" id="campaign_description" placeholder="Description"></textarea>
                                                 @error('campaign_description')
                                                 <div class="alert alert-danger">{{ $message }}</div>
                                                 @enderror

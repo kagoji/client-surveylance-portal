@@ -49,7 +49,8 @@ class campaignController extends Controller
             return back()->withErrors($validation)->withInput();
         }
         $success = $this->campaign->saveCampaign($request);
-        return back()->with('success', 'Campaign Create Successfully!');
+        return redirect('/campaign')->with('success', 'Campaign Create Successfully!');
+//        return back()->with('success', 'Campaign Create Successfully!');
     }
 
     /**
@@ -91,6 +92,7 @@ class campaignController extends Controller
             return back()->withErrors($validation)->withInput();
         }
         $success = $this->campaign->updateCampaignDetail($request);
+        return redirect('/campaign')->with('success', 'Campaign Updated Successfully!');
         return back()->with('success', 'Campaign Updated Successfully!');
     }
 
