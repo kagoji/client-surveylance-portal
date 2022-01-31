@@ -74,8 +74,8 @@
                                 <table class="table table-bordered">
                                     <thead>
                                     <tr>
-                                        <th>Question Title</th>
                                         <th>Campaign Name</th>
+                                        <th>Question Title</th>
                                         <th>Question Type</th>
                                         <th>Answer Type</th>
                                         <th>Question Position</th>
@@ -89,8 +89,8 @@
                                     <tbody>
                                     @forelse($questions as $question)
                                     <tr>
-                                        <td>{{$question->question_title}}</td>
                                         <td>{{$question->question_campaign_name }}</td>
+                                        <td>{{$question->question_title}}</td>
                                         <td>{{$question->question_type}}</td>
                                         <td>{{$question->answer_type}}</td>
                                         <td>{{$question->question_position}}</td>
