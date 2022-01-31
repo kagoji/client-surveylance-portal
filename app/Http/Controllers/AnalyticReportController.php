@@ -7,6 +7,7 @@ use App\CampaignCountdownSummery;
 use Exception;
 use File;
 use Db;
+use Auth;
 
 class AnalyticReportController extends Controller
 {
@@ -45,7 +46,7 @@ class AnalyticReportController extends Controller
     public function NpsReport()
     {
         try{
-
+            $user = Auth::user();
             if(!empty($_GET['search_campaign_id']) && !empty($_GET['search_question_id'])){
 
                 $select_campaign_info =  \App\Campaign::where('id',$_GET['search_campaign_id'])->first();
@@ -180,7 +181,7 @@ class AnalyticReportController extends Controller
 
             }
 
-            $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->get();
+            $data['all_campaign'] =  \App\Campaign::where('campaign_requester_id',$user->id)->orderby('id','desc')->get();
             $data['page_title'] = $this->page_title;
             $data['page_desc'] = $this->page_desc;
             return view('pages.analytic-report.nps',$data);
@@ -199,6 +200,7 @@ class AnalyticReportController extends Controller
     public function CesReport()
     {
         try{
+            $user = Auth::user();
 
             if(!empty($_GET['search_campaign_id']) && !empty($_GET['search_question_id'])){
 
@@ -354,7 +356,7 @@ class AnalyticReportController extends Controller
 
             }
 
-            $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->get();
+            $data['all_campaign'] =  \App\Campaign::where('campaign_requester_id',$user->id)->orderby('id','desc')->get();
             $data['page_title'] = $this->page_title;
             $data['page_desc'] = $this->page_desc;
             return view('pages.analytic-report.ces',$data);
@@ -373,6 +375,7 @@ class AnalyticReportController extends Controller
     public function CsatReport()
     {
         try{
+            $user = Auth::user();
 
             if(!empty($_GET['search_campaign_id']) && !empty($_GET['search_question_id'])){
 
@@ -505,7 +508,7 @@ class AnalyticReportController extends Controller
 
             }
 
-            $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->get();
+            $data['all_campaign'] =  \App\Campaign::where('campaign_requester_id',$user->id)->orderby('id','desc')->get();
             $data['page_title'] = $this->page_title;
             $data['page_desc'] = $this->page_desc;
             return view('pages.analytic-report.csat',$data);
@@ -525,7 +528,7 @@ class AnalyticReportController extends Controller
     public function CorelationReport()
     {
         try{
-
+            $user = Auth::user();
             if(!empty($_GET['search_campaign_id'])){
                 $question_answer_option = '';
                 $data['all_question_info']= \DB::table('question_tbl')
@@ -810,7 +813,7 @@ class AnalyticReportController extends Controller
 
             }
 
-            $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->get();
+            $data['all_campaign'] =  \App\Campaign::where('campaign_requester_id',$user->id)->orderby('id','desc')->get();
             $data['page_title'] = $this->page_title;
             $data['page_desc'] = $this->page_desc;
             return view('pages.analytic-report.corelation',$data);

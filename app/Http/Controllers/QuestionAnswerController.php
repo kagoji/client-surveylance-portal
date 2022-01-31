@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Exception;
 use Db;
+use Auth;
 
 
 class QuestionAnswerController extends Controller
@@ -1996,6 +1997,7 @@ class QuestionAnswerController extends Controller
     public function getAllQuestionContentCountdown()
     {
         try{
+            $user = Auth::user();
 
             if(isset($_GET['search_campaign_id'])){
 
@@ -2243,7 +2245,9 @@ class QuestionAnswerController extends Controller
 
             }
 
-            $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->get();
+
+
+            $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->where('campaign_requester_id',$user->id)->get();
             $data['page_title'] = $this->page_title;
             $data['page_desc'] = $this->page_desc;
             return view('pages.question-answer.countdown2',$data);

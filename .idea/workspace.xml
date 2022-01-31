@@ -2,146 +2,9 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="c755077f-2776-4da9-86cd-1039cc3de86d" name="Default Changelist" comment="">
-      <change afterPath="$PROJECT_DIR$/app/Campaign.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/CampaignParticipate.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/Http/Controllers/AnalyticReportController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/Http/Controllers/QuestionAnswerController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/Question.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/QuestionAnswer.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/Surveyer.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/SurveyerAssign.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/System.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/charts/canvasjs.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/css/chartCustom.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/css/custom.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/css/excel.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/css/jquery.jgrowl.min.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/css/main-responsive.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/css/main.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/css/morris-0.4.3.min.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/css/print.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/css/rating.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/css/theme_dark.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/css/theme_light.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/Paticipatation.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/USER/fg-1482389046-3124186.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/USER/kagoji.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/USER/naim-1481975685-7702094.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/USER/naim-1481975997-7770724.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/USER/naim-1481976049-9768880.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/USER/naim_islam-1481714875-6632758.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/USER/naim_islam_tarik-1482128737-8366970.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/USER/rfw-1482388968-4453938.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/USER/small-iconfg-1482389046-3124186.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/USER/small-iconrfw-1482388968-4453938.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/USER/tarikul_islam-1481785312-9493001.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/USER/tarikul_islam-1482037637-3835177.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/USER/tarikul_islam_naim-1481799244-7384711.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/app_store.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/avatar-1-small.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/avatar-1-xl.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/avatar-1.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/avatar-10.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/avatar-2.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/avatar-3.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/avatar-4.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/avatar-5.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/avatar-6.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/avatar-7.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/avatar-8.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/avatar-9.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/bank-logo-default.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/bg.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/bg_2.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/bg_3.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/bg_4.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/bg_5.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/blackandwhite.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/company/d._f_tex-1486488239-2402343.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/company/d._f_tex-1486488304-8963216.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/company/d._f_tex-1487494638-4044596.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/company/d._f_tex-1487494658-3120117.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/company/liive_technologies_ltd.-1483855746-6863064.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/darkgrey.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/default.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/dfblack.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/dfpro.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/favicon.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/green.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/image01.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/image02.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/image03.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/image04.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/image05.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/image06.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/image07.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/image08.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/image09.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/image10.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/image11.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/image12.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/lightgrey.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/menu-white-arrow.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/navy.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/play_store.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/profile.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/profile.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/searchicon.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/sustainability.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/timer-piece.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/userprofile/faisal-1488087826-7919650.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/userprofile/faysal_ahammad-1488376617-2817747.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/userprofile/kagoji-1485751122-2572157.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/userprofile/kagoji-1485751232-4547254.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/userprofile/mahmudul.hasan.sourav-1488277263-8398411.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/userprofile/naim-1488088276-4058702.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/userprofile/small-icon/faisal-1488087826-7919650.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/userprofile/small-icon/faysal_ahammad-1488376617-2817747.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/userprofile/small-icon/kagoji-1485751122-2572157.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/userprofile/small-icon/kagoji-1485751232-4547254.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/userprofile/small-icon/mahmudul.hasan.sourav-1488277263-8398411.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/userprofile/small-icon/naim-1488088276-4058702.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/userprofile/small-icon/tarik-1488088026-6174045.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/userprofile/tarik-1488088026-6174045.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/images/your-logo-here.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/charts/loader.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/analytic-report/ajax-answer.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/analytic-report/ajax-question.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/analytic-report/ajax-text-question.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/analytic-report/ces.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/analytic-report/ces_bk.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/analytic-report/corelation-user-details.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/analytic-report/corelation.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/analytic-report/corelation_bk.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/analytic-report/csat.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/analytic-report/csat_bk.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/analytic-report/final-ces.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/analytic-report/final-csat.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/analytic-report/final-nps.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/analytic-report/nps.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/analytic-report/nps_bk.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/analytic-report/text-answer-report.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/question-answer/audio-index.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/question-answer/campaign-list.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/question-answer/campaign-participate.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/question-answer/category-wise-countdown.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/question-answer/countdown.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/question-answer/countdown2-old.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/question-answer/countdown2.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/question-answer/countdown2_bk.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/question-answer/countdown_bk.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/question-answer/create.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/question-answer/edit.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/question-answer/index.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/question-answer/old-countdown2.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/question-answer/option-wise-countdown.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/question-answer/participate-question-answer.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/question-answer/question-details.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/sample.blade.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/layouts/master.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/layouts/master.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/layouts/sidebar.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/layouts/sidebar.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/routes/web.php" beforeDir="false" afterPath="$PROJECT_DIR$/routes/web.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/Http/Controllers/AnalyticReportController.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Http/Controllers/AnalyticReportController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/Http/Controllers/QuestionAnswerController.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Http/Controllers/QuestionAnswerController.php" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -155,37 +18,46 @@
   <component name="FileEditorManager">
     <leaf SIDE_TABS_SIZE_LIMIT_KEY="300">
       <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/resources/views/pages/sample.blade.php">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="51">
-              <caret line="3" selection-end-line="65" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/routes/web.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="409">
-              <caret line="60" column="164" selection-start-line="60" selection-start-column="164" selection-end-line="60" selection-end-column="164" />
+            <state relative-caret-position="412">
+              <caret line="62" column="124" selection-start-line="62" selection-start-column="115" selection-end-line="62" selection-end-column="124" />
             </state>
           </provider>
         </entry>
       </file>
       <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/app/Http/Controllers/AnalyticReportController.php">
+        <entry file="file://$PROJECT_DIR$/app/Http/Controllers/QuestionAnswerController.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="-4584">
-              <caret line="524" column="36" selection-start-line="524" selection-start-column="20" selection-end-line="524" selection-end-column="36" />
+            <state relative-caret-position="159">
+              <caret line="1999" column="33" lean-forward="true" selection-start-line="1999" selection-start-column="12" selection-end-line="1999" selection-end-column="33" />
+              <folding>
+                <element signature="e#40#68#0#PHP" expanded="true" />
+              </folding>
             </state>
           </provider>
         </entry>
       </file>
       <file pinned="false" current-in-tab="true">
-        <entry file="file://$PROJECT_DIR$/resources/views/pages/analytic-report/corelation.blade.php">
+        <entry file="file://$PROJECT_DIR$/app/Http/Controllers/AnalyticReportController.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="448">
-              <caret line="694" column="28" selection-start-line="694" selection-start-column="28" selection-end-line="694" selection-end-column="28" />
+            <state relative-caret-position="96">
+              <caret line="48" column="33" selection-start-line="48" selection-start-column="33" selection-end-line="48" selection-end-column="33" />
+              <folding>
+                <element signature="e#40#68#0#PHP" expanded="true" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/app/Http/Controllers/questionController.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="230">
+              <caret line="26" column="29" lean-forward="true" selection-start-line="26" selection-start-column="8" selection-end-line="26" selection-end-column="29" />
+              <folding>
+                <element signature="e#40#68#0#PHP" expanded="true" />
+              </folding>
             </state>
           </provider>
         </entry>
@@ -220,8 +92,8 @@
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/resources/views/pages/analytic-report/csat.blade.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="255">
-              <caret line="15" column="74" selection-start-line="15" selection-start-column="74" selection-end-line="15" selection-end-column="74" />
+            <state relative-caret-position="7429">
+              <caret line="437" column="38" selection-start-line="437" selection-start-column="38" selection-end-line="437" selection-end-column="38" />
             </state>
           </provider>
         </entry>
@@ -229,8 +101,8 @@
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/resources/views/pages/analytic-report/nps.blade.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="255">
-              <caret line="15" column="73" selection-start-line="15" selection-start-column="73" selection-end-line="15" selection-end-column="73" />
+            <state relative-caret-position="357">
+              <caret line="432" column="43" selection-start-line="432" selection-start-column="43" selection-end-line="432" selection-end-column="43" />
             </state>
           </provider>
         </entry>
@@ -238,8 +110,8 @@
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/resources/views/pages/analytic-report/ces.blade.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="255">
-              <caret line="15" column="73" selection-start-line="15" selection-start-column="73" selection-end-line="15" selection-end-column="73" />
+            <state relative-caret-position="7276">
+              <caret line="428" column="38" selection-start-line="428" selection-start-column="38" selection-end-line="428" selection-end-column="38" />
             </state>
           </provider>
         </entry>
@@ -248,11 +120,6 @@
   </component>
   <component name="FindInProjectRecents">
     <findStrings>
-      <find>is-valid</find>
-      <find>first_name</find>
-      <find>last_name</find>
-      <find>modalSuccess</find>
-      <find>surveyer</find>
       <find>user</find>
       <find>reservationdate</find>
       <find>addnewOption</find>
@@ -272,12 +139,17 @@
       <find>App\Surveyer</find>
       <find>\App\</find>
       <find>site_url</find>
-      <find>NpsReport</find>
       <find>green fa fa-bell</find>
       <find>corelation/report</find>
       <find>CorelationReport</find>
-      <find>current_question</find>
       <find>/ajax/get/question/by/campaign-</find>
+      <find>current_question</find>
+      <find>\App\Campaign</find>
+      <find>question/campaign/participate/countdown</find>
+      <find>nps/report</find>
+      <find>\App\Campaign::orderby('id','desc')-&gt;get()</find>
+      <find>NpsReport</find>
+      <find>Auth</find>
     </findStrings>
     <replaceStrings>
       <replace>email</replace>
@@ -300,7 +172,6 @@
   <component name="IdeDocumentHistory">
     <option name="CHANGED_PATHS">
       <list>
-        <option value="$PROJECT_DIR$/app/Http/Controllers/campaignCategory.php" />
         <option value="$PROJECT_DIR$/app/Model/OTP.php" />
         <option value="$PROJECT_DIR$/app/Model/Surveyer.php" />
         <option value="$PROJECT_DIR$/resources/views/layouts/msg.blade.php" />
@@ -338,19 +209,20 @@
         <option value="$PROJECT_DIR$/app/Repositories/questionRepository.php" />
         <option value="$PROJECT_DIR$/app/Repositories/userRepository.php" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/userRegistrationController.php" />
-        <option value="$PROJECT_DIR$/app/Http/Controllers/QuestionAnswerController.php" />
         <option value="$PROJECT_DIR$/resources/views/layouts/sidebar.blade.php" />
         <option value="$PROJECT_DIR$/app/Surveyer.php" />
         <option value="$PROJECT_DIR$/resources/views/layouts/master.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/analytic-report/nps_bk.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/sample.blade.php" />
-        <option value="$PROJECT_DIR$/resources/views/pages/analytic-report/csat.blade.php" />
-        <option value="$PROJECT_DIR$/resources/views/pages/analytic-report/nps.blade.php" />
-        <option value="$PROJECT_DIR$/resources/views/pages/analytic-report/ces.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/question-answer/countdown.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/question-answer/countdown2.blade.php" />
         <option value="$PROJECT_DIR$/routes/web.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/analytic-report/corelation.blade.php" />
+        <option value="$PROJECT_DIR$/resources/views/pages/analytic-report/ces.blade.php" />
+        <option value="$PROJECT_DIR$/resources/views/pages/analytic-report/csat.blade.php" />
+        <option value="$PROJECT_DIR$/resources/views/pages/analytic-report/nps.blade.php" />
+        <option value="$PROJECT_DIR$/app/Http/Controllers/QuestionAnswerController.php" />
+        <option value="$PROJECT_DIR$/app/Http/Controllers/AnalyticReportController.php" />
       </list>
     </option>
   </component>
@@ -595,7 +467,7 @@
   <component name="PropertiesComponent">
     <property name="WebServerToolWindowFactoryState" value="false" />
     <property name="editor.config.ad.shown" value="true" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/../survey-cms" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
     <property name="settings.editor.selected.configurable" value="web-ide.project.structure" />
@@ -670,12 +542,13 @@
       <workItem from="1643084664507" duration="9428000" />
       <workItem from="1643173525723" duration="14224000" />
       <workItem from="1643258233716" duration="21530000" />
-      <workItem from="1643516526934" duration="15117000" />
+      <workItem from="1643516526934" duration="15761000" />
+      <workItem from="1643604004352" duration="3011000" />
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="307052000" />
+    <option name="totallyTimeSpent" value="310707000" />
   </component>
   <component name="TodoView">
     <todo-panel id="selected-file">
@@ -690,7 +563,7 @@
     <frame x="-7" y="-7" width="1550" height="838" extended-state="6" />
     <editor active="true" />
     <layout>
-      <window_info active="true" content_ui="combo" id="Project" order="0" visible="true" weight="0.18456376" />
+      <window_info active="true" content_ui="combo" id="Project" order="0" visible="true" weight="0.18724832" />
       <window_info id="Structure" order="1" side_tool="true" weight="0.25" />
       <window_info id="Favorites" order="2" side_tool="true" />
       <window_info anchor="bottom" id="Message" order="0" />
@@ -750,16 +623,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="119">
           <caret line="12" column="39" selection-start-line="12" selection-start-column="4" selection-end-line="12" selection-end-column="39" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/questionController.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="349">
-          <caret line="33" column="84" selection-start-line="33" selection-start-column="52" selection-end-line="33" selection-end-column="84" />
-          <folding>
-            <element signature="e#40#68#0#PHP" expanded="true" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -877,16 +740,6 @@
     <entry file="file://$PROJECT_DIR$/public/assets/css/chartCustom.css">
       <provider selected="true" editor-type-id="text-editor" />
     </entry>
-    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/QuestionAnswerController.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="415">
-          <caret line="2021" column="64" selection-start-line="2021" selection-start-column="64" selection-end-line="2021" selection-end-column="64" />
-          <folding>
-            <element signature="e#40#68#0#PHP" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/resources/views/pages/question-answer/edit.blade.php">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="374">
@@ -976,13 +829,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/AnalyticReportController.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-4584">
-          <caret line="524" column="36" selection-start-line="524" selection-start-column="20" selection-end-line="524" selection-end-column="36" />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/resources/views/pages/sample.blade.php">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="51">
@@ -990,31 +836,10 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/resources/views/pages/analytic-report/corelation_bk.blade.php">
+    <entry file="file://$PROJECT_DIR$/resources/views/pages/analytic-report/corelation.blade.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="51">
-          <caret line="3" selection-start-line="3" selection-end-line="3" selection-end-column="90" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/resources/views/pages/analytic-report/csat.blade.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="255">
-          <caret line="15" column="74" selection-start-line="15" selection-start-column="74" selection-end-line="15" selection-end-column="74" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/resources/views/pages/analytic-report/nps.blade.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="255">
-          <caret line="15" column="73" selection-start-line="15" selection-start-column="73" selection-end-line="15" selection-end-column="73" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/resources/views/pages/analytic-report/ces.blade.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="255">
-          <caret line="15" column="73" selection-start-line="15" selection-start-column="73" selection-end-line="15" selection-end-column="73" />
+        <state relative-caret-position="11798">
+          <caret line="694" selection-start-line="694" selection-end-line="694" />
         </state>
       </provider>
     </entry>
@@ -1025,6 +850,13 @@
         </state>
       </provider>
     </entry>
+    <entry file="file://$PROJECT_DIR$/resources/views/pages/analytic-report/corelation_bk.blade.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="51">
+          <caret line="3" selection-start-line="3" selection-end-line="3" selection-end-column="90" />
+        </state>
+      </provider>
+    </entry>
     <entry file="file://$PROJECT_DIR$/resources/views/pages/question-answer/countdown2.blade.php">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="272">
@@ -1032,17 +864,61 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/routes/web.php">
+    <entry file="file://$PROJECT_DIR$/resources/views/pages/analytic-report/csat.blade.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="409">
-          <caret line="60" column="164" selection-start-line="60" selection-start-column="164" selection-end-line="60" selection-end-column="164" />
+        <state relative-caret-position="7429">
+          <caret line="437" column="38" selection-start-line="437" selection-start-column="38" selection-end-line="437" selection-end-column="38" />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/resources/views/pages/analytic-report/corelation.blade.php">
+    <entry file="file://$PROJECT_DIR$/resources/views/pages/analytic-report/ces.blade.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="448">
-          <caret line="694" column="28" selection-start-line="694" selection-start-column="28" selection-end-line="694" selection-end-column="28" />
+        <state relative-caret-position="7276">
+          <caret line="428" column="38" selection-start-line="428" selection-start-column="38" selection-end-line="428" selection-end-column="38" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/views/pages/analytic-report/nps.blade.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="357">
+          <caret line="432" column="43" selection-start-line="432" selection-start-column="43" selection-end-line="432" selection-end-column="43" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/questionController.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="230">
+          <caret line="26" column="29" lean-forward="true" selection-start-line="26" selection-start-column="8" selection-end-line="26" selection-end-column="29" />
+          <folding>
+            <element signature="e#40#68#0#PHP" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/routes/web.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="412">
+          <caret line="62" column="124" selection-start-line="62" selection-start-column="115" selection-end-line="62" selection-end-column="124" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/QuestionAnswerController.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="159">
+          <caret line="1999" column="33" lean-forward="true" selection-start-line="1999" selection-start-column="12" selection-end-line="1999" selection-end-column="33" />
+          <folding>
+            <element signature="e#40#68#0#PHP" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Http/Controllers/AnalyticReportController.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="96">
+          <caret line="48" column="33" selection-start-line="48" selection-start-column="33" selection-end-line="48" selection-end-column="33" />
+          <folding>
+            <element signature="e#40#68#0#PHP" expanded="true" />
+          </folding>
         </state>
       </provider>
     </entry>
