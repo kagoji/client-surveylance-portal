@@ -74,8 +74,8 @@
                                 <table class="table table-bordered">
                                     <thead>
                                     <tr>
-                                        <th>Title</th>
-                                        <th>Campaign    Name</th>
+                                        <th>Question Title</th>
+                                        <th>Campaign Name</th>
                                         <th>Question Type</th>
                                         <th>Answer Type</th>
                                         <th>Question Position</th>
