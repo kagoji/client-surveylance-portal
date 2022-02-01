@@ -53,7 +53,7 @@
                                     </div>
                                 </div>
                                     <div class="col-md-6">
-                                        <a href="/campaign/create"><button class="form-control bg-success float-right col-md-2">Create New</button></a>
+                                        <a href="/campaign/create"><button class="form-control bg-success float-right col-md-6">Create Campaign</button></a>
                                     </div>
                                 </div>
 

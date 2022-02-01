@@ -296,7 +296,7 @@ $new_possition = Session::get('question_array')== null?1:$position+1;
                 '                                                                <input type="text" value="" name="question_option_'+a+'" class="form-control" id="campaign_title" placeholder="Question Option '+a+'">\n' +
                 '                                                            </div>\n' +
                 '                                                            </div>');
-            if(a==10){
+            if(a==11){
                 $(".addnewOption").hide();
             }
 
@@ -314,7 +314,7 @@ $new_possition = Session::get('question_array')== null?1:$position+1;
             if(a==1){
                 $(".removeButton").hide();
             }
-            if(a<10){
+            if(a<11){
                 $(".addnewOption").show();
             }
 

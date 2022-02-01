@@ -64,7 +64,7 @@
                                         </div>
                                     </div>
                                     <div class="col-md-6">
-                                        <a href="/question-campaign"><button class="form-control bg-success float-right col-md-2">Create New</button></a>
+                                        <a href="/question-campaign"><button class="form-control bg-success float-right col-md-6">Create Questionnaire</button></a>
                                     </div>
                                 </div>
                             </div>

@@ -199,6 +199,9 @@
                                                         @if($question_detail->question_option_10!=null)
                                                         <?php $btn_value+=1 ?>
                                                         @endif
+                                                        @if($question_detail->question_option_11!=null)
+                                                            <?php $btn_value+=1 ?>
+                                                        @endif
 
 
 
@@ -225,7 +228,7 @@
                                                                 <div id="optionParents_3" class="form-group row">
                                                                     <label class="col-sm-4 col-form-label" for="inputSuccess"> Option 3 </label>
                                                                     <div class="col-sm-5">
-                                                                        <input type="text" value="{{$question_detail->question_option_3}}" name="question_option_3" class="form-control" id="campaign_title" placeholder="Question Option 2">
+                                                                        <input type="text" value="{{$question_detail->question_option_3}}" name="question_option_3" class="form-control" id="campaign_title" placeholder="Question Option 3">
                                                                     </div>
                                                                 </div>
                                                             @endif
@@ -234,7 +237,7 @@
                                                                 <div id="optionParents_4" class="form-group row">
                                                                     <label class="col-sm-4 col-form-label" for="inputSuccess"> Option 4 </label>
                                                                     <div class="col-sm-5">
-                                                                        <input type="text" value="{{$question_detail->question_option_4}}" name="question_option_4" class="form-control" id="campaign_title" placeholder="Question Option 2">
+                                                                        <input type="text" value="{{$question_detail->question_option_4}}" name="question_option_4" class="form-control" id="campaign_title" placeholder="Question Option 4">
                                                                     </div>
                                                                 </div>
                                                             @endif
@@ -243,7 +246,7 @@
                                                                 <div id="optionParents_5" class="form-group row">
                                                                     <label class="col-sm-4 col-form-label" for="inputSuccess"> Option 5 </label>
                                                                     <div class="col-sm-5">
-                                                                        <input type="text" value="{{$question_detail->question_option_5}}" name="question_option_5" class="form-control" id="campaign_title" placeholder="Question Option 2">
+                                                                        <input type="text" value="{{$question_detail->question_option_5}}" name="question_option_5" class="form-control" id="campaign_title" placeholder="Question Option 5">
                                                                     </div>
                                                                 </div>
                                                             @endif
@@ -252,7 +255,7 @@
                                                                 <div id="optionParents_6" class="form-group row">
                                                                     <label class="col-sm-4 col-form-label" for="inputSuccess"> Option 6 </label>
                                                                     <div class="col-sm-5">
-                                                                        <input type="text" value="{{$question_detail->question_option_6}}" name="question_option_6" class="form-control" id="campaign_title" placeholder="Question Option 2">
+                                                                        <input type="text" value="{{$question_detail->question_option_6}}" name="question_option_6" class="form-control" id="campaign_title" placeholder="Question Option 6">
                                                                     </div>
                                                                 </div>
                                                             @endif
@@ -261,7 +264,7 @@
                                                                 <div id="optionParents_7" class="form-group row">
                                                                     <label class="col-sm-4 col-form-label" for="inputSuccess"> Option 7 </label>
                                                                     <div class="col-sm-5">
-                                                                        <input type="text" value="{{$question_detail->question_option_7}}" name="question_option_7" class="form-control" id="campaign_title" placeholder="Question Option 2">
+                                                                        <input type="text" value="{{$question_detail->question_option_7}}" name="question_option_7" class="form-control" id="campaign_title" placeholder="Question Option 7">
                                                                     </div>
                                                                 </div>
                                                             @endif
@@ -270,7 +273,7 @@
                                                                 <div id="optionParents_8" class="form-group row">
                                                                     <label class="col-sm-4 col-form-label" for="inputSuccess"> Option 8 </label>
                                                                     <div class="col-sm-5">
-                                                                        <input type="text" value="{{$question_detail->question_option_8}}" name="question_option_8" class="form-control" id="campaign_title" placeholder="Question Option 2">
+                                                                        <input type="text" value="{{$question_detail->question_option_8}}" name="question_option_8" class="form-control" id="campaign_title" placeholder="Question Option 8">
                                                                     </div>
                                                                 </div>
                                                             @endif
@@ -279,7 +282,7 @@
                                                                 <div id="optionParents_9" class="form-group row">
                                                                     <label class="col-sm-4 col-form-label" for="inputSuccess"> Option 9 </label>
                                                                     <div class="col-sm-5">
-                                                                        <input type="text" value="{{$question_detail->question_option_9}}" name="question_option_9" class="form-control" id="campaign_title" placeholder="Question Option 2">
+                                                                        <input type="text" value="{{$question_detail->question_option_9}}" name="question_option_9" class="form-control" id="campaign_title" placeholder="Question Option 9">
                                                                     </div>
                                                                 </div>
                                                             @endif
@@ -288,7 +291,16 @@
                                                                 <div id="optionParents_10" class="form-group row">
                                                                     <label class="col-sm-4 col-form-label" for="inputSuccess"> Option 10 </label>
                                                                     <div class="col-sm-5">
-                                                                        <input type="text" value="{{$question_detail->question_option_10}}" name="question_option_10" class="form-control" id="campaign_title" placeholder="Question Option 2">
+                                                                        <input type="text" value="{{$question_detail->question_option_10}}" name="question_option_10" class="form-control" id="campaign_title" placeholder="Question Option 10">
+                                                                    </div>
+                                                                </div>
+                                                            @endif
+                                                            @if($question_detail->question_option_11!=null)
+
+                                                                <div id="optionParents_11" class="form-group row">
+                                                                    <label class="col-sm-4 col-form-label" for="inputSuccess"> Option 11 </label>
+                                                                    <div class="col-sm-5">
+                                                                        <input type="text" value="{{$question_detail->question_option_11}}" name="question_option_11" class="form-control" id="campaign_title" placeholder="Question Option 11">
                                                                     </div>
                                                                 </div>
                                                             @endif
@@ -362,7 +374,7 @@
                 '                                                                <input type="text" value="" name="question_option_'+a+'" class="form-control" id="campaign_title" placeholder="Question Option '+a+'">\n' +
                 '                                                            </div>\n' +
                 '                                                            </div>');
-            if(a==10){
+            if(a==11){
                 $(".addnewOption").hide();
             }
 
@@ -380,7 +392,7 @@
             if(a==1){
                 $(".removeButton").hide();
             }
-            if(a<10){
+            if(a<11){
                 $(".addnewOption").show();
             }
 
