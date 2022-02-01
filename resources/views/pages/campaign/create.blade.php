@@ -106,7 +106,7 @@
                                         <div class="form-group row">
                                             <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign Total Cost <span style="color: red">*</span></label>
                                             <div class="col-sm-8">
-                                                <input type="text" value="{{ old('campaign_total_cost') }}" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign total cost in BDT" required>
+                                                <input type="text" maxlength="6" value="{{ old('campaign_total_cost') }}" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign total cost in BDT" required>
                                                 @error('campaign_total_cost')
                                                 <div class="alert alert-danger">{{ $message }}</div>
                                                 @enderror
