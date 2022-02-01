@@ -145,7 +145,7 @@
                                                         <!-- input states -->
 
                                                         <div class="form-group row">
-                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Answer Type </label>
+                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Answer Type</label>
                                                             <div class="col-sm-8">
                                                                 <select class="custom-select" name="answer_type" id="answer_type" required>
                                                                     <option value="">Select</option>
