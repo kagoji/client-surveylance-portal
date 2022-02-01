@@ -71,7 +71,9 @@
       <file pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/resources/views/login.blade.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="-714" />
+            <state relative-caret-position="425">
+              <caret line="67" column="20" lean-forward="true" selection-start-line="67" selection-start-column="20" selection-end-line="67" selection-end-column="20" />
+            </state>
           </provider>
         </entry>
       </file>
@@ -170,7 +172,6 @@
   <component name="IdeDocumentHistory">
     <option name="CHANGED_PATHS">
       <list>
-        <option value="$PROJECT_DIR$/app/Model/OTP.php" />
         <option value="$PROJECT_DIR$/app/Model/Surveyer.php" />
         <option value="$PROJECT_DIR$/resources/views/layouts/msg.blade.php" />
         <option value="$PROJECT_DIR$/app/Model/Client.php" />
@@ -221,6 +222,7 @@
         <option value="$PROJECT_DIR$/resources/views/pages/campaign/create.blade.php" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/campaignController.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/question/question_list.blade.php" />
+        <option value="$PROJECT_DIR$/resources/views/login.blade.php" />
       </list>
     </option>
   </component>
@@ -525,12 +527,12 @@
       <workItem from="1643173525723" duration="14224000" />
       <workItem from="1643258233716" duration="21530000" />
       <workItem from="1643516526934" duration="15761000" />
-      <workItem from="1643604004352" duration="5568000" />
+      <workItem from="1643604004352" duration="6190000" />
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="313264000" />
+    <option name="totallyTimeSpent" value="313886000" />
   </component>
   <component name="TodoView">
     <todo-panel id="selected-file">
@@ -901,7 +903,9 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/resources/views/login.blade.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-714" />
+        <state relative-caret-position="425">
+          <caret line="67" column="20" lean-forward="true" selection-start-line="67" selection-start-column="20" selection-end-line="67" selection-end-column="20" />
+        </state>
       </provider>
     </entry>
   </component>

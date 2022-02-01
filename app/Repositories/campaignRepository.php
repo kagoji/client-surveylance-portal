@@ -148,8 +148,8 @@ class campaignRepository implements campaignRepositoryInterface
             $campaign->campaign_is_in_general = isset($request->campaign_is_in_general)?$request->campaign_is_in_general:0;
             $campaign->is_kiosk = isset($request->is_kiosk)?$request->is_kiosk:0;
             $campaign->campaign_payment_status = 0;
-            $campaign->campaign_published_status = 0;
-            $campaign->campaign_status = 0;
+//            $campaign->campaign_published_status = 0;
+//            $campaign->campaign_status = 0;
             $campaign->campaign_description = $request->campaign_description;
             $campaign->campaign_image = $file_name;
             $campaign->save();
@@ -163,10 +163,12 @@ class campaignRepository implements campaignRepositoryInterface
         if($request->active == 1){
             $campaign = Campaign::find($id);
             $campaign->campaign_status = 0;
+            $campaign->campaign_published_status = 0;
             $campaign->save();
         }else{
             $campaign = Campaign::find($id);
             $campaign->campaign_status = 1;
+            $campaign->campaign_published_status = 1;
             $campaign->save();
         }
 
