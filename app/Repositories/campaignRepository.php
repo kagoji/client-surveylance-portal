@@ -56,7 +56,7 @@ class campaignRepository implements campaignRepositoryInterface
                 $file = $request->file('campaign_image');
                 $fileName = time() . '.' . $file->extension();
                 $path = '/campaign_uploads/';
-                $file_path = '/campaign_uploads/'.$fileName;
+                $file_path = 'campaign_uploads/'.$fileName;
 //        $fileName = time().'.'.$request->dis_file->getClientOriginalName();
                 $file->move(public_path($path), $fileName);
             }
@@ -115,7 +115,7 @@ class campaignRepository implements campaignRepositoryInterface
                 $file = $request->file('campaign_image');
                 $fileName = time() . '.' . $file->extension();
                 $path = '/campaign_uploads/';
-                $file_path = '/campaign_uploads/'.$fileName;
+                $file_path = 'campaign_uploads/'.$fileName;
 //        $fileName = time().'.'.$request->dis_file->getClientOriginalName();
                 $file->move(public_path($path), $fileName);
             }

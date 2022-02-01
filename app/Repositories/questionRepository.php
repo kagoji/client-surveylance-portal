@@ -24,10 +24,11 @@ class questionRepository
                 $file = $request->file('question_image');
                 $fileName = time() . '.' . $file->extension();
                 $path = '/question_uploads/';
+                $new_file = 'question_uploads/'.$fileName;
 //        $fileName = time().'.'.$request->dis_file->getClientOriginalName();
                 $file->move(public_path($path), $fileName);
             }
-            $file_name = isset($path)?$path:'';
+            $file_name = isset($new_file)?$new_file:'';
 
             $question = new Question();
             $question->question_campaign_name = $request->question_campaign_name;
@@ -66,7 +67,7 @@ class questionRepository
                 $file = $request->file('question_image');
                 $fileName = time() . '.' . $file->extension();
                 $path = '/question_uploads/';
-                $new_file = '/question_uploads/'.$fileName;
+                $new_file = 'question_uploads/'.$fileName;
 //        $fileName = time().'.'.$request->dis_file->getClientOriginalName();
                 $file->move(public_path($path), $fileName);
             }

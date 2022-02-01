@@ -2,11 +2,8 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="c755077f-2776-4da9-86cd-1039cc3de86d" name="Default Changelist" comment="">
-      <change beforePath="$PROJECT_DIR$/resources/views/pages/campaign/campaign.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/campaign/campaign.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/pages/question/create.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/question/create.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/pages/question/edit.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/question/edit.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/pages/question/question_list.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/question/question_list.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/pages/question/single_edit.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/question/single_edit.blade.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/Repositories/campaignRepository.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Repositories/campaignRepository.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/Repositories/questionRepository.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Repositories/questionRepository.php" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -20,15 +17,6 @@
   <component name="FileEditorManager">
     <leaf SIDE_TABS_SIZE_LIMIT_KEY="300">
       <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/app/Http/Controllers/campaignController.php">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="400">
-              <caret line="93" column="43" lean-forward="true" selection-start-line="93" selection-start-column="43" selection-end-line="93" selection-end-column="43" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/app/Repositories/Interfaces/campaignRepositoryInterface.php">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="187">
@@ -37,20 +25,29 @@
           </provider>
         </entry>
       </file>
-      <file pinned="false" current-in-tab="true">
+      <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/app/Repositories/campaignRepository.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="918">
-              <caret line="62" column="53" selection-start-line="62" selection-start-column="43" selection-end-line="62" selection-end-column="53" />
+            <state relative-caret-position="-1640">
+              <caret line="58" column="30" lean-forward="true" selection-start-line="58" selection-start-column="30" selection-end-line="58" selection-end-column="30" />
             </state>
           </provider>
         </entry>
       </file>
       <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/resources/views/pages/campaign/edit.blade.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="561">
+              <caret line="207" column="95" selection-start-line="207" selection-start-column="95" selection-end-line="207" selection-end-column="95" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/app/Repositories/questionRepository.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="253">
-              <caret line="69" column="61" selection-start-line="69" selection-start-column="61" selection-end-line="69" selection-end-column="61" />
+            <state relative-caret-position="-1827">
+              <caret line="30" column="55" lean-forward="true" selection-start-line="30" selection-start-column="55" selection-end-line="30" selection-end-column="55" />
               <folding>
                 <element signature="e#119#128#0#PHP" expanded="true" />
               </folding>
@@ -189,7 +186,6 @@
         <option value="$PROJECT_DIR$/resources/views/pages/user/profile.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/user/edit.blade.php" />
         <option value="$PROJECT_DIR$/app/Model/userModel.php" />
-        <option value="$PROJECT_DIR$/app/Repositories/questionRepository.php" />
         <option value="$PROJECT_DIR$/app/Repositories/userRepository.php" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/userRegistrationController.php" />
         <option value="$PROJECT_DIR$/resources/views/layouts/sidebar.blade.php" />
@@ -210,12 +206,13 @@
         <option value="$PROJECT_DIR$/resources/views/pages/campaign/create.blade.php" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/campaignController.php" />
         <option value="$PROJECT_DIR$/resources/views/login.blade.php" />
-        <option value="$PROJECT_DIR$/app/Repositories/campaignRepository.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/campaign/campaign.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/question/question_list.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/question/create.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/question/single_edit.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/question/edit.blade.php" />
+        <option value="$PROJECT_DIR$/app/Repositories/campaignRepository.php" />
+        <option value="$PROJECT_DIR$/app/Repositories/questionRepository.php" />
       </list>
     </option>
   </component>
@@ -520,12 +517,12 @@
       <workItem from="1643258233716" duration="21530000" />
       <workItem from="1643516526934" duration="15761000" />
       <workItem from="1643604004352" duration="6190000" />
-      <workItem from="1643697948341" duration="1487000" />
+      <workItem from="1643697948341" duration="2279000" />
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="315373000" />
+    <option name="totallyTimeSpent" value="316165000" />
   </component>
   <component name="TodoView">
     <todo-panel id="selected-file">
@@ -565,9 +562,6 @@
     <option name="version" value="1" />
   </component>
   <component name="editorHistoryManager">
-    <entry file="file://$PROJECT_DIR$/public/user_uploads/1643283530.png">
-      <provider selected="true" editor-type-id="images" />
-    </entry>
     <entry file="file://$PROJECT_DIR$/app/Http/Controllers/userRegistrationController.php">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="238">
@@ -875,20 +869,27 @@
     <entry file="file://$PROJECT_DIR$/app/Campaign.php">
       <provider selected="true" editor-type-id="text-editor" />
     </entry>
-    <entry file="file://$PROJECT_DIR$/app/Repositories/questionRepository.php">
+    <entry file="file://$PROJECT_DIR$/resources/views/pages/campaign/edit.blade.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="253">
-          <caret line="69" column="61" selection-start-line="69" selection-start-column="61" selection-end-line="69" selection-end-column="61" />
-          <folding>
-            <element signature="e#119#128#0#PHP" expanded="true" />
-          </folding>
+        <state relative-caret-position="561">
+          <caret line="207" column="95" selection-start-line="207" selection-start-column="95" selection-end-line="207" selection-end-column="95" />
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/app/Repositories/campaignRepository.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="918">
-          <caret line="62" column="53" selection-start-line="62" selection-start-column="43" selection-end-line="62" selection-end-column="53" />
+        <state relative-caret-position="-1640">
+          <caret line="58" column="30" lean-forward="true" selection-start-line="58" selection-start-column="30" selection-end-line="58" selection-end-column="30" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Repositories/questionRepository.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="-1827">
+          <caret line="30" column="55" lean-forward="true" selection-start-line="30" selection-start-column="55" selection-end-line="30" selection-end-column="55" />
+          <folding>
+            <element signature="e#119#128#0#PHP" expanded="true" />
+          </folding>
         </state>
       </provider>
     </entry>
