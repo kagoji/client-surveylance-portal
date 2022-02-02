@@ -75,8 +75,8 @@
                                                             <label for="search_from">
                                                                 <strong>Search by Campaign : </strong>
                                                             </label>
-                                                            <select class="form-control search-select" name="search_campaign_id">
-                                                                <option {{(isset($_GET['search_campaign_id']) && ($_GET['search_campaign_id']==0)) ? 'selected' : ''}} value="0">Select Campaign</option>
+                                                            <select class="form-control search-select" name="search_campaign_id" required>
+                                                                <option {{(isset($_GET['search_campaign_id']) && ($_GET['search_campaign_id']==0)) ? 'selected' : ''}} value="">Select Campaign</option>
 
                                                                 @if(!empty($all_campaign) && count($all_campaign) > 0)
                                                                     @foreach($all_campaign as $key => $list)

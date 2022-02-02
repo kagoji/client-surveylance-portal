@@ -53,7 +53,7 @@
                                     </div>
                                 </div>
                                     <div class="col-md-6">
-                                        <a href="/campaign/create"><button class="form-control bg-success float-right col-md-6">Create Campaign</button></a>
+                                        <a href="/campaign/create"><button class="form-control bg-success float-right col-md-6">Create New Campaign</button></a>
                                     </div>
                                 </div>
 
@@ -74,9 +74,10 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    @forelse($campaigns as $campaign)
+                                    <?php $i = 1;?>
+                                    @forelse($campaigns as $key=>$campaign)
                                     <tr>
-                                        <td>1.</td>
+                                        <td>{{ $campaigns->firstItem() + $key }}</td>
                                         <td>{{$campaign->campaign_name}}</td>
                                         <td>{{$campaign->campaign_title}}</td>
                                         <td>{{$campaign->getCategory->category_name??''}}</td>

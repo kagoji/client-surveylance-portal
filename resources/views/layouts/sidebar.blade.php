@@ -10,10 +10,10 @@
         <!-- Sidebar user panel (optional) -->
         <div class="user-panel mt-3 pb-3 mb-3 d-flex">
             <div class="image">
-                <img src="{{asset('dist/img/user2-160x160.jpg')}}" class="img-circle elevation-2" alt="User Image">
+                <img src="{{asset(Auth::user()->name?Auth::user()->user_profile_image:'dist/img/user2-160x160.jpg')}}" class="img-circle elevation-2" alt="User Image">
             </div>
             <div class="info">
-                <span class="d-block" style="color: white"><a href="/view-profile">Admin</a> <br><a href="/logout">(LOGOUT)</a></span><span></span>
+                <span class="d-block" style="color: white"><a href="/view-profile">{{ Auth::user()->name }}</a> <br><a href="/logout">(LOGOUT)</a></span><span></span>
                 {{--<div class="btn-group">
                     <button type="button" class="btn btn-danger dropdown-toggle dropdown-toggle-split" data-toggle="dropdown" aria-haspopup="true" >
                         <span class="sr-only">Toggle Dropdown</span>

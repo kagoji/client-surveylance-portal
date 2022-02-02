@@ -12,7 +12,7 @@
                 </div>
                 <!-- /.card-header -->
                 <div class="card-body">
-                    <form action="/user-insert" method="post" role="form">
+                    <form action="/user-insert" autocomplete="off" id="register" method="post" role="form">
                         {!! csrf_field() !!}
                         <div class="row">
                             <div class="col-sm-6">
@@ -48,21 +48,23 @@
                         </div>
                         <div class="form-group">
                             <label class="col-form-label" for="inputSuccess"> Mobile Number <span style="color: red">*</span></label>
-                            <input type="number" name="user_mobile" class="form-control" id="user_mobile" value="{{ old('user_mobile') }}" placeholder="Mobile Number" required>
+                            <input type="number" name="user_mobile" class="form-control" autocomplete="off" id="user_mobile" value="{{ old('user_mobile') }}" placeholder="Mobile Number" required>
                             @error('user_mobile')
                             <div class="alert alert-danger">{{ $message }}</div>
                             @enderror
                         </div>
+
                         <div class="form-group">
-                            <label class="col-form-label" for="inputWarning">Password <span style="color: red">*</span></label>
-                            <input type="password" name="password" class="form-control" id="inputWarning" value="{{ old('password') }}" placeholder="Password" required>
-                            @error('password')
+                            <label class="col-form-label" for="inputError">Confirm Password <span style="color: red">*</span></label>
+                            <input type="password" name="password" class="form-control" id="password" value="{{ old('password') }}" placeholder="Password" required>
+                            @error('confirm_password')
                             <div class="alert alert-danger">{{ $message }}</div>
                             @enderror
                         </div>
+
                         <div class="form-group">
                             <label class="col-form-label" for="inputError">Confirm Password <span style="color: red">*</span></label>
-                            <input type="password" name="confirm_password" class="form-control" id="inputError" value="{{ old('confirm_password') }}" placeholder="Confirm Password" required>
+                            <input type="password" name="confirm_password" class="form-control" id="confirm_password" value="{{ old('confirm_password') }}" placeholder="Confirm Password" required>
                             @error('confirm_password')
                             <div class="alert alert-danger">{{ $message }}</div>
                             @enderror
@@ -85,6 +87,17 @@
         </div><!-- /.container-fluid -->
     </section>
 
+
+
 @endsection
 
+@section('js')
+<script>
+    $('#register').reset();
+    $('#password').val('');
+    $('#confirm_password').val('');
+    $('#password').setAttribute( "autocomplete", "off" );
+</script>
+
+@endsection
 

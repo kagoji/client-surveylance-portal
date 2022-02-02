@@ -27,6 +27,7 @@
     <link rel="stylesheet" href="{{asset('plugins/summernote/summernote-bs4.min.css')}}">
 
     <link rel="stylesheet" href="{{asset('assets/css/main.css')}}">
+    <link rel="stylesheet" href="{{asset('assets/css/custom.css')}}">
     @yield('css')
 </head>
 <body class="hold-transition sidebar-mini layout-fixed">

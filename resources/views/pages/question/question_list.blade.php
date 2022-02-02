@@ -42,6 +42,7 @@
                                                         ?>
 
                                                         <select class="custom-select" name="question_published_status" id="question_published_status">
+                                                            <option value="">Select Status</option>
                                                             <option value="">All</option>
                                                             <option value="{{ old('question_published_status','1') }}" {{ $status == '1' ? 'selected' : '' }}>Published</option>
                                                             <option value="{{ old('question_published_status','0') }}" {{ $status == '0' ? 'selected' : '' }}>Unpublished</option>
@@ -50,6 +51,7 @@
                                                     <div class="col-sm-4">
                                                         <select class="custom-select" name="campaign_id" id="campaign_id">
                                                             <option value="">Select Campaign</option>
+                                                            <option value="">All</option>
                                                             @foreach($campaigns as $campaign)
                                                                 <option value="{{ old('campaign_id',$campaign->id) }}" {{ $campaign_id == $campaign->id ? 'selected' : '' }}>{{$campaign->campaign_title}}</option>
                                                             @endforeach
@@ -74,6 +76,7 @@
                                 <table class="table table-bordered">
                                     <thead>
                                     <tr>
+                                        <th style="width: 10px">#</th>
                                         <th>Campaign Name</th>
                                         <th>Question Title</th>
                                         <th>Question Type</th>
@@ -87,8 +90,9 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    @forelse($questions as $question)
+                                    @forelse($questions as $key=>$question)
                                     <tr>
+                                        <td>{{ $questions->firstItem() + $key }}</td>
                                         <td>{{$question->question_campaign_name }}</td>
                                         <td>{{$question->question_title}}</td>
                                         <td>{{$question->question_type}}</td>
