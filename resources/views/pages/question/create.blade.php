@@ -24,7 +24,8 @@
 $last_question = Session::get('last_question')== null?0:Session::get('last_question');
 $question_array = Session::get('question_array')== null?null:Session::get('question_array');
 $position =  $question_array!=null?count($question_array):0;
-$new_possition = Session::get('question_array')== null?1:$position+1;
+$update_position = 1+$question_count;
+$new_possition = Session::get('question_array')== null?$question_count+1:$update_position;
 ?>
 
     <!-- Main content -->
@@ -61,7 +62,7 @@ $new_possition = Session::get('question_array')== null?1:$position+1;
                                                         <div class="form-group row">
                                                             <label class="col-form-label col-sm-4" for="inputSuccess"> Question Position </label>
                                                             <div class="col-sm-8">
-                                                                <input type="number" value="{{$new_possition}}" name="question_position" class="form-control " id="campaign_total_cost" placeholder="Question Position">
+                                                                <input type="number" readonly value="{{$new_possition}}" name="question_position" class="form-control " id="campaign_total_cost" placeholder="Question Position">
 
                                                             </div>
                                                         </div>
@@ -75,7 +76,7 @@ $new_possition = Session::get('question_array')== null?1:$position+1;
                                                         <div class="form-group row">
                                                             <label class="col-form-label col-sm-4" for="inputSuccess"> Question Image </label>
                                                             <div class="col-sm-8">
-                                                                <input type="file" name="question_image" class="form-control " id="question_image">
+                                                                <input type="file" name="question_image" class="form-control " id="question_image" accept="image/png, image/gif, image/jpeg">
                                                             </div>
                                                         </div>
 

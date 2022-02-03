@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Model\Campaign;
 use App\Repositories\Interfaces\campaignRepositoryInterface;
 use App\Model\Category;
+use Session;
 
 class campaignController extends Controller
 {
@@ -16,6 +17,8 @@ class campaignController extends Controller
      */
     public function __construct(campaignRepositoryInterface $campaignRepository)
     {
+        session()->forget('url');
+        Session::push('url','/campaign');
         $this->campaign = $campaignRepository;
     }
 

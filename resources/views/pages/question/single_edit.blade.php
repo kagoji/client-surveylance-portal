@@ -35,6 +35,7 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     {{--<div class="card-body">--}}
+                                    @include('layouts.msg')
                                     <div class="card">
                                         <form id="campaign_data" action="{{ url('/question_update') }}" method="post" enctype="multipart/form-data">
                                             <div class="row">
@@ -70,7 +71,7 @@
                                                         <div class="form-group row">
                                                             <label class="col-form-label col-sm-4" for="inputSuccess"> Question Image </label>
                                                             <div class="col-sm-8">
-                                                                <input type="file" name="question_image" class="form-control " id="question_image">
+                                                                <input type="file" name="question_image" class="form-control " id="question_image" accept="image/png, image/gif, image/jpeg">
                                                             </div>
                                                         </div>
 

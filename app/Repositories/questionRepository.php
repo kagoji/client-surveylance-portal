@@ -20,6 +20,8 @@ class questionRepository
         // TODO: Implement saveCampaign() method.
         try {
             $user = Auth::user();
+            $question_srl = $this->getQuestionPosition($request->question_campaign_id);
+            $ques_position = count($question_srl)>0?$question_srl[0]:$request->question_position;
             if($request->hasFile('question_image')) {
                 $file = $request->file('question_image');
                 $fileName = time() . '.' . $file->extension();
@@ -37,7 +39,7 @@ class questionRepository
             $question->answer_type = $request->answer_type;
             $question->question_title = $request->question_title;
             $question->question_points = $request->question_points;
-            $question->question_position = $request->question_position;
+            $question->question_position = $ques_position;
             $question->question_option_1 = isset($request->question_option_1)?$request->question_option_1:'';
             $question->question_option_2 = isset($request->question_option_2)?$request->question_option_2:'';
             $question->question_option_3 = isset($request->question_option_3)?$request->question_option_3:'';
@@ -58,6 +60,21 @@ class questionRepository
         } catch (Exception $e) {
             echo 'Caught exception: ', $e->getMessage(), "\n";
         }
+    }
+
+    public function getQuestionPosition($campaign_id){
+        $question = Question::where('question_campaign_id',$campaign_id)->get();
+        $total_question = count($question);
+        $ques_array = array();
+        for($i=1;$i<$total_question+1;$i++){
+            $getPosition = Question::where('question_campaign_id',$campaign_id)->where('question_position',$i)->get();
+            if(count($getPosition)>0){
+                continue;
+            }
+            array_push($ques_array,$i);
+        }
+        return $ques_array;
+
     }
 
     public function updateQuestionDetail($request,$id){

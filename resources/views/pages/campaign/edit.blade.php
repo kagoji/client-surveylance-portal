@@ -198,14 +198,14 @@
                                         <div class="form-group row">
                                             <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Image </label>
                                             <div class="col-sm-4">
-                                                <input type="file" name="campaign_image" class="form-control" id="campaign_image" placeholder="Campaign Title">
+                                                <input type="file" name="campaign_image" class="form-control" id="campaign_image" placeholder="Campaign Image" accept="image/png, image/gif, image/jpeg">
                                                 @error('campaign_image')
                                                 <div class="alert alert-danger">{{ $message }}</div>
                                                 @enderror
                                             </div>
                                         <div class="col-sm-4">
                                                 <div class="image" >
-                                                    <img src="{{asset($campaign->campaign_image)}}" height="80px" width="80px" class="img-circle elevation-2" alt="User Image">
+                                                    <img src="{{asset($campaign->campaign_image)}}" height="80px" width="80px" class="img-circle elevation-2" alt="User Image" >
 
                                                 </div>
                                             </div>
@@ -287,6 +287,8 @@
         });
 
         $(document).ready(function() {
+            var campaign_start_date1 = $("#campaign_start_date").val();
+            $("#campaign_end_date").attr("min", campaign_start_date1);
 
             $("#campaign_start_date").change(function () {
                 var campaign_start_date = $("#campaign_start_date").val();

@@ -187,11 +187,21 @@
                                         <div class="form-group row">
                                             <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Image </label>
                                             <div class="col-sm-8">
-                                                <input type="file" name="campaign_image" class="form-control" id="campaign_image" placeholder="Campaign Title">
+                                                <div class="col-sm-6">
+                                                <input type="file" name="campaign_image" class="form-control" id="campaign_image" placeholder="Campaign Title" accept="image/png, image/gif, image/jpeg">
                                                 @error('campaign_image')
                                                 <div class="alert alert-danger">{{ $message }}</div>
                                                 @enderror
+                                                </div>
+                                                <div class="col-sm-4">
+                                                    <div class="image" >
+                                                        <img src="{{asset('/assets/images/no_image.png')}}" height="80px" width="80px" id="blah" class="img-circle elevation-2" alt="User Image" >
+
+                                                    </div>
+                                                </div>
                                             </div>
+
+                                        </div>
                                         </div>
 
                                         <div class="form-group row">
@@ -268,6 +278,13 @@
         $('#reservationdate2').datetimepicker({
             format: 'L'
         });
+
+        campaign_image.onchange = evt => {
+            const [file] = campaign_image.files
+            if (file) {
+                blah.src = URL.createObjectURL(file)
+            }
+        }
 
         $(document).ready(function() {
 

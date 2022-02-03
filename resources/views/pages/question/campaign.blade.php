@@ -42,10 +42,10 @@
                                                 {!! csrf_field() !!}
 
                                                 <div class="form-group row">
-                                                    <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign </label>
+                                                    <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign <span style="color: red">*</span></label>
                                                     <div class="col-sm-8">
                                                         <select class="custom-select" name="campaign_category" id="campaign_category" required>
-                                                            <option>Select</option>
+                                                            <option value="">Select</option>
                                                             @foreach($campaigns as $campaign)
                                                                 <option value="{{$campaign->id}}">{{$campaign->campaign_title}}</option>
                                                             @endforeach

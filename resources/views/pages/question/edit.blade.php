@@ -34,7 +34,7 @@
                         <div class="card">
                             <div class="row">
                                 <div class="col-md-12">
-                                    <p style="text-align: center; margin-top: 10px">QUESTION : {{$position+1}}</p>
+                                    <p style="text-align: center; margin-top: 10px">QUESTION : {{$question_detail->question_position}}</p>
                                 </div>
                             </div>
                             <div class="row">
@@ -61,7 +61,7 @@
                                                         <div class="form-group row">
                                                             <label class="col-form-label col-sm-4" for="inputSuccess"> Question Position </label>
                                                             <div class="col-sm-8">
-                                                                <input type="number" value="{{$question_detail->question_position}}" name="question_position" class="form-control " id="campaign_total_cost" placeholder="Question Position">
+                                                                <input type="number" readonly value="{{$question_detail->question_position}}" name="question_position" class="form-control " id="campaign_total_cost" placeholder="Question Position">
 
                                                             </div>
                                                         </div>
@@ -75,7 +75,7 @@
                                                         <div class="form-group row">
                                                             <label class="col-form-label col-sm-4" for="inputSuccess"> Question Image </label>
                                                             <div class="col-sm-8">
-                                                                <input type="file" name="question_image" class="form-control " id="question_image">
+                                                                <input type="file" name="question_image" class="form-control " id="question_image" accept="image/png, image/gif, image/jpeg">
                                                             </div>
                                                         </div>
 

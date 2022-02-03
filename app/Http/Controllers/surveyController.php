@@ -11,10 +11,11 @@ class surveyController extends Controller
     public function __construct()
     {
 //        $this->middleware('check_url');
+        session()->forget('url');
+        Session::push('url','/survey');
     }
 
     public function survey(){
-        Session::push('url','/survey');
         $categorys = Category::where('category_status',1)->get();
         return view('pages.survey.survey_view', compact('categorys'));
     }

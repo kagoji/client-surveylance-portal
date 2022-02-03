@@ -19,6 +19,8 @@ class questionController extends Controller
      */
     public function __construct(questionRepository $question)
     {
+        session()->forget('url');
+        Session::push('url','/question');
         $this->question = $question;
     }
 
@@ -30,7 +32,7 @@ class questionController extends Controller
         foreach ($campaigns as $campaign){
             array_push($campaign_array,$campaign->id);
         }
-        $questions = Question::whereIn('question_campaign_id',$campaign_array)->orderBy('question_campaign_id')->paginate(10);
+        $questions = Question::whereIn('question_campaign_id',$campaign_array)->orderBy('question_campaign_id')->paginate(25);
         return view('pages.question.question_list', compact('questions','campaigns'));
     }
 
@@ -48,7 +50,14 @@ class questionController extends Controller
        $campaign_id = $_GET['campaign_category'];
        if($campaign_id > 0) {
            $campaign_detail = Campaign::where('id',$campaign_id)->first();
-           return view('pages.question.create', compact('campaign_detail'));
+            $question = Question::where('question_campaign_id',$campaign_id)->get();
+            if(count($question)>0){
+                $question_count = count($question);
+            }else{
+                $question_count = 0;
+           }
+//            return $question_count;
+           return view('pages.question.create', compact('campaign_detail','question_count'));
        }else{
            return back()->with('error','please select campaign');
        }
@@ -153,6 +162,14 @@ class questionController extends Controller
 
     public function questionUpdate(Request $request)
     {
+        $question = Question::where('question_campaign_id' ,$request->question_campaign_id)
+            ->where('id','<>' ,$request->question_id)
+            ->where('question_position',$request->question_position)
+            ->get();
+        if(count($question)>0){
+            return back()->with('error', 'Duplicate Question Position!');
+        }
+
         $success = $this->question->updateQuestionDetail($request,$request->question_id);
         return redirect('/question')->with('success', 'Question Update Successfully!');
     }

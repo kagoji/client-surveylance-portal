@@ -84,14 +84,14 @@
                                         <div class="form-group row">
                                             <label class="col-sm-4 col-form-label" for="inputSuccess"> Image </label>
                                             <div class="col-sm-4">
-                                                <input type="file" name="user_profile_image" class="form-control" id="user_profile_image" placeholder="Campaign Title">
+                                                <input type="file" name="user_profile_image" class="form-control" id="user_profile_image" placeholder="Profile Image" accept="image/png, image/gif, image/jpeg" >
                                                 @error('user_profile_image')
                                                 <div class="alert alert-danger">{{ $message }}</div>
                                                 @enderror
                                             </div>
                                         <div class="col-sm-4">
                                                 <div class="image" >
-                                                    <img src="{{asset($user->user_profile_image)}}" height="80px" width="80px" class="img-circle elevation-2" alt="User Image">
+                                                    <img src="{{asset($user->user_profile_image?$user->user_profile_image:'assets/images/profile.png')}}" height="80px" width="80px" id="profile_image" class="img-circle elevation-2" alt="User Image">
 
                                                 </div>
                                             </div>
@@ -137,6 +137,13 @@
         $('#reservationdate2').datetimepicker({
             format: 'L'
         });
+
+        user_profile_image.onchange = evt => {
+            const [file] = user_profile_image.files
+            if (file) {
+                profile_image.src = URL.createObjectURL(file)
+            }
+        }
 
         $(document).ready(function() {
 

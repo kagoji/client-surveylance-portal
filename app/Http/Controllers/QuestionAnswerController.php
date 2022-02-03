@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Exception;
 use Db;
 use Auth;
+use Session;
 
 
 class QuestionAnswerController extends Controller
@@ -19,6 +20,8 @@ class QuestionAnswerController extends Controller
      */
     public function __construct(Request $request)
     {
+        session()->forget('url');
+        Session::push('url','/question/campaign/participate/countdown');
         $this->page_title = $request->route()->getName();
         $description = \Request::route()->getAction();
         $this->page_desc = isset($description['desc']) ?  $description['desc']:$this->page_title;
