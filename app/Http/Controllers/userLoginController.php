@@ -17,7 +17,7 @@ class userLoginController extends Controller
         session()->forget('last_question');
         session()->forget('question_array');
         session()->forget('url');
-//        Session::push('url','/login');
+        Session::push('url','/login');
         return redirect('/login');
     }
 }

@@ -55,6 +55,7 @@ class questionRepository
             $question->is_ces = isset($request->is_ces)?$request->is_ces:0;
             $question->is_csat = isset($request->is_csat)?$request->is_csat:0;
             $question->question_image = $file_name;
+            $question->question_created_by = $user->id;
             $question->save();
             return $question;
         } catch (Exception $e) {
@@ -116,6 +117,7 @@ class questionRepository
             if($request->hasFile('question_image')) {
                 $question->question_image = $file_name;
             }
+            $question->question_updated_by = $user->id;
             $question->save();
             return $question;
         } catch (Exception $e) {

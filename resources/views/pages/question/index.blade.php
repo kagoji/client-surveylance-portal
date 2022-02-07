@@ -36,18 +36,23 @@
 
 
                             <!-- /.card-body -->
-                            <div class="row" style="margin: 2px">
+                            <div class="row col-md-8 align-items-center" style="margin: 2px">
 
                                 <div class="col-md-4">
                                     <a href="/question-campaign">
                                         <div class="ourFeatureItem">
-                                            <h5><i class="fas fa-text-width"></i>
-                                                Start from scratch</h5>
-                                            <div class="icon">
-                                                <img src="https://surveylancer.com/frontend/image/how_it_works.png" class="img-responsive" alt="Image">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <h5>Start from scratch</h5>
+                                                </div>
+                                                <div class="icon col-md-3">
+                                                    <img src="{{asset('/image/scratch.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
+                                                </div>
+                                                <div class="col-md-9">
+                                                    <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
+                                                        your interest.</p>
+                                                </div>
                                             </div>
-                                            <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
-                                                your interest.</p>
                                         </div>
                                     </a>
                                     <!-- /.card -->
@@ -56,13 +61,18 @@
                                 <div class="col-md-4">
                                     <a href="#">
                                         <div class="ourFeatureItem">
-                                            <h5><i class="fas fa-text-width"></i>
-                                                Strat from template</h5>
-                                            <div class="icon">
-                                                <img src="https://surveylancer.com/frontend/image/how_it_works.png" class="img-responsive" alt="Image">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <h5>Strat from template</h5>
+                                                </div>
+                                                <div class="icon col-md-3">
+                                                    <img src="{{asset('/image/templates.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
+                                                </div>
+                                                <div class="col-md-9">
+                                                    <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
+                                                        your interest.</p>
+                                                </div>
                                             </div>
-                                            <p style="color: #555555;">Receive survey invitations and participate in open surveys based on
-                                                your interest.</p>
                                         </div>
                                     </a>
                                     <!-- /.card -->
@@ -71,13 +81,18 @@
                                 <div class="col-md-4">
                                     <a href="#">
                                         <div class="ourFeatureItem">
-                                            <h5><i class="fas fa-text-width"></i>
-                                                Build it for me</h5>
-                                            <div class="icon">
-                                                <img src="https://surveylancer.com/frontend/image/how_it_works.png" class="img-responsive" alt="Image">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <h5>Build it for me</h5>
+                                                </div>
+                                                <div class="icon col-md-3">
+                                                    <img src="{{asset('/image/help.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
+                                                </div>
+                                                <div class="col-md-9">
+                                                    <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
+                                                        your interest.</p>
+                                                </div>
                                             </div>
-                                            <p style="color: #555555;">Receive survey invitations and participate in open surveys based on
-                                                your interest.</p>
                                         </div>
                                     </a>
                                     <!-- /.card -->

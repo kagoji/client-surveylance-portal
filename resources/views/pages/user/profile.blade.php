@@ -43,7 +43,7 @@
                                 <div class="form-group row">
                                     <div class="col-sm-6">
                                         <div class="image float-left" >
-                                            <img src="{{asset(isset($user->user_profile_image)?$user->user_profile_image:'/dist/img/user2-160x160.jpg')}}" height="80px" width="80px" class="img-circle elevation-2" alt="User Image">
+                                            <img src="{{asset(isset($user->user_profile_image)?$user->user_profile_image:'/assets/images/profile.png')}}" height="80px" width="80px" class="img-circle elevation-2" alt="User Image">
 
                                         </div>
                                     </div>

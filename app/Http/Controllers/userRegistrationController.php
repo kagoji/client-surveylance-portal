@@ -27,6 +27,11 @@ class userRegistrationController extends Controller
         return view('pages.registration');
     }
 
+    public function RegistarUserView(){
+        session()->forget('url');
+        return view('pages.registration');
+    }
+
     public function welcome(){
         return view('pages/welcome_user');
     }

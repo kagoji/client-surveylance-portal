@@ -7,6 +7,7 @@ use App\Model\Campaign;
 use App\Repositories\Interfaces\campaignRepositoryInterface;
 use App\Model\Category;
 use Session;
+use Auth;
 
 class campaignController extends Controller
 {
@@ -76,8 +77,12 @@ class campaignController extends Controller
      */
     public function edit($id)
     {
+        $user = Auth::user();
         $categorys = Category::where('category_status',1)->get();
         $campaign = Campaign::where('id',$id)->first();
+        if($user->id != $campaign->campaign_requester_id){
+            return back()->with('error', 'Invalid Question!');
+        }
         return view('pages/campaign/edit',compact('categorys','campaign'));
     }
 

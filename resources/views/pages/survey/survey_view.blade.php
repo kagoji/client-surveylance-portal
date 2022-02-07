@@ -2,6 +2,7 @@
 @section('css')
     <link rel="stylesheet" href="{{asset('plugins/daterangepicker/daterangepicker.css')}}">
     <link rel="stylesheet" href="{{asset('assets/css/custom-modal.css')}}">
+    <link rel="stylesheet" href="{{asset('assets/css/custom.css')}}">
 @endsection
 @section('content')
     {{--<div class="content-wrapper">--}}
@@ -21,28 +22,17 @@
                 </div>
             </div>
 
-            <div class="row">
+            <div class="row" style="margin: 2px">
 
                 <div class="col-md-4">
                     <a href="#" data-toggle="modal" data-target="#modal-primary">
-                        <div class="card">
-                            <div class="card-header">
-                                <h3 class="card-title">
-                                    <i class="fas fa-text-width"></i>
-                                    Create Your Survey
-                                </h3>
+                        <div class="ourFeatureItem">
+                            <h5>Start from scratch</h5>
+                            <div class="icon">
+                                <img src="{{asset('/image/scratch.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
                             </div>
-                            <!-- /.card-header -->
-                            <div class="card-body">
-                                <p>
-                                    <span>A wonderful serenity has taken possession of my entire soul,
-                                        like these sweet mornings of spring which I enjoy with my whole heart.</span>
-                                </p>
-                                {{--<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modal-primary">
-                                    Launch Primary Modal
-                                </button>--}}
-                            </div>
-                            <!-- /.card-body -->
+                            <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
+                                your interest.</p>
                         </div>
                     </a>
                     <!-- /.card -->
@@ -50,21 +40,13 @@
                 <!-- ./col -->
                 <div class="col-md-4">
                     <a href="#">
-                        <div class="card">
-                            <div class="card-header">
-                                <h3 class="card-title">
-                                    <i class="fas fa-text-width"></i>
-                                    View template
-                                </h3>
+                        <div class="ourFeatureItem">
+                            <h5>Strat from template</h5>
+                            <div class="icon">
+                                <img src="{{asset('/image/templates.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
                             </div>
-                            <!-- /.card-header -->
-                            <div class="card-body">
-                                <p>
-                                    <span>A wonderful serenity has taken possession of my entire soul,
-                                        like these sweet mornings of spring which I enjoy with my whole heart.</span>
-                                </p>
-                            </div>
-                            <!-- /.card-body -->
+                            <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
+                                your interest.</p>
                         </div>
                     </a>
                     <!-- /.card -->
@@ -72,22 +54,13 @@
                 <!-- ./col -->
                 <div class="col-md-4">
                     <a href="#">
-                        <div class="card">
-                            <div class="card-header">
-                                <h3 class="card-title">
-                                    <i class="fas fa-text-width"></i>
-                                    Build it for me
-                                </h3>
+                        <div class="ourFeatureItem">
+                            <h5>Build it for me</h5>
+                            <div class="icon">
+                                <img src="{{asset('/image/help.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
                             </div>
-                            <!-- /.card-header -->
-                            <div class="card-body">
-                                <p>
-                                    <span>A wonderful serenity has taken possession of my entire soul,
-                                        like these sweet mornings of spring which I enjoy with my whole heart.</span>
-                                </p>
-
-                            </div>
-                            <!-- /.card-body -->
+                            <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
+                                your interest.</p>
                         </div>
                     </a>
                     <!-- /.card -->
