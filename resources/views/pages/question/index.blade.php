@@ -36,19 +36,20 @@
 
 
                             <!-- /.card-body -->
-                            <div class="row col-md-8 align-items-center" style="margin: 2px">
+                            <div class="row justify-content-center" >
+                                <div class="col-md-9 d-flex justify-content-center">
 
                                 <div class="col-md-4">
                                     <a href="/question-campaign">
                                         <div class="ourFeatureItem">
                                             <div class="row">
-                                                <div class="col-md-12">
+                                                <div class="col-md-12 center">
                                                     <h5>Start from scratch</h5>
                                                 </div>
                                                 <div class="icon col-md-3">
                                                     <img src="{{asset('/image/scratch.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
                                                 </div>
-                                                <div class="col-md-9">
+                                                <div class="col-md-8">
                                                     <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
                                                         your interest.</p>
                                                 </div>
@@ -62,13 +63,13 @@
                                     <a href="#">
                                         <div class="ourFeatureItem">
                                             <div class="row">
-                                                <div class="col-md-12">
-                                                    <h5>Strat from template</h5>
+                                                <div class="col-md-12 center">
+                                                    <h5>Start from template</h5>
                                                 </div>
                                                 <div class="icon col-md-3">
                                                     <img src="{{asset('/image/templates.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
                                                 </div>
-                                                <div class="col-md-9">
+                                                <div class="col-md-8">
                                                     <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
                                                         your interest.</p>
                                                 </div>
@@ -82,13 +83,13 @@
                                     <a href="#">
                                         <div class="ourFeatureItem">
                                             <div class="row">
-                                                <div class="col-md-12">
+                                                <div class="col-md-12 center">
                                                     <h5>Build it for me</h5>
                                                 </div>
                                                 <div class="icon col-md-3">
                                                     <img src="{{asset('/image/help.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
                                                 </div>
-                                                <div class="col-md-9">
+                                                <div class="col-md-8">
                                                     <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
                                                         your interest.</p>
                                                 </div>
@@ -98,16 +99,18 @@
                                     <!-- /.card -->
                                 </div>
 
-                                <div class="col-md-12 inh-background">
+                                </div>
+                                <div class="col-md-9 inh-background">
                                     <a href="/question">
                                         <div class="card">
                                             <button class="custom-btn">Question List</button>
                                         </div>
                                     </a>
                                 </div>
+                            </div>
 
                                 <!-- ./col -->
-                            </div>
+
                             <!-- /.card-body -->
 
                         </div>

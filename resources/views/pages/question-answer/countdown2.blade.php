@@ -138,7 +138,7 @@
                                                         <div class="container">
                                                             <div class="row pc-40">
                                                                 <div class="col-xs-12 pc-40">
-                                                                    <h2 class="Title">{{isset($target_info->campaign_title)? $target_info->campaign_title : ''}} </h1>
+                                                                    <h2 class="Title">{{isset($target_info->campaign_title)? $target_info->campaign_title : ''}} </h2>
                                                                         <h3 class="secTitle">Survey Results </h3>
                                                                 </div>
                                                             </div>
@@ -255,9 +255,9 @@
                                                                         <h3 class="secTitle">Select Graph Type</h3>
                                                                         <div class="graphTabContent">
                                                                             <ul class="nav nav-tabs" role="tablist">
-                                                                                <li role="presentation" class="active"><a href="#Pie" aria-controls="Pie" role="tab" data-toggle="tab">Pie</a></li>
-                                                                                <li role="presentation"><a href="#Bar" aria-controls="Bar" role="tab" data-toggle="tab">Bar</a></li>
-                                                                                <li role="presentation"><a href="#Line" aria-controls="Line" role="tab" data-toggle="tab">Line</a></li>
+                                                                                <li role="presentation" class="graphTabItem active"><a href="#Pie" aria-controls="Pie" role="tab" data-toggle="tab">Pie</a></li>
+                                                                                <li role="presentation" class="graphTabItem"><a href="#Bar" aria-controls="Bar" role="tab" data-toggle="tab">Bar</a></li>
+                                                                                <li role="presentation" class="graphTabItem"><a href="#Line" aria-controls="Line" role="tab" data-toggle="tab">Line</a></li>
                                                                             </ul>
                                                                         </div>
                                                                     </div>

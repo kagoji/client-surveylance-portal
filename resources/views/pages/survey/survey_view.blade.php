@@ -27,12 +27,18 @@
                 <div class="col-md-4">
                     <a href="#" data-toggle="modal" data-target="#modal-primary">
                         <div class="ourFeatureItem">
-                            <h5>Start from scratch</h5>
-                            <div class="icon">
-                                <img src="{{asset('/image/scratch.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
+                            <div class="row">
+                                <div class="col-md-12 center">
+                                    <h5>Start from scratch</h5>
+                                </div>
+                                <div class="icon col-md-3">
+                                    <img src="{{asset('/image/scratch.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
+                                </div>
+                                <div class="col-md-8">
+                                    <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
+                                        your interest.</p>
+                                </div>
                             </div>
-                            <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
-                                your interest.</p>
                         </div>
                     </a>
                     <!-- /.card -->
@@ -41,12 +47,18 @@
                 <div class="col-md-4">
                     <a href="#">
                         <div class="ourFeatureItem">
-                            <h5>Strat from template</h5>
-                            <div class="icon">
-                                <img src="{{asset('/image/templates.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
+                            <div class="row">
+                                <div class="col-md-12 center">
+                                    <h5>Strat from template</h5>
+                                </div>
+                                <div class="icon col-md-3">
+                                    <img src="{{asset('/image/templates.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
+                                </div>
+                                <div class="col-md-8">
+                                    <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
+                                        your interest.</p>
+                                </div>
                             </div>
-                            <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
-                                your interest.</p>
                         </div>
                     </a>
                     <!-- /.card -->
@@ -55,12 +67,18 @@
                 <div class="col-md-4">
                     <a href="#">
                         <div class="ourFeatureItem">
-                            <h5>Build it for me</h5>
-                            <div class="icon">
-                                <img src="{{asset('/image/help.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
+                            <div class="row">
+                                <div class="col-md-12 center">
+                                    <h5>Build it for me</h5>
+                                </div>
+                                <div class="icon col-md-3">
+                                    <img src="{{asset('/image/help.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
+                                </div>
+                                <div class="col-md-8">
+                                    <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
+                                        your interest.</p>
+                                </div>
                             </div>
-                            <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
-                                your interest.</p>
                         </div>
                     </a>
                     <!-- /.card -->

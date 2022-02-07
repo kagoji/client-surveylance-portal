@@ -2001,6 +2001,12 @@ class QuestionAnswerController extends Controller
     {
         try{
             $user = Auth::user();
+            if(isset($_GET['search_campaign_id'])){
+            $campaign_id = $_GET['search_campaign_id'];
+            $campaign = \App\Campaign::where('id',$campaign_id)->first();
+            if($user->id != $campaign->campaign_requester_id){
+                return back()->with('errormessage', 'Invalid Campaign!');
+            }}
 
             if(isset($_GET['search_campaign_id'])){
 
