@@ -1,57 +1,41 @@
-@extends('layouts_login.master')
 
-@section('content')
-    {{--<div class="content-wrapper">--}}
-        <!-- Content Header (Page header) -->
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <title>Live Technology</title>
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="{{asset('plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css')}}">
+    {{--<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu" crossorigin="anonymous">--}}
+    <link href="css/style.css" rel="stylesheet">
 
-        <!-- Main content -->
-        <section class="content">
-            <div class="container-fluid col-md-8" style="margin-top: 150px">
+</head>
+<body>
 
+<div class="Flower-glad-section" style="text-align:center;">
+    <img src="{{asset('assets/images/flower.png')}}"  alt="flower pic" class="bar">
+    <h2 class="glad-text">We're so glad you're here!</h2>
+</div>
 
-                <!-- /.row -->
-
-
-                <div class="row">
-
-                    <div class="col-md-12">
-
-
-                                <div class="col-md-12">
-
-                                    <img height="240px" src="{{asset('image/welcome2.jpg')}}">
-
-                                </div>
-                                <div class="col-md-12">
-
-                                </div>
-                                {{--<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modal-primary">
-                                    Launch Primary Modal
-                                </button>--}}
-                            </div>
-                            <!-- /.card-body -->
-
-                </div>
-                <!-- /.row -->
-
-
-                <!-- /.row -->
-
-                <!-- /.row -->
-                <!-- END TYPOGRAPHY -->
-            </div><!-- /.container-fluid -->
-        </section>
-
-     
-@endsection
-
-@section('js')
-
-     <script>
-         setTimeout(function () {
-             window.location.replace('{{ url('survey') }}');
-         }, 5000);
-     </script>
+<script src="{{asset('plugins/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
+<script src="{{asset('plugins/jquery/jquery.min.js')}}"></script>
+<!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+{{--<script src="https://code.jquery.com/jquery-1.12.4.min.js" integrity="sha384-nvAa0+6Qg9clwYCGGPpDQLVpLNn0fRaROjHqs13t4Ggj3Ez50XnGQqc/r8MhnRDZ" crossorigin="anonymous"></script>--}}
+{{--<!-- Include all compiled plugins (below), or include individual files as needed -->--}}
+{{--<script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>--}}
+<script>
+    setTimeout(function () {
+        window.location.replace('{{ url('survey') }}');
+    }, 5000);
+</script>
+</body>
+</html>
 
 
-@endsection
+
+
+
+

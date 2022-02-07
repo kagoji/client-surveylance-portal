@@ -55,7 +55,7 @@
                                                 </div>
                                             </div>
                                             <div class="right">
-                                                <button type="submit" id="survey_info" class="btn btn-primary float-right">Create</button>
+                                                <button type="submit" id="survey_info" class="btn custom-btn float-right">Create</button>
                                             </div>
                                         </form>
                                     </div>

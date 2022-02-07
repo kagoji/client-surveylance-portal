@@ -1,5 +1,9 @@
 @extends('layouts.master')
 
+@section('css')
+    <link rel="stylesheet" href="{{asset('assets/css/custom-modal.css')}}">
+@endsection
+
 @section('content')
 
 <div class="content-wrapper">
@@ -200,11 +204,11 @@ $new_possition = Session::get('question_array')== null?$question_count+1:$update
                                                 <div class="col-md-12" style="display: flex;justify-content: space-between;">
                                                     @if($last_question!=null)
                                                     <div class="btn pull-left">
-                                                       <a href="/question/{{$last_question[0]}}/edit"><button type="button" id="survey_info" class="btn btn-primary float-right">Back</button></a>
+                                                       <a href="/question/{{$last_question[0]}}/edit"><button type="button" id="survey_info" class="btn custom-btn float-right">Back</button></a>
                                                     </div>
                                                     @endif
                                                     <div class="btn text-right">
-                                                        <button type="submit" id="survey_info" class="btn btn-primary float-right">Save & Next</button>
+                                                        <button type="submit" id="survey_info" class="btn custom-btn float-right">Save & Next</button>
                                                     </div>
                                                 </div>
                                             </div>
@@ -214,7 +218,7 @@ $new_possition = Session::get('question_array')== null?$question_count+1:$update
                                 @if($last_question!=null)
                                 <div class="col-md-12">
                                     <div class="card">
-                                        <button class="btn btn-primary publish_qus">PUBLISH QUESTIONNAIRE</button>
+                                        <button class="btn custom-btn publish_qus">PUBLISH QUESTIONNAIRE</button>
                                     </div>
 
                                 </div>
@@ -235,7 +239,7 @@ $new_possition = Session::get('question_array')== null?$question_count+1:$update
     <!-- /.content -->
 </div>
 
-<div class="modal fade" id="myModal" role="dialog">
+{{--<div class="modal fade" id="myModal" role="dialog">
     <div class="modal-dialog">
 
         <!-- Modal content-->
@@ -247,15 +251,38 @@ $new_possition = Session::get('question_array')== null?$question_count+1:$update
                 <p>Your Question Has been Publish Successfully</p>
             </div>
             <div class="modal-footer">
-                {{--<button type="button" class="btn btn-default" data-dismiss="modal">Next</button>--}}
+                --}}{{--<button type="button" class="btn btn-default" data-dismiss="modal">Next</button>--}}{{--
                 <button type="button" class="btn btn-info btn-lg" id="myBtn">Next</button>
             </div>
         </div>
 
     </div>
+</div>--}}
+
+
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-log" role="document">
+        <div class="modal-content">
+            <div class="modal-header modal-head">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body modal-mainbody">
+                <div class="awesome-button-section">
+                    <div class="awesome-button">
+                        <span class="fa fa-check checked-icon"></span>
+                        <h2 class="awesome-heaading">Awesome</h2>
+                        <p class="booking-text">Your Question Has been Publish Successfully</p>
+                        <button type="button" class="ok-button" id="myBtn">Next</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
 </div>
 
-<div class="modal fade" id="myModal2" role="dialog">
+
+{{--<div class="modal fade" id="myModal2" role="dialog">
     <div class="modal-dialog">
 
         <!-- Modal content-->
@@ -267,11 +294,35 @@ $new_possition = Session::get('question_array')== null?$question_count+1:$update
                 <p>Please Go to My Campaign List<br> And publish the campaign</p>
             </div>
             <div class="modal-footer">
-                {{--<button type="button" class="btn btn-default" data-dismiss="modal">Next</button>--}}
+                --}}{{--<button type="button" class="btn btn-default" data-dismiss="modal">Next</button>--}}{{--
                 <a href="/campaign"><button type="button">Continue</button></a>
             </div>
         </div>
 
+    </div>
+</div>--}}
+
+
+<div class="modal fade" id="myModal2" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-log" role="document">
+        <div class="modal-content">
+            <div class="modal-header modal-head">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body modal-mainbody">
+                <div class="awesome-button-section">
+                    <div class="awesome-button">
+                        <span class="fa fa-check checked-icon"></span>
+                        <h2 class="awesome-heaading">Awesome</h2>
+                        <p class="booking-text">Please Go to My Campaign List<br> And publish the campaigny</p>
+
+                        <a href="/campaign"><button type="button" class="ok-button">Continue</button></a>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
     </div>
 </div>
 

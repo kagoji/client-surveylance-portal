@@ -331,7 +331,7 @@
                                                         </div>
                                                     @endif
                                                     <div class="btn text-right">
-                                                        <button type="submit" id="survey_info" class="btn btn-primary float-right">Update & Next</button>
+                                                        <button type="submit" id="survey_info" class="btn custom-btn float-right">Update & Next</button>
                                                     </div>
                                                 </div>
                                             </div>
@@ -340,7 +340,7 @@
                                     </div>
                                     <div class="col-md-12">
                                         <div class="card">
-                                            <button class="btn btn-primary publish_qus">PUBLISH QUESTIONNAIRE</button>
+                                            <button class="btn custom-btn publish_qus">PUBLISH QUESTIONNAIRE</button>
                                         </div>
 
                                     </div>

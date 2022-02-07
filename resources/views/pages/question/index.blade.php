@@ -106,10 +106,10 @@
                                     <!-- /.card -->
                                 </div>
 
-                                <div class="col-md-12">
+                                <div class="col-md-12 inh-background">
                                     <a href="/question">
                                     <div class="card">
-                                        <button>Question List</button>
+                                        <button class="custom-btn">Question List</button>
                                     </div>
                                     </a>
                                 </div>

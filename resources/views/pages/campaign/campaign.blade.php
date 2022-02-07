@@ -45,7 +45,7 @@
                                                         </select>
                                                     </div>
                                                     <div class="col-sm-2">
-                                                        <button type="submit" id="survey_info" class="btn btn-primary float-right">Search</button>
+                                                        <button type="submit" id="survey_info" class="btn custom-btn float-right">Search</button>
                                                     </div>
                                                 </div>
 
@@ -53,7 +53,7 @@
                                     </div>
                                 </div>
                                     <div class="col-md-6">
-                                        <a href="/campaign/create"><button class="form-control bg-success float-right col-md-6">Create New Campaign</button></a>
+                                        <a href="/campaign/create"><button class="btn custom-btn float-right col-md-6">Create New Campaign</button></a>
                                     </div>
                                 </div>
 
@@ -133,10 +133,10 @@
                             </div>--}}
                         </div>
 
-                        <div class="col-md-4">
+                        <div class="col-md-4 inh-background">
                             <a href="/question-create">
                                 <div class="card">
-                                    <button class="btn btn-primary float-left">Create Questionnaire</button>
+                                    <button class="btn custom-btn float-left">Create Questionnaire</button>
                                 </div>
                             </a>
                         </div>
