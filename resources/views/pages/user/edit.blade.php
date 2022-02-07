@@ -100,7 +100,7 @@
 
                                     </div>
                                     <div class="modal-footer justify-content-between">
-                                        <button type="submit" id="survey_info" class="btn btn-primary float-right">Update</button>
+                                        <button type="submit" id="survey_info" class="btn custom-btn float-right">Update</button>
                                     </div>
                                 </form>
                             </div>

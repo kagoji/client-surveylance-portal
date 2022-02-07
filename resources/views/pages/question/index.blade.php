@@ -34,28 +34,20 @@
                                 </div>
                             </div>
 
-                            <div class="row">
+
+                            <!-- /.card-body -->
+                            <div class="row" style="margin: 2px">
 
                                 <div class="col-md-4">
                                     <a href="/question-campaign">
-                                        <div class="card">
-                                            <div class="card-header">
-                                                <h3 class="card-title">
-                                                    <i class="fas fa-text-width"></i>
-                                                    Start from scratch
-                                                </h3>
+                                        <div class="ourFeatureItem">
+                                            <h5><i class="fas fa-text-width"></i>
+                                                Start from scratch</h5>
+                                            <div class="icon">
+                                                <img src="https://surveylancer.com/frontend/image/how_it_works.png" class="img-responsive" alt="Image">
                                             </div>
-                                            <!-- /.card-header -->
-                                            <div class="card-body">
-                                                <p>
-                                    <span>A wonderful serenity has taken possession of my entire soul,
-                                        like these sweet mornings of spring which I enjoy with my whole heart.</span>
-                                                </p>
-                                                {{--<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modal-primary">
-                                                    Launch Primary Modal
-                                                </button>--}}
-                                            </div>
-                                            <!-- /.card-body -->
+                                            <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
+                                                your interest.</p>
                                         </div>
                                     </a>
                                     <!-- /.card -->
@@ -63,21 +55,14 @@
                                 <!-- ./col -->
                                 <div class="col-md-4">
                                     <a href="#">
-                                        <div class="card">
-                                            <div class="card-header">
-                                                <h3 class="card-title">
-                                                    <i class="fas fa-text-width"></i>
-                                                    Strat from template
-                                                </h3>
+                                        <div class="ourFeatureItem">
+                                            <h5><i class="fas fa-text-width"></i>
+                                                Strat from template</h5>
+                                            <div class="icon">
+                                                <img src="https://surveylancer.com/frontend/image/how_it_works.png" class="img-responsive" alt="Image">
                                             </div>
-                                            <!-- /.card-header -->
-                                            <div class="card-body">
-                                                <p>
-                                    <span>A wonderful serenity has taken possession of my entire soul,
-                                        like these sweet mornings of spring which I enjoy with my whole heart.</span>
-                                                </p>
-                                            </div>
-                                            <!-- /.card-body -->
+                                            <p style="color: #555555;">Receive survey invitations and participate in open surveys based on
+                                                your interest.</p>
                                         </div>
                                     </a>
                                     <!-- /.card -->
@@ -85,22 +70,14 @@
                                 <!-- ./col -->
                                 <div class="col-md-4">
                                     <a href="#">
-                                        <div class="card">
-                                            <div class="card-header">
-                                                <h3 class="card-title">
-                                                    <i class="fas fa-text-width"></i>
-                                                    Build it for me
-                                                </h3>
+                                        <div class="ourFeatureItem">
+                                            <h5><i class="fas fa-text-width"></i>
+                                                Build it for me</h5>
+                                            <div class="icon">
+                                                <img src="https://surveylancer.com/frontend/image/how_it_works.png" class="img-responsive" alt="Image">
                                             </div>
-                                            <!-- /.card-header -->
-                                            <div class="card-body">
-                                                <p>
-                                    <span>A wonderful serenity has taken possession of my entire soul,
-                                        like these sweet mornings of spring which I enjoy with my whole heart.</span>
-                                                </p>
-
-                                            </div>
-                                            <!-- /.card-body -->
+                                            <p style="color: #555555;">Receive survey invitations and participate in open surveys based on
+                                                your interest.</p>
                                         </div>
                                     </a>
                                     <!-- /.card -->
@@ -108,9 +85,9 @@
 
                                 <div class="col-md-12 inh-background">
                                     <a href="/question">
-                                    <div class="card">
-                                        <button class="custom-btn">Question List</button>
-                                    </div>
+                                        <div class="card">
+                                            <button class="custom-btn">Question List</button>
+                                        </div>
                                     </a>
                                 </div>
 

@@ -151,7 +151,9 @@ class campaignRepository implements campaignRepositoryInterface
 //            $campaign->campaign_published_status = 0;
 //            $campaign->campaign_status = 0;
             $campaign->campaign_description = $request->campaign_description;
-            $campaign->campaign_image = $file_name;
+            if($request->hasFile('campaign_image')) {
+                $campaign->campaign_image = $file_name;
+            }
             $campaign->save();
             return $campaign;
         } catch (Exception $e) {

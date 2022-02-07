@@ -83,7 +83,9 @@ class userRepository implements userRepositoryInterface{
             $user->name_slug = $request->fast_name.'_'.$request->last_name;
             $user->email = $request->email;
             $user->user_mobile = $request->user_mobile;
-            $user->user_profile_image = $file_name;
+            if($request->hasFile('user_profile_image')) {
+                $user->user_profile_image = $file_name;
+            }
             $user->save();
             return $user;
         } catch (Exception $e) {
