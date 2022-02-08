@@ -321,7 +321,7 @@
 
                                                                                                 <div class="col-md-12">
                                                                                                     <div class="panel panel-default chartBody">
-                                                                                                        <div class="panel-heading">
+                                                                                                        <div class="col-md-12">
                                                                                                             <div class="qTitleWrap">
                                                                                                                 <div class="qnumber">Q<?php echo $key; ?></div>
                                                                                                                 <h3 class="qTitle">

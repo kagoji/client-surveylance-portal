@@ -112,8 +112,8 @@ class userRepository implements userRepositoryInterface{
         $user->name_slug = $data[0]['name_slug'];
         $user->email = $data[0]['email'];
         $user->user_mobile = $data[0]['user_mobile'];
-        $user->user_type = 'app';
-        $user->user_role = 'app';
+        $user->user_type = 'client';
+        $user->user_role = 'client';
         $user->login_status = '1';
         $user->status = 'active';
         $user->password = bcrypt($data[0]['password']);

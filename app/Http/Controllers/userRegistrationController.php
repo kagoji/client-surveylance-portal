@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Repositories\userRepository;
+use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 use Auth;
@@ -61,6 +62,14 @@ class userRegistrationController extends Controller
         $validation = $this->user->userValidation($request);
         if($validation->fails()){
             return back()->withErrors($validation)->withInput();
+        }
+        $mail_check = User::where('email',$request->email)->where('user_role','client')->get();
+        if(count($mail_check)>0){
+            return back()->with('error', 'Email address used')->withInput();
+        }
+        $mobile_check = User::where('user_mobile',$request->user_mobile)->where('user_role','client')->get();
+        if(count($mobile_check)>0){
+            return back()->with('error', 'Mobile Number used')->withInput();
         }
         $request->session()->forget('user_date');
         $user_date = array();
