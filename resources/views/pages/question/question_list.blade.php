@@ -73,6 +73,7 @@
                         @include('layouts.msg')
                             <!-- /.card-header -->
                             <div class="card-body">
+                                <div class="table-responsive">
                                 <table class="table table-bordered">
                                     <thead>
                                     <tr>
@@ -123,6 +124,7 @@
 
                                     </tbody>
                                 </table>
+                                </div>
                             </div>
                             <!-- /.card-body -->
                             <div class="card-footer clearfix">

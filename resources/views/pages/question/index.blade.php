@@ -24,7 +24,7 @@
         <section class="content">
             <div class="container-fluid">
                 <div class="row">
-                    <div class="col-md-12">
+                    <div class="col-md-12 col-sm-12">
                         <div class="card">
                             <div class="row">
                                 <div class="col-md-12">
@@ -37,9 +37,9 @@
 
                             <!-- /.card-body -->
                             <div class="row justify-content-center" >
-                                <div class="col-md-9 d-flex justify-content-center">
+                                <div class="col-md-9 col-sm-12 d-flex justify-content-center" >
 
-                                <div class="col-md-4">
+                                <div class="col-md-4 col-sm-12">
                                     <a href="/question-campaign">
                                         <div class="ourFeatureItem">
                                             <div class="row">
@@ -59,7 +59,7 @@
                                     <!-- /.card -->
                                 </div>
                                 <!-- ./col -->
-                                <div class="col-md-4">
+                                <div class="col-md-4 col-sm-12">
                                     <a href="#">
                                         <div class="ourFeatureItem">
                                             <div class="row">
@@ -79,7 +79,7 @@
                                     <!-- /.card -->
                                 </div>
                                 <!-- ./col -->
-                                <div class="col-md-4">
+                                <div class="col-md-4 col-sm-12">
                                     <a href="#">
                                         <div class="ourFeatureItem">
                                             <div class="row">

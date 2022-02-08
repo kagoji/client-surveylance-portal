@@ -37,14 +37,14 @@
                                                     <?php
                                                     $status = isset($_GET['campaign_status'])?$_GET['campaign_status']:'' ;
                                                     ?>
-                                                    <div class="col-sm-4">
+                                                    <div class="col-md-4">
                                                         <select class="custom-select" name="campaign_status" id="campaign_status">
                                                             <option value="">All</option>
                                                             <option value="{{ old('campaign_status','1') }}" {{ $status == '1' ? 'selected' : '' }}>Published</option>
                                                             <option value="{{ old('campaign_status','0') }}" {{ $status == '0' ? 'selected' : '' }}>Unpublished</option>
                                                         </select>
                                                     </div>
-                                                    <div class="col-sm-2">
+                                                    <div class="col-md-2">
                                                         <button type="submit" id="survey_info" class="btn custom-btn float-right">Search</button>
                                                     </div>
                                                 </div>
@@ -61,6 +61,7 @@
                         @include('layouts.msg')
                             <!-- /.card-header -->
                             <div class="card-body">
+                                <div class="table-responsive">
                                 <table class="table table-bordered">
                                     <thead>
                                     <tr>
@@ -116,6 +117,7 @@
 
                                     </tbody>
                                 </table>
+                                </div>
                             </div>
                             <div class="card-footer clearfix">
                                 {{ $campaigns->links() }}
