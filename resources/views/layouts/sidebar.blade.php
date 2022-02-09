@@ -13,7 +13,7 @@
                 <img src="{{asset(Auth::user()->user_profile_image?Auth::user()->user_profile_image:'assets/images/profile.png')}}" class="img-circle elevation-2" alt="User Image">
             </div>
             <div class="info">
-                <span class="d-block" style="color: white"><a href="/view-profile">{{ Auth::user()->name }}</a> <br><a href="/logout">(LOGOUT)</a></span><span></span>
+                <span class="d-block" style="color: white"><a href="/view-profile">{{ Auth::user()->name }}</a> </span>
                 {{--<div class="btn-group">
                     <button type="button" class="btn btn-danger dropdown-toggle dropdown-toggle-split" data-toggle="dropdown" aria-haspopup="true" >
                         <span class="sr-only">Toggle Dropdown</span>

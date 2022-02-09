@@ -26,44 +26,44 @@
     <!-- summernote -->
     <link rel="stylesheet" href="{{asset('plugins/summernote/summernote-bs4.min.css')}}">
 
-    <link rel="stylesheet" href="{{asset('assets/css/main.css')}}">
+    {{--<link rel="stylesheet" href="{{asset('assets/css/main.css')}}">--}}
     <link rel="stylesheet" href="{{asset('assets/css/custom.css')}}">
     @yield('css')
 </head>
 <body class="hold-transition sidebar-mini layout-fixed">
-    <div class="wrapper">
+<div class="wrapper">
 
-        <!-- Preloader -->
-        <div class="preloader flex-column justify-content-center align-items-center">
-            <img class="animation__shake" src="{{asset('dist/img/AdminLTELogo.png')}}" alt="AdminLTELogo" height="60" width="60">
-        </div>
-        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
-            <a class="dropdown-item" href="{{ route('logout') }}"
-               onclick="event.preventDefault();
-                                                     document.getElementById('logout-form').submit();">
-                {{ __('Logout') }}
-            </a>
-
-            <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                @csrf
-            </form>
-        </div>
-
-        <!-- Navbar -->
-    @include('layouts.navbar')
-    <!-- /.navbar -->
-
-        <!-- Main Sidebar Container -->
-    @include('layouts.sidebar')
-
-    <!-- Content Wrapper. Contains page content -->
-    @yield('content')
-    <!-- /.content-wrapper -->
-
-        {{--footer--}}
-
-        @include('layouts.footer')
+    <!-- Preloader -->
+    <div class="preloader flex-column justify-content-center align-items-center">
+        <img class="animation__shake" src="{{asset('dist/img/AdminLTELogo.png')}}" alt="AdminLTELogo" height="60" width="60">
     </div>
+{{--<div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
+    <a class="dropdown-item" href="{{ route('logout') }}"
+       onclick="event.preventDefault();
+                                             document.getElementById('logout-form').submit();">
+        {{ __('Logout') }}
+    </a>
+
+    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+        @csrf
+    </form>
+</div>--}}
+
+<!-- Navbar -->
+@include('layouts.navbar')
+<!-- /.navbar -->
+
+    <!-- Main Sidebar Container -->
+@include('layouts.sidebar')
+
+<!-- Content Wrapper. Contains page content -->
+@yield('content')
+<!-- /.content-wrapper -->
+
+    {{--footer--}}
+
+    @include('layouts.footer')
+</div>
 <!-- ./wrapper -->
 
 <!-- jQuery -->

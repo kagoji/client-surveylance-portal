@@ -27,9 +27,9 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="card">
-                            <div class="card-header">
-                                <div class="row">
-                                    <div class="col-md-12">
+                            <!-- /.card-header -->
+                            <div class="card-body">
+
                                         <div class="card-body">
                                             <div class="row page_row">
                                                 <div class="col-md-12">
@@ -59,11 +59,8 @@
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- /.card-header -->
-                            <div class="card-body">
+                                    
+
                                 <div class="campBody">
                                     <div class="campTabBody">
                                         <div class="container">
@@ -108,7 +105,7 @@
                                                                 <strong> &nbsp; </strong>
                                                             </label>
                                                             @if(!empty($_GET['search_campaign_id']))
-                                                                <ul class="nav nav-tabs">
+                                                                <ul class="nav nav-tabs reoprt-btn">
                                                                     <li role="presentation" class="active">
                                                                         <a href="{{url('question/campaign/participate/countdown')}}">
                                                                             <span data-toggle="tooltip" title="Overall report of the survey.">General</span>
@@ -254,7 +251,7 @@
                                                                     <div class="graphTypeWrap">
                                                                         <h3 class="secTitle">Select Graph Type</h3>
                                                                         <div class="graphTabContent">
-                                                                            <ul class="nav nav-tabs" role="tablist">
+                                                                            <ul class="nav nav-tabs chart-btn" role="tablist">
                                                                                 <li role="presentation" class="graphTabItem active"><a href="#Pie" aria-controls="Pie" role="tab" data-toggle="tab">Pie</a></li>
                                                                                 <li role="presentation" class="graphTabItem"><a href="#Bar" aria-controls="Bar" role="tab" data-toggle="tab">Bar</a></li>
                                                                                 <li role="presentation" class="graphTabItem"><a href="#Line" aria-controls="Line" role="tab" data-toggle="tab">Line</a></li>

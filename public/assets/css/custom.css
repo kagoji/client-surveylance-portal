@@ -411,4 +411,22 @@ cursor:pointer;
     .SurveyorCountBoxContent{
         display: inline !important;
     }
+
+    .graphTabContent{
+        display: inline !important;
+    }
+    .reoprt-btn{
+        display: inline-flex !important;
+        flex-wrap: unset;
+    }
+    ::after, ::before {
+        box-sizing: content-box;
+    }
+    .graphTypeWrap{
+        margin-bottom: 30px;
+        display: flow-root !important;
+    }
+    .chart-btn{
+        max-width: 270px;
+    }
 }

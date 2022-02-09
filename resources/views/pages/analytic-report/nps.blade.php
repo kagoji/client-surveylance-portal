@@ -438,6 +438,7 @@
                         url: request_url,
                         type: "get",
                         success: function(data) {
+                            console.log(data);
 
                             jQuery('.select_question').html(data);
                         }
