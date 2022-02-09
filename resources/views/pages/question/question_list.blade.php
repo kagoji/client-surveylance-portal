@@ -27,14 +27,14 @@
                     <div class="col-md-12">
                         <div class="card">
                             <div class="card-header">
-                                <div class="row">
+                                <div class="row d-flex align-items-center">
                                     <div class="col-md-6">
 
                                         <div class="card-body">
                                             <form id="campaign_data" action="/search-question" method="get" enctype="multipart/form-data">
                                                 {!! csrf_field() !!}
 
-                                                <div class="form-group row">
+                                                <div class="row">
                                                     <div class="col-sm-4">
                                                         <?php
                                                         $status = isset($_GET['question_published_status'])?$_GET['question_published_status']:'' ;
@@ -66,7 +66,7 @@
                                         </div>
                                     </div>
                                     <div class="col-md-6">
-                                        <a href="/question-campaign"><button class="form-control custom-btn float-right col-md-6">Create Questionnaire</button></a>
+                                        <a href="/question-campaign"><button class="form-control custom-btn float-right col-md-6"><b>+</b> Create Questionnaire</button></a>
                                     </div>
                                 </div>
                             </div>
@@ -119,7 +119,7 @@
                                         </td>
                                     </tr>
                                     @empty
-                                        <tr><td colspan="6">No data found!</td></tr>
+                                        <tr><td colspan="11">No data found!</td></tr>
                                     @endforelse
 
                                     </tbody>

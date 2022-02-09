@@ -27,13 +27,13 @@
                     <div class="col-md-12">
                         <div class="card">
                             <div class="card-header">
-                                <div class="row">
+                                <div class="row d-flex align-items-center">
                                 <div class="col-md-6">
                                     <div class="card-body">
                                         <form id="campaign_data" action="/campaign-search" method="get" enctype="multipart/form-data">
                                                 {!! csrf_field() !!}
 
-                                                <div class="form-group row">
+                                                <div class="row">
                                                     <?php
                                                     $status = isset($_GET['campaign_status'])?$_GET['campaign_status']:'' ;
                                                     ?>
@@ -53,7 +53,7 @@
                                     </div>
                                 </div>
                                     <div class="col-md-6">
-                                        <a href="/campaign/create"><button class="btn custom-btn float-right col-md-6">Create New Campaign</button></a>
+                                        <a href="/campaign/create"><button class="btn custom-btn float-right col-md-6"><b>+</b> Create New Campaign</button></a>
                                     </div>
                                 </div>
 
@@ -71,6 +71,7 @@
                                         <th>Category</th>
                                         <th>Start date</th>
                                         <th>End date</th>
+                                        <th>Status</th>
                                         <th style="width: 160px">Action</th>
                                     </tr>
                                     </thead>
@@ -84,17 +85,35 @@
                                         <td>{{$campaign->getCategory->category_name??''}}</td>
                                         <td>{{$campaign->campaign_start_date}}</td>
                                         <td>{{$campaign->campaign_end_date}}</td>
+                                        <td>{{$campaign->campaign_status==1?'Active':'Inactive'}}</td>
                                         <td>
-                                            <form action="/campaign/{{$campaign->id}}" method="POST">
+                                            <form action="/campaign/{{$campaign->id}}" id="delete_form" method="POST">
                                                 @csrf
                                                 @method('delete')
-                                                @if($campaign->campaign_status==1)
-                                                    <a class="btn-sm btn-success" href="/campaign/{{$campaign->id}}?active=1">Active</a>
-                                                @else
-                                                    <a class="btn-sm btn-warning" href="/campaign/{{$campaign->id}}?active=0">Inactive</a>
-                                                @endif
-                                                <a class="btn btn-sm btn-primary" href="/campaign/{{$campaign->id}}/edit"><i class="fa fa-edit "></i></a>
-                                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Do you want to delete the item?')"><i class="fa fa-trash "></i></button>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn btn-purple dropdown-toggle"><span class="caret"></span></button><ul class="dropdown-menu" role="menu">
+                                                        <li>
+                                                            <a href="/campaign/{{$campaign->id}}/edit">
+                                                                <i class="fa fa-edit "></i> Edit
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            @if($campaign->campaign_status == 1)
+                                                                <a onclick="return confirm('Do you want to Inactive the item?')" href="/campaign/{{$campaign->id}}?active=1" title="Click for unpublish">
+                                                                    <i class="fa fa-lock"></i> Active
+                                                                </a>
+                                                            @else
+                                                                <a onclick="return confirm('Do you want to active the item?')" href="/campaign/{{$campaign->id}}?active=0" title="Click for publish">
+                                                                    <i class="fa fa-unlock"></i> Inactive
+                                                                </a>
+                                                            @endif
+                                                        </li>
+                                                        <li>
+                                                            <a class="submit" type="submit"><i class="fa fa-lock"></i> Delete</a>
+                                                        </li>
+                                                    </ul>
+                                                    {{--<button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Do you want to delete the item?')"><i class="fa fa-trash "></i></button>--}}
+                                                </div>
                                             </form>
                                         </td>
                                         {{--<td>--}}
@@ -112,7 +131,7 @@
                                         {{--</td>--}}
                                     </tr>
                                     @empty
-                                        <tr><td colspan="6">No data found!</td></tr>
+                                        <tr><td colspan="8">No data found!</td></tr>
                                     @endforelse
 
                                     </tbody>
@@ -138,7 +157,7 @@
                         <div class="col-md-4 inh-background">
                             <a href="/question-create">
                                 <div class="card">
-                                    <button class="btn custom-btn float-left">Create Questionnaire</button>
+                                    <button class="btn custom-btn float-left col-md-9"><b>+</b> Create Questionnaire</button>
                                 </div>
                             </a>
                         </div>
@@ -149,4 +168,15 @@
         <!-- /.content -->
     </div>
 
+@endsection
+
+@section('js')
+<script>
+    const myForm = $("#delete_form");
+    $(".submit").click(function(){
+        if (confirm('Do you want to delete the item?')) {
+            myForm.submit();
+        }
+    });
+</script>
 @endsection

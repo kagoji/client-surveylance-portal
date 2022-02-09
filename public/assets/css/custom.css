@@ -322,14 +322,27 @@ cursor:pointer;
   text-transform: uppercase;
 }
 
-.custom-btn{
+/*.custom-btn{
     background: #ce367f;
     color: #fff;
     border: none;
-    /*width: 130px;*/
+    !*width: 130px;*!
     border-radius: 16px !important;
     height: 34px;
     outline: none !important;
+    !*box-shadow: none !important;*!
+}*/
+.custom-btn{
+    background-color: #ce367f;
+    font-weight: 600;
+    color: #fff;
+    height: 37px;
+    border-radius: 0.25rem;
+    font-family: 'Yantramanav', sans-serif;
+    transition: all 0.5s;
+    outline: none;
+    box-shadow: none;
+    border: none;
     /*box-shadow: none !important;*/
 }
 
@@ -362,13 +375,13 @@ cursor:pointer;
     outline: none !important;
     box-shadow: none !important;
 }*/
-.content-header {
+/*.content-header {
     color: #ffb925;
-}
+}*/
 
-.breadcrumb-item.active {
+/*.breadcrumb-item.active {
     color: #ffb925;
-}
+}*/
 
 .ourFeatureItem {
     background: #fcfcfa;
@@ -392,6 +405,44 @@ cursor:pointer;
 .icon{
     margin-top:5px;
     margin-right:2px;
+}
+
+.dropdown-menu {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    display: none;
+    float: left;
+    min-width: 160px;
+    padding: 5px 10px;
+    margin: 2px 0 0;
+    font-size: 14px;
+    text-align: left;
+    list-style: none;
+    background-color: #fff;
+    -webkit-background-clip: padding-box;
+    background-clip: padding-box;
+    border: 1px solid #ccc;
+    border: 1px solid rgba(0,0,0,.15);
+    border-radius: 4px;
+    -webkit-box-shadow: 0 6px 12px rgb(0 0 0 / 18%);
+    box-shadow: 0 6px 12px rgb(0 0 0 / 18%);
+}
+
+.btn-purple {
+    background-color: #57517b;
+    border-color: #413d5c;
+    color: #ffffff;
+}
+
+.dropdown-menu a{
+    color: black;
+}
+
+.dropdown-menu a:hover{
+    color: blue;
 }
 
 
