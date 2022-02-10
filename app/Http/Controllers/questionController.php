@@ -139,7 +139,7 @@ class questionController extends Controller
     {
         $question = Question::find($id);
         $question->delete();
-        return back()->with('success', 'Campaign Delete Successfully!');;
+        return back()->with('success', 'Question Delete Successfully!');;
     }
 
     public function questionCreateType()

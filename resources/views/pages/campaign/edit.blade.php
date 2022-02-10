@@ -205,7 +205,7 @@
                                             </div>
                                         <div class="col-sm-4">
                                                 <div class="image" >
-                                                    <img src="{{asset($campaign->campaign_image)}}" height="80px" width="80px" class="img-circle elevation-2" alt="User Image" >
+                                                    <img src="{{asset($campaign->campaign_image)}}" height="80px" id="campaign_image_view" width="80px" class="img-circle elevation-2" alt="User Image" >
 
                                                 </div>
                                             </div>
@@ -285,6 +285,13 @@
         $('#reservationdate2').datetimepicker({
             format: 'L'
         });
+
+        campaign_image.onchange = evt => {
+            const [file] = campaign_image.files
+            if (file) {
+                campaign_image_view.src = URL.createObjectURL(file)
+            }
+        }
 
         $(document).ready(function() {
             var campaign_start_date1 = $("#campaign_start_date").val();

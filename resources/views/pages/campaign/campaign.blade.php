@@ -65,9 +65,9 @@
                                 <table class="table table-bordered">
                                     <thead>
                                     <tr>
-                                        <th style="width: 10px">#</th>
-                                        <th>Name</th>
-                                        <th>Title</th>
+                                        <th style="width: 10px">Serial</th>
+                                        <th>Campaign Name</th>
+                                        <th>Campaign Title</th>
                                         <th>Category</th>
                                         <th>Start date</th>
                                         <th>End date</th>
@@ -85,7 +85,7 @@
                                         <td>{{$campaign->getCategory->category_name??''}}</td>
                                         <td>{{$campaign->campaign_start_date}}</td>
                                         <td>{{$campaign->campaign_end_date}}</td>
-                                        <td>{{$campaign->campaign_status==1?'Active':'Inactive'}}</td>
+                                        <td style="color:{{$campaign->campaign_status==1?'Green':'Red'}} ">{{$campaign->campaign_status==1?'Publish':'Unpublish'}}</td>
                                         <td>
                                             <form action="/campaign/{{$campaign->id}}" id="delete_form" method="POST">
                                                 @csrf
@@ -98,13 +98,13 @@
                                                             </a>
                                                         </li>
                                                         <li>
-                                                            @if($campaign->campaign_status == 1)
-                                                                <a onclick="return confirm('Do you want to Inactive the item?')" href="/campaign/{{$campaign->id}}?active=1" title="Click for unpublish">
-                                                                    <i class="fa fa-lock"></i> Active
+                                                            @if($campaign->campaign_status == 0)
+                                                                <a onclick="return confirm('Do you want to Publish the item?')" href="/campaign/{{$campaign->id}}?active=0" title="Click for Publish">
+                                                                    <i class="fa fa-lock"></i> Unpublish
                                                                 </a>
                                                             @else
-                                                                <a onclick="return confirm('Do you want to active the item?')" href="/campaign/{{$campaign->id}}?active=0" title="Click for publish">
-                                                                    <i class="fa fa-unlock"></i> Inactive
+                                                                <a onclick="return confirm('Do you want to Unpublish the item?')" href="/campaign/{{$campaign->id}}?active=1" title="Click for Unpublish">
+                                                                    <i class="fa fa-unlock"></i> Publish
                                                                 </a>
                                                             @endif
                                                         </li>

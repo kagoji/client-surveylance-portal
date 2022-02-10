@@ -54,7 +54,7 @@
                                                     <input type="hidden" value="new_campaign" name="new_campaign">
                                                 </div>
                                             </div>
-                                            <div class="right">
+                                            <div class="right" style="margin-right: 15px;">
                                                 <button type="submit" id="survey_info" class="btn custom-btn float-right">Create</button>
                                             </div>
                                         </form>

@@ -65,17 +65,17 @@
                                     <div class="campTabBody">
                                         <div class="container">
                                             <div class="row m-35 pc-40">
-                                                <div class="col-sm-6 col-xs-12 p-35 pc-40">
+                                                <div class="col-sm-12 col-xs-12 p-35 pc-40">
                                                     <div class="tabbable">
                                                         <div class="panel-body">
                                                             <form method="get" action="{{url('/question/campaign/participate/countdown')}}">
                                                                 <div class="row">
-                                                                    <div class="col-md-8">
-                                                                        <div class="form-group has-feedback ">
-                                                                            <label for="search_from">
+                                                                        <div class="col-sm-5">
+                                                                            <div class="row">
+                                                                            <label for="search_from col-sm-6 float-left" style="padding-right: 25px">
                                                                                 <strong>Search by Campaign : </strong>
                                                                             </label>
-                                                                            <div class="selectWrap">
+                                                                            <div class="selectWrap col-sm-6">
                                                                                 <select class="form-control search-select" name="search_campaign_id" required>
                                                                                     <option {{(isset($_GET['search_campaign_id']) && ($_GET['search_campaign_id']==0)) ? 'selected' : ''}} value="">Select Campaign</option>
 
@@ -86,11 +86,11 @@
                                                                                     @endif
                                                                                 </select>
                                                                             </div>
+                                                                            </div>
                                                                         </div>
-                                                                    </div>
-                                                                    <div class="col-md-4" style="margin-top:25px;">
+                                                                    <div class="col-md-4">
                                                                         <div class="form-group">
-                                                                            <input type="submit" class="btn btn-primary btn-squared btnSubmit" value="Search">
+                                                                            <input type="submit" class="btn custom-btn float-left" value="Search">
                                                                         </div>
                                                                     </div>
                                                                 </div>

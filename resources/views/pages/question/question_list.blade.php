@@ -87,6 +87,7 @@
                                         <th>Is csat</th>
                                         <th>Is nps</th>
                                         <th>Is ces</th>
+                                        <th>Status</th>
                                         <th style="width: 160px">Action</th>
                                     </tr>
                                     </thead>
@@ -103,18 +104,38 @@
                                         <td>{{$question->is_csat==0?'No':'Yes'}}</td>
                                         <td>{{$question->is_nps==0?'No':'Yes'}}</td>
                                         <td>{{$question->is_ces==0?'No':'Yes'}}</td>
+                                        <td style="color:{{$question->question_published_status==1?'Green':'Red'}} ">{{$question->question_published_status==1?'Publish':'Unpublish'}}</td>
 
                                         <td>
-                                            <form action="/question/{{$question->id}}" method="POST">
+                                            <form action="/question/{{$question->id}}" id="delete_form" method="POST">
                                                 @csrf
                                                 @method('delete')
-                                                @if($question->question_published_status=='1')
-                                                    <a class="btn-sm btn-success" href="/question/{{$question->id}}?active=1">Active</a>
-                                                @else
-                                                    <a class="btn-sm btn-warning" href="/question/{{$question->id}}?active=0">Inactive</a>
-                                                @endif
-                                                <a class="btn btn-sm btn-primary" href="/question-edit/{{$question->id}}"><i class="fa fa-edit "></i></a>
-                                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Do you want to delete the item?')"><i class="fa fa-trash "></i></button>
+
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn btn-purple dropdown-toggle"><span class="caret"></span></button><ul class="dropdown-menu" role="menu">
+                                                        <li>
+                                                            <a href="/question-edit/{{$question->id}}">
+                                                                <i class="fa fa-edit "></i> Edit
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            @if($question->question_published_status == 0)
+                                                                <a onclick="return confirm('Do you want to publish the item?')" href="/question/{{$question->id}}?active=0" title="Click for publish">
+                                                                    <i class="fa fa-lock"></i> Unpublish
+                                                                </a>
+                                                            @else
+                                                                <a onclick="return confirm('Do you want to unpublish the item?')" href="/question/{{$question->id}}?active=1" title="Click for unpublish">
+                                                                    <i class="fa fa-unlock"></i> Publish
+                                                                </a>
+                                                            @endif
+                                                        </li>
+                                                        <li>
+                                                            <a class="submit" type="submit"><i class="fa fa-lock"></i> Delete</a>
+                                                        </li>
+                                                    </ul>
+                                                    {{--<button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Do you want to delete the item?')"><i class="fa fa-trash "></i></button>--}}
+                                                </div>
+
                                             </form>
                                         </td>
                                     </tr>
@@ -138,4 +159,15 @@
         <!-- /.content -->
     </div>
 
+@endsection
+
+@section('js')
+    <script>
+        const myForm = $("#delete_form");
+        $(".submit").click(function(){
+            if (confirm('Do you want to delete the item?')) {
+                myForm.submit();
+            }
+        });
+    </script>
 @endsection
