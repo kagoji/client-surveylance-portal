@@ -3,14 +3,11 @@
   <component name="ChangeListManager">
     <list default="true" id="c755077f-2776-4da9-86cd-1039cc3de86d" name="Default Changelist" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Http/Controllers/campaignController.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Http/Controllers/campaignController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Http/Controllers/questionController.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Http/Controllers/questionController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/layouts/navbar.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/layouts/navbar.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/pages/campaign/campaign.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/campaign/campaign.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/pages/campaign/edit.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/campaign/edit.blade.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/views/pages/analytic-report/ces.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/analytic-report/ces.blade.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/views/pages/analytic-report/corelation.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/analytic-report/corelation.blade.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/views/pages/analytic-report/csat.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/analytic-report/csat.blade.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/views/pages/analytic-report/nps.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/analytic-report/nps.blade.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/resources/views/pages/question-answer/countdown2.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/question-answer/countdown2.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/pages/question/campaign.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/question/campaign.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/pages/question/question_list.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/question/question_list.blade.php" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -44,19 +41,85 @@
           </provider>
         </entry>
       </file>
-      <file pinned="false" current-in-tab="false">
+      <file pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/resources/views/pages/question-answer/countdown2.blade.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="247">
-              <caret line="74" column="147" selection-start-line="74" selection-start-column="147" selection-end-line="74" selection-end-column="147" />
+            <state relative-caret-position="459">
+              <caret line="90" column="110" selection-start-line="90" selection-start-column="110" selection-end-line="90" selection-end-column="110" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/resources/views/pages/analytic-report/ces.blade.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="544">
+              <caret line="110" column="114" selection-start-line="110" selection-start-column="114" selection-end-line="110" selection-end-column="114" />
               <folding>
-                <element signature="e#4650#4677#0#HTML" expanded="true" />
+                <element signature="e#7896#7920#0#HTML" expanded="true" />
               </folding>
             </state>
           </provider>
         </entry>
       </file>
-      <file pinned="false" current-in-tab="true">
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/resources/views/pages/analytic-report/csat.blade.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="459">
+              <caret line="111" column="114" selection-start-line="111" selection-start-column="114" selection-end-line="111" selection-end-column="114" />
+              <folding>
+                <element signature="e#7900#7924#0#HTML" expanded="true" />
+                <element signature="e#9016#9022#0#HTML" expanded="true" />
+                <element signature="e#13975#13981#1#HTML" expanded="true" />
+                <element signature="e#20677#20700#0#HTML" expanded="true" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/resources/views/pages/analytic-report/nps.blade.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="459">
+              <caret line="108" column="106" selection-start-line="108" selection-start-column="106" selection-end-line="108" selection-end-column="106" />
+              <folding>
+                <element signature="e#9012#9018#0#HTML" expanded="true" />
+                <element signature="e#13977#13983#1#HTML" expanded="true" />
+                <element signature="e#16862#16895#0#HTML" expanded="true" />
+                <element signature="e#21415#21438#0#HTML" expanded="true" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/resources/views/pages/analytic-report/corelation.blade.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="102">
+              <caret line="108" column="110" selection-start-line="108" selection-start-column="110" selection-end-line="108" selection-end-column="110" />
+              <folding>
+                <element signature="e#9077#9083#0#HTML" expanded="true" />
+                <element signature="e#16359#16383#0#HTML" expanded="true" />
+                <element signature="e#17531#17537#0#HTML" expanded="true" />
+                <element signature="e#23382#23388#1#HTML" expanded="true" />
+                <element signature="e#23826#23865#0#HTML" expanded="true" />
+                <element signature="e#24234#24267#0#HTML" expanded="true" />
+                <element signature="e#30334#30363#0#HTML" expanded="true" />
+                <element signature="e#34128#34238#0#HTML" expanded="true" />
+                <element signature="e#34239#34245#1#HTML" expanded="true" />
+                <element signature="e#36780#36890#0#HTML" expanded="true" />
+                <element signature="e#36891#36897#1#HTML" expanded="true" />
+                <element signature="e#39432#39542#0#HTML" expanded="true" />
+                <element signature="e#39543#39549#1#HTML" expanded="true" />
+                <element signature="e#42084#42194#0#HTML" expanded="true" />
+                <element signature="e#42195#42201#1#HTML" expanded="true" />
+                <element signature="e#43774#43797#0#HTML" expanded="true" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/config/queue.php">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="893">
@@ -79,55 +142,10 @@
         </entry>
       </file>
       <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/resources/views/layouts/navbar.blade.php">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="357">
-              <caret line="99" column="63" selection-start-line="99" selection-start-column="63" selection-end-line="99" selection-end-column="63" />
-              <folding>
-                <element signature="n#style#0;n#b#0;n#i#0;n#a#0;n#li#0;n#ul#1;n#nav#0;n#!!top" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/app/Http/Controllers/campaignController.php">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="544">
-              <caret line="83" column="58" selection-start-line="83" selection-start-column="58" selection-end-line="83" selection-end-column="58" />
-              <folding>
-                <element signature="e#40#68#0#PHP" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/resources/views/pages/campaign/edit.blade.php">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="454">
               <caret line="291" column="35" selection-start-line="291" selection-start-column="35" selection-end-line="291" selection-end-column="35" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/resources/views/pages/user/edit.blade.php">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="338">
-              <caret line="140" column="26" selection-start-line="140" selection-start-column="8" selection-end-line="140" selection-end-column="26" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/resources/views/pages/question/question_list.blade.php">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="230">
-              <caret line="106" column="116" selection-start-line="106" selection-start-column="44" selection-end-line="106" selection-end-column="116" />
-              <folding>
-                <element signature="e#6785#6800#0#HTML" expanded="true" />
-              </folding>
             </state>
           </provider>
         </entry>
@@ -203,9 +221,6 @@
         <option value="$PROJECT_DIR$/app/Surveyer.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/analytic-report/nps_bk.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/sample.blade.php" />
-        <option value="$PROJECT_DIR$/resources/views/pages/analytic-report/corelation.blade.php" />
-        <option value="$PROJECT_DIR$/resources/views/pages/analytic-report/ces.blade.php" />
-        <option value="$PROJECT_DIR$/resources/views/pages/analytic-report/csat.blade.php" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/AnalyticReportController.php" />
         <option value="$PROJECT_DIR$/app/Providers/RouteServiceProvider.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/question-answer/countdown.blade.php" />
@@ -231,7 +246,6 @@
         <option value="$PROJECT_DIR$/app/Http/Controllers/userRegistrationController.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/question/index.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/layouts/master.blade.php" />
-        <option value="$PROJECT_DIR$/resources/views/pages/analytic-report/nps.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/layouts/sidebar.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/analytic-report/ajax-question.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/layouts/footer.blade.php" />
@@ -244,6 +258,10 @@
         <option value="$PROJECT_DIR$/resources/views/pages/user/edit.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/campaign/edit.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/question/campaign.blade.php" />
+        <option value="$PROJECT_DIR$/resources/views/pages/analytic-report/corelation.blade.php" />
+        <option value="$PROJECT_DIR$/resources/views/pages/analytic-report/nps.blade.php" />
+        <option value="$PROJECT_DIR$/resources/views/pages/analytic-report/csat.blade.php" />
+        <option value="$PROJECT_DIR$/resources/views/pages/analytic-report/ces.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/question-answer/countdown2.blade.php" />
       </list>
     </option>
@@ -378,11 +396,6 @@
             <path>
               <item name="survey" type="b2602c69:ProjectViewProjectNode" />
               <item name="survey" type="462c0819:PsiDirectoryNode" />
-              <item name="config" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="survey" type="b2602c69:ProjectViewProjectNode" />
-              <item name="survey" type="462c0819:PsiDirectoryNode" />
               <item name="database" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
@@ -409,6 +422,14 @@
               <item name="resources" type="462c0819:PsiDirectoryNode" />
               <item name="views" type="462c0819:PsiDirectoryNode" />
               <item name="pages" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="survey" type="b2602c69:ProjectViewProjectNode" />
+              <item name="survey" type="462c0819:PsiDirectoryNode" />
+              <item name="resources" type="462c0819:PsiDirectoryNode" />
+              <item name="views" type="462c0819:PsiDirectoryNode" />
+              <item name="pages" type="462c0819:PsiDirectoryNode" />
+              <item name="analytic-report" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
               <item name="survey" type="b2602c69:ProjectViewProjectNode" />
@@ -541,12 +562,12 @@
       <workItem from="1644210109223" duration="18219000" />
       <workItem from="1644307380497" duration="8821000" />
       <workItem from="1644380500397" duration="17211000" />
-      <workItem from="1644470634155" duration="6439000" />
+      <workItem from="1644470634155" duration="8789000" />
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="403444000" />
+    <option name="totallyTimeSpent" value="405794000" />
   </component>
   <component name="TodoView">
     <todo-panel id="selected-file">
@@ -586,15 +607,6 @@
     <option name="version" value="1" />
   </component>
   <component name="editorHistoryManager">
-    <entry file="file://$PROJECT_DIR$/public/assets/images/avatar-5.jpg">
-      <provider selected="true" editor-type-id="images" />
-    </entry>
-    <entry file="file://$PROJECT_DIR$/public/assets/images/avatar-6.jpg">
-      <provider selected="true" editor-type-id="images" />
-    </entry>
-    <entry file="file://$PROJECT_DIR$/public/assets/images/avatar-8.jpg">
-      <provider selected="true" editor-type-id="images" />
-    </entry>
     <entry file="file://$PROJECT_DIR$/public/assets/images/avatar-9.jpg">
       <provider selected="true" editor-type-id="images" />
     </entry>
@@ -782,13 +794,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/resources/views/pages/analytic-report/nps.blade.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="225">
-          <caret line="434" column="69" selection-start-line="434" selection-start-column="39" selection-end-line="434" selection-end-column="69" />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/resources/views/layouts/sidebar.blade.php">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="255">
@@ -919,20 +924,78 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/resources/views/pages/question-answer/countdown2.blade.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="247">
-          <caret line="74" column="147" selection-start-line="74" selection-start-column="147" selection-end-line="74" selection-end-column="147" />
-          <folding>
-            <element signature="e#4650#4677#0#HTML" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/config/queue.php">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="893">
           <caret line="84" column="33" lean-forward="true" selection-start-line="84" selection-start-column="33" selection-end-line="84" selection-end-column="33" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/views/pages/analytic-report/corelation.blade.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="102">
+          <caret line="108" column="110" selection-start-line="108" selection-start-column="110" selection-end-line="108" selection-end-column="110" />
+          <folding>
+            <element signature="e#9077#9083#0#HTML" expanded="true" />
+            <element signature="e#16359#16383#0#HTML" expanded="true" />
+            <element signature="e#17531#17537#0#HTML" expanded="true" />
+            <element signature="e#23382#23388#1#HTML" expanded="true" />
+            <element signature="e#23826#23865#0#HTML" expanded="true" />
+            <element signature="e#24234#24267#0#HTML" expanded="true" />
+            <element signature="e#30334#30363#0#HTML" expanded="true" />
+            <element signature="e#34128#34238#0#HTML" expanded="true" />
+            <element signature="e#34239#34245#1#HTML" expanded="true" />
+            <element signature="e#36780#36890#0#HTML" expanded="true" />
+            <element signature="e#36891#36897#1#HTML" expanded="true" />
+            <element signature="e#39432#39542#0#HTML" expanded="true" />
+            <element signature="e#39543#39549#1#HTML" expanded="true" />
+            <element signature="e#42084#42194#0#HTML" expanded="true" />
+            <element signature="e#42195#42201#1#HTML" expanded="true" />
+            <element signature="e#43774#43797#0#HTML" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/views/pages/analytic-report/nps.blade.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="459">
+          <caret line="108" column="106" selection-start-line="108" selection-start-column="106" selection-end-line="108" selection-end-column="106" />
+          <folding>
+            <element signature="e#9012#9018#0#HTML" expanded="true" />
+            <element signature="e#13977#13983#1#HTML" expanded="true" />
+            <element signature="e#16862#16895#0#HTML" expanded="true" />
+            <element signature="e#21415#21438#0#HTML" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/views/pages/analytic-report/csat.blade.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="459">
+          <caret line="111" column="114" selection-start-line="111" selection-start-column="114" selection-end-line="111" selection-end-column="114" />
+          <folding>
+            <element signature="e#7900#7924#0#HTML" expanded="true" />
+            <element signature="e#9016#9022#0#HTML" expanded="true" />
+            <element signature="e#13975#13981#1#HTML" expanded="true" />
+            <element signature="e#20677#20700#0#HTML" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/views/pages/analytic-report/ces.blade.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="544">
+          <caret line="110" column="114" selection-start-line="110" selection-start-column="114" selection-end-line="110" selection-end-column="114" />
+          <folding>
+            <element signature="e#7896#7920#0#HTML" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/views/pages/question-answer/countdown2.blade.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="459">
+          <caret line="90" column="110" selection-start-line="90" selection-start-column="110" selection-end-line="90" selection-end-column="110" />
         </state>
       </provider>
     </entry>

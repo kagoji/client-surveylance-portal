@@ -106,9 +106,9 @@
                                                                 <div class="select_question">
 
                                                                 </div>
-                                                                <div class="col-md-2" style="margin-top:25px;">
+                                                                <div class="col-md-2" style="margin-top:32px;">
                                                                     <div class="form-group">
-                                                                        <input type="submit" class="btn btn-primary btn-squared btnSubmit" value="Search">
+                                                                        <input type="submit" class="btn custom-btn" value="Search">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -440,7 +440,7 @@
                         success: function(data) {
                             console.log(data);
 
-                            jQuery('.select_question').html(data);
+                            jQuery('.select_question1').html(data);
                         }
                     });
 

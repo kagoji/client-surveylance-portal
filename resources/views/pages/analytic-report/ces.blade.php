@@ -106,9 +106,9 @@
                                                                 <div class="select_question">
 
                                                                 </div>
-                                                                <div class="col-md-2" style="margin-top:25px;">
+                                                                <div class="col-md-2" style="margin-top:32px;">
                                                                     <div class="form-group">
-                                                                        <input type="submit" class="btn btn-primary btn-squared btnSubmit" value="Search">
+                                                                        <input type="submit" class="btn custom-btn" value="Search">
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -426,7 +426,7 @@
 
                 if (campaign.length != 0) {
 
-                    var request_url = '/ajax/get/question/by/campaign-' + campaign;
+                    var request_url = site_url + '/ajax/get/question/by/campaign-' + campaign;
 
                     jQuery.ajax({
                         url: request_url,

@@ -106,9 +106,9 @@
                                                                             </select>
                                                                         </div>
                                                                     </div>
-                                                                    <div class="col-md-2" style="margin-top:25px;">
+                                                                    <div class="col-md-2" style="margin-top:32px;">
                                                                         <div class="form-group">
-                                                                            <input type="submit" class="btn btn-primary btn-squared btnSubmit" value="Search">
+                                                                            <input type="submit" class="btn custom-btn" value="Search">
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -196,9 +196,9 @@
                                                                         </div>
                                                                     </div>
 
-                                                                    <div class="col-md-2" style="margin-top:25px;">
+                                                                    <div class="col-md-2" style="margin-top:32px;">
                                                                         <div class="form-group">
-                                                                            <input type="submit" class="btn btn-primary btn-squared btnSubmit" value="Search">
+                                                                            <input type="submit" class="btn custom-btn" value="Search">
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -538,12 +538,12 @@
 
 
                         </div>
-                        </div>
                     </div>
                 </div>
-            </div><!-- /.container-fluid -->
-        </section>
-        <!-- /.content -->
+            </div>
+    </div><!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
     </div>
 
 @endsection
@@ -692,6 +692,7 @@
 
             jQuery('.current_question').change(function() {
 
+                alert('ok');
 
                 var question = jQuery(this).val();
                 var site_url = jQuery('.site_url').val();
