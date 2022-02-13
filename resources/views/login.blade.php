@@ -9,7 +9,7 @@
     <!-- /.login-logo -->
     <div class="card">
         <div class="card-body login-card-body">
-            <p class="login-box-msg">Sign in to start your session</p>
+            <p class="login-box-msg">Sign in to start your session2</p>
 
             <form action="{{ route('login') }}" method="post">
                 @csrf
@@ -37,7 +37,8 @@
                     @enderror
                     <div class="input-group-append">
                         <div class="input-group-text">
-                            <span class="fas fa-lock"></span>
+                            <span class="fas fa-eye-slash" id="togglePassword"></span>
+                            {{--<span class="fas fa-lock"></span>--}}
                         </div>
                     </div>
                 </div>
@@ -73,3 +74,20 @@
         <!-- /.login-card-body -->
     </div>
 </div>
+<script>
+    const togglePassword = document.querySelector("#togglePassword");
+    const password = document.querySelector("#password");
+
+    togglePassword.addEventListener("click", function () {
+        // toggle the type attribute
+        const type = password.getAttribute("type") === "password" ? "text" : "password";
+        password.setAttribute("type", type);
+        if(type== "password"){
+            $("#togglePassword").removeClass("fas fa-eye");
+            $("#togglePassword").addClass("fas fa-eye-slash");
+        }else{
+            $("#togglePassword").removeClass("fas fa-eye-slash");
+            $("#togglePassword").addClass("fas fa-eye");
+        }
+    });
+</script>

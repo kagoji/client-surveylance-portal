@@ -271,8 +271,14 @@
 
                         <div class="form-group row">
                             <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Image </label>
-                            <div class="col-sm-8">
+                            <div class="col-sm-4">
                                 <input type="file" name="campaign_image" class="form-control" id="campaign_image" placeholder="Campaign Title" required>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="image" >
+                                    <img src="{{asset('/assets/images/no_image.png')}}" height="80px" width="80px" id="blah" class="img-circle elevation-2" alt="User Image" >
+
+                                </div>
                             </div>
                         </div>
 
@@ -373,6 +379,13 @@
     <script type="text/javascript">
 
         $(document).ready(function(){
+
+            campaign_image.onchange = evt => {
+                const [file] = campaign_image.files
+                if (file) {
+                    blah.src = URL.createObjectURL(file)
+                }
+            }
 
             $("#campaign_start_date").change(function(){
                 var campaign_start_date = $("#campaign_start_date").val();

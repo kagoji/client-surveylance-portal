@@ -63,7 +63,7 @@
                             <div class="card-body">
                                 <div class="table-responsive">
                                 <table class="table table-bordered">
-                                    <thead>
+                                    <thead >
                                     <tr>
                                         <th style="width: 10px">Serial</th>
                                         <th>Campaign Name</th>
@@ -98,13 +98,16 @@
                                                             </a>
                                                         </li>
                                                         <li>
-                                                            @if($campaign->campaign_status == 0)
-                                                                <a onclick="return confirm('Do you want to Publish the item?')" href="/campaign/{{$campaign->id}}?active=0" title="Click for Publish">
-                                                                    <i class="fa fa-lock"></i> Unpublish
-                                                                </a>
-                                                            @else
-                                                                <a onclick="return confirm('Do you want to Unpublish the item?')" href="/campaign/{{$campaign->id}}?active=1" title="Click for Unpublish">
+                                                            @if($campaign->campaign_status == 1)
+
+
+                                                                <a onclick="return publishbox('{{$campaign->id}}?active=1','You Want To Publish!')"  title="Click for Unpublish">
                                                                     <i class="fa fa-unlock"></i> Publish
+                                                                </a>
+
+                                                            @else
+                                                                <a onclick="return publishbox('{{$campaign->id}}?active=0','You Want To Unpublish!')" title="Click for Publish">
+                                                                    <i class="fa fa-lock"></i> Unpublish
                                                                 </a>
                                                             @endif
                                                         </li>
@@ -154,7 +157,7 @@
                             </div>--}}
                         </div>
 
-                        <div class="col-md-2 inh-background" style="margin-left: 11px">
+                        <div class="inh-background" style="margin-left: 21px;display: inline-block">
                             <a href="/question-create">
                                 <div class="card">
                                     <button class="custom-btn float-left"><b>+</b> Create Questionnaire</button>
@@ -174,9 +177,54 @@
 <script>
     const myForm = $("#delete_form");
     $(".submit").click(function(){
-        if (confirm('Do you want to delete the item?')) {
+        /*if (confirm('Do you want to delete the item?')) {
             myForm.submit();
-        }
+        }*/
+
+        swal({
+            title: "Are you sure?",
+            text: "You Want To Delete!",
+            icon: "warning",
+            buttons: [
+                'No, cancel it!',
+                'Yes, I am sure!'
+            ],
+            dangerMode: true,
+            confirmButtonColor: "#ce367f",
+        }).then(function (isConfirm) {
+            if (isConfirm) {
+                myForm.submit();
+            } else {
+                swal("Cancelled", "", "error");
+            }
+        })
     });
+
+    function publishbox(url,msg) {
+        swal({
+            title: "Are you sure?",
+            text: msg,
+            icon: "warning",
+            buttons: [
+                'No, cancel it!',
+                'Yes, I am sure!'
+            ],
+            dangerMode: true,
+        }).then(function (isConfirm) {
+            if (isConfirm) {
+                // swal({
+                //     title: 'Shortlisted!',
+                //     text: 'Candidates are successfully shortlisted!',
+                //     icon: 'success'
+                // }).then(function () {
+                    window.location = "/campaign/"+url;
+                // });
+            } else {
+                swal("Cancelled", "", "error");
+            }
+        })
+    }
+
+
 </script>
 @endsection

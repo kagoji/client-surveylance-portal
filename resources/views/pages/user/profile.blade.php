@@ -33,7 +33,7 @@
                                 <h3 class="card-title">Profile Detail</h3>
                                 </div>
                                 <div class="col-md-6">
-                                    <a href="/edit-profile/{{$user->id}}"><button class="form-control custom-btn float-right col-md-6">Edit Profile</button></a>
+                                    <a href="/edit-profile/{{$user->id}}"><button class="custom-btn float-right">Edit Profile</button></a>
                                 </div>
                                 </div>
                             </div>

@@ -54,9 +54,17 @@
                             @enderror
                         </div>
 
-                        <div class="form-group">
+                        <div class="input-group form-group ">
                             <label class="col-form-label" for="inputError">Confirm Password <span style="color: red">*</span></label>
                             <input type="password" name="password" class="form-control" id="password" value="{{ old('password') }}" placeholder="Password" required>
+
+                            <div class="input-group-append">
+                                <div class="input-group-text">
+                                    <span class="fas fa-eye-slash" id="togglePassword"></span>
+                                    {{--<span class="fas fa-lock"></span>--}}
+                                </div>
+                            </div>
+
                             @error('confirm_password')
                             <div class="alert alert-danger">{{ $message }}</div>
                             @enderror

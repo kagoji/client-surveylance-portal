@@ -457,39 +457,69 @@ cursor:pointer;
     color: blue;
 }
 
+.swal-button--confirm {
+    background-color: #ce367f;
+    font-weight: 600;
+    color: #fff;
+    /*height: 37px;*/
+    border-radius: 0.25rem;
+    font-family: 'Yantramanav', sans-serif;
+    transition: all 0.5s;
+    outline: none;
+    box-shadow: none;
+    border: none;
+}
+
+.swal-button--cancel{
+    background-color: firebrick;
+    font-weight: 600;
+    color: #fff;
+    /*height: 37px;*/
+    border-radius: 0.25rem;
+    font-family: 'Yantramanav', sans-serif;
+    transition: all 0.5s;
+    outline: none;
+    box-shadow: none;
+    border: none;
+}
+
+.swal-footer{
+    display: inherit !important;
+}
+
 
 @media screen and (max-width: 576px) {
-    .res-ques{
-        display: inline !important;
-    }
-    .d-flex{
-        display: inline !important;
-    }
-    .custom-btn{
-        margin-top: 10px;
-    }
-    #campaign_id{
-        margin-top: 4px;
-    }
-    .SurveyorCountBoxContent{
-        display: inline !important;
-    }
+.res-ques{
+    display: inline !important;
+}
+.d-flex{
+    display: inline !important;
+}
+.custom-btn{
+    margin-top: 10px;
+}
+#campaign_id{
+    margin-top: 4px;
+}
+.SurveyorCountBoxContent{
+    display: inline !important;
+}
 
-    .graphTabContent{
-        display: inline !important;
-    }
-    .reoprt-btn{
-        display: inline-flex !important;
-        flex-wrap: unset;
-    }
-    ::after, ::before {
-        box-sizing: content-box;
-    }
-    .graphTypeWrap{
-        margin-bottom: 30px;
-        display: flow-root !important;
-    }
-    .chart-btn{
-        max-width: 270px;
-    }
+.graphTabContent{
+    display: inline !important;
+}
+.reoprt-btn{
+    display: inline-flex !important;
+    flex-wrap: unset;
+}
+::after, ::before {
+    box-sizing: content-box;
+}
+.graphTypeWrap{
+    margin-bottom: 30px;
+    display: flow-root !important;
+}
+.chart-btn{
+    max-width: 270px;
+}
 }
