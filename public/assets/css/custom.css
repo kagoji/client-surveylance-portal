@@ -349,13 +349,25 @@ cursor:pointer;
 .custom-btn:hover{
     background: #007bff;
     color: #fff;
-    /*color: #fff;
+}
+
+.custom-btn-search{
+    background-color: #57517b;
+    font-weight: 600;
+    color: #fff;
+    height: 37px;
+    border-radius: 0.25rem;
+    font-family: 'Yantramanav', sans-serif;
+    transition: all 0.5s;
+    outline: none;
+    box-shadow: none;
     border: none;
-    !*width: 130px;*!
-    border-radius: 16px !important;
-    height: 34px;
-    outline: none !important;
-    box-shadow: none !important;*/
+    /*box-shadow: none !important;*/
+}
+
+.custom-btn-search:hover{
+    background: #007bff;
+    color: #fff;
 }
 
 .inh-background .card{

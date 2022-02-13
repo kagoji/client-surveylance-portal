@@ -159,7 +159,7 @@ class questionController extends Controller
         $user = Auth::user();
         $question_detail = Question::where('id',$id)->first();
         if($user->id != $question_detail->question_created_by){
-            return back()->with('error', 'Invalid Campaign!');
+            return back()->with('error', 'Invalid Question!');
         }
         return view('pages.question.single_edit', compact('question_detail'));
     }

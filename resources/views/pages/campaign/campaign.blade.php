@@ -33,7 +33,7 @@
                                         <form id="campaign_data" action="/campaign-search" method="get" enctype="multipart/form-data">
                                                 {!! csrf_field() !!}
 
-                                                <div class="row">
+                                                <div class="row" style="margin-left:-27px ">
                                                     <?php
                                                     $status = isset($_GET['campaign_status'])?$_GET['campaign_status']:'' ;
                                                     ?>
@@ -45,7 +45,7 @@
                                                         </select>
                                                     </div>
                                                     <div class="col-md-2">
-                                                        <button type="submit" id="survey_info" class="btn custom-btn float-right">Search</button>
+                                                        <button type="submit" id="survey_info" class="btn custom-btn-search float-right">Search</button>
                                                     </div>
                                                 </div>
 
@@ -53,7 +53,7 @@
                                     </div>
                                 </div>
                                     <div class="col-md-6">
-                                        <a href="/campaign/create"><button class="btn custom-btn float-right col-md-6"><b>+</b> Create New Campaign</button></a>
+                                        <a href="/campaign/create"><button class="btn custom-btn float-right"><b>+</b> Create New Campaign</button></a>
                                     </div>
                                 </div>
 
@@ -154,10 +154,10 @@
                             </div>--}}
                         </div>
 
-                        <div class="col-md-4 inh-background">
+                        <div class="col-md-2 inh-background" style="margin-left: 11px">
                             <a href="/question-create">
                                 <div class="card">
-                                    <button class="btn custom-btn float-left col-md-9"><b>+</b> Create Questionnaire</button>
+                                    <button class="custom-btn float-left"><b>+</b> Create Questionnaire</button>
                                 </div>
                             </a>
                         </div>

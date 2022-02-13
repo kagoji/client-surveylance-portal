@@ -90,7 +90,7 @@
                                                                     </div>
                                                                     <div class="col-md-4" style="margin-top:32px;">
                                                                         <div class="form-group">
-                                                                            <input type="submit" class="btn custom-btn" value="Search">
+                                                                            <input type="submit" class="btn custom-btn-search" value="Search">
                                                                         </div>
                                                                     </div>
                                                                 </div>

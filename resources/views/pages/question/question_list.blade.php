@@ -30,7 +30,7 @@
                                 <div class="row d-flex align-items-center">
                                     <div class="col-md-6">
 
-                                        <div class="card-body">
+                                        <div class="card-body" style="margin-left: -20px;">
                                             <form id="campaign_data" action="/search-question" method="get" enctype="multipart/form-data">
                                                 {!! csrf_field() !!}
 
@@ -58,7 +58,7 @@
                                                         </select>
                                                     </div>
                                                     <div class="col-sm-2">
-                                                        <button type="submit" id="survey_info" class="btn custom-btn float-right">Search</button>
+                                                        <button type="submit" id="survey_info" class="btn custom-btn-search float-right">Search</button>
                                                     </div>
                                                 </div>
 
@@ -66,7 +66,7 @@
                                         </div>
                                     </div>
                                     <div class="col-md-6">
-                                        <a href="/question-campaign"><button class="form-control custom-btn float-right col-md-6"><b>+</b> Create Questionnaire</button></a>
+                                        <a href="/question-campaign"><button class="custom-btn float-right"><b>+</b> Create Questionnaire</button></a>
                                     </div>
                                 </div>
                             </div>
@@ -77,7 +77,7 @@
                                 <table class="table table-bordered">
                                     <thead>
                                     <tr>
-                                        <th style="width: 10px">#</th>
+                                        <th style="width: 10px">Serial</th>
                                         <th>Campaign Name</th>
                                         <th>Question Title</th>
                                         <th>Question Type</th>
