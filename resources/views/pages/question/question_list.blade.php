@@ -120,11 +120,11 @@
                                                         </li>
                                                         <li>
                                                             @if($question->question_published_status == 0)
-                                                                <a onclick="return confirm('Do you want to publish the item?')" href="/question/{{$question->id}}?active=0" title="Click for publish">
+                                                                <a onclick="return publishbox('{{$question->id}}?active=0','Do you want to publish the item!')"  title="Click for publish">
                                                                     <i class="fa fa-lock"></i> Unpublish
                                                                 </a>
                                                             @else
-                                                                <a onclick="return confirm('Do you want to unpublish the item?')" href="/question/{{$question->id}}?active=1" title="Click for unpublish">
+                                                                <a onclick="return publishbox('{{$question->id}}?active=1','Do you want to unpublish the item!')" title="Click for unpublish">
                                                                     <i class="fa fa-unlock"></i> Publish
                                                                 </a>
                                                             @endif
@@ -140,7 +140,7 @@
                                         </td>
                                     </tr>
                                     @empty
-                                        <tr><td colspan="11">No data found!</td></tr>
+                                        <tr><td colspan="12">No data found!</td></tr>
                                     @endforelse
 
                                     </tbody>
@@ -165,9 +165,52 @@
     <script>
         const myForm = $("#delete_form");
         $(".submit").click(function(){
-            if (confirm('Do you want to delete the item?')) {
+            /*if (confirm('Do you want to delete the item?')) {
                 myForm.submit();
-            }
+            }*/
+            swal({
+                title: "Are you sure?",
+                text: "You Want To Delete!",
+                icon: "success",
+                buttons: [
+                    'No, cancel it!',
+                    'Yes, I am sure!'
+                ],
+                dangerMode: true,
+                confirmButtonColor: "#ce367f",
+            }).then(function (isConfirm) {
+                if (isConfirm) {
+                    myForm.submit();
+                } else {
+                    // swal("Cancelled", "", "error");
+                }
+            })
         });
+
+
+        function publishbox(url,msg) {
+            swal({
+                title: "Are you sure?",
+                text: msg,
+                icon: "success",
+                buttons: [
+                    'No, cancel it!',
+                    'Yes, I am sure!'
+                ],
+                dangerMode: true,
+            }).then(function (isConfirm) {
+                if (isConfirm) {
+                    // swal({
+                    //     title: 'Shortlisted!',
+                    //     text: 'Candidates are successfully shortlisted!',
+                    //     icon: 'success'
+                    // }).then(function () {
+                    window.location = "/question/"+url;
+                    // });
+                } else {
+
+                }
+            })
+        }
     </script>
 @endsection

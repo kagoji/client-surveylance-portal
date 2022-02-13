@@ -1,5 +1,9 @@
 @extends('layouts.master')
 
+@section('css')
+    <link rel="stylesheet" href="{{asset('assets/css/custom-modal.css')}}">
+@endsection
+
 @section('content')
 
     <div class="content-wrapper">
@@ -362,43 +366,48 @@
         <!-- /.content -->
     </div>
 
-    <div class="modal fade" id="myModal" role="dialog">
-        <div class="modal-dialog">
-
-            <!-- Modal content-->
+    <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog modal-log" role="document">
             <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title"></h4>
+                <div class="modal-header modal-head">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 </div>
-                <div class="modal-body">
-                    <p>Your Question Has been Publish Successfully</p>
+                <div class="modal-body modal-mainbody">
+                    <div class="awesome-button-section">
+                        <div class="awesome-button">
+                            <span class="fa fa-check checked-icon"></span>
+                            <h2 class="awesome-heaading">Awesome</h2>
+                            <p class="booking-text">Your Question Has been Publish Successfully</p>
+                            <button type="button" class="ok-button" id="myBtn">Next</button>
+                        </div>
+                    </div>
                 </div>
-                <div class="modal-footer">
-                    {{--<button type="button" class="btn btn-default" data-dismiss="modal">Next</button>--}}
-                    <button type="button" data-toggle="modal" data-target="#myModal2">Next</button>
-                </div>
-            </div>
 
+            </div>
         </div>
     </div>
 
-    <div class="modal fade" id="myModal" role="dialog">
-        <div class="modal-dialog">
 
-            <!-- Modal content-->
+    <div class="modal fade" id="myModal2" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog modal-log" role="document">
             <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title"></h4>
+                <div class="modal-header modal-head">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 </div>
-                <div class="modal-body">
-                    <p>Your Question Has been Publish Successfully</p>
-                </div>
-                <div class="modal-footer">
-                    {{--<button type="button" class="btn btn-default" data-dismiss="modal">Next</button>--}}
-                    <button type="button" class="btn btn-info btn-lg" id="myBtn">Next</button>
-                </div>
-            </div>
+                <div class="modal-body modal-mainbody">
+                    <div class="awesome-button-section">
+                        <div class="awesome-button">
+                            <span class="fa fa-check checked-icon"></span>
+                            <h2 class="awesome-heaading">Awesome</h2>
+                            <p class="booking-text">Please Go to My Campaign List<br> And publish the campaigny</p>
 
+                            <a href="/campaign"><button type="button" class="ok-button">Continue</button></a>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </div>
 
@@ -476,16 +485,30 @@
     </script>
     <script>
         $('.publish_qus').click(function (event) {
-            if (confirm('Are you sure you want to Publish this?')) {
-                $.ajax({
-                    url: '/publish-question',
-                    type: "GET",
-                    success: function (data) {
-                        console.log(data);
-                        $("#myModal").modal();
-                    }
-                });
-            }
+            swal({
+                title: "Are you sure?",
+                text: "You Want To Delete!",
+                icon: "success",
+                buttons: [
+                    'No, cancel it!',
+                    'Yes, I am sure!'
+                ],
+                dangerMode: true,
+                confirmButtonColor: "#ce367f",
+            }).then(function (isConfirm) {
+                if (isConfirm) {
+                    $.ajax({
+                        url: '/publish-question',
+                        type: "GET",
+                        success: function (data) {
+                            console.log(data);
+                            $("#myModal").modal();
+                        }
+                    });
+                } else {
+                    // swal("Cancelled", "", "error");
+                }
+            })
         });
 
         $(document).ready(function(){

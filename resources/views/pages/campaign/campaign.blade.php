@@ -184,7 +184,7 @@
         swal({
             title: "Are you sure?",
             text: "You Want To Delete!",
-            icon: "warning",
+            icon: "success",
             buttons: [
                 'No, cancel it!',
                 'Yes, I am sure!'
@@ -195,7 +195,7 @@
             if (isConfirm) {
                 myForm.submit();
             } else {
-                swal("Cancelled", "", "error");
+                // swal("Cancelled", "", "error");
             }
         })
     });
@@ -204,7 +204,7 @@
         swal({
             title: "Are you sure?",
             text: msg,
-            icon: "warning",
+            icon: "success",
             buttons: [
                 'No, cancel it!',
                 'Yes, I am sure!'
@@ -220,7 +220,7 @@
                     window.location = "/campaign/"+url;
                 // });
             } else {
-                swal("Cancelled", "", "error");
+
             }
         })
     }

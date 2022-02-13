@@ -376,16 +376,34 @@ $new_possition = Session::get('question_array')== null?$question_count+1:$update
     </script>
     <script>
         $('.publish_qus').click(function (event) {
-            if (confirm('Are you sure you want to Publish this?')) {
-                $.ajax({
-                    url: '/publish-question',
-                    type: "GET",
-                    success: function (data) {
-                        console.log(data);
-                        $("#myModal").modal();
-                    }
-                });
-            }
+            // if (confirm('Are you sure you want to Publish this?')) {
+
+            swal({
+                title: "Are you sure?",
+                text: "You Want To Delete!",
+                icon: "success",
+                buttons: [
+                    'No, cancel it!',
+                    'Yes, I am sure!'
+                ],
+                dangerMode: true,
+                confirmButtonColor: "#ce367f",
+            }).then(function (isConfirm) {
+                if (isConfirm) {
+                    $.ajax({
+                        url: '/publish-question',
+                        type: "GET",
+                        success: function (data) {
+                            console.log(data);
+                            $("#myModal").modal();
+                        }
+                    });
+                } else {
+                    // swal("Cancelled", "", "error");
+                }
+            })
+
+            // }
         });
 
         $(document).ready(function(){
