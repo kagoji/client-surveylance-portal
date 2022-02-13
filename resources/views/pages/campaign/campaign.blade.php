@@ -65,14 +65,14 @@
                                 <table class="table table-bordered">
                                     <thead >
                                     <tr>
-                                        <th style="width: 10px">Serial</th>
-                                        <th>Campaign Name</th>
-                                        <th>Campaign Title</th>
-                                        <th>Category</th>
-                                        <th>Start date</th>
-                                        <th>End date</th>
-                                        <th>Status</th>
-                                        <th style="width: 160px">Action</th>
+                                        <th style="width: 10px">SERIAL</th>
+                                        <th>CAMPAIGN Name</th>
+                                        <th>CAMPAIGN Title</th>
+                                        <th>CATEGORY</th>
+                                        <th>START DATE</th>
+                                        <th>END DATE</th>
+                                        <th>STATUS</th>
+                                        <th style="width: 160px">ACTION</th>
                                     </tr>
                                     </thead>
                                     <tbody>

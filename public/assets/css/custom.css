@@ -3,6 +3,9 @@
 ## Custom CSS
 ###############
 */
+.content-wrapper {
+    background-color: #F8F2F3;
+}
 
 .panel-tools .btn-link {
   color: #a47441;

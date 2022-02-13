@@ -77,18 +77,18 @@
                                 <table class="table table-bordered">
                                     <thead>
                                     <tr>
-                                        <th style="width: 10px">Serial</th>
-                                        <th>Campaign Name</th>
-                                        <th>Question Title</th>
-                                        <th>Question Type</th>
-                                        <th>Answer Type</th>
-                                        <th>Question Position</th>
-                                        <th>Question Point</th>
-                                        <th>Is csat</th>
-                                        <th>Is nps</th>
-                                        <th>Is ces</th>
-                                        <th>Status</th>
-                                        <th style="width: 160px">Action</th>
+                                        <th style="width: 10px">SERIAL</th>
+                                        <th>CAMPAIGN NAME</th>
+                                        <th>QUESTION TITLE</th>
+                                        <th>QUESTION TYPE</th>
+                                        <th>Answer TYPE</th>
+                                        <th>QUESTION POSITION</th>
+                                        <th>QUESTION POINT</th>
+                                        <th>IS CSAT</th>
+                                        <th>IS NPS</th>
+                                        <th>IS CES</th>
+                                        <th>STATUS</th>
+                                        <th style="width: 160px">ACTION</th>
                                     </tr>
                                     </thead>
                                     <tbody>
