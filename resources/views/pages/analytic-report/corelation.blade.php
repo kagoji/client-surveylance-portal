@@ -692,8 +692,6 @@
 
             jQuery('.current_question').change(function() {
 
-                alert('ok');
-
                 var question = jQuery(this).val();
                 var site_url = jQuery('.site_url').val();
 

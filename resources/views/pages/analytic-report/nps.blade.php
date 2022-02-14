@@ -440,7 +440,7 @@
                         success: function(data) {
                             console.log(data);
 
-                            jQuery('.select_question1').html(data);
+                            jQuery('.select_question').html(data);
                         }
                     });
 
