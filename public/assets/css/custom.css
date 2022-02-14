@@ -506,7 +506,7 @@ cursor:pointer;
 }
 
 .swal-footer{
-    display: inherit !important;
+    /*display: inherit !important;*/
 }
 
 

@@ -66,7 +66,7 @@
                                     <thead >
                                     <tr>
                                         <th>SERIAL</th>
-                                        <th>CAMPAIGN NAME</th>
+                                        {{--<th>CAMPAIGN NAME</th>--}}
                                         <th>CAMPAIGN TITLE</th>
                                         <th>CATEGORY</th>
                                         <th>START DATE</th>
@@ -80,7 +80,7 @@
                                     @forelse($campaigns as $key=>$campaign)
                                     <tr>
                                         <td>{{ $campaigns->firstItem() + $key }}</td>
-                                        <td>{{$campaign->campaign_name}}</td>
+                                        {{--<td>{{$campaign->campaign_name}}</td>--}}
                                         <td>{{$campaign->campaign_title}}</td>
                                         <td>{{$campaign->getCategory->category_name??''}}</td>
                                         <td>{{date("d/m/Y", strtotime($campaign->campaign_start_date))}}</td>
@@ -186,7 +186,7 @@
             text: "You Want To Delete!",
             icon: "success",
             buttons: [
-                'No, cancel it!',
+                'No',
                 'Yes, I am sure!'
             ],
             dangerMode: true,
@@ -206,7 +206,7 @@
             text: msg,
             icon: "success",
             buttons: [
-                'No, cancel it!',
+                'No',
                 'Yes, I am sure!'
             ],
             dangerMode: true,

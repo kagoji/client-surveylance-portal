@@ -173,7 +173,7 @@
                 text: "You Want To Delete!",
                 icon: "success",
                 buttons: [
-                    'No, cancel it!',
+                    'No',
                     'Yes, I am sure!'
                 ],
                 dangerMode: true,
@@ -194,7 +194,7 @@
                 text: msg,
                 icon: "success",
                 buttons: [
-                    'No, cancel it!',
+                    'No',
                     'Yes, I am sure!'
                 ],
                 dangerMode: true,
