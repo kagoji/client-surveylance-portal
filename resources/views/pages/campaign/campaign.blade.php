@@ -65,7 +65,7 @@
                                 <table class="table table-bordered">
                                     <thead >
                                     <tr>
-                                        <th>SERIAL</th>
+                                        <th style="width: 10px">SERIAL</th>
                                         {{--<th>CAMPAIGN NAME</th>--}}
                                         <th>CAMPAIGN TITLE</th>
                                         <th>CATEGORY</th>

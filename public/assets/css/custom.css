@@ -11,6 +11,7 @@
     border: inherit!important;
     font-size: smaller;
     color: grey;
+    font-family: 'Yantramanav', sans-serif;
 }
 
 .table-bordered tr{
@@ -24,6 +25,8 @@
     text-align: center;
     background-color: #6c757d;
     color: #fff;
+    font-size: smaller;
+    font-family: 'Yantramanav', sans-serif;
 }
 
 .panel-tools .btn-link {
@@ -356,7 +359,8 @@ cursor:pointer;
 }*/
 .custom-btn{
     background-color: #ce367f;
-    font-weight: 600;
+    /*font-weight: 600;*/
+    font-size: smaller;
     color: #fff;
     height: 37px;
     border-radius: 0.25rem;
@@ -375,7 +379,7 @@ cursor:pointer;
 
 .custom-btn-search{
     background-color: #57517b;
-    font-weight: 600;
+    /*font-weight: 600;*/
     color: #fff;
     height: 37px;
     border-radius: 0.25rem;
@@ -384,12 +388,18 @@ cursor:pointer;
     outline: none;
     box-shadow: none;
     border: none;
+    font-size: smaller;
     /*box-shadow: none !important;*/
 }
 
 .custom-btn-search:hover{
     background: #007bff;
     color: #fff;
+}
+
+.q-list{
+    width: 680px;
+    margin-left: 124px;
 }
 
 .inh-background .card{
@@ -419,7 +429,7 @@ cursor:pointer;
 
 .ourFeatureItem {
     background: #fcfcfa;
-    padding: 20px;
+    padding: 10px;
     border-radius: 15px;
     /*box-shadow: 0px 0px 20px 0px rgb(0 0 0);*/
     transition: all 0.5s;
@@ -430,6 +440,10 @@ cursor:pointer;
 .ourFeatureItem:hover{
     box-shadow: 0px 0px 20px 0px rgb(0 0 0);
     background: #fff;
+}
+
+.ourFeatureItem p{
+    margin: 0px;
 }
 
 .breadcrumb{
@@ -543,5 +557,10 @@ cursor:pointer;
 }
 .chart-btn{
     max-width: 270px;
+}
+
+.q-list {
+    width: 398px;
+    margin-left: 20px;
 }
 }

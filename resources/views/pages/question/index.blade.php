@@ -39,7 +39,7 @@
                             <div class="row justify-content-center" >
                                 <div class="col-md-9 col-sm-12 d-flex justify-content-center" >
 
-                                <div class="col-md-4 col-sm-12">
+                                <div class="col-md-3 col-sm-12">
                                     <a href="/question-campaign">
                                         <div class="ourFeatureItem">
                                             <div class="row">
@@ -49,7 +49,7 @@
                                                 <div class="icon col-md-3">
                                                     <img src="{{asset('/image/scratch.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
                                                 </div>
-                                                <div class="col-md-8">
+                                                <div class="col-md-12">
                                                     <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
                                                         your interest.</p>
                                                 </div>
@@ -59,7 +59,7 @@
                                     <!-- /.card -->
                                 </div>
                                 <!-- ./col -->
-                                <div class="col-md-4 col-sm-12">
+                                <div class="col-md-3 col-sm-12">
                                     <a href="#">
                                         <div class="ourFeatureItem">
                                             <div class="row">
@@ -69,7 +69,7 @@
                                                 <div class="icon col-md-3">
                                                     <img src="{{asset('/image/templates.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
                                                 </div>
-                                                <div class="col-md-8">
+                                                <div class="col-md-12">
                                                     <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
                                                         your interest.</p>
                                                 </div>
@@ -79,7 +79,7 @@
                                     <!-- /.card -->
                                 </div>
                                 <!-- ./col -->
-                                <div class="col-md-4 col-sm-12">
+                                <div class="col-md-3 col-sm-12">
                                     <a href="#">
                                         <div class="ourFeatureItem">
                                             <div class="row">
@@ -89,7 +89,7 @@
                                                 <div class="icon col-md-3">
                                                     <img src="{{asset('/image/help.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
                                                 </div>
-                                                <div class="col-md-8">
+                                                <div class="col-md-12">
                                                     <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
                                                         your interest.</p>
                                                 </div>
@@ -102,7 +102,7 @@
                                 </div>
                                 <div class="col-md-9 inh-background">
                                     <a href="/question">
-                                        <div class="card">
+                                        <div class="card q-list">
                                             <button class="custom-btn">Question List</button>
                                         </div>
                                     </a>

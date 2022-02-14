@@ -28,15 +28,18 @@
 
     {{--<link rel="stylesheet" href="{{asset('assets/css/main.css')}}">--}}
     <link rel="stylesheet" href="{{asset('assets/css/custom.css')}}">
+    <link rel="stylesheet" href="{{asset('assets/css/loader.css')}}">
     @yield('css')
 </head>
-<body class="hold-transition sidebar-mini layout-fixed">
+<body class="hold-transition sidebar-mini layout-fixed " onload="myFunction()" style="margin:0;">
 <div class="wrapper">
 
     <!-- Preloader -->
-    <div class="preloader flex-column justify-content-center align-items-center">
+    {{--<div class="preloader flex-column justify-content-center align-items-center">
         <img class="animation__shake" src="{{asset('dist/img/AdminLTELogo.png')}}" alt="AdminLTELogo" height="60" width="60">
-    </div>
+    </div>--}}
+
+
 {{--<div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
     <a class="dropdown-item" href="{{ route('logout') }}"
        onclick="event.preventDefault();
@@ -59,6 +62,15 @@
 <!-- Content Wrapper. Contains page content -->
 @yield('content')
 <!-- /.content-wrapper -->
+
+    {{----custom loader------}}
+
+    <div id="loader">
+        <img id="loading-image" src="{{asset('assets/images/loader.svg')}}" alt="Loading..." />
+    </div>
+
+    {{--<div id="loader"></div>--}}
+
 
     {{--footer--}}
 
@@ -102,6 +114,24 @@
 <script src="{{asset('dist/js/pages/dashboard.js')}}"></script>
 
 <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+
+    <script>
+    $(window).on('load', function () {
+        $('#loader').hide();
+    });
+
+    var myVar;
+
+    function myFunction() {
+        myVar = setTimeout(showPage, 2000);
+    }
+
+    function showPage() {
+        document.getElementById("loader").style.display = "none";
+        document.getElementById("myDiv").style.display = "block";
+    }
+</script>
 
 @yield('js')
 </body>
