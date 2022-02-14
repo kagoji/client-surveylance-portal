@@ -38,22 +38,22 @@
                                                     $status = isset($_GET['campaign_status'])?$_GET['campaign_status']:'' ;
                                                     ?>
                                                     <div class="col-md-4">
-                                                        <select class="custom-select" name="campaign_status" id="campaign_status">
+                                                        <select class="custom-select" onchange="campaignSearch(this)" name="campaign_status" id="campaign_status">
                                                             <option value="">All</option>
                                                             <option value="{{ old('campaign_status','1') }}" {{ $status == '1' ? 'selected' : '' }}>Published</option>
                                                             <option value="{{ old('campaign_status','0') }}" {{ $status == '0' ? 'selected' : '' }}>Unpublished</option>
                                                         </select>
                                                     </div>
-                                                    <div class="col-md-2">
-                                                        <button type="submit" id="survey_info" class="btn custom-btn-search float-right">Search</button>
-                                                    </div>
+                                                    {{--<div class="col-md-2">
+                                                        <button type="submit" id="survey_info" class="btn custom-btn-search float-right">SEARCH</button>
+                                                    </div>--}}
                                                 </div>
 
                                         </form>
                                     </div>
                                 </div>
                                     <div class="col-md-6">
-                                        <a href="/campaign/create"><button class="btn custom-btn float-right"><b>+</b> Create New Campaign</button></a>
+                                        <a href="/campaign/create"><button class="btn custom-btn float-right"><b>+</b> CREATE NEW CAMPAIGN</button></a>
                                     </div>
                                 </div>
 
@@ -65,9 +65,9 @@
                                 <table class="table table-bordered">
                                     <thead >
                                     <tr>
-                                        <th style="width: 10px">SERIAL</th>
-                                        <th>CAMPAIGN Name</th>
-                                        <th>CAMPAIGN Title</th>
+                                        <th>SERIAL</th>
+                                        <th>CAMPAIGN NAME</th>
+                                        <th>CAMPAIGN TITLE</th>
                                         <th>CATEGORY</th>
                                         <th>START DATE</th>
                                         <th>END DATE</th>
@@ -91,7 +91,7 @@
                                                 @csrf
                                                 @method('delete')
                                                 <div class="btn-group">
-                                                    <button type="button" class="btn btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn btn-purple dropdown-toggle"><span class="caret"></span></button><ul class="dropdown-menu" role="menu">
+                                                    <button type="button" class="btn-sm btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn-sm btn-purple dropdown-toggle"><span class="caret"></span></button><ul class="dropdown-menu" role="menu">
                                                         <li>
                                                             <a href="/campaign/{{$campaign->id}}/edit">
                                                                 <i class="fa fa-edit "></i> Edit
@@ -102,12 +102,12 @@
 
 
                                                                 <a onclick="return publishbox('{{$campaign->id}}?active=1','You Want To Publish!')"  title="Click for Unpublish">
-                                                                    <i class="fa fa-unlock"></i> Publish
+                                                                    <i class="fa fa-unlock"></i> UnPublish
                                                                 </a>
 
                                                             @else
                                                                 <a onclick="return publishbox('{{$campaign->id}}?active=0','You Want To Unpublish!')" title="Click for Publish">
-                                                                    <i class="fa fa-lock"></i> Unpublish
+                                                                    <i class="fa fa-lock"></i> Publish
                                                                 </a>
                                                             @endif
                                                         </li>
@@ -160,7 +160,7 @@
                         <div class="inh-background" style="margin-left: 21px;display: inline-block">
                             <a href="/question-create">
                                 <div class="card">
-                                    <button class="custom-btn float-left"><b>+</b> Create Questionnaire</button>
+                                    <button class="custom-btn float-left"><b>+</b> CREATE QUESTIONNAIRE</button>
                                 </div>
                             </a>
                         </div>
@@ -223,6 +223,20 @@
 
             }
         })
+    }
+
+    function campaignSearch(id) {
+        var status_id = id.value;
+        window.location = "/campaign-search?campaign_status="+status_id;
+        /*$.ajax({
+            url: '/campaign-search',
+            type: "GET",
+            value:[campaign_status=status_id],
+            success: function (data) {
+                console.log(data);
+                // $("#myModal").modal();
+            }
+        });*/
     }
 
 

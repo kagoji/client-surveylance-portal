@@ -7,6 +7,25 @@
     background-color: #F8F2F3;
 }
 
+.table-bordered td{
+    border: inherit!important;
+    font-size: smaller;
+    color: grey;
+}
+
+.table-bordered tr{
+    border-bottom: 2px solid #dee2e6;
+
+    /*text-align: center;*/
+}
+
+.table-bordered thead tr{
+    /*border-bottom: 2px solid #dee2e6;*/
+    text-align: center;
+    background-color: #6c757d;
+    color: #fff;
+}
+
 .panel-tools .btn-link {
   color: #a47441;
   font-size: 18px;

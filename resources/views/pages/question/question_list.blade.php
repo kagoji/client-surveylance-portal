@@ -58,7 +58,7 @@
                                                         </select>
                                                     </div>
                                                     <div class="col-sm-2">
-                                                        <button type="submit" id="survey_info" class="btn custom-btn-search float-right">Search</button>
+                                                        <button type="submit" id="survey_info" class="btn custom-btn-search float-right">SEARCH</button>
                                                     </div>
                                                 </div>
 
@@ -66,7 +66,7 @@
                                         </div>
                                     </div>
                                     <div class="col-md-6">
-                                        <a href="/question-campaign"><button class="custom-btn float-right"><b>+</b> Create Questionnaire</button></a>
+                                        <a href="/question-campaign"><button class="custom-btn float-right"><b>+</b> CREATE QUESTIONNAIRE</button></a>
                                     </div>
                                 </div>
                             </div>
@@ -81,7 +81,7 @@
                                         <th>CAMPAIGN NAME</th>
                                         <th>QUESTION TITLE</th>
                                         <th>QUESTION TYPE</th>
-                                        <th>Answer TYPE</th>
+                                        <th>ANSWER TYPE</th>
                                         <th>QUESTION POSITION</th>
                                         <th>QUESTION POINT</th>
                                         <th>IS CSAT</th>
@@ -112,7 +112,7 @@
                                                 @method('delete')
 
                                                 <div class="btn-group">
-                                                    <button type="button" class="btn btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn btn-purple dropdown-toggle"><span class="caret"></span></button><ul class="dropdown-menu" role="menu">
+                                                    <button type="button" class="btn-sm btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn-sm btn-purple dropdown-toggle"><span class="caret"></span></button><ul class="dropdown-menu" role="menu">
                                                         <li>
                                                             <a href="/question-edit/{{$question->id}}">
                                                                 <i class="fa fa-edit "></i> Edit
@@ -121,11 +121,11 @@
                                                         <li>
                                                             @if($question->question_published_status == 0)
                                                                 <a onclick="return publishbox('{{$question->id}}?active=0','Do you want to publish the item!')"  title="Click for publish">
-                                                                    <i class="fa fa-lock"></i> Unpublish
+                                                                    <i class="fa fa-lock"></i> Publish
                                                                 </a>
                                                             @else
                                                                 <a onclick="return publishbox('{{$question->id}}?active=1','Do you want to unpublish the item!')" title="Click for unpublish">
-                                                                    <i class="fa fa-unlock"></i> Publish
+                                                                    <i class="fa fa-unlock"></i> Unpublish
                                                                 </a>
                                                             @endif
                                                         </li>
