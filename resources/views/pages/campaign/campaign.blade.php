@@ -83,8 +83,8 @@
                                         <td>{{$campaign->campaign_name}}</td>
                                         <td>{{$campaign->campaign_title}}</td>
                                         <td>{{$campaign->getCategory->category_name??''}}</td>
-                                        <td>{{$campaign->campaign_start_date}}</td>
-                                        <td>{{$campaign->campaign_end_date}}</td>
+                                        <td>{{date("d/m/Y", strtotime($campaign->campaign_start_date))}}</td>
+                                        <td>{{date("d/m/Y", strtotime($campaign->campaign_end_date))}}</td>
                                         <td style="color:{{$campaign->campaign_status==1?'Green':'Red'}} ">{{$campaign->campaign_status==1?'Publish':'Unpublish'}}</td>
                                         <td>
                                             <form action="/campaign/{{$campaign->id}}" id="delete_form" method="POST">
