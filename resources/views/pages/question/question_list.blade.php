@@ -112,7 +112,7 @@
                                                 @method('delete')
 
                                                 <div class="btn-group">
-                                                    <button type="button" class="btn-sm btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn-sm btn-purple dropdown-toggle"><span class="caret"></span></button><ul class="dropdown-menu" role="menu">
+                                                    <button data-toggle="dropdown" type="button" class="btn-sm btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn-sm btn-purple dropdown-toggle"><span class="caret"></span></button><ul class="dropdown-menu" role="menu">
                                                         <li>
                                                             <a href="/question-edit/{{$question->id}}">
                                                                 <i class="fa fa-edit "></i> Edit
@@ -120,11 +120,11 @@
                                                         </li>
                                                         <li>
                                                             @if($question->question_published_status == 0)
-                                                                <a onclick="return publishbox('{{$question->id}}?active=0','Do you want to publish the item!')"  title="Click for publish">
+                                                                <a class="btn-publish" onclick="return publishbox('{{$question->id}}?active=0','Do you want to publish the item!')"  title="Click for publish">
                                                                     <i class="fa fa-lock"></i> Publish
                                                                 </a>
                                                             @else
-                                                                <a onclick="return publishbox('{{$question->id}}?active=1','Do you want to unpublish the item!')" title="Click for unpublish">
+                                                                <a class="btn-publish" onclick="return publishbox('{{$question->id}}?active=1','Do you want to unpublish the item!')" title="Click for unpublish">
                                                                     <i class="fa fa-unlock"></i> Unpublish
                                                                 </a>
                                                             @endif

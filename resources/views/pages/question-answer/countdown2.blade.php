@@ -267,7 +267,7 @@
                                                     <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
                                                     <div class="chartMainBody">
                                                         <div class="container">
-                                                            <div class="row">
+                                                            <div class="row" style="display: block">
                                                                 <div class="col-xs-12 p-70">
                                                                     <div class="tab-content">
                                                                         <div role="tabpanel" class="tab-pane active" id="Pie">

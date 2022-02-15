@@ -15,14 +15,14 @@
 }
 
 .table-bordered tr{
-    border-bottom: 2px solid #dee2e6;
+    border-bottom: 1px solid #dee2e6;
 
     /*text-align: center;*/
 }
 
 .table-bordered thead tr{
     /*border-bottom: 2px solid #dee2e6;*/
-    text-align: center;
+    /*text-align: center;*/
     background-color: #6c757d;
     color: #fff;
     font-size: smaller;
@@ -377,8 +377,16 @@ cursor:pointer;
     color: #fff;
 }
 
+.btn-publish{
+    cursor: pointer !important;
+}
+
+.btn-publish:hover{
+    color: #007bff;
+}
+
 .custom-btn-search{
-    background-color: #57517b;
+    background-color: #1F1C3A;
     /*font-weight: 600;*/
     color: #fff;
     height: 37px;
@@ -480,9 +488,10 @@ cursor:pointer;
 }
 
 .btn-purple {
-    background-color: #57517b;
-    border-color: #413d5c;
+    background-color: #1F1C3A;
+    border-color: #1F1C3A;
     color: #ffffff;
+    border: 0px;
 }
 
 .dropdown-menu a{

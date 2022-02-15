@@ -380,10 +380,10 @@ $new_possition = Session::get('question_array')== null?$question_count+1:$update
 
             swal({
                 title: "Are you sure?",
-                text: "You Want To Delete!",
+                text: "You Want To Publish!",
                 icon: "success",
                 buttons: [
-                    'No, cancel it!',
+                    'No!',
                     'Yes, I am sure!'
                 ],
                 dangerMode: true,

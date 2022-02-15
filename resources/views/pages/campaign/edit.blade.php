@@ -108,7 +108,7 @@
                                         <div class="form-group row">
                                             <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Number Of Days <span style="color: red">*</span></label>
                                             <div class="col-sm-8">
-                                                <input type="number" value="{{ old('campaign_num_of_days',$campaign->campaign_num_of_days) }}" name="campaign_num_of_days" class="form-control " id="campaign_num_of_days" placeholder="Campaign Number Of Days" required>
+                                                <input type="number" min="0" value="{{ old('campaign_num_of_days',$campaign->campaign_num_of_days) }}" name="campaign_num_of_days" class="form-control " id="campaign_num_of_days" placeholder="Campaign Number Of Days" required>
                                                 @error('campaign_num_of_days')
                                                 <div class="alert alert-danger">{{ $message }}</div>
                                                 @enderror
@@ -117,7 +117,7 @@
                                         <div class="form-group row">
                                             <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign Total Cost <span style="color: red">*</span></label>
                                             <div class="col-sm-8">
-                                                <input type="text" max="6" value="{{ old('campaign_total_cost',$campaign->campaign_total_cost) }}" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign total cost in BDT" required>
+                                                <input type="number" min="0" max="6" value="{{ old('campaign_total_cost',$campaign->campaign_total_cost) }}" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign total cost in BDT" required>
                                                 @error('campaign_total_cost')
                                                 <div class="alert alert-danger">{{ $message }}</div>
                                                 @enderror
@@ -152,7 +152,7 @@
                                         <div class="form-group row">
                                             <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Target User <span style="color: red">*</span></label>
                                             <div class="col-sm-8">
-                                                <input type="number" value="{{ old('campaign_target_user',$campaign->campaign_target_user) }}" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
+                                                <input type="number" min="0" value="{{ old('campaign_target_user',$campaign->campaign_target_user) }}" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
                                                 @error('campaign_target_user')
                                                 <div class="alert alert-danger">{{ $message }}</div>
                                                 @enderror
@@ -179,7 +179,7 @@
                                         <div class="form-group row">
                                             <label class=" col-sm-4 col-form-label" for="inputSuccess"> Campaign Number Of Zone </label>
                                             <div class="col-sm-8">
-                                                <input type="number" value="{{ old('campaign_total_num_of_zone',$campaign->campaign_total_num_of_zone) }}" name="campaign_total_num_of_zone" class="form-control " id="campaign_total_num_of_zone" placeholder="Campaign Number Of Zone">
+                                                <input type="number" min="0" value="{{ old('campaign_total_num_of_zone',$campaign->campaign_total_num_of_zone) }}" name="campaign_total_num_of_zone" class="form-control " id="campaign_total_num_of_zone" placeholder="Campaign Number Of Zone">
                                                 @error('campaign_image')
                                                 <div class="alert alert-danger">{{ $message }}</div>
                                                 @enderror
@@ -294,6 +294,20 @@
         }
 
         $(document).ready(function() {
+            $(function(){
+                var dtToday = new Date();
+
+                var month = dtToday.getMonth() + 1;
+                var day = dtToday.getDate() - 1;
+                var year = dtToday.getFullYear();
+                if(month < 10)
+                    month = '0' + month.toString();
+                if(day < 10)
+                    day = '0' + day.toString();
+
+                var maxDate = year + '-' + month + '-' + day;
+                $('#campaign_start_date').attr('min', maxDate);
+            });
             var campaign_start_date1 = $("#campaign_start_date").val();
             $("#campaign_end_date").attr("min", campaign_start_date1);
 

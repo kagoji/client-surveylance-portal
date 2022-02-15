@@ -487,10 +487,10 @@
         $('.publish_qus').click(function (event) {
             swal({
                 title: "Are you sure?",
-                text: "You Want To Delete!",
+                text: "You Want To Publish!",
                 icon: "success",
                 buttons: [
-                    'No, cancel it!',
+                    'No!',
                     'Yes, I am sure!'
                 ],
                 dangerMode: true,

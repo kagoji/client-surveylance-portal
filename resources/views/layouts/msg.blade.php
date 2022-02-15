@@ -36,3 +36,8 @@
 </div>
 @endif
 
+<script>
+    setTimeout(function(){
+        $('.alert').delay(5000).fadeOut('slow');
+    }, 1000);
+</script>

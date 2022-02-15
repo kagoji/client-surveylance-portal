@@ -173,7 +173,7 @@
                                                                         </div>
                                                                     </div>
 
-                                                                    <div class="col-md-1"></div>
+                                                                    {{--<div class="col-md-1"></div>--}}
                                                                     <!-- <div class="col-md-1">
                                                                         <label for="search_from">
                                                                             <strong> </strong>
@@ -181,7 +181,7 @@
                                                                         <i class="fa fa-arrow-right" aria-hidden="true"></i>
                                                                     </div> -->
 
-                                                                    <div class="col-md-3">
+                                                                    <div class="col-md-4">
                                                                         <div class="form-group has-feedback ">
                                                                             <label for="search_from">
                                                                                 <strong>Independent by Question : </strong>

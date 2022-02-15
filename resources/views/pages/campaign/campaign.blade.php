@@ -91,7 +91,7 @@
                                                 @csrf
                                                 @method('delete')
                                                 <div class="btn-group">
-                                                    <button type="button" class="btn-sm btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn-sm btn-purple dropdown-toggle"><span class="caret"></span></button><ul class="dropdown-menu" role="menu">
+                                                    <button data-toggle="dropdown" type="button" class="btn-sm btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn-sm btn-purple dropdown-toggle"><span class="caret"></span></button><ul class="dropdown-menu" role="menu">
                                                         <li>
                                                             <a href="/campaign/{{$campaign->id}}/edit">
                                                                 <i class="fa fa-edit "></i> Edit
@@ -101,12 +101,12 @@
                                                             @if($campaign->campaign_status == 1)
 
 
-                                                                <a onclick="return publishbox('{{$campaign->id}}?active=1','You Want To Publish!')"  title="Click for Unpublish">
+                                                                <a class="btn-publish" onclick="return publishbox('{{$campaign->id}}?active=1','You Want To Publish!')"  title="Click for Unpublish">
                                                                     <i class="fa fa-unlock"></i> UnPublish
                                                                 </a>
 
                                                             @else
-                                                                <a onclick="return publishbox('{{$campaign->id}}?active=0','You Want To Unpublish!')" title="Click for Publish">
+                                                                <a class="btn-publish" onclick="return publishbox('{{$campaign->id}}?active=0','You Want To Unpublish!')" title="Click for Publish">
                                                                     <i class="fa fa-lock"></i> Publish
                                                                 </a>
                                                             @endif

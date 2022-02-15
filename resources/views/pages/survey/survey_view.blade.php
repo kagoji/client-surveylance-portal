@@ -159,7 +159,7 @@
                         <div class="form-group row">
                             <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Number Of Days <span style="color: red">*</span></label>
                             <div class="col-sm-8">
-                                <input type="number" value="" name="campaign_num_of_days" class="form-control " id="campaign_num_of_days" placeholder="Campaign Number Of Days" required>
+                                <input type="number" min="0" value="" name="campaign_num_of_days" class="form-control " id="campaign_num_of_days" placeholder="Campaign Number Of Days" required>
                                 <span id="campaign_num_of_days_status" style="color: red"></span>
                             </div>
 
@@ -167,7 +167,7 @@
                         <div class="form-group row">
                             <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign Total Cost <span style="color: red">*</span></label>
                             <div class="col-sm-8">
-                                <input type="text" value="" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign total cost in BDT" required>
+                                <input type="number" min="0" value="" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign total cost in BDT" required>
                                 <span id="campaign_total_cost_status" style="color: red"></span>
                             </div>
                         </div>
@@ -198,7 +198,7 @@
                         <div class="form-group row">
                             <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Target User <span style="color: red">*</span></label>
                             <div class="col-sm-8">
-                                <input type="number" value="" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
+                                <input type="number" min="0" value="" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
                                 <span id="campaign_target_user_status" style="color: red"></span>
                             </div>
                         </div>
@@ -217,7 +217,7 @@
                         <div class="form-group row">
                             <label class=" col-sm-4 col-form-label" for="inputSuccess"> Campaign Number Of Zone </label>
                             <div class="col-sm-8">
-                                <input type="number" value="" name="campaign_total_num_of_zone" class="form-control " id="campaign_total_num_of_zone" placeholder="Campaign Number Of Zone" required>
+                                <input type="number" min="0" value="" name="campaign_total_num_of_zone" class="form-control " id="campaign_total_num_of_zone" placeholder="Campaign Number Of Zone" required>
                                 <span id="campaign_total_num_of_zone_status" style="color: red"></span>
                             </div>
                         </div>
@@ -385,7 +385,22 @@
                 if (file) {
                     blah.src = URL.createObjectURL(file)
                 }
-            }
+            };
+
+            $(function(){
+                var dtToday = new Date();
+
+                var month = dtToday.getMonth() + 1;
+                var day = dtToday.getDate() - 1;
+                var year = dtToday.getFullYear();
+                if(month < 10)
+                    month = '0' + month.toString();
+                if(day < 10)
+                    day = '0' + day.toString();
+
+                var maxDate = year + '-' + month + '-' + day;
+                $('#campaign_start_date').attr('min', maxDate);
+            });
 
             $("#campaign_start_date").change(function(){
                 var campaign_start_date = $("#campaign_start_date").val();
