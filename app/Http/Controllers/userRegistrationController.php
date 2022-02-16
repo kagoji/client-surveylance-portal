@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 use Auth;
 use DB;
+use Validator;
+use App\Model\userModel;
 
 
 
@@ -41,6 +43,8 @@ class userRegistrationController extends Controller
         $user = Auth::user();
         return view('pages.user.profile',compact('user'));
     }
+
+
     public function editProfile($id){
         $user = Auth::user();
         return view('pages.user.edit',compact('user'));
@@ -80,11 +84,12 @@ class userRegistrationController extends Controller
         $user_date['password']=$request->password;
         Session::push('user_date',$user_date);
 
-        $save_otp = $this->user->otpSave($request);
+        $save_otp = $this->user->otpSave($request,'registration');
 
         return redirect("/otp")->with('success', 'OTP is:'.$save_otp->secret_key);
 
     }
+
 
     public function otpVarify(Request $request){
         $data = Session::get('user_date');
@@ -100,11 +105,91 @@ class userRegistrationController extends Controller
             }
             return redirect("/");
         }else{
-            return back()->with('error', 'OTP Not Match!');;
+            return back()->with('error', 'OTP Not Match!');
         }
     }
 
+    public function forgetPassword(){
+//        session()->forget('url');
+        return view('pages.user.forget_password');
+    }
 
+    public function passwordOtp(Request $request){
+        $validator = Validator::make($request->all(), [
+            'user_mobile' => 'required|regex:/(01)[0-9]/|max:11|min:11'
+        ],
+            [
+                'user_mobile.required' => "Mobile Number is Required",
+                'user_mobile.regex' => "Mobile Number not valid"
+            ]
+        );
+        if($validator->fails()){
+            return back()->withErrors($validator)->withInput();
+        }
+        $mobile_number = $request->user_mobile;
+        $mobile_varify = $this->user->checkMobile($mobile_number);
+        if(count($mobile_varify)<1){
+            return back()->with('error', 'This Mobile Number is Not Valid User!')->withInput();
+        }
+        session()->forget('forget_mobile');
+        Session::push('forget_mobile',$mobile_number);
+        $save_otp = $this->user->otpSave($request,'change password');
+        $success = $save_otp->secret_key;
+//        return $request->all();
+            return view('pages.user.otp_varify',compact('success'));
+    }
+
+
+    public function passwordOtpVarify(Request $request){
+        $data = Session::get('forget_mobile');
+        $check_otp = $this->user->checkOtp($data[0],$request->otp_number);
+        if($check_otp == true){
+            return redirect("/forget-password-update");
+        }else{
+            return back()->with('error', 'OTP Not Match!');
+        }
+    }
+
+    public function forgetPasswordUpdate(){
+//        session()->forget('url');
+        return view('pages.user.forget_password_update');
+    }
+
+    public function updatePasswordSubmit(Request $request){
+//        return 'ok';
+        $validation = Validator::make($request->all(), [
+            'password' => 'min:6|regex:/[0-9]/|required_with:confirm_password|same:confirm_password',
+            'confirm_password' => 'required',
+        ],
+            [
+                'password.required' => "Password is Required",
+                'password.regex' => "Password should contain at least a number",
+                'password.same' => "Password and confirm password not match",
+                'confirm_password.required' => "Confirm Password is Required",
+            ]
+        );
+        if($validation->fails()){
+            return back()->withErrors($validation)->withInput();
+        }
+        $data = Session::get('forget_mobile');
+        $pas_update = $this->user->updatePassword($request,$data[0]);
+        $user = userModel::where('user_mobile',$data[0])->first();
+        $request->session()->forget('forget_mobile');
+        $credentials = array('email'=>$user->email,'password'=>$request->password);
+//            $credentials = $request->only('email', 'password');
+        if (Auth::attempt($credentials)) {
+            return redirect("/home");
+        }else{
+            return redirect("/login");
+        }
+//
+//
+//
+//        $save_otp = $this->user->otpSave($request,'registration');
+//
+//        return redirect("/otp")->with('success', 'OTP is:'.$save_otp->secret_key);
+
+    }
 
 
 }

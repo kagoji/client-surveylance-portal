@@ -29,6 +29,11 @@ use Illuminate\Support\Facades\Route;
     Route::get('/otp', 'userRegistrationController@otp')->name('otp');
     Route::post('/otp-verify', 'userRegistrationController@otpVarify')->name('otp-verify');
 //Route::get('/registration-user', 'userRegistrationController@registrationUser')->name('registration-user');
+Route::get('/forget-password', 'userRegistrationController@forgetPassword')->name('forget-password');
+Route::post('/forget-password-otp', 'userRegistrationController@passwordOtp')->name('forget-password-otp');
+Route::post('/password-otp-verify', 'userRegistrationController@passwordOtpVarify')->name('password-otp-verify');
+Route::get('/forget-password-update', 'userRegistrationController@forgetPasswordUpdate')->name('forget-password-update');
+Route::post('/update-password-submit', 'userRegistrationController@updatePasswordSubmit')->name('update-password-submit');
 
 
 Auth::routes();
@@ -38,15 +43,21 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/home', function () {
         return view('dashboard');
     });
+
+    //user
     Route::get('/welcome', 'userRegistrationController@welcome')->name('/welcome');
     Route::get('/view-profile', 'userRegistrationController@viewProfile')->name('view-profile');
     Route::get('/edit-profile/{id}', 'userRegistrationController@editProfile')->name('edit-profile');
     Route::post('/profile-update', 'userRegistrationController@updateProfile')->name('edit-profile');
     Route::get('/survey', 'surveyController@survey')->name('survey');
+
+
+    //campaign
     Route::resource('/campaign', 'campaignController')->name('*','/campaign');
     Route::post('/campaign-store', 'campaignController@storeCampaign')->name('campaign-store');
     Route::get('/campaign-search', 'campaignController@searchCampaign')->name('campaign-search');
 
+    //question
     Route::resource('/question', 'questionController')->name('*','question');
     Route::get('/question-edit/{id}', 'questionController@questionEdit')->name('question-edit');
     Route::post('/question_update', 'questionController@questionUpdate')->name('question_update');
@@ -54,6 +65,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/question-campaign', 'questionController@questionCampaign')->name('question-campaign');
     Route::get('/publish-question', 'questionController@publishQuestion')->name('publish-question');
     Route::get('/search-question', 'questionController@searchQuestion')->name('search-question');
+
 
     //report
     Route::get('/admin/campaign/participate/countdown',array('as'=>'Campaign Survey Countdown' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getAllContentCountdown'));

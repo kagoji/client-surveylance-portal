@@ -93,13 +93,13 @@ class userRepository implements userRepositoryInterface{
         }
     }
 
-    public function otpSave($request)
+    public function otpSave($request,$type)
     {
         $random_num = rand(1000,10000);
 
         $user_otp = new OTP();
         $user_otp->msisdn = $request->user_mobile;
-        $user_otp->otp_for = 'registration';
+        $user_otp->otp_for = $type;
         $user_otp->secret_key = $random_num;
         $user_otp->verify_status = 0;
         $user_otp->save();
@@ -133,13 +133,20 @@ class userRepository implements userRepositoryInterface{
     }
 
     public function checkOtp($mobile,$otp_number){
-
         $otp = OTP::where('secret_key',$otp_number)->where('msisdn',$mobile)->orderBy('msisdn', 'desc')->first();
-
         if($otp!=null){
             return true;
         }else{
             return false;
         }
+    }
+
+    public function checkMobile($mobile){
+        return $otp = userModel::where('user_mobile',$mobile)->get();
+    }
+
+    public function updatePassword($request,$mobile){
+        return userModel::where('user_mobile', $mobile)
+            ->update(['password' => bcrypt($request->password)]);
     }
 }

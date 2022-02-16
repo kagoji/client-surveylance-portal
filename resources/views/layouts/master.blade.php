@@ -31,7 +31,7 @@
     <link rel="stylesheet" href="{{asset('assets/css/loader.css')}}">
     @yield('css')
 </head>
-<body class="hold-transition sidebar-mini layout-fixed " onload="myFunction()" style="margin:0;">
+<body class="hold-transition sidebar-mini layout-fixed " onload="myFunction()">
 <div class="wrapper">
 
     <!-- Preloader -->

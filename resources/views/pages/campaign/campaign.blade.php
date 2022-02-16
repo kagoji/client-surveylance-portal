@@ -101,12 +101,12 @@
                                                             @if($campaign->campaign_status == 1)
 
 
-                                                                <a class="btn-publish" onclick="return publishbox('{{$campaign->id}}?active=1','You Want To Publish!')"  title="Click for Unpublish">
+                                                                <a class="btn-publish" onclick="return publishbox('{{$campaign->id}}?active=1','You Want To Unpublish!')"  title="Click for Unpublish">
                                                                     <i class="fa fa-unlock"></i> UnPublish
                                                                 </a>
 
                                                             @else
-                                                                <a class="btn-publish" onclick="return publishbox('{{$campaign->id}}?active=0','You Want To Unpublish!')" title="Click for Publish">
+                                                                <a class="btn-publish" onclick="return publishbox('{{$campaign->id}}?active=0','You Want To Publish!')" title="Click for Publish">
                                                                     <i class="fa fa-lock"></i> Publish
                                                                 </a>
                                                             @endif

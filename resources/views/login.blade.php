@@ -9,7 +9,7 @@
     <!-- /.login-logo -->
     <div class="card">
         <div class="card-body login-card-body">
-            <p class="login-box-msg">Sign in to start your session2</p>
+            <p class="login-box-msg">Sign in to start your session</p>
 
             <form action="{{ route('login') }}" method="post">
                 @csrf
@@ -69,6 +69,9 @@
             </p>--}}
             <p class="mb-0">
                 <a href="/user-registration" class="text-center">Register a new membership</a>
+            </p>
+            <p class="mb-0">
+                <a href="/forget-password" class="text-center">I forgot my password</a>
             </p>
         </div>
         <!-- /.login-card-body -->
