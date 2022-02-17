@@ -8,9 +8,9 @@
     <!-- Sidebar -->
     <div class="sidebar">
         <!-- Sidebar user panel (optional) -->
-        <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+        <div class="user-panel mt-3 pb-3 mb-3 align-items-center" style="display: flex">
             <div class="image">
-                <img src="{{asset(Auth::user()->user_profile_image?Auth::user()->user_profile_image:'assets/images/profile.png')}}" class="img-circle elevation-2" alt="User Image">
+                <img style="height: 30px; width: 30px" src="{{asset(Auth::user()->user_profile_image?Auth::user()->user_profile_image:'assets/images/profile.png')}}" class="img-circle elevation-2" alt="User Image">
             </div>
             <div class="info">
                 <span class="d-block" style="color: white"><a href="/view-profile">{{ Auth::user()->name }}</a> </span>

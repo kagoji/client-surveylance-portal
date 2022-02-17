@@ -37,9 +37,9 @@
 
                             <!-- /.card-body -->
                             <div class="row justify-content-center" >
-                                <div class="col-md-9 col-sm-12 d-flex justify-content-center" >
+                                <div class="col-md-7 col-sm-12 d-flex justify-content-center" >
 
-                                <div class="col-md-3 col-sm-12">
+                                <div class="col-md-4 col-sm-12">
                                     <a href="/question-campaign">
                                         <div class="ourFeatureItem">
                                             <div class="row">
@@ -59,7 +59,7 @@
                                     <!-- /.card -->
                                 </div>
                                 <!-- ./col -->
-                                <div class="col-md-3 col-sm-12">
+                                <div class="col-md-4 col-sm-12">
                                     <a href="#">
                                         <div class="ourFeatureItem">
                                             <div class="row">
@@ -79,7 +79,7 @@
                                     <!-- /.card -->
                                 </div>
                                 <!-- ./col -->
-                                <div class="col-md-3 col-sm-12">
+                                <div class="col-md-4 col-sm-12">
                                     <a href="#">
                                         <div class="ourFeatureItem">
                                             <div class="row">
@@ -100,9 +100,9 @@
                                 </div>
 
                                 </div>
-                                <div class="col-md-9 inh-background">
+                                <div class="col-md-7 inh-background ">
                                     <a href="/question">
-                                        <div class="card q-list">
+                                        <div class="card">
                                             <button class="custom-btn">Question List</button>
                                         </div>
                                     </a>

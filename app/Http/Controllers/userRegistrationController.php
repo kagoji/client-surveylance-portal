@@ -57,12 +57,48 @@ class userRegistrationController extends Controller
         $user = $this->user->updateUser($request);
         return redirect("/view-profile")->with('success', 'Profile Update Successfully');
     }
+
+
+    public function updatePrivacyProfile(Request $request){
+        $validation = $this->user->updatePrivacyUserValidation($request);
+        if($validation->fails()){
+            return back()->withErrors($validation)->withInput();
+        }
+        $user_detail = userModel::where('user_mobile',$request->user_mobile)->where('email',$request->email)->get();
+        if(count($user_detail)>0){
+            return back()->with('warning', 'Nothing Change')->withInput();
+        }else{
+            $request->session()->forget('update_user_date');
+            $user_date = array();
+            $user_date['email']=$request->email;
+            $user_date['user_mobile']=$request->user_mobile;
+            Session::push('update_user_date',$user_date);
+//            return $data = Session::get('update_user_date');
+            $save_otp = $this->user->otpSave($request,'privacy');
+            return view('pages.user.privacy_otp_varify',compact('save_otp'));
+        }
+        return redirect("/view-profile")->with('success', 'Profile Update Successfully');
+    }
+    public function submitUpdatePrivacyProfile(Request $request){
+        $data = Session::get('update_user_date');
+        $request->session()->forget('update_user_date');
+        $user = Auth::user();
+        $check_otp = $this->user->checkOtp($user->user_mobile,$request->otp_number);
+
+        if($check_otp == true){
+            $register_user = $this->user->privacyUpdateUser($data);
+            return redirect("/view-profile")->with('success', 'Profile Update Successfully');
+        }else{
+            return back()->with('error', 'OTP Not Match!');
+        }
+
+    }
+
     public function otp(){
         return view('pages.otp_varify');
     }
 
     public function saveRegistarUser(Request $request){
-//        return 'ok';
         $validation = $this->user->userValidation($request);
         if($validation->fails()){
             return back()->withErrors($validation)->withInput();
@@ -156,7 +192,6 @@ class userRegistrationController extends Controller
     }
 
     public function updatePasswordSubmit(Request $request){
-//        return 'ok';
         $validation = Validator::make($request->all(), [
             'password' => 'min:6|regex:/[0-9]/|required_with:confirm_password|same:confirm_password',
             'confirm_password' => 'required',
@@ -182,14 +217,6 @@ class userRegistrationController extends Controller
         }else{
             return redirect("/login");
         }
-//
-//
-//
-//        $save_otp = $this->user->otpSave($request,'registration');
-//
-//        return redirect("/otp")->with('success', 'OTP is:'.$save_otp->secret_key);
-
     }
-
 
 }

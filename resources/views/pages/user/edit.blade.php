@@ -34,78 +34,127 @@
 
                         @include('layouts.msg')
 
-                            <!-- /.card-header -->
+                        <!-- /.card-header -->
                             <div class="card-body">
-                                <form id="campaign_data" action="/profile-update" method="post" enctype="multipart/form-data">
-                                    <div class="modal-body">
-                                        {!! csrf_field() !!}
-                                        {{--<input type="hidden" name="campaign_id" value="{{$user->id}}">--}}
-                                        <div class="form-group row">
-                                            <?php $myName = explode(' ', $user->name); ?>
-                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Fast Name <span style="color: red">*</span></label>
-                                            <div class="col-sm-8">
-                                                <input type="text" value="{{ old('fast_name',isset($myName[0])?$myName[0]:'') }}" name="fast_name" class="form-control" id="fast_name" placeholder="Fast Name" required>
-                                                @error('fast_name')
-                                                <div class="alert alert-danger">{{ $message }}</div>
-                                                @enderror
-                                            </div>
+                                <div class="row">
+                                    <div class="card col-md-6" style="margin: 10px">
+                                        <div class="card-header">
+                                            <h3>General Info</h3>
                                         </div>
+                                        <form id="campaign_data" action="/profile-update" method="post" enctype="multipart/form-data">
+                                            <div class="modal-body">
+                                                {!! csrf_field() !!}
+                                                {{--<input type="hidden" name="campaign_id" value="{{$user->id}}">--}}
+                                                <div class="form-group row">
+                                                    <?php $myName = explode(' ', $user->name); ?>
+                                                    <label class="col-sm-4 col-form-label" for="inputSuccess"> Fast Name <span style="color: red">*</span></label>
+                                                    <div class="col-sm-8">
+                                                        <input type="text" value="{{ old('fast_name',isset($myName[0])?$myName[0]:'') }}" name="fast_name" class="form-control" id="fast_name" placeholder="Fast Name" required>
+                                                        @error('fast_name')
+                                                        <div class="alert alert-danger">{{ $message }}</div>
+                                                        @enderror
+                                                    </div>
+                                                </div>
 
-                                        <div class="form-group row">
-                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Last Name <span style="color: red">*</span></label>
-                                            <div class="col-sm-8">
-                                                <input type="text" value="{{ old('last_name',isset($myName[1])?$myName[1]:'') }}" name="last_name" class="form-control " id="last_name" placeholder="Last Name" required>
-                                                @error('last_name')
-                                                <div class="alert alert-danger">{{ $message }}</div>
-                                                @enderror
+                                                <div class="form-group row">
+                                                    <label class="col-sm-4 col-form-label" for="inputSuccess"> Last Name <span style="color: red">*</span></label>
+                                                    <div class="col-sm-8">
+                                                        <input type="text" value="{{ old('last_name',isset($myName[1])?$myName[1]:'') }}" name="last_name" class="form-control " id="last_name" placeholder="Last Name" required>
+                                                        @error('last_name')
+                                                        <div class="alert alert-danger">{{ $message }}</div>
+                                                        @enderror
+                                                    </div>
+                                                </div>
+
+
+
+                                                <div class="form-group row">
+                                                    <label class="col-sm-4 col-form-label" for="inputSuccess"> Image </label>
+                                                    <div class="col-sm-4">
+                                                        <input type="file" name="user_profile_image" class="form-control" id="user_profile_image" placeholder="Profile Image" accept="image/png, image/gif, image/jpeg" >
+                                                        @error('user_profile_image')
+                                                        <div class="alert alert-danger">{{ $message }}</div>
+                                                        @enderror
+                                                    </div>
+                                                    <div class="col-sm-4">
+                                                        <div class="image" >
+                                                            <img src="{{asset($user->user_profile_image?$user->user_profile_image:'assets/images/profile.png')}}" height="80px" width="80px" id="profile_image" class="img-circle elevation-2" alt="User Image">
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+
                                             </div>
+                                            <div class="modal-footer justify-content-between">
+                                                <button type="submit" id="survey_info" class="btn custom-btn float-right">Update</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div class="card col-md-5" style="margin: 10px">
+                                        <div class="card-header">
+                                            <h3>Privacy Info</h3>
                                         </div>
-                                        <div class="form-group row">
-                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Email <span style="color: red">*</span></label>
-                                            <div class="col-sm-8">
-                                                <input type="text" value="{{ old('email',$user->email) }}" name="email" class="form-control " id="email" placeholder="Email" required>
-                                                @error('email')
-                                                <div class="alert alert-danger">{{ $message }}</div>
-                                                @enderror
-                                            </div>
-                                        </div>
+                                        <form id="campaign_data" action="/privacy-profile-update" method="post" enctype="multipart/form-data">
+                                            <div class="modal-body" style="margin-bottom: 5px">
+                                                {!! csrf_field() !!}
+                                                {{--<input type="hidden" name="campaign_id" value="{{$user->id}}">--}}
 
-                                        <div class="form-group row">
-                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Mobile Number <span style="color: red">*</span></label>
-                                            <div class="col-sm-8">
-                                                <input type="number" value="{{ old('user_mobile',$user->user_mobile) }}" name="user_mobile" class="form-control " id="user_mobile" placeholder="Mobile Number" required>
-                                                @error('user_mobile')
-                                                <div class="alert alert-danger">{{ $message }}</div>
-                                                @enderror
-                                            </div>
-                                        </div>
+                                                <div class="form-group row">
+                                                    <label class="col-form-label col-sm-4" for="inputSuccess"> Email <span style="color: red">*</span></label>
+                                                    <div class="col-sm-8">
+                                                        <input type="text" value="{{ old('email',$user->email) }}" name="email" class="form-control " id="email" placeholder="Email" required>
+                                                        @error('email')
+                                                        <div class="alert alert-danger">{{ $message }}</div>
+                                                        @enderror
+                                                    </div>
+                                                </div>
 
+                                                <div class="form-group row">
+                                                    <label class="col-sm-4 col-form-label" for="inputSuccess"> Mobile Number <span style="color: red">*</span></label>
+                                                    <div class="col-sm-8">
+                                                        <input type="number" value="{{ old('user_mobile',$user->user_mobile) }}" name="user_mobile" class="form-control " id="user_mobile" placeholder="Mobile Number" required>
+                                                        @error('user_mobile')
+                                                        <div class="alert alert-danger">{{ $message }}</div>
+                                                        @enderror
+                                                    </div>
+                                                </div>
 
-                                        <div class="form-group row">
-                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Image </label>
-                                            <div class="col-sm-4">
-                                                <input type="file" name="user_profile_image" class="form-control" id="user_profile_image" placeholder="Profile Image" accept="image/png, image/gif, image/jpeg" >
-                                                @error('user_profile_image')
-                                                <div class="alert alert-danger">{{ $message }}</div>
-                                                @enderror
-                                            </div>
-                                        <div class="col-sm-4">
-                                                <div class="image" >
-                                                    <img src="{{asset($user->user_profile_image?$user->user_profile_image:'assets/images/profile.png')}}" height="80px" width="80px" id="profile_image" class="img-circle elevation-2" alt="User Image">
+                                                <div class="form-group row">
+                                                    <label class="col-sm-4 col-form-label" for="inputSuccess">  </label>
+                                                    <div class="col-sm-8">
+                                                        @error('')
+                                                        <div class="alert alert-danger">{{ $message }}</div>
+                                                        @enderror
+                                                    </div>
+                                                </div>
 
+                                                <div class="form-group row">
+                                                    <label class="col-sm-4 col-form-label" for="inputSuccess">  </label>
+                                                    <div class="col-sm-8">
+                                                        @error('')
+                                                        <div class="alert alert-danger">{{ $message }}</div>
+                                                        @enderror
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group row">
+                                                    <label class="col-sm-4 col-form-label" for="inputSuccess">  </label>
+                                                    <div class="col-sm-8">
+                                                        @error('')
+                                                        <div class="alert alert-danger">{{ $message }}</div>
+                                                        @enderror
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-
-
+                                            <div class="modal-footer justify-content-between">
+                                                <button type="submit" id="survey_info" class="btn custom-btn float-right">Update</button>
+                                            </div>
+                                        </form>
                                     </div>
-                                    <div class="modal-footer justify-content-between">
-                                        <button type="submit" id="survey_info" class="btn custom-btn float-right">Update</button>
-                                    </div>
-                                </form>
+                                </div>
                             </div>
                             <!-- /.card-body -->
-
                         </div>
                     </div>
                 </div>

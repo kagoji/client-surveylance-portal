@@ -48,8 +48,10 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/welcome', 'userRegistrationController@welcome')->name('/welcome');
     Route::get('/view-profile', 'userRegistrationController@viewProfile')->name('view-profile');
     Route::get('/edit-profile/{id}', 'userRegistrationController@editProfile')->name('edit-profile');
-    Route::post('/profile-update', 'userRegistrationController@updateProfile')->name('edit-profile');
+    Route::post('/profile-update', 'userRegistrationController@updateProfile')->name('profile-update');
     Route::get('/survey', 'surveyController@survey')->name('survey');
+    Route::post('/privacy-profile-update', 'userRegistrationController@updatePrivacyProfile')->name('privacy-profile-update');
+    Route::post('/submit-privacy-profile-update', 'userRegistrationController@submitUpdatePrivacyProfile')->name('submit-privacy-profile-update');
 
 
     //campaign

@@ -47,22 +47,31 @@ class userRepository implements userRepositoryInterface{
 //        return $request->all();
         $validator = Validator::make($request->all(), [
             'fast_name' => 'required',
-            'last_name' => 'required',
-            'user_mobile' => 'required|regex:/(01)[0-9]/|max:11|min:11',
-            'email' => 'required'
+            'last_name' => 'required'
         ],
             [
                 'fast_name.required' => "First Name is Required",
                 'last_name.required' => "Last Name is Required",
+                'email.required' => "Email is Required"
+            ]
+        );
+        return $validator;
+    }
+
+    public function updatePrivacyUserValidation($request){
+//        return $request->all();
+        $validator = Validator::make($request->all(), [
+            'user_mobile' => 'required|regex:/(01)[0-9]/|max:11|min:11',
+            'email' => 'required'
+        ],
+            [
                 'email.required' => "Email is Required",
                 'user_mobile.required' => "Mobile Number is Required",
                 'user_mobile.regex' => "Mobile Number not valid",
 //                'user_mobile.max' => "Mobile Number not valid",
             ]
         );
-
         return $validator;
-
     }
 
     public function updateUser($request){
@@ -81,11 +90,24 @@ class userRepository implements userRepositoryInterface{
             $user = userModel::find($user->id);
             $user->name = $request->fast_name.' '.$request->last_name;
             $user->name_slug = $request->fast_name.'_'.$request->last_name;
-            $user->email = $request->email;
-            $user->user_mobile = $request->user_mobile;
+//            $user->email = $request->email;
+//            $user->user_mobile = $request->user_mobile;
             if($request->hasFile('user_profile_image')) {
                 $user->user_profile_image = $file_name;
             }
+            $user->save();
+            return $user;
+        } catch (Exception $e) {
+            echo 'Caught exception: ', $e->getMessage(), "\n";
+        }
+    }
+
+    public function privacyUpdateUser($data){
+        try {
+            $user = Auth::user();
+            $user = userModel::find($user->id);
+            $user->email = $data[0]['email'];
+            $user->user_mobile = $data[0]['user_mobile'];
             $user->save();
             return $user;
         } catch (Exception $e) {
@@ -97,13 +119,26 @@ class userRepository implements userRepositoryInterface{
     {
         $random_num = rand(1000,10000);
 
-        $user_otp = new OTP();
-        $user_otp->msisdn = $request->user_mobile;
-        $user_otp->otp_for = $type;
-        $user_otp->secret_key = $random_num;
-        $user_otp->verify_status = 0;
-        $user_otp->save();
-        return $user_otp;
+        if(!Auth::check()) {
+            $user_otp = new OTP();
+            $user_otp->msisdn = $request->user_mobile;
+            $user_otp->otp_for = $type;
+            $user_otp->secret_key = $random_num;
+            $user_otp->verify_status = 0;
+            $user_otp->save();
+            return $user_otp;
+        }else{
+            $user = Auth::user();
+            $user_otp = new OTP();
+            $user_otp->msisdn = $user->user_mobile;
+            $user_otp->otp_for = $type;
+            $user_otp->secret_key = $random_num;
+            $user_otp->verify_status = 0;
+            $user_otp->save();
+            return $user_otp;
+        }
+
+
     }
 
     public function userSave($data){
