@@ -552,7 +552,26 @@ cursor:pointer;
 
 .graphTabContent{
     display: inline !important;
+    border: inherit !important;
+    box-shadow: 0px 10px 20px rgb(0 0 0 / 14%)!important;
+    border-bottom: 1px solid;
+    margin-left: 30px;
 }
+
+.graphTabItem{
+    border-color: inherit !important;
+    border: inherit !important;
+}
+
+    /*.AnalyticalReportMenueItemWrap .graphTabContent .graphTabItem:first-child {
+        border-radius: 0 0 0 0 !important;
+    }
+    .AnalyticalReportMenueItemWrap .graphTabContent .graphTabItem:last-child {
+        border-radius: 0 0 0 0 !important;
+    }
+    .AnalyticalReportMenueItemWrap .graphTabContent .graphTabItem:last-child{
+
+    }*/
 .reoprt-btn{
     display: inline-flex !important;
     flex-wrap: unset;
