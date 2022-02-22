@@ -8,16 +8,17 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1>Question</h1>
+                        {{--<h1>Question</h1>--}}
                     </div>
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-item"><a href="/home">Home</a></li>
-                            <li class="breadcrumb-item active">Question</li>
+                            {{--<li class="breadcrumb-item"><a href="/home">Home</a></li>--}}
+                            {{--<li class="breadcrumb-item active">Question</li>--}}
                         </ol>
                     </div>
                 </div>
-            </div><!-- /.container-fluid -->
+            </div>
+            <!-- /.container-fluid -->
         </section>
 
         <!-- Main content -->
@@ -25,11 +26,11 @@
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
-                        <div class="card">
+                        <div class="">
                             <div class="row">
                                 <div class="col-md-12">
                                     <p style="text-align: center; margin-top: 10px">CREATE QUESTIONNAIRE</p>
-                                    <p style="text-align: center"><b>How do you want to create questionnaire?</b></p>
+                                    <p class="default-colour" style="text-align: center"><b>How do you want to create questionnaire?</b></p>
 
                                 </div>
                             </div>

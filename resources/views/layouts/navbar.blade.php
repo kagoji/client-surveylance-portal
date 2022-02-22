@@ -97,7 +97,7 @@
         <!-- Notifications Dropdown Menu -->
         <li class="nav-item dropdown">
             <a class="nav-link" data-toggle="dropdown" href="#">
-                <i class="far fa-user"> <b style="color: purple">User</b></i>
+                <i class="far fa-user"> <b style="color: purple">{{ Auth::user()->name }}</b></i>
                 {{--<span class="badge badge-warning navbar-badge">15</span>--}}
             </a>
             <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">

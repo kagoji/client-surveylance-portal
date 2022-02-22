@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="{{asset('dist/css/adminlte.min.css')}}">
     @yield('css')
 </head>
-<body class="hold-transition login-page">
+<body class="hold-transition login-page" style="background-color: #F8F2F3">
 
 <!-- ======= Top Bar ======= -->
 {{--<section id="topbar" class="d-flex align-items-center">

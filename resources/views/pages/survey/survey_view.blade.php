@@ -10,31 +10,31 @@
 
     <!-- Main content -->
     <section class="content">
-        <div class="container-fluid col-md-8 card" style="margin-top: 150px">
+        <div class="container-fluid col-md-8" style="margin-top: 150px">
 
 
             <!-- /.row -->
             <div class="row">
                 <div class="col-md-12">
                     <p style="text-align: center; margin-top: 10px">Create a survey</p>
-                    <p style="text-align: center"><b>How would you like to get start?</b></p>
+                    <p class="default-colour" style="text-align: center"><b>How would you like to get start?</b></p>
 
                 </div>
             </div>
 
-            <div class="row" style="margin: 2px">
-
+            <div class="row justify-content-center" style="margin: 2px">
+                <div class="col-md-9 col-sm-12 d-flex justify-content-center">
                 <div class="col-md-4">
                     <a href="#" data-toggle="modal" data-target="#modal-primary">
                         <div class="ourFeatureItem">
                             <div class="row">
                                 <div class="col-md-12 center">
-                                    <h5>Start from scratch</h5>
+                                    <h5 class="default-black">Start from scratch</h5>
                                 </div>
                                 <div class="icon col-md-3">
                                     <img src="{{asset('/image/scratch.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
                                 </div>
-                                <div class="col-md-8">
+                                <div class="col-md-12">
                                     <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
                                         your interest.</p>
                                 </div>
@@ -49,12 +49,12 @@
                         <div class="ourFeatureItem">
                             <div class="row">
                                 <div class="col-md-12 center">
-                                    <h5>Strat from template</h5>
+                                    <h5>Start from template</h5>
                                 </div>
                                 <div class="icon col-md-3">
                                     <img src="{{asset('/image/templates.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
                                 </div>
-                                <div class="col-md-8">
+                                <div class="col-md-12">
                                     <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
                                         your interest.</p>
                                 </div>
@@ -74,7 +74,7 @@
                                 <div class="icon col-md-3">
                                     <img src="{{asset('/image/help.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
                                 </div>
-                                <div class="col-md-8">
+                                <div class="col-md-12">
                                     <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
                                         your interest.</p>
                                 </div>
@@ -84,6 +84,7 @@
                     <!-- /.card -->
                 </div>
                 <!-- ./col -->
+                </div>
             </div>
             <!-- /.row -->
 
@@ -93,15 +94,15 @@
             <!-- /.row -->
             <!-- END TYPOGRAPHY -->
         </div><!-- /.container-fluid -->
+
     </section>
 
     {{--Modal--}}
-
     <div class="modal fade" id="modal-primary" style="overflow-y:scroll;">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" style="text-align: center">CREATE SURVEY</h4>
+                    <h4 class="modal-title default-colour" style="text-align: center">CREATE SURVEY</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -109,121 +110,126 @@
                 <form name="newModalForm" id="newModalForm">
                     <div class="modal-body">
                         {!! csrf_field() !!}
-                        <div class="form-group row">
-                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Title <span style="color: red">*</span></label>
-                            <div class="col-sm-8">
-                                <input type="text" value="" name="campaign_title" class="form-control" id="campaign_title" placeholder="Campaign Title" required>
-                                <span id="campaign_title_status" style="color: red"></span>
-                            </div>
-                        </div>
-                        
-                        <div class="form-group row">
-                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Category <span style="color: red">*</span></label>
-                            <div class="col-sm-8 camp">
-                                <select class="custom-select campaign_category" name="campaign_category" id="campaign_category" required>
-                                    <option value="">Select</option>
-                                    @foreach($categorys as $category)
-                                    <option value="{{$category->id}}">{{$category->category_name}}</option>
-                                    @endforeach
-                                </select>
-                                <span id="campaign_category_status" style="color: red"></span>
-                            </div>
 
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-6">
-                                <!-- text input -->
-                                <div class="form-group row">
-                                    <label class="col-sm-4">Start Date <span style="color: red">*</span></label>
-                                    <div class="col-sm-8">
-                                            <input type="date" value="" name="campaign_start_date" id="campaign_start_date" class="form-control datetimepicker-input" data-target="#reservationdate"/>
-                                            <span id="campaign_start_date_status" style="color: red"></span>
-
-                                    </div>
+                        <div class="form-group row">
+                            <div class="col-md-6">
+                                <label class="col-md-12 col-form-label" for="inputSuccess"> Campaign Title <span style="color: red">*</span></label>
+                                <div class="col-sm-12">
+                                    <input type="text" value="" name="campaign_title" class="form-control" id="campaign_title" placeholder="Campaign Title" required>
+                                    <span id="campaign_title_status" style="color: red"></span>
                                 </div>
                             </div>
-                            <div class="col-sm-6">
-                                <div class="form-group row">
-                                    <label class="col-sm-4">End Date <span style="color: red">*</span></label>
-                                    <div class="col-sm-8">
-                                        <input type="date" value="" disabled name="campaign_end_date" disabled id="campaign_end_date" class="form-control datetimepicker-input" data-target="#reservationdate"/>
-                                        <span id="campaign_end_date_status" style="color: red"></span>
-                                    </div>
+                            <div class="col-md-6">
+                                <label class="col-md-12 col-form-label" for="inputSuccess"> Campaign Category <span style="color: red">*</span></label>
+                                <div class="col-sm-12 camp">
+                                    <select class="custom-select campaign_category" name="campaign_category" id="campaign_category" required>
+                                        <option value="">Select</option>
+                                        @foreach($categorys as $category)
+                                            <option value="{{$category->id}}">{{$category->category_name}}</option>
+                                        @endforeach
+                                    </select>
+                                    <span id="campaign_category_status" style="color: red"></span>
                                 </div>
                             </div>
                         </div>
 
+                        <div class="form-group row">
+                            <div class="col-md-6">
+                                <label class="col-md-12">Start Date <span style="color: red">*</span></label>
+                                <div class="col-sm-12">
+                                    <input type="date" value="" name="campaign_start_date" id="campaign_start_date" class="form-control datetimepicker-input" data-target="#reservationdate"/>
+                                    <span id="campaign_start_date_status" style="color: red"></span>
 
-                        <!-- input states -->
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="col-md-12">End Date <span style="color: red">*</span></label>
+                                <div class="col-sm-12">
+                                    <input type="date" value="" disabled name="campaign_end_date" disabled id="campaign_end_date" class="form-control datetimepicker-input" data-target="#reservationdate"/>
+                                    <span id="campaign_end_date_status" style="color: red"></span>
+                                </div>
+                            </div>
+                        </div>
 
                         <div class="form-group row">
-                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Number Of Days <span style="color: red">*</span></label>
-                            <div class="col-sm-8">
-                                <input type="number" min="0" value="" name="campaign_num_of_days" class="form-control " id="campaign_num_of_days" placeholder="Campaign Number Of Days" required>
-                                <span id="campaign_num_of_days_status" style="color: red"></span>
+                            <div class="col-md-6">
+                                <label class="col-md-12 col-form-label" for="inputSuccess"> Campaign Number Of Days <span style="color: red">*</span></label>
+                                <div class="col-sm-12">
+                                    <input type="number" min="0" value="" name="campaign_num_of_days" class="form-control " id="campaign_num_of_days" placeholder="Campaign Number Of Days" required>
+                                    <span id="campaign_num_of_days_status" style="color: red"></span>
+                                </div>
                             </div>
+                            <div class="col-md-6">
+                                <label class="col-form-label col-md-12" for="inputSuccess"> Campaign Total Cost <span style="color: red">*</span></label>
+                                <div class="col-sm-12">
+                                    <input type="number" min="0" value="" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign total cost in BDT" required>
+                                    <span id="campaign_total_cost_status" style="color: red"></span>
+                                </div>
+                            </div>
+                        </div>
 
-                        </div>
                         <div class="form-group row">
-                            <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign Total Cost <span style="color: red">*</span></label>
-                            <div class="col-sm-8">
-                                <input type="number" min="0" value="" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign total cost in BDT" required>
-                                <span id="campaign_total_cost_status" style="color: red"></span>
+                            <div class="col-md-6">
+                                <label class="col-form-label col-md-12" for="inputSuccess"> Campaign For <span style="color: red">*</span></label>
+                                <div class="col-sm-12">
+                                    <select class="custom-select campaign_for" name="campaign_for" id="campaign_for">
+                                        <option value="">Select</option>
+                                        <option value="1">Both</option>
+                                        <option value="2">Surveyor</option>
+                                        <option value="3">Individual</option>
+                                    </select>
+                                    <span id="campaign_for_status" style="color: red"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="col-md-12 col-form-label" for="inputSuccess"> Targer User Type <span style="color: red">*</span></label>
+                                <div class="col-sm-12">
+                                    <select class="custom-select target_user_type" name="target_user_type" id="target_user_type">
+                                        <option value="">Select</option>
+                                        <option value="1">All</option>
+                                        <option value="2">Msisdn</option>
+                                        <option value="3">Verified Msisdn</option>
+                                    </select>
+                                    <span id="target_user_type_status" style="color: red"></span>
+                                </div>
                             </div>
                         </div>
+
                         <div class="form-group row">
-                            <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign For <span style="color: red">*</span></label>
-                            <div class="col-sm-8">
-                                <select class="custom-select campaign_for" name="campaign_for" id="campaign_for">
-                                    <option value="">Select</option>
-                                    <option value="1">Both</option>
-                                    <option value="2">Surveyor</option>
-                                    <option value="3">Individual</option>
-                                </select>
-                                <span id="campaign_for_status" style="color: red"></span>
+                            <div class="col-md-6">
+                                <label class="col-md-12 col-form-label" for="inputSuccess"> Campaign Target User <span style="color: red">*</span></label>
+                                <div class="col-sm-12">
+                                    <input type="number" min="0" value="" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
+                                    <span id="campaign_target_user_status" style="color: red"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="col-form-label col-md-12" for="inputSuccess"> Campaign Physical Price </label>
+                                <div class="col-sm-12">
+                                    <input type="text" value="" name="campaign_physical_prize" class="form-control " id="campaign_physical_prize" placeholder="Cap/Mug/T-Shirt etc...." required>
+                                </div>
                             </div>
                         </div>
+
                         <div class="form-group row">
-                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Targer User Type <span style="color: red">*</span></label>
-                            <div class="col-sm-8">
-                                <select class="custom-select target_user_type" name="target_user_type" id="target_user_type">
-                                    <option value="">Select</option>
-                                    <option value="1">All</option>
-                                    <option value="2">Msisdn</option>
-                                    <option value="3">Verified Msisdn</option>
-                                </select>
-                                <span id="target_user_type_status" style="color: red"></span>
+                            <div class="col-md-6">
+                                <label class=" col-md-12 col-form-label" for="inputSuccess"> Campaign Zone Detail </label>
+                                <div class="col-sm-12">
+                                    <input type="text" value="" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class=" col-md-12 col-form-label" for="inputSuccess"> Campaign Number Of Zone </label>
+                                <div class="col-sm-12">
+                                    <input type="number" min="0" value="" name="campaign_total_num_of_zone" class="form-control " id="campaign_total_num_of_zone" placeholder="Campaign Number Of Zone" required>
+                                    <span id="campaign_total_num_of_zone_status" style="color: red"></span>
+                                </div>
                             </div>
                         </div>
-                        <div class="form-group row">
-                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Target User <span style="color: red">*</span></label>
-                            <div class="col-sm-8">
-                                <input type="number" min="0" value="" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
-                                <span id="campaign_target_user_status" style="color: red"></span>
-                            </div>
+
+                        <div class="modal-footer justify-content-between">
+                            <button type="button" id="survey_info" class="btn custom-btn float-right">Next</button>
                         </div>
-                        <div class="form-group row">
-                            <label class="col-form-label col-sm-4" for="inputSuccess"> Campaign Physical Price </label>
-                            <div class="col-sm-8">
-                                <input type="text" value="" name="campaign_physical_prize" class="form-control " id="campaign_physical_prize" placeholder="Cap/Mug/T-Shirt etc...." required>
-                            </div>
-                        </div>
-                        <div class="form-group row">
-                            <label class=" col-sm-4 col-form-label" for="inputSuccess"> Campaign Zone Detail </label>
-                            <div class="col-sm-8">
-                                <input type="text" value="" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail" required>
-                            </div>
-                        </div>
-                        <div class="form-group row">
-                            <label class=" col-sm-4 col-form-label" for="inputSuccess"> Campaign Number Of Zone </label>
-                            <div class="col-sm-8">
-                                <input type="number" min="0" value="" name="campaign_total_num_of_zone" class="form-control " id="campaign_total_num_of_zone" placeholder="Campaign Number Of Zone" required>
-                                <span id="campaign_total_num_of_zone_status" style="color: red"></span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer justify-content-between">
-                        <button type="button" id="survey_info" class="btn btn-primary float-right">Next</button>
                     </div>
                 </form>
             </div>
@@ -240,7 +246,7 @@
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title" style="text-align: center">CREATE SURVEY</h4>
+                    <h4 class="modal-title default-colour" style="text-align: center">CREATE SURVEY</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -321,8 +327,8 @@
 
                     </div>
                     <div class="modal-footer justify-content-between">
-                        <button type="button" id="survey_info_back" class="btn btn-primary" data-dismiss="modal">Back</button>
-                        <button type="submit" class="btn btn-primary">Creat</button>
+                        <button type="button" id="survey_info_back" class="btn custom-btn" data-dismiss="modal">Back</button>
+                        <button type="submit" class="btn custom-btn">Creat</button>
                     </div>
                 </form>
             </div>
@@ -331,7 +337,7 @@
         <!-- /.modal-dialog -->
     </div>
 
-{{--Success Modal--}}
+    {{--Success Modal--}}
 
 
 
@@ -346,9 +352,9 @@
                         <div class="awesome-button">
                             <span class="fa fa-check checked-icon"></span>
                             <h2 class="awesome-heaading">Awesome</h2>
-                            <p class="booking-text">Campaign Created Successfully</p>
+                            <p class="booking-text default-colour">Campaign Created Successfully</p>
 
-                            <a href="/question-create"><button type="submit" class="ok-button">OK</button></a>
+                            <a href="/question-create"><button type="submit" class="ok-button custom-btn">OK</button></a>
 
                         </div>
                     </div>
@@ -357,6 +363,7 @@
             </div>
         </div>
     </div>
+
 
 @endsection
 
