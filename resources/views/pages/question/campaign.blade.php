@@ -23,16 +23,16 @@
         <!-- Main content -->
         <section class="content">
             <div class="container-fluid">
-                <div class="row">
-                    <div class="col-md-12">
+                <div class="row justify-content-center">
+                    <div class="col-md-12 justify-content-center">
                         <div class="card">
                             @include('layouts.msg')
-                            <div class="row">
+                            {{--<div class="row">
                                 <div class="col-md-12">
                                     <p style="text-align: center; margin-top: 10px">Please Select Campaign</p>
 
                                 </div>
-                            </div>
+                            </div>--}}
 
                             <div class="row">
                                 <div class="col-md-12">
@@ -42,8 +42,8 @@
                                                 {!! csrf_field() !!}
 
                                                 <div class="form-group row">
-                                                    <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign <span style="color: red">*</span></label>
-                                                    <div class="col-sm-8">
+                                                    <label class="col-sm-2 col-form-label" for="inputSuccess">Please Select  Campaign <span style="color: red">*</span></label>
+                                                    <div class="col-sm-4">
                                                         <select class="custom-select" name="campaign_category" id="campaign_category" required>
                                                             <option value="">Select</option>
                                                             @foreach($campaigns as $campaign)
@@ -52,11 +52,13 @@
                                                         </select>
                                                     </div>
                                                     <input type="hidden" value="new_campaign" name="new_campaign">
+                                                    <div class="right" style="">
+                                                        <button type="submit" id="survey_info" class="btn custom-btn float-right">Create</button>
+                                                    </div>
                                                 </div>
+
                                             </div>
-                                            <div class="right" style="margin-right: 15px;">
-                                                <button type="submit" id="survey_info" class="btn custom-btn float-right">Create</button>
-                                            </div>
+
                                         </form>
                                     </div>
                                     <!-- /.card -->
