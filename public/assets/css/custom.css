@@ -532,46 +532,62 @@ cursor:pointer;
     /*display: inherit !important;*/
 }
 
+.profileInputField{
+    background-color: #f7f0f2;
+    color: #4c4b4b;
+    /* padding: 15px 30px; */
+    border: none;
+    /* font-weight: 600; */
+    font-size: 18px;
+    border-radius: 6px;
+    width: 100%;
+/* height: 54px;*/
+}
+
+.default-colour{
+    color: #CE367F;
+}
+
 
 @media screen and (max-width: 576px) {
 .res-ques{
-    display: inline !important;
+display: inline !important;
 }
 .d-flex{
-    display: inline !important;
+display: inline !important;
 }
 .custom-btn{
-    margin-top: 10px;
+margin-top: 10px;
 }
 #campaign_id{
-    margin-top: 4px;
+margin-top: 4px;
 }
 .SurveyorCountBoxContent{
-    display: inline !important;
+display: inline !important;
 }
 
 .graphTabContent{
-    display: inline !important;
-    border: inherit !important;
-    box-shadow: 0px 10px 20px rgb(0 0 0 / 14%)!important;
-    border-bottom: 1px solid;
-    margin-left: 30px;
+display: inline !important;
+border: inherit !important;
+box-shadow: 0px 10px 20px rgb(0 0 0 / 14%)!important;
+border-bottom: 1px solid;
+margin-left: 30px;
 }
 
 .graphTabItem{
-    border-color: inherit !important;
-    border: inherit !important;
+border-color: inherit !important;
+border: inherit !important;
 }
 
-    /*.AnalyticalReportMenueItemWrap .graphTabContent .graphTabItem:first-child {
-        border-radius: 0 0 0 0 !important;
-    }
-    .AnalyticalReportMenueItemWrap .graphTabContent .graphTabItem:last-child {
-        border-radius: 0 0 0 0 !important;
-    }
-    .AnalyticalReportMenueItemWrap .graphTabContent .graphTabItem:last-child{
+/*.AnalyticalReportMenueItemWrap .graphTabContent .graphTabItem:first-child {
+    border-radius: 0 0 0 0 !important;
+}
+.AnalyticalReportMenueItemWrap .graphTabContent .graphTabItem:last-child {
+    border-radius: 0 0 0 0 !important;
+}
+.AnalyticalReportMenueItemWrap .graphTabContent .graphTabItem:last-child{
 
-    }*/
+}*/
 .reoprt-btn{
     display: inline-flex !important;
     flex-wrap: unset;
