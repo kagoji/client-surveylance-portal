@@ -1,5 +1,15 @@
 @extends('layouts.master')
+<style>
+    .main-content .container {
+        border-left: none;
+        border-bottom: none;
+    }
 
+        .container {
+            max-width: none !important;
+            width: auto !important;
+        }
+</style>
 @section('content')
     <link rel="stylesheet" href="{{ asset('assets/css/chartCustom.css') }}" type="text/css" />
 
