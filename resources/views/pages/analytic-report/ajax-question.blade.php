@@ -3,7 +3,7 @@
         <label for="search_from">
             <strong>Search by Question : </strong>
         </label>
-        <select class="form-control search-select" name="search_question_id" style="border: 1px solid #cccccc; margin-top: 3px;" required="">
+        <select class="form-control custom-select" name="search_question_id" style="border: 1px solid #cccccc; margin-top: 3px;" required="">
 
             @if(!empty($question_info) && count($question_info) > 0)
             @foreach($question_info as $key => $list)

@@ -45,9 +45,9 @@
                                                     <div class="col-xs-12">
                                                         <div class="AnalyticalReportMenueItemWrap">
                                                             <div class="graphTabContent">
-                                                                <a href="{{url('/nps/report')}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Net Promoter Score.">NPS Net Promoter Score</span></a>
-                                                                <a href="{{url('/ces/report')}}" class="btn graphTabItem active"><span data-toggle="tooltip" title="Customer Effort Score.">CES Customer Effort Score</span></a>
-                                                                <a href="{{url('/csat/report')}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Customer Satisfaction Score">CSAT Customer Satisfaction</span></a>
+                                                                <a href="{{url('/nps/report')}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Net Promoter Score.">Net Promoter Score (NPS)</span></a>
+                                                                <a href="{{url('/ces/report')}}" class="btn graphTabItem active"><span data-toggle="tooltip" title="Customer Effort Score.">Customer Effort Score (CES)</span></a>
+                                                                <a href="{{url('/csat/report')}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Customer Satisfaction Score">Customer Satisfaction (CSAT)</span></a>
                                                                 <a href="{{url('/corelation/report?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Relation between 2 questions.">Correlation</span></a>
                                                             </div>
                                                         </div>
@@ -102,7 +102,7 @@
                                                                         <label for="search_from">
                                                                             <strong>Search by Campaign : </strong>
                                                                         </label>
-                                                                        <select class="form-control search-select select_campaign" name="search_campaign_id">
+                                                                        <select class="form-control custom-select select_campaign" name="search_campaign_id">
                                                                             <option {{(isset($_GET['search_campaign_id']) && ($_GET['search_campaign_id']==0)) ? 'selected' : ''}} value="0">Select Campaign</option>
 
                                                                             @if(!empty($all_campaign) && count($all_campaign) > 0)
@@ -444,6 +444,7 @@
                         success: function(data) {
 
                             jQuery('.select_question').html(data);
+                            $(".select_question").addClass("col-md-5");
                         }
                     });
 

@@ -97,12 +97,12 @@
                                                     <div class="panel-body">
                                                         <form method="get" action="{{url('/nps/report')}}">
                                                             <div class="row">
-                                                                <div class="col-md-6">
+                                                                <div class="col-md-5">
                                                                     <div class="form-group has-feedback ">
                                                                         <label for="search_from">
                                                                             <strong>Search by Campaign : </strong>
                                                                         </label>
-                                                                        <select class="form-control search-select select_campaign" name="search_campaign_id">
+                                                                        <select class="form-control custom-select select_campaign" name="search_campaign_id">
                                                                             <option {{(isset($_GET['search_campaign_id']) && ($_GET['search_campaign_id']==0)) ? 'selected' : ''}} value="0">Select Campaign</option>
 
                                                                             @if(!empty($all_campaign) && count($all_campaign) > 0)
@@ -451,6 +451,7 @@
                             console.log(data);
 
                             jQuery('.select_question').html(data);
+                            $(".select_question").addClass("col-md-5");
                         }
                     });
 

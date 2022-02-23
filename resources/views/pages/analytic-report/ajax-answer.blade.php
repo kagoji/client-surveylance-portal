@@ -1,4 +1,4 @@
-<select class="form-control search-select" name="search_answer" style="border: 1px solid #cccccc; margin-top: 3px;" required="">
+<select class="form-control custom-select" name="search_answer" style="border: 1px solid #cccccc; margin-top: 3px;" required="">
     @if(isset($question_info) && !empty($question_info))
         @if($question_info->question_option_1!=null)
             <option {{(isset($_GET['search_answer']) && ($_GET['search_answer'] == $question_info->question_option_1)) ? 'selected' : ''}} value="{{$question_info->question_option_1}}">{{$question_info->question_option_1}}</option>
