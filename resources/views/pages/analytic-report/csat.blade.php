@@ -1,5 +1,15 @@
 @extends('layouts.master')
+<style>
+    .main-content .container {
+        border-left: none;
+        border-bottom: none;
+    }
 
+    .container {
+        max-width: none !important;
+        width: auto !important;
+    }
+</style>
 @section('content')
     <link rel="stylesheet" href="{{ asset('assets/css/chartCustom.css') }}" type="text/css" />
     <div class="content-wrapper">
@@ -31,7 +41,7 @@
                                     <div class="col-md-12">
                                         <div class="card-body">
                                             <div class="container">
-                                                <div class="row">
+                                                <div class="row" style="justify-content: center">
                                                     <div class="col-xs-12">
                                                         <div class="AnalyticalReportMenueItemWrap">
                                                             <div class="graphTabContent">

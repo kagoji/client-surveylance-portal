@@ -1,5 +1,15 @@
 @extends('layouts.master')
+<style>
+    .main-content .container {
+        border-left: none;
+        border-bottom: none;
+    }
 
+    .container {
+        max-width: none !important;
+        width: auto !important;
+    }
+</style>
 @section('content')
     <link rel="stylesheet" href="{{ asset('assets/css/chartCustom.css') }}" type="text/css" />
     <div class="content-wrapper">
@@ -31,13 +41,13 @@
                                     <div class="col-md-12">
                                         <div class="card-body">
                                             <div class="container">
-                                                <div class="row">
+                                                <div class="row" style="justify-content: center">
                                                     <div class="col-xs-12">
                                                         <div class="AnalyticalReportMenueItemWrap">
                                                             <div class="graphTabContent">
-                                                                <a href="{{url('/nps/report')}}" class="btn graphTabItem active"><span data-toggle="tooltip" title="Net Promoter Score.">NPS Net Promoter Score</span></a>
-                                                                <a href="{{url('/ces/report')}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Customer Effort Score.">CES Customer Effort Score</span></a>
-                                                                <a href="{{url('/csat/report')}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Customer Satisfaction Score">CSAT Customer Satisfaction</span></a>
+                                                                <a href="{{url('/nps/report')}}" class="btn graphTabItem active"><span data-toggle="tooltip" title="Net Promoter Score.">Net Promoter Score (NPS)</span></a>
+                                                                <a href="{{url('/ces/report')}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Customer Effort Score.">Customer Effort Score (CES)</span></a>
+                                                                <a href="{{url('/csat/report')}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Customer Satisfaction Score">Customer Satisfaction (CSAT)</span></a>
                                                                 <a href="{{url('/corelation/report?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}" class="btn graphTabItem"><span data-toggle="tooltip" title="Relation between 2 questions.">Correlation</span></a>
                                                             </div>
                                                         </div>
