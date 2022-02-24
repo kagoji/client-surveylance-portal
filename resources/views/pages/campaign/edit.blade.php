@@ -323,7 +323,7 @@
                 // var diff = new Date(maxDate - dbdate);
                 var d = Date.parse(maxDate) / 1000;
                 var d2 = Date.parse(dbdate) / 1000;
-                
+
                 if(d > d2){
                     $('#campaign_start_date').attr('readonly', true);
                 }else{

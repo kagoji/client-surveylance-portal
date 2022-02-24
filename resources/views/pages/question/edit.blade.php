@@ -466,20 +466,42 @@
         });
 
         $(document).on('click','.removeButton',function(){
-            var r = confirm("Are you sure you want to delete?");
-            if (r == false) {
+            // var r = confirm("Are you sure you want to delete?");
+
+            swal({
+                title: "Are you sure?",
+                text: "You Want To Delete!",
+                icon: "success",
+                buttons: [
+                    'No',
+                    'Yes, I am sure!'
+                ],
+                dangerMode: true,
+                confirmButtonColor: "#ce367f",
+            }).then(function (isConfirm) {
+                if (isConfirm) {
+                    var a = $('#mydiv').data('myval'); //getter
+                    $('#optionParents_'+a).remove();
+                    a-=1;
+                    $('#mydiv').data('myval',a);
+                    if(a==1){
+                        $(".removeButton").hide();
+                    }
+                    if(a<11){
+                        $(".addnewOption").show();
+                    }
+                } else {
+                    // swal("Cancelled", "", "error");
+                    return false;
+                }
+            })
+
+            /*if (r == false) {
                 return false;
-            }
-            var a = $('#mydiv').data('myval'); //getter
-            $('#optionParents_'+a).remove();
-            a-=1;
-            $('#mydiv').data('myval',a);
-            if(a==1){
-                $(".removeButton").hide();
-            }
-            if(a<11){
-                $(".addnewOption").show();
-            }
+            }*/
+
+
+
         });
 
     </script>
