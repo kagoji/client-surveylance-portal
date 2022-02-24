@@ -103,7 +103,7 @@
                                                 <div class="form-group row">
                                                     <label class="col-form-label col-sm-4" for="inputSuccess"> Email <span style="color: red">*</span></label>
                                                     <div class="col-sm-8">
-                                                        <input type="text" value="{{ old('email',$user->email) }}" name="email" class="form-control " id="email" placeholder="Email" required>
+                                                        <input type="email" value="{{ old('email',$user->email) }}" name="email" class="form-control " id="email" placeholder="Email" required>
                                                         @error('email')
                                                         <div class="alert alert-danger">{{ $message }}</div>
                                                         @enderror

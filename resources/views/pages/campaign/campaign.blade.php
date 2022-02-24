@@ -62,7 +62,7 @@
                             <!-- /.card-header -->
                             <div class="card-body">
                                 <div class="table-responsive">
-                                <table class="table table-bordered">
+                                <table id="dtHorizontalExample" class="table table-striped table-bordered table-sm" cellspacing="0" width="100%">
                                     <thead >
                                     <tr>
                                         <th style="width: 10px">SERIAL</th>
@@ -175,6 +175,14 @@
 
 @section('js')
 <script>
+
+    $(document).ready(function () {
+        $('#dtHorizontalExample').DataTable({
+            "scrollX": true
+        });
+
+    });
+
     const myForm = $("#delete_form");
     $(".submit").click(function(){
         /*if (confirm('Do you want to delete the item?')) {

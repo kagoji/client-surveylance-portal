@@ -74,8 +74,8 @@
                             <!-- /.card-header -->
                             <div class="card-body">
                                 <div class="table-responsive">
-                                <table class="table table-bordered">
-                                    <thead>
+                                <table id="dtHorizontalExample" class="table table-striped table-bordered table-sm" cellspacing="0" width="100%">
+                                    <thead style="white-space: nowrap;">
                                     <tr>
                                         <th style="width: 10px">SERIAL</th>
                                         <th>CAMPAIGN NAME</th>
@@ -84,9 +84,9 @@
                                         <th>ANSWER TYPE</th>
                                         <th>QUESTION POSITION</th>
                                         <th>QUESTION POINT</th>
-                                        <th>IS CSAT</th>
-                                        <th>IS NPS</th>
-                                        <th>IS CES</th>
+                                        <th>CSAT</th>
+                                        <th>NPS</th>
+                                        <th>CES</th>
                                         <th>STATUS</th>
                                         <th style="width: 160px">ACTION</th>
                                     </tr>
@@ -163,6 +163,13 @@
 
 @section('js')
     <script>
+        $(document).ready(function () {
+            $('#dtHorizontalExample').DataTable({
+                "scrollX": true
+            });
+
+        });
+
         const myForm = $("#delete_form");
         $(".submit").click(function(){
             /*if (confirm('Do you want to delete the item?')) {

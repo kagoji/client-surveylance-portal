@@ -39,7 +39,7 @@
                         <!-- /.card-header -->
                             <div class="card-body">
                                 <form id="campaign_data" action="/campaign" method="post" enctype="multipart/form-data">
-                                    <div class="modal-body col-md-12" style="padding: 0 100px 0 100px">
+                                    <div class="modal-body col-md-12">
                                         {!! csrf_field() !!}
                                         <div class="form-group row">
                                             <div class="col-md-6">
@@ -102,7 +102,7 @@
                                             <div class="col-md-6">
                                                 <label class="col-form-label col-md-6" for="inputSuccess"> Campaign Total Cost <span style="color: red">*</span></label>
                                                 <div class="col-sm-12">
-                                                    <input type="number" min="0" maxlength="6" value="{{ old('campaign_total_cost') }}" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign total cost in BDT" required>
+                                                    <input type="number" min="0" maxlength="999999" value="{{ old('campaign_total_cost') }}" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign total cost in BDT" required>
                                                     @error('campaign_total_cost')
                                                     <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
@@ -195,7 +195,6 @@
                                                     @enderror
                                                 </div>
                                             </div>
-
 
                                         </div>
 

@@ -637,4 +637,14 @@ border: inherit !important;
     width: 398px;
     margin-left: 20px;
 }
+
+.FollowUpWrap .cesScoreTable {
+    padding-top: 16px !important;
+     display: inherit !important;
+    justify-content: center;
+}
+
+.qTitle{
+    margin-bottom:-30px !important;
+}
 }
