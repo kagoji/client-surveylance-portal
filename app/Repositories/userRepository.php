@@ -141,6 +141,18 @@ class userRepository implements userRepositoryInterface{
 
     }
 
+    public function otpUpdateSave($Mobile,$type)
+    {
+        $random_num = rand(1000,10000);
+            $user_otp = new OTP();
+            $user_otp->msisdn = $Mobile;
+            $user_otp->otp_for = $type;
+            $user_otp->secret_key = $random_num;
+            $user_otp->verify_status = 0;
+            $user_otp->save();
+            return $user_otp;
+    }
+
     public function userSave($data){
         $user = new userModel();
         $user->name = $data[0]['name'];

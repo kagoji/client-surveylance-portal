@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Session;
 use Auth;
 use DB;
 use Validator;
+use Illuminate\Support\Facades\Hash;
 use App\Model\userModel;
 
 
@@ -145,6 +146,49 @@ class userRegistrationController extends Controller
         }
     }
 
+    public function changePassword(){
+//        session()->forget('url');
+        return view('pages.user.change_password');
+    }
+
+
+    public function updatePassword(Request $request){
+
+        $validation = Validator::make($request->all(), [
+            'password' => 'min:6|regex:/[0-9]/|required_with:confirm_password|same:confirm_password',
+            'confirm_password' => 'required',
+        ],
+            [
+                'password.required' => "Password is Required",
+                'password.regex' => "Password should contain at least a number",
+                'password.same' => "Password and confirm password not match",
+                'confirm_password.required' => "Confirm Password is Required",
+            ]
+        );
+
+
+        if (Hash::check($request->input('old_password'), Auth::user()->password)) {
+            if($validation->fails()){
+                return back()->withErrors($validation)->withInput();
+            }
+
+            else {
+                User::where('id',Auth::user()->id)->update([
+                    'password' => bcrypt($request->password),
+                ]);
+                return redirect("/view-profile")->with('success', 'Password has been Updated successfully!');
+
+            }
+        }
+        else {
+            return back()->with('error', 'Incorrect  password.')->withInput();
+        }
+
+    }
+
+
+
+
     public function forgetPassword(){
 //        session()->forget('url');
         return view('pages.user.forget_password');
@@ -180,6 +224,7 @@ class userRegistrationController extends Controller
         $data = Session::get('forget_mobile');
         $check_otp = $this->user->checkOtp($data[0],$request->otp_number);
         if($check_otp == true){
+            session()->forget('forget_mobile');
             return redirect("/forget-password-update");
         }else{
             return back()->with('error', 'OTP Not Match!');
@@ -217,6 +262,15 @@ class userRegistrationController extends Controller
         }else{
             return redirect("/login");
         }
+    }
+
+
+    public function resentOtp(){
+//        return 'ok';
+        $data = Session::get('forget_mobile');
+        $save_otp = $this->user->otpUpdateSave($data[0],'forget password');
+        session()->forget('forget_mobile');
+        return back()->with('success', 'OTP Send!');
     }
 
 }

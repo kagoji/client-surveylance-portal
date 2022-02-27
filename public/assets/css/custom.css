@@ -390,7 +390,7 @@ cursor:pointer;
 }
 
 .custom-btn-search{
-    background-color: #1F1C3A;
+    background-color: #6c757d;
     /*font-weight: 600;*/
     color: #fff;
     height: 37px;
@@ -493,10 +493,14 @@ cursor:pointer;
 }
 
 .btn-purple {
-    background-color: #1F1C3A;
-    border-color: #1F1C3A;
+    background-color: #6c757d;
+    border-color: #6c757d;
     color: #ffffff;
     border: 0px;
+}
+
+.dropdown-menu li{
+    margin: 5px 0px;
 }
 
 .dropdown-menu a{

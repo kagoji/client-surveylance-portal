@@ -28,6 +28,7 @@ use Illuminate\Support\Facades\Route;
     Route::get('/user-registration', 'userRegistrationController@RegistarUserView')->name('user-registration');
     Route::post('/user-insert', 'userRegistrationController@saveRegistarUser')->name('user-insert');
     Route::get('/otp', 'userRegistrationController@otp')->name('otp');
+    Route::get('/resent-otp', 'userRegistrationController@resentOtp')->name('resend-otp');
     Route::post('/otp-verify', 'userRegistrationController@otpVarify')->name('otp-verify');
 //Route::get('/registration-user', 'userRegistrationController@registrationUser')->name('registration-user');
 Route::get('/forget-password', 'userRegistrationController@forgetPassword')->name('forget-password');
@@ -49,6 +50,8 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/welcome', 'userRegistrationController@welcome')->name('/welcome');
     Route::get('/view-profile', 'userRegistrationController@viewProfile')->name('view-profile');
     Route::get('/edit-profile/{id}', 'userRegistrationController@editProfile')->name('edit-profile');
+    Route::get('/change-password', 'userRegistrationController@changePassword')->name('change-password');
+    Route::post('/update-password', 'userRegistrationController@UpdatePassword')->name('update-password');
     Route::post('/profile-update', 'userRegistrationController@updateProfile')->name('profile-update');
     Route::get('/survey', 'surveyController@survey')->name('survey');
     Route::post('/privacy-profile-update', 'userRegistrationController@updatePrivacyProfile')->name('privacy-profile-update');

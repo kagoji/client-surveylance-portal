@@ -72,7 +72,7 @@
                                                 <!-- text input -->
                                                 <label class="col-md-6 col-form-label">Start Date <span style="color: red">*</span></label>
                                                 <div class="col-sm-12">
-                                                    <input type="date" min="{{date('Y/m/d')}}" value="{{ old('campaign_start_date') }}" name="campaign_start_date" id="campaign_start_date" class="form-control" required/>
+                                                    <input type="date" onkeydown="return false" min="{{date('Y/m/d')}}" value="{{ old('campaign_start_date') }}" name="campaign_start_date" id="campaign_start_date" class="form-control" required/>
                                                     @error('campaign_start_date')
                                                     <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
@@ -81,7 +81,7 @@
                                             <div class="col-md-6">
                                                 <label class="col-md-6 col-form-label">End Date <span style="color: red">*</span></label>
                                                 <div class="col-sm-12">
-                                                    <input type="date" value="{{ old('campaign_end_date') }}" disabled name="campaign_end_date" id="campaign_end_date" class="form-control" required/>
+                                                    <input type="date" onkeydown="return false" value="{{ old('campaign_end_date') }}" disabled name="campaign_end_date" id="campaign_end_date" class="form-control" required/>
                                                     @error('campaign_end_date')
                                                     <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror

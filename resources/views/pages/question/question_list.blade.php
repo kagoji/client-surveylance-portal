@@ -35,7 +35,7 @@
                                                 {!! csrf_field() !!}
 
                                                 <div class="row">
-                                                    <div class="col-sm-4">
+                                                    <div class="col-md-4">
                                                         <?php
                                                         $status = isset($_GET['question_published_status'])?$_GET['question_published_status']:'' ;
                                                         $campaign_id = isset($_GET['campaign_id'])?$_GET['campaign_id']:'' ;
@@ -48,7 +48,7 @@
                                                             <option value="{{ old('question_published_status','0') }}" {{ $status == '0' ? 'selected' : '' }}>Unpublished</option>
                                                         </select>
                                                     </div>
-                                                    <div class="col-sm-4">
+                                                    <div class="col-md-4">
                                                         <select class="custom-select" name="campaign_id" id="campaign_id">
                                                             <option value="">Select Campaign</option>
                                                             <option value="">All</option>
@@ -57,7 +57,7 @@
                                                             @endforeach
                                                         </select>
                                                     </div>
-                                                    <div class="col-sm-2">
+                                                    <div class="col-md-2 left">
                                                         <button type="submit" id="survey_info" class="btn custom-btn-search float-right">SEARCH</button>
                                                     </div>
                                                 </div>

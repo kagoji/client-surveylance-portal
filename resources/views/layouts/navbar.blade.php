@@ -102,9 +102,14 @@
             </a>
             <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
                 {{--<span class="dropdown-item dropdown-header">15 Notifications</span>--}}
-                <div class="dropdown-divider"></div>
+                {{--<div class="dropdown-divider"></div>--}}
                 <a href="/view-profile" class="dropdown-item">
                     <i class="fas fa-users mr-2"></i> Profile
+                    {{--<span class="float-right text-muted text-sm">3 mins</span>--}}
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="/change-password" class="dropdown-item">
+                    <i class="fas fa-users mr-2"></i> Change Password
                     {{--<span class="float-right text-muted text-sm">3 mins</span>--}}
                 </a>
                 <div class="dropdown-divider"></div>

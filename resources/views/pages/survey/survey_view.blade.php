@@ -137,7 +137,7 @@
                             <div class="col-md-6">
                                 <label class="col-md-12">Start Date <span style="color: red">*</span></label>
                                 <div class="col-sm-12">
-                                    <input type="date" value="" name="campaign_start_date" id="campaign_start_date" class="form-control datetimepicker-input" data-target="#reservationdate"/>
+                                    <input type="date" onkeydown="return false" value="" name="campaign_start_date" id="campaign_start_date" class="form-control datetimepicker-input" data-target="#reservationdate"/>
                                     <span id="campaign_start_date_status" style="color: red"></span>
 
                                 </div>
@@ -145,7 +145,7 @@
                             <div class="col-md-6">
                                 <label class="col-md-12">End Date <span style="color: red">*</span></label>
                                 <div class="col-sm-12">
-                                    <input type="date" value="" disabled name="campaign_end_date" disabled id="campaign_end_date" class="form-control datetimepicker-input" data-target="#reservationdate"/>
+                                    <input type="date" onkeydown="return false" value="" disabled name="campaign_end_date" disabled id="campaign_end_date" class="form-control datetimepicker-input" data-target="#reservationdate"/>
                                     <span id="campaign_end_date_status" style="color: red"></span>
                                 </div>
                             </div>

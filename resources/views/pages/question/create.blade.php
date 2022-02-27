@@ -190,7 +190,7 @@ $new_possition = Session::get('question_array')== null?$question_count+1:$update
                                                         </div>
                                                         </div>
                                                         <div class="row ">
-                                                            <div class="col-sm-4"></div>
+                                                            <div class="col-md-4"></div>
                                                             <div class="col-md-2">
                                                                 <button type="button" class="btn btn-success addnewOption" id="mydiv" data-myval="1">Add</button>
                                                             </div>
