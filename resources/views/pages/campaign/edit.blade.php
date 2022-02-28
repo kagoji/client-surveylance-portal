@@ -141,8 +141,8 @@
                                                 <div class="col-md-12">
                                                     <select class="custom-select" name="target_user_type" id="target_user_type" required>
                                                         <option value="{{ old('target_user_type',1) }}" {{ $campaign->target_user_type == 1 ? 'selected' : '' }}>All</option>
-                                                        <option value="{{ old('target_user_type',2) }}" {{ $campaign->target_user_type == 2 ? 'selected' : '' }}>Msisdn</option>
-                                                        <option value="{{ old('target_user_type',3) }}" {{ $campaign->target_user_type == 3 ? 'selected' : '' }}>Verified Msisdn</option>
+                                                        <option value="{{ old('target_user_type',2) }}" {{ $campaign->target_user_type == 2 ? 'selected' : '' }}>MSISDN</option>
+                                                        <option value="{{ old('target_user_type',3) }}" {{ $campaign->target_user_type == 3 ? 'selected' : '' }}>Verified MSISDN</option>
                                                     </select>
                                                     @error('campaign_image')
                                                     <div class="alert alert-danger">{{ $message }}</div>
@@ -155,7 +155,7 @@
                                             <div class="col-md-6">
                                                 <label class="col-md-6 col-form-label" for="inputSuccess"> Campaign Target User <span style="color: red">*</span></label>
                                                 <div class="col-md-12">
-                                                    <input type="number" min="0" value="{{ old('campaign_target_user',$campaign->campaign_target_user) }}" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
+                                                    <input type="number" min="1" value="{{ old('campaign_target_user',$campaign->campaign_target_user) }}" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
                                                     @error('campaign_target_user')
                                                     <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror

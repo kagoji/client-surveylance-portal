@@ -70,7 +70,7 @@
                                                             </div>
                                                         </div>
                                                         <div class="form-group row">
-                                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Question Point </label>
+                                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Question Point<span style="color: red">*</span> </label>
                                                             <div class="col-sm-8">
                                                                 <input type="number" value="{{$question_detail->question_points}}" name="question_points" class="form-control " id="question_points" placeholder="Question Point" required>
                                                             </div>
@@ -142,7 +142,7 @@
                                                 <div class="col-md-6" style="padding: 10px">
                                                     <div class="card" style="padding: 10px">
                                                         <div class="form-group row">
-                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Question Title </label>
+                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Question Title<span style="color: red">*</span> </label>
                                                             <div class="col-sm-8">
                                                                 <input type="text" value="{{$question_detail->question_title}}" name="question_title" class="form-control" id="campaign_title" placeholder="Question Title" required>
                                                             </div>
@@ -154,7 +154,7 @@
                                                         <!-- input states -->
 
                                                         <div class="form-group row">
-                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Answer Type </label>
+                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Answer Type<span style="color: red">*</span> </label>
                                                             <div class="col-sm-8">
                                                                 <select class="custom-select" name="answer_type" id="answer_type" required>
                                                                     <option value="">Select</option>
@@ -169,7 +169,7 @@
                                                             </div>
                                                         </div>
                                                         <div class="form-group row">
-                                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Question Type </label>
+                                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Question Type<span style="color: red">*</span> </label>
                                                             <div class="col-sm-8">
                                                                 <select class="custom-select" name="question_type" id="question_type" required>
                                                                     <option value="">Select</option>
@@ -217,7 +217,7 @@
                                                         <div class="optionSection">
 
                                                             <div class="form-group row">
-                                                                <label class="col-sm-4 col-form-label" for="inputSuccess"> Option 1</label>
+                                                                <label class="col-sm-4 col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>
                                                                 <div class="col-sm-5">
                                                                     <input type="text" value="{{$question_detail->question_option_1}}" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required>
                                                                 </div>

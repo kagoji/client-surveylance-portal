@@ -59,6 +59,11 @@ class userRegistrationController extends Controller
         return redirect("/view-profile")->with('success', 'Profile Update Successfully');
     }
 
+    public function privacyProfileOtp($otp,$mob){
+//        return $save_otp = $otp;
+        return view('pages.user.privacy_otp_varify',compact('otp','mob'));
+    }
+
 
     public function updatePrivacyProfile(Request $request){
         $validation = $this->user->updatePrivacyUserValidation($request);
@@ -74,12 +79,16 @@ class userRegistrationController extends Controller
             $user_date['email']=$request->email;
             $user_date['user_mobile']=$request->user_mobile;
             Session::push('update_user_date',$user_date);
-//            return $data = Session::get('update_user_date');
+            $data = Session::get('update_user_date');
             $save_otp = $this->user->otpSave($request,'privacy');
-            return view('pages.user.privacy_otp_varify',compact('save_otp'));
+//            return view('pages.user.privacy_otp_varify',compact('save_otp'));
+            return redirect("/privacy-profile-otp/$save_otp->secret_key/$save_otp->msisdn");
+//            return redirect("/privacy-profile-update")->with('success', 'Profile Update Successfully';
         }
         return redirect("/view-profile")->with('success', 'Profile Update Successfully');
     }
+
+
     public function submitUpdatePrivacyProfile(Request $request){
         $data = Session::get('update_user_date');
         $request->session()->forget('update_user_date');
@@ -95,9 +104,6 @@ class userRegistrationController extends Controller
 
     }
 
-    public function otp(){
-        return view('pages.otp_varify');
-    }
 
     public function saveRegistarUser(Request $request){
         $validation = $this->user->userValidation($request);
@@ -127,6 +133,10 @@ class userRegistrationController extends Controller
 
     }
 
+    public function otp(){
+        return view('pages.otp_varify');
+    }
+
 
     public function otpVarify(Request $request){
         $data = Session::get('user_date');
@@ -142,8 +152,14 @@ class userRegistrationController extends Controller
             }
             return redirect("/");
         }else{
-            return back()->with('error', 'OTP Not Match!');
+            return redirect("/otp")->with('error', 'OTP Not Match!');
         }
+    }
+
+    public function resendRegisterOtp(){
+        $data = Session::get('user_date');
+        $save_otp = $this->user->otpUpdateSave($data[0]['user_mobile'],'registration');
+        return redirect("/otp")->with('success', 'OTP is:'.$save_otp->secret_key);
     }
 
     public function changePassword(){
@@ -167,17 +183,18 @@ class userRegistrationController extends Controller
         );
 
 
-        if (Hash::check($request->input('old_password'), Auth::user()->password)) {
-            if($validation->fails()){
-                return back()->withErrors($validation)->withInput();
-            }
 
-            else {
+
+        if (Hash::check($request->input('old_password'), Auth::user()->password)) {
+            if ($request->input('old_password')==$request->password){
+                return back()->with('error', 'New Password and Old Password Same')->withInput();
+            }if($validation->fails()){
+                return back()->withErrors($validation)->withInput();
+            }else {
                 User::where('id',Auth::user()->id)->update([
                     'password' => bcrypt($request->password),
                 ]);
                 return redirect("/view-profile")->with('success', 'Password has been Updated successfully!');
-
             }
         }
         else {
@@ -192,6 +209,11 @@ class userRegistrationController extends Controller
     public function forgetPassword(){
 //        session()->forget('url');
         return view('pages.user.forget_password');
+    }
+
+    public function userOtp($otp){
+        $success = $otp;
+        return view('pages.user.otp_varify',compact('success'));
     }
 
     public function passwordOtp(Request $request){
@@ -213,10 +235,11 @@ class userRegistrationController extends Controller
         }
         session()->forget('forget_mobile');
         Session::push('forget_mobile',$mobile_number);
-        $save_otp = $this->user->otpSave($request,'change password');
+        $save_otp = $this->user->otpUpdateSave($request->user_mobile,'change password');
         $success = $save_otp->secret_key;
 //        return $request->all();
-            return view('pages.user.otp_varify',compact('success'));
+//            return view('pages.user.otp_varify',compact('success'));
+        return redirect("/user-otp/$success");
     }
 
 
@@ -224,7 +247,7 @@ class userRegistrationController extends Controller
         $data = Session::get('forget_mobile');
         $check_otp = $this->user->checkOtp($data[0],$request->otp_number);
         if($check_otp == true){
-            session()->forget('forget_mobile');
+//            session()->forget('forget_mobile');
             return redirect("/forget-password-update");
         }else{
             return back()->with('error', 'OTP Not Match!');
@@ -258,7 +281,7 @@ class userRegistrationController extends Controller
         $credentials = array('email'=>$user->email,'password'=>$request->password);
 //            $credentials = $request->only('email', 'password');
         if (Auth::attempt($credentials)) {
-            return redirect("/home");
+            return redirect("/campaign");
         }else{
             return redirect("/login");
         }
@@ -266,7 +289,6 @@ class userRegistrationController extends Controller
 
 
     public function resentOtp(){
-//        return 'ok';
         $data = Session::get('forget_mobile');
         $save_otp = $this->user->otpUpdateSave($data[0],'forget password');
         session()->forget('forget_mobile');

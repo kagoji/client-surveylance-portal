@@ -71,7 +71,7 @@ $new_possition = Session::get('question_array')== null?$question_count+1:$update
                                                             </div>
                                                         </div>
                                                         <div class="form-group row">
-                                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Question Point </label>
+                                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Question Point<span style="color: red">*</span> </label>
                                                             <div class="col-sm-8">
                                                                 <input type="number" value="" name="question_points" class="form-control " id="question_points" placeholder="Question Point" required>
                                                             </div>
@@ -155,7 +155,7 @@ $new_possition = Session::get('question_array')== null?$question_count+1:$update
                                                         <!-- input states -->
 
                                                         <div class="form-group row">
-                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Answer Type </label>
+                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Answer Type<span style="color: red">*</span> </label>
                                                             <div class="col-sm-8">
                                                                 <select class="custom-select" name="answer_type" id="answer_type" required>
                                                                     <option value="">Select</option>
@@ -170,7 +170,7 @@ $new_possition = Session::get('question_array')== null?$question_count+1:$update
                                                             </div>
                                                         </div>
                                                         <div class="form-group row">
-                                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Question Type </label>
+                                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Question Type<span style="color: red">*</span> </label>
                                                             <div class="col-sm-8">
                                                                 <select class="custom-select" name="question_type" id="question_type" required>
                                                                     <option value="">Select</option>
@@ -183,7 +183,7 @@ $new_possition = Session::get('question_array')== null?$question_count+1:$update
                                                         <div class="optionSection">
 
                                                         <div class="form-group row">
-                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Option 1</label>
+                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>
                                                             <div class="col-sm-5">
                                                                 <input type="text" value="" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required>
                                                             </div>

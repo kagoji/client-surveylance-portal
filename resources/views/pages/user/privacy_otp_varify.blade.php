@@ -8,8 +8,8 @@
 
             <div class="card card-warning">
                 <div class="card-header" >
-                    <h3 style="text-align: center">OTP Verification: {{$save_otp->secret_key}}</h3>
-                    <h3 style="text-align: center">OTP Send To {{$save_otp->msisdn}}</h3>
+                    <h3 style="text-align: center">OTP Verification: {{$otp}}</h3>
+                    <h3 style="text-align: center">OTP Send To {{$mob}}</h3>
 
                 </div>
                 <!-- /.card-header -->
@@ -26,7 +26,7 @@
                         </div>
                         <div class="text-center form-group mt-3"><button class="form-control bg-success" type="submit">Submit</button></div>
                     </form>
-                    <div class="text-center form-group mt-3"><a href="/forget-password"><button class="form-control bg-success" type="submit">Back</button></a></div>
+                    <div class="text-center form-group mt-3"><a href="/edit-profile/{{Auth::user()->id}}"><button class="form-control bg-success" type="submit">Back</button></a></div>
                 </div>
                 <!-- /.card-body -->
             </div>

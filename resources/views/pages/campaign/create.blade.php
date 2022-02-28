@@ -130,8 +130,8 @@
                                                 <div class="col-sm-12">
                                                     <select class="custom-select" name="target_user_type" id="target_user_type" required>
                                                         <option value="1">All</option>
-                                                        <option value="2">Msisdn</option>
-                                                        <option value="3">Verified Msisdn</option>
+                                                        <option value="2">MSISDN</option>
+                                                        <option value="3">Verified MSISDN</option>
                                                     </select>
                                                     @error('target_user_type')
                                                     <div class="alert alert-danger">{{ $message }}</div>
@@ -145,7 +145,7 @@
                                             <div class="col-md-6">
                                                 <label class="col-md-6 col-form-label" for="inputSuccess"> Campaign Target User <span style="color: red">*</span></label>
                                                 <div class="col-sm-12">
-                                                    <input type="number" min="0" value="{{ old('campaign_target_user') }}" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
+                                                    <input type="number" min="1" value="{{ old('campaign_target_user') }}" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
                                                     @error('campaign_target_user')
                                                     <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
@@ -200,10 +200,10 @@
 
                                         <div class="form-group row">
                                             <div class="col-md-6">
-                                                <label class="col-md-6 col-form-label" for="inputSuccess"> Campaign Image </label>
+                                                <label class="col-md-6 col-form-label" for="inputSuccess"> Campaign Image<span style="color: red">*</span> </label>
                                                 <div class="col-sm-12">
                                                     <div class="col-sm-12">
-                                                        <input type="file" name="campaign_image" class="form-control" id="campaign_image" placeholder="Campaign Title" accept="image/png, image/gif, image/jpeg">
+                                                        <input type="file" name="campaign_image" class="form-control" id="campaign_image" placeholder="Campaign Title" accept="image/png, image/gif, image/jpeg" required>
                                                         @error('campaign_image')
                                                         <div class="alert alert-danger">{{ $message }}</div>
                                                         @enderror

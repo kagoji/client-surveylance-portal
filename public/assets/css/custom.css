@@ -500,7 +500,12 @@ cursor:pointer;
 }
 
 .dropdown-menu li{
-    margin: 5px 0px;
+    margin: 6px 0px;
+    padding: 5px;
+}
+
+.dropdown-menu li:hover{
+    background-color: grey;
 }
 
 .dropdown-menu a{
@@ -508,7 +513,8 @@ cursor:pointer;
 }
 
 .dropdown-menu a:hover{
-    color: blue;
+    color: #fff;
+    background-color: grey;
 }
 
 .swal-button--confirm {

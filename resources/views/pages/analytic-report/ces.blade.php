@@ -444,6 +444,7 @@
                         success: function(data) {
 
                             jQuery('.select_question').html(data);
+                            $('#report_ques').html('CES Question:');
                             $(".select_question").addClass("col-md-5");
                         }
                     });

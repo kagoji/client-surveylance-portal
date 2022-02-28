@@ -451,6 +451,7 @@
                             console.log(data);
 
                             jQuery('.select_question').html(data);
+                            $('#report_ques').html('NPS Question:');
                             $(".select_question").addClass("col-md-5");
                         }
                     });

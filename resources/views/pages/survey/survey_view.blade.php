@@ -187,8 +187,8 @@
                                     <select class="custom-select target_user_type" name="target_user_type" id="target_user_type">
                                         <option value="">Select</option>
                                         <option value="1">All</option>
-                                        <option value="2">Msisdn</option>
-                                        <option value="3">Verified Msisdn</option>
+                                        <option value="2">MSISDN</option>
+                                        <option value="3">Verified MSISDN</option>
                                     </select>
                                     <span id="target_user_type_status" style="color: red"></span>
                                 </div>
@@ -199,7 +199,7 @@
                             <div class="col-md-6">
                                 <label class="col-md-12 col-form-label" for="inputSuccess"> Campaign Target User <span style="color: red">*</span></label>
                                 <div class="col-sm-12">
-                                    <input type="number" min="0" value="" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
+                                    <input type="number" min="1" value="" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
                                     <span id="campaign_target_user_status" style="color: red"></span>
                                 </div>
                             </div>
@@ -276,7 +276,7 @@
                         </div>
 
                         <div class="form-group row">
-                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Image </label>
+                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Image <span style="color: red">*</span></label>
                             <div class="col-sm-4">
                                 <input type="file" name="campaign_image" class="form-control" id="campaign_image" placeholder="Campaign Title" required>
                             </div>

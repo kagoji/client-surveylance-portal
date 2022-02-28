@@ -92,27 +92,28 @@
                                                 @method('delete')
                                                 <div class="btn-group">
                                                     <button data-toggle="dropdown" type="button" class="btn-sm btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn-sm btn-purple dropdown-toggle"><span class="caret"></span></button><ul class="dropdown-menu" role="menu">
+                                                        <a href="/campaign/{{$campaign->id}}/edit">
                                                         <li>
-                                                            <a href="/campaign/{{$campaign->id}}/edit">
-                                                                <i class="fa fa-edit "></i> Edit
-                                                            </a>
+                                                            <i class="fa fa-edit "></i> Edit
                                                         </li>
-                                                        <li>
+                                                        </a>
+
                                                             @if($campaign->campaign_status == 1)
-
-
-                                                                <a class="btn-publish" onclick="return publishbox('{{$campaign->id}}?active=1','You Want To Unpublish!')"  title="Click for Unpublish">
-                                                                    <i class="fa fa-unlock"></i> UnPublish
-                                                                </a>
-
+                                                            <a class="btn-publish" onclick="return publishbox('{{$campaign->id}}?active=1','You Want To Unpublish!')"  title="Click for Unpublish">
+                                                            <li>
+                                                                <i class="fa fa-unlock"></i> UnPublish
+                                                            </li>
+                                                            </a>
                                                             @else
-                                                                <a class="btn-publish" onclick="return publishbox('{{$campaign->id}}?active=0','You Want To Publish!')" title="Click for Publish">
+                                                            <a class="btn-publish" onclick="return publishbox('{{$campaign->id}}?active=0','You Want To Publish!')" title="Click for Publish">
+                                                            <li>
                                                                     <i class="fa fa-lock"></i> Publish
-                                                                </a>
+                                                            </li>
+                                                            </a>
                                                             @endif
-                                                        </li>
+
                                                         <li>
-                                                            <a class="submit" type="submit"><i class="fa fa-lock"></i> Delete</a>
+                                                            <a class="submit" type="submit"><i class="fa fa-trash"></i> Delete</a>
                                                         </li>
                                                     </ul>
                                                     {{--<button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Do you want to delete the item?')"><i class="fa fa-trash "></i></button>--}}
@@ -158,11 +159,19 @@
                         </div>
 
                         <div class="inh-background" style="margin-left: 21px;display: inline-block">
+                            <?php if(count($campaigns)>0){ ?>
                             <a href="/question-create">
                                 <div class="card">
                                     <button class="custom-btn float-left"><b>+</b> CREATE QUESTIONNAIRE</button>
                                 </div>
                             </a>
+                            <?php }else{ ?>
+                                <a onclick="return confirmCampaign()">
+                                    <div class="card">
+                                        <button class="custom-btn float-left"><b>+</b> CREATE QUESTIONNAIRE</button>
+                                    </div>
+                                </a>
+                            <?php } ?>
                         </div>
                     </div>
                 </div>
@@ -226,6 +235,32 @@
                 //     icon: 'success'
                 // }).then(function () {
                     window.location = "/campaign/"+url;
+                // });
+            } else {
+
+            }
+        })
+    }
+
+
+    function confirmCampaign() {
+        swal({
+            title: "Please create a campaign first!!!",
+            text: "Are you want to create campaign?",
+            icon: "success",
+            buttons: [
+                'No',
+                'Yes'
+            ],
+            dangerMode: true,
+        }).then(function (isConfirm) {
+            if (isConfirm) {
+                // swal({
+                //     title: 'Shortlisted!',
+                //     text: 'Candidates are successfully shortlisted!',
+                //     icon: 'success'
+                // }).then(function () {
+                window.location = "/campaign/"+url;
                 // });
             } else {
 
