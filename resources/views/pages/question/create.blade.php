@@ -314,7 +314,7 @@ $new_possition = Session::get('question_array')== null?$question_count+1:$update
                     <div class="awesome-button">
                         <span class="fa fa-check checked-icon"></span>
                         <h2 class="awesome-heaading">Awesome</h2>
-                        <p class="booking-text">Please Go to My Campaign List<br> And publish the campaigny</p>
+                        <p class="booking-text">Please Go to My Campaign List<br> And publish the campaign</p>
 
                         <a href="/campaign"><button type="button" class="ok-button">Continue</button></a>
 

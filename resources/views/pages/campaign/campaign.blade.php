@@ -119,7 +119,7 @@
                                                     </ul>
                                                     {{--<button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Do you want to delete the item?')"><i class="fa fa-trash "></i></button>--}}
                                                 </div>
-                                                
+
                                             </form>
                                         </td>
                                         {{--<td>--}}
