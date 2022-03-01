@@ -354,7 +354,30 @@
                             <h2 class="awesome-heaading">Awesome</h2>
                             <p class="booking-text default-colour">Campaign Created Successfully</p>
 
-                            <a href="/question-create"><button type="submit" class="ok-button custom-btn">OK</button></a>
+                            <button type="submit" id="survey_continue" class="ok-button custom-btn">OK</button>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalComplete" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog modal-log" role="document">
+            <div class="modal-content">
+                <div class="modal-header modal-head">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body modal-mainbody">
+                    <div class="awesome-button-section">
+                        <div class="awesome-button">
+                            <span class="fa fa-check checked-icon"></span>
+                            <h2 class="awesome-heaading">Awesome</h2>
+                            <p class="booking-text default-colour">Please Go To My Campaign List<br> And Publish The Campaign</p>
+
+                            <a href="/campaign"><button type="submit" class="ok-button custom-btn">Continue</button></a>
 
                         </div>
                     </div>
@@ -398,7 +421,7 @@
                 var dtToday = new Date();
 
                 var month = dtToday.getMonth() + 1;
-                var day = dtToday.getDate() - 1;
+                var day = dtToday.getDate();
                 var year = dtToday.getFullYear();
                 if(month < 10)
                     month = '0' + month.toString();
@@ -548,6 +571,12 @@
             $('button#survey_info_back').on('click', function () {
                 $('#modalDescription').modal('hide');
                 $('#modal-primary').modal('show');
+            });
+
+
+            $('button#survey_continue').on('click', function () {
+                $('#modalSuccess').modal('hide');
+                $('#modalComplete').modal('show');
             });
 
             $("#campaign_data").submit(function(e) {

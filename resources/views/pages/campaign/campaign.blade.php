@@ -90,27 +90,28 @@
                                             <form action="/campaign/{{$campaign->id}}" id="delete_form" method="POST">
                                                 @csrf
                                                 @method('delete')
+
                                                 <div class="btn-group">
                                                     <button data-toggle="dropdown" type="button" class="btn-sm btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn-sm btn-purple dropdown-toggle"><span class="caret"></span></button><ul class="dropdown-menu" role="menu">
                                                         <a href="/campaign/{{$campaign->id}}/edit">
-                                                        <li>
-                                                            <i class="fa fa-edit "></i> Edit
-                                                        </li>
+                                                            <li>
+                                                                <i class="fa fa-edit "></i> Edit
+                                                            </li>
                                                         </a>
 
-                                                            @if($campaign->campaign_status == 1)
+                                                        @if($campaign->campaign_status == 1)
                                                             <a class="btn-publish" onclick="return publishbox('{{$campaign->id}}?active=1','You Want To Unpublish!')"  title="Click for Unpublish">
-                                                            <li>
-                                                                <i class="fa fa-unlock"></i> UnPublish
-                                                            </li>
+                                                                <li>
+                                                                    <i class="fa fa-unlock"></i> UnPublish
+                                                                </li>
                                                             </a>
-                                                            @else
+                                                        @else
                                                             <a class="btn-publish" onclick="return publishbox('{{$campaign->id}}?active=0','You Want To Publish!')" title="Click for Publish">
-                                                            <li>
+                                                                <li>
                                                                     <i class="fa fa-lock"></i> Publish
-                                                            </li>
+                                                                </li>
                                                             </a>
-                                                            @endif
+                                                        @endif
 
                                                         <li>
                                                             <a class="submit" type="submit"><i class="fa fa-trash"></i> Delete</a>
@@ -118,6 +119,7 @@
                                                     </ul>
                                                     {{--<button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Do you want to delete the item?')"><i class="fa fa-trash "></i></button>--}}
                                                 </div>
+                                                
                                             </form>
                                         </td>
                                         {{--<td>--}}

@@ -46,10 +46,26 @@
                                                 {!! csrf_field() !!}
                                                 {{--<input type="hidden" name="campaign_id" value="{{$user->id}}">--}}
                                                 <div class="form-group row">
-                                                    <?php $myName = explode(' ', $user->name); ?>
+                                                    <?php
+//                                                    $myName = explode(' ', $user->name);
+                                                    $name = explode(' ', $user->name);
+                                                    $total_name_count = count($name);
+                                                    $name_count = intval(count($name)/2);
+                                                    $fast_name = '';
+                                                    $last_name = '';
+
+                                                    for($i = 0; $i < $name_count; $i++) {
+                                                        $fast_name .= $name[$i]." ";
+                                                    }
+
+                                                    for($i=$name_count;$i<=$total_name_count-1;$i++){
+                                                        $last_name .= $name[$i]." ";
+                                                    }
+
+                                                    ?>
                                                     <label class="col-sm-4 col-form-label" for="inputSuccess"> Fast Name <span style="color: red">*</span></label>
                                                     <div class="col-sm-8">
-                                                        <input type="text" value="{{ old('fast_name',isset($myName[0])?$myName[0]:'') }}" name="fast_name" class="form-control" id="fast_name" placeholder="Fast Name" required>
+                                                        <input type="text" value="{{ old('fast_name',isset($fast_name)?$fast_name:'') }}" name="fast_name" class="form-control" id="fast_name" placeholder="Fast Name" required>
                                                         @error('fast_name')
                                                         <div class="alert alert-danger">{{ $message }}</div>
                                                         @enderror
@@ -59,7 +75,7 @@
                                                 <div class="form-group row">
                                                     <label class="col-sm-4 col-form-label" for="inputSuccess"> Last Name <span style="color: red">*</span></label>
                                                     <div class="col-sm-8">
-                                                        <input type="text" value="{{ old('last_name',isset($myName[1])?$myName[1]:'') }}" name="last_name" class="form-control " id="last_name" placeholder="Last Name" required>
+                                                        <input type="text" value="{{ old('last_name',isset($last_name)?$last_name:'') }}" name="last_name" class="form-control " id="last_name" placeholder="Last Name" required>
                                                         @error('last_name')
                                                         <div class="alert alert-danger">{{ $message }}</div>
                                                         @enderror

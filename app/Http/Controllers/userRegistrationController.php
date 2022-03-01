@@ -145,7 +145,7 @@ class userRegistrationController extends Controller
         if($check_otp == true){
             $register_user = $this->user->userSave($data);
             $register_client = $this->user->clientSave($data);
-            $credentials = array('email'=>$data[0]['email'],'password'=>$data[0]['password']);
+            $credentials = array('email'=>$data[0]['email'],'password'=>$data[0]['password'],'user_role'=>'client');
 //            $credentials = $request->only('email', 'password');
             if (Auth::attempt($credentials)) {
                 return view('pages.welcome_user');
@@ -278,7 +278,7 @@ class userRegistrationController extends Controller
         $pas_update = $this->user->updatePassword($request,$data[0]);
         $user = userModel::where('user_mobile',$data[0])->first();
         $request->session()->forget('forget_mobile');
-        $credentials = array('email'=>$user->email,'password'=>$request->password);
+        $credentials = array('email'=>$user->email,'password'=>$request->password,'user_role'=>'client');
 //            $credentials = $request->only('email', 'password');
         if (Auth::attempt($credentials)) {
             return redirect("/campaign");

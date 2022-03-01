@@ -1,20 +1,21 @@
 <aside class="main-sidebar sidebar-dark-primary elevation-4" style="background-color:#1F1C3A; !important; ">
     <!-- Brand Logo -->
     <a href="/home" class="brand-link">
-        <img src="{{asset('dist/img/AdminLTELogo.png')}}" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
-        <span class="brand-text font-weight-light">Live Tech</span>
+        <img src="{{asset('dist/img/surveylancerlogo.png')}}" alt="Survey lancer Logo" class="brand-image">
+        <div style="margin-bottom: 30px"></div>
+        <span class="brand-text font-weight-light"></span>
     </a>
 
     <!-- Sidebar -->
     <div class="sidebar">
         <!-- Sidebar user panel (optional) -->
-        <div class="user-panel mt-3 pb-3 mb-3 align-items-center" style="display: flex">
+        {{--<div class="user-panel mt-3 pb-3 mb-3 align-items-center" style="display: flex">
             <div class="image">
                 <img style="height: 30px; width: 30px" src="{{asset(Auth::user()->user_profile_image?Auth::user()->user_profile_image:'assets/images/profile.png')}}" class="img-circle elevation-2" alt="User Image">
             </div>
             <div class="info">
                 <span class="d-block" style="color: white"><a href="/view-profile">{{ Auth::user()->name }}</a> </span>
-                {{--<div class="btn-group">
+                --}}{{--<div class="btn-group">
                     <button type="button" class="btn btn-danger dropdown-toggle dropdown-toggle-split" data-toggle="dropdown" aria-haspopup="true" >
                         <span class="sr-only">Toggle Dropdown</span>
                     </button>
@@ -25,10 +26,10 @@
                         <div class="dropdown-divider"></div>
                         <a class="dropdown-item" href="#">Separated link</a>
                     </div>
-                </div>--}}
+                </div>--}}{{--
             </div>
 
-            </div>
+            </div>--}}
 
 
 

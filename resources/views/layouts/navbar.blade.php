@@ -97,7 +97,15 @@
         <!-- Notifications Dropdown Menu -->
         <li class="nav-item dropdown">
             <a class="nav-link" data-toggle="dropdown" href="#">
-                <i class="far fa-user"> <b style="color: purple">{{ Auth::user()->name }}</b></i>
+                {{--<i class="far fa-user">--}}
+
+                    <div class="image">
+                        <img style="height: 30px; width: 30px" src="{{asset(Auth::user()->user_profile_image?Auth::user()->user_profile_image:'assets/images/profile.png')}}" class="img-circle elevation-2" alt="User Image">
+                                 <b style="color: purple; margin-left: 5px"><?php $user = explode(' ', Auth::user()->name); echo $user[0]; ?></b>
+                    </div>
+
+
+                {{--</i>--}}
                 {{--<span class="badge badge-warning navbar-badge">15</span>--}}
             </a>
             <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
@@ -123,8 +131,8 @@
                 <span class="float-right text-muted text-sm">2 days</span>
             </a>
             <div class="dropdown-divider"></div>
-            <a href="#" class="dropdown-item dropdown-footer">See All Notifications</a>
-        </div>--}}
+            <a href="#" class="dropdown-item dropdown-footer">See All Notifications</a>--}}
+        </div>
         </li>
         <li class="nav-item">
             <a class="nav-link" data-widget="fullscreen" href="#" role="button">

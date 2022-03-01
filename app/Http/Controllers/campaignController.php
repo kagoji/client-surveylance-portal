@@ -114,7 +114,7 @@ class campaignController extends Controller
     {
         $campaign = Campaign::find($id);
         $campaign->delete();
-        return back()->with('success', 'Campaign Delete Successfully!');
+        return back()->with('success', 'Campaign Was Deleted Successfully!');
     }
 
     public function storeCampaign(Request $request)
