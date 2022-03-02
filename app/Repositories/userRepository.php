@@ -118,12 +118,18 @@ class userRepository implements userRepositoryInterface{
     public function otpSave($request,$type)
     {
         $random_num = rand(1000,10000);
+        $send_time = date("Y-m-d H:i:s");
+        $currentDate = strtotime($send_time);
+        $futureDate = $currentDate+(60*5);
+        $expire_time = date("Y-m-d H:i:s", $futureDate);
 
         if(!Auth::check()) {
             $user_otp = new OTP();
             $user_otp->msisdn = $request->user_mobile;
             $user_otp->otp_for = $type;
             $user_otp->secret_key = $random_num;
+            $user_otp->send_time = $send_time;
+            $user_otp->expired_time = $expire_time;
             $user_otp->verify_status = 0;
             $user_otp->save();
             return $user_otp;
@@ -133,6 +139,8 @@ class userRepository implements userRepositoryInterface{
             $user_otp->msisdn = $user->user_mobile;
             $user_otp->otp_for = $type;
             $user_otp->secret_key = $random_num;
+            $user_otp->send_time = $send_time;
+            $user_otp->expired_time = $expire_time;
             $user_otp->verify_status = 0;
             $user_otp->save();
             return $user_otp;
@@ -144,10 +152,16 @@ class userRepository implements userRepositoryInterface{
     public function otpUpdateSave($Mobile,$type)
     {
         $random_num = rand(1000,10000);
+        $send_time = date("Y-m-d H:i:s");
+        $currentDate = strtotime($send_time);
+        $futureDate = $currentDate+(60*5);
+        $expire_time = date("Y-m-d H:i:s", $futureDate);
             $user_otp = new OTP();
             $user_otp->msisdn = $Mobile;
             $user_otp->otp_for = $type;
             $user_otp->secret_key = $random_num;
+            $user_otp->send_time = $send_time;
+            $user_otp->expired_time = $expire_time;
             $user_otp->verify_status = 0;
             $user_otp->save();
             return $user_otp;
@@ -180,7 +194,8 @@ class userRepository implements userRepositoryInterface{
     }
 
     public function checkOtp($mobile,$otp_number){
-        $otp = OTP::where('secret_key',$otp_number)->where('msisdn',$mobile)->orderBy('msisdn', 'desc')->first();
+        $send_time = date("Y-m-d H:i:s");
+        $otp = OTP::where('secret_key',$otp_number)->where('msisdn',$mobile)->where('expired_time','>', $send_time)->orderBy('msisdn', 'desc')->first();
         if($otp!=null){
             return true;
         }else{

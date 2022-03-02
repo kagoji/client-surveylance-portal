@@ -409,6 +409,14 @@ cursor:pointer;
     color: #fff;
 }
 
+.otp-color{
+    color: purple;
+}
+
+.otp-color span{
+    color: blue;
+}
+
 .q-list{
     width: 680px;
     margin-left: 124px;
