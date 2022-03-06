@@ -595,9 +595,14 @@ input::-webkit-input-placeholder {
     font-size: 15px;
     line-height: 4;
 }
-
+ .optionSectionImage .image{
+     margin-top: -50px;
+ }
 
 @media screen and (max-width: 576px) {
+    .optionSectionImage .image{
+        margin-top: 5px !important;
+    }
 .res-ques{
 display: inline !important;
 }

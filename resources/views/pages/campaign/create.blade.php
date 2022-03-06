@@ -210,7 +210,7 @@
                                                     </div>
                                                     <div class="col-sm-4">
                                                         <div class="image" >
-                                                            <img src="{{asset('/assets/images/no_image.png')}}" height="80px" width="80px" id="blah" class="img-circle elevation-2" alt="User Image" >
+                                                            <img src="{{asset('/assets/images/no_image.png')}}" height="80px" width="80px" id="blah" class="img-circle elevation-2" alt="Campaign Image" >
 
                                                         </div>
                                                     </div>
