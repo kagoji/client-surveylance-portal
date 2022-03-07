@@ -91,11 +91,10 @@ class userRegistrationController extends Controller
 
     public function submitUpdatePrivacyProfile(Request $request){
         $data = Session::get('update_user_date');
-        $request->session()->forget('update_user_date');
         $user = Auth::user();
         $check_otp = $this->user->checkOtp($user->user_mobile,$request->otp_number);
-
         if($check_otp == true){
+            $request->session()->forget('update_user_date');
             $register_user = $this->user->privacyUpdateUser($data);
             return redirect("/view-profile")->with('success', 'Profile Update Successfully');
         }else{

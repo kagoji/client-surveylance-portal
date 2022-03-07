@@ -346,7 +346,7 @@
                     '<div class="col-sm-4">'+
                     '<input type="text" value="" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required></div></div>'+
                     '<div class="form-group row">'+
-                    '<label class="col-sm-4 col-form-label" for="inputSuccess"> Image 1<span style="color: red">*</span></label>'+
+                    '<label class="col-sm-4 col-form-label" for="inputSuccess"> Image<span style="color: red">*</span></label>'+
                     '<div class="col-sm-4">'+
                     '<input type="file" value="" name="question_option_1_image" class="form-control" onchange="show_image(1)" id="question_option_image_1" placeholder="Question Option 1" required>'+
                     '</div>'+
@@ -394,24 +394,13 @@
         });
 
         function show_image(id){
-            var file = $("#question_option_image_1[type=file]").get(0).files[0];
-            // const [file] = question_option_1_image.files
+            var file_id = '#question_option_image_'+id;
+            var image_id = 'blah_'+id;
+            var file = $(file_id+"[type=file]").get(0).files[0];
             if (file) {
-                blah_1.src = URL.createObjectURL(file)
+                document.getElementById(image_id).src = URL.createObjectURL(file)
             }
         }
-
-        campaign_image.onchange = evt => {
-            alert('jjjhj');
-            const [file] = campaign_image.files
-            if (file) {
-                blah.src = URL.createObjectURL(file)
-            }
-        }
-
-        $('.campaign_image').change(function(){
-            alert('jjjhj');
-        });
 
     </script>
 
@@ -489,20 +478,6 @@
         }
 
 
-        var image_opt_div_new = '<div class="optionSectionImage" id="optionSectionImage">'+
-            '<div class="form-group row">'+
-            '<label class="col-sm-4 col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>'+
-            '<div class="col-sm-4">'+
-            '<input type="text" value="" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required></div></div>'+
-            '<div class="form-group row">'+
-            '<label class="col-sm-4 col-form-label" for="inputSuccess"> Image <span style="color: red">*</span></label>'+
-            '<div class="col-sm-4">'+
-            '<input type="file" value="" name="campaign_image" class="form-control campaign_image" id="campaign_image" placeholder="Question Option 1" required>'+
-            '</div>'+
-            '<div class="col-sm-4">'+
-            '<div class="image" >'+
-            '<img src="'+'/assets/images/no_image.png'+'" height="80px" width="80px" id="blah" class="img-circle elevation-2" alt="Option Image" >'+
-            '</div></div></div></div>';
 
         $(document).on('click','.addImageOption',function(){
             var a = $('#mydiv').data('myval'); //getter
@@ -515,9 +490,9 @@
                 '<div class="col-sm-4">'+
                 '<input type="text" value="" name="question_option_'+a+'" class="form-control" id="question_option_'+a+'" placeholder="Question Option '+a+'"></div></div>'+
                 '<div class="form-group row">'+
-                '<label class="col-sm-4 col-form-label" for="inputSuccess"> Image '+a+'</label>'+
+                '<label class="col-sm-4 col-form-label" for="inputSuccess"> Image</label>'+
                 '<div class="col-sm-4">'+
-                '<input type="file" value="" name="question_option_'+a+'_image" class="form-control question_image_'+a+'" id="question_option_'+a+'_image" placeholder="Question Image">'+
+                '<input type="file" value="" name="question_option_'+a+'_image" onchange="show_image('+a+')" class="form-control question_image_'+a+'" id="question_option_image_'+a+'" placeholder="Question Image">'+
                 '</div>'+
                 '<div class="col-sm-4">'+
                 '<div class="image">'+

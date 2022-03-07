@@ -240,7 +240,7 @@
                                                                             </div>
                                                                         </div>
                                                                         <div class="form-group row">
-                                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Image <span style="color: red">*</span></label>
+                                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> </label>
                                                                             <div class="col-sm-4">
                                                                                 <input type="file" value="" name="question_option_2_image" class="form-control" id="question_option_2_image" placeholder="Question Image 1" >
                                                                             </div>
@@ -263,7 +263,7 @@
                                                                             </div>
                                                                         </div>
                                                                         <div class="form-group row">
-                                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Image <span style="color: red">*</span></label>
+                                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> </label>
                                                                             <div class="col-sm-4">
                                                                                 <input type="file" value="" name="question_option_3_image" class="form-control" id="question_option_3_image" placeholder="Question Image 1" >
                                                                             </div>
@@ -286,7 +286,7 @@
                                                                             </div>
                                                                         </div>
                                                                         <div class="form-group row">
-                                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Image <span style="color: red">*</span></label>
+                                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> </label>
                                                                             <div class="col-sm-4">
                                                                                 <input type="file" value="" name="question_option_4_image" class="form-control" id="question_option_4_image" placeholder="Question Image 4" >
                                                                             </div>
@@ -309,7 +309,7 @@
                                                                             </div>
                                                                         </div>
                                                                         <div class="form-group row">
-                                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Image <span style="color: red">*</span></label>
+                                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> </label>
                                                                             <div class="col-sm-4">
                                                                                 <input type="file" value="" name="question_option_5_image" class="form-control" id="question_option_5_image" placeholder="Question Image 5" >
                                                                             </div>
@@ -332,7 +332,7 @@
                                                                             </div>
                                                                         </div>
                                                                         <div class="form-group row">
-                                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Image <span style="color: red">*</span></label>
+                                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> </label>
                                                                             <div class="col-sm-4">
                                                                                 <input type="file" value="" name="question_option_6_image" class="form-control" id="question_option_6_image" placeholder="Question Image 6" >
                                                                             </div>
@@ -355,7 +355,7 @@
                                                                             </div>
                                                                         </div>
                                                                         <div class="form-group row">
-                                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Image <span style="color: red">*</span></label>
+                                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> </label>
                                                                             <div class="col-sm-4">
                                                                                 <input type="file" value="" name="question_option_7_image" class="form-control" id="question_option_7_image" placeholder="Question Image 1" >
                                                                             </div>
@@ -379,7 +379,7 @@
                                                                             </div>
                                                                         </div>
                                                                         <div class="form-group row">
-                                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Image <span style="color: red">*</span></label>
+                                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> </label>
                                                                             <div class="col-sm-4">
                                                                                 <input type="file" value="" name="question_option_8_image" class="form-control" id="question_option_8_image" placeholder="Question Image 8" >
                                                                             </div>
@@ -403,7 +403,7 @@
                                                                             </div>
                                                                         </div>
                                                                         <div class="form-group row">
-                                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Image <span style="color: red">*</span></label>
+                                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> </label>
                                                                             <div class="col-sm-4">
                                                                                 <input type="file" value="" name="question_option_9_image" class="form-control" id="question_option_9_image" placeholder="Question Image 9">
                                                                             </div>
@@ -427,7 +427,7 @@
                                                                             </div>
                                                                         </div>
                                                                         <div class="form-group row">
-                                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Image <span style="color: red">*</span></label>
+                                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> </label>
                                                                             <div class="col-sm-4">
                                                                                 <input type="file" value="" name="question_option_10_image" class="form-control" id="question_option_10_image" placeholder="Question Image 10">
                                                                             </div>
@@ -451,7 +451,7 @@
                                                                             </div>
                                                                         </div>
                                                                         <div class="form-group row">
-                                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> Image <span style="color: red">*</span></label>
+                                                                            <label class="col-sm-4 col-form-label" for="inputSuccess"> </label>
                                                                             <div class="col-sm-4">
                                                                                 <input type="file" value="" name="question_option_11_image" class="form-control" id="question_option_11_image" placeholder="Question Image 11">
                                                                             </div>
@@ -636,6 +636,15 @@
     <script>
 
         $('#answer_type').change(function(){
+            /*var div_value = $('#mydiv').data('myval');
+            alert(div_value);
+            if(div_value==1){
+                $(".removeButton").hide();
+                $(".addImageOption").hide();
+            }else {
+                $(".removeButton").show();
+                $(".addImageOption").show();
+            }*/
             var value = $(this).val();
             if(value == 'image' || value == 'flash_image'){
                 // $('.optionSectionImage').removeAttr('hidden');
@@ -645,7 +654,7 @@
                     '<div class="col-sm-4">'+
                     '<input type="text" value="" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required></div></div>'+
                     '<div class="form-group row">'+
-                    '<label class="col-sm-4 col-form-label" for="inputSuccess"> Image 1<span style="color: red">*</span></label>'+
+                    '<label class="col-sm-4 col-form-label" for="inputSuccess"> Image<span style="color: red">*</span></label>'+
                     '<div class="col-sm-4">'+
                     '<input type="file" value="" name="question_option_1_image" onchange="show_image(1)" class="form-control campaign_image" id="question_option_image_1" placeholder="Question Option 1" required>'+
                     '</div>'+
@@ -659,7 +668,7 @@
                     '<div class="optionBtnImage" id="optionBtnImage">' +
                     '<div class="col-md-2 optionBtnImage d-flex" id="optionBtnImage">' +
                     '<button type="button" class="btn btn-success addImageOption mr-2" id="mydiv" data-myval="1">Add</button>' +
-                    '<button type="button" class="btn btn-danger float-right removeButton" id="mydiv" data-myval="1">X</button>' +
+                    '<button type="button" class="btn btn-danger float-right removeImageButton" id="mydiv" data-myval="1">X</button>' +
                     '</div></div></div>';
 
                 // console.log(image_btn_div);
@@ -693,25 +702,13 @@
         });
 
         function show_image(id){
-
-            var file = $("#question_option_image_1[type=file]").get(0).files[0];
-            // const [file] = question_option_1_image.files
+            var file_id = '#question_option_image_'+id;
+            var image_id = 'blah_'+id;
+            var file = $(file_id+"[type=file]").get(0).files[0];
             if (file) {
-                blah_1.src = URL.createObjectURL(file)
+                document.getElementById(image_id).src = URL.createObjectURL(file)
             }
         }
-
-        campaign_image.onchange = evt => {
-            alert('jjjhj');
-            const [file] = campaign_image.files
-            if (file) {
-                blah.src = URL.createObjectURL(file)
-            }
-        }
-
-        $('.campaign_image').change(function(){
-            alert('jjjhj');
-        });
 
     </script>
     <script type="text/javascript">
@@ -848,22 +845,6 @@
             $(".removeButton").show();
         }
 
-
-        var image_opt_div_new = '<div class="optionSectionImage" id="optionSectionImage">'+
-            '<div class="form-group row">'+
-            '<label class="col-sm-4 col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>'+
-            '<div class="col-sm-4">'+
-            '<input type="text" value="" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required></div></div>'+
-            '<div class="form-group row">'+
-            '<label class="col-sm-4 col-form-label" for="inputSuccess"> Image <span style="color: red">*</span></label>'+
-            '<div class="col-sm-4">'+
-            '<input type="file" value="" name="campaign_image" onchange="show_image(1)" class="form-control campaign_image" id="campaign_image" placeholder="Question Option 1" required>'+
-            '</div>'+
-            '<div class="col-sm-4">'+
-            '<div class="image" >'+
-            '<img src="'+'/assets/images/no_image.png'+'" height="80px" width="80px" id="blah" class="img-circle elevation-2" alt="Option Image" >'+
-            '</div></div></div></div>';
-
         $(document).on('click','.addImageOption',function(){
             var a = $('#mydiv').data('myval'); //getter
             a+=1;
@@ -875,9 +856,9 @@
                 '<div class="col-sm-4">'+
                 '<input type="text" value="" name="question_option_'+a+'" class="form-control" id="question_option_'+a+'" placeholder="Question Option '+a+'"></div></div>'+
                 '<div class="form-group row">'+
-                '<label class="col-sm-4 col-form-label" for="inputSuccess"> Image '+a+'</label>'+
+                '<label class="col-sm-4 col-form-label" for="inputSuccess"> Image</label>'+
                 '<div class="col-sm-4">'+
-                '<input type="file" value="" name="question_option_'+a+'_image" class="form-control question_image_'+a+'" id="question_option_'+a+'_image" placeholder="Question Image">'+
+                '<input type="file" value="" name="question_option_'+a+'_image" class="form-control question_image_'+a+'" onchange="show_image('+a+')" id="question_option_image_'+a+'" placeholder="Question Image">'+
                 '</div>'+
                 '<div class="col-sm-4">'+
                 '<div class="image">'+
@@ -908,10 +889,10 @@
                     a-=1;
                     $('#mydiv').data('myval',a);
                     if(a==1){
-                        $(".removeButton").hide();
+                        $(".removeImageButton").hide();
                     }
                     if(a<11){
-                        $(".addnewOption").show();
+                        $(".addImageOption").show();
                     }
                 } else {
                     // swal("Cancelled", "", "error");
