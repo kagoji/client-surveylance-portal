@@ -7,6 +7,8 @@ use Exception;
 use Db;
 use Auth;
 use Session;
+use App\Exports\ExportReport;
+use Maatwebsite\Excel\Facades\Excel;
 
 
 class QuestionAnswerController extends Controller
@@ -922,16 +924,22 @@ class QuestionAnswerController extends Controller
         $data['page_title'] = $this->page_title;
         // return view('excelsheet.pages.admin-campaign-report',$data);
         // return view('excelsheet.pages.admin-excel',$data);
+//        echo '<pre>';print_r($data);exit;
+//        return $data;
 
         $sheet_name = time().'_campaign';
 
+        return Excel::download(new ExportReport($data), 'invoices.xlsx');
+
+
+        /*return view('excelsheet.pages.admin-excel',compact('data'));
         return \Excel::create($sheet_name, function($excel)  use($data) {
-          $excel->sheet('Sheet 1', function($sheet) use($data) {            
+          $excel->sheet('Sheet 1', function($sheet) use($data) {
             // $sheet->loadView('excelsheet.pages.admin-campaign-report',$data);
             $sheet->loadView('excelsheet.pages.admin-excel',$data);
           });
-        })->export('xlsx');
-    
+        })->export('xlsx');*/
+
     }
 
 

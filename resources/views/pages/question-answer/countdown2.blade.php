@@ -19,7 +19,7 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="default-colour">Campaign Report</h1>
+                        <h1 class="default-colour">Campaign Report </h1>
                     </div>
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
@@ -125,6 +125,7 @@
                                                                             <span data-toggle="tooltip" title="Several analytical reports.">Analytical</span>
                                                                         </a></li>
                                                                 </ul>
+
                                                             @endif
                                                         </div>
                                                     </div>
@@ -143,12 +144,17 @@
 
                                                     <div class="surveyResultBody">
                                                         <div class="container">
-                                                            <div class="row pc-40">
+                                                            <div class="row pc-40 report-header" style="justify-content: space-between;">
                                                                 <div class="col-xs-12 pc-40">
                                                                     <h2 class="Title">{{isset($target_info->campaign_title)? $target_info->campaign_title : ''}} </h2>
                                                                     <h3 class="secTitle">Survey Results </h3>
                                                                 </div>
+                                                                <div class="row pc-40 float-right" >
+                                                                    <a style="margin-right: 1px" href="{{url('campaign/excel/'.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}"><button class="btn-export">Export This Report To Excel</button></a>
+                                                                </div>
+
                                                             </div>
+
                                                             <div class="row m-35 pc-40">
                                                                 <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                                                                     <div class="row">

@@ -66,6 +66,8 @@ Route::group(['middleware' => ['auth']], function() {
     Route::post('/campaign-store', 'campaignController@storeCampaign')->name('campaign-store');
     Route::get('/campaign-search', 'campaignController@searchCampaign')->name('campaign-search');
 
+    Route::get('/campaign/excel/{campaign_id}',array('as'=>'Campaign Excel' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@CampaignExcelReport'));
+
     //question
     Route::resource('/question', 'questionController')->name('*','question');
     Route::get('/question-edit/{id}', 'questionController@questionEdit')->name('question-edit');
