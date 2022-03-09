@@ -81,7 +81,7 @@
                                     <tr>
                                         <td>{{ $campaigns->firstItem() + $key }}</td>
                                         {{--<td>{{$campaign->campaign_name}}</td>--}}
-                                        <td>{{$campaign->campaign_title}}</td>
+                                        <td><span style="color: #CE367F">{{$campaign->campaign_title}}</span><br>{{date("F j, Y, g:i a",strtotime($campaign->created_at))}}</td>
                                         <td>{{$campaign->getCategory->category_name??''}}</td>
                                         <td>{{date("d/m/Y", strtotime($campaign->campaign_start_date))}}</td>
                                         <td>{{date("d/m/Y", strtotime($campaign->campaign_end_date))}}</td>
@@ -91,33 +91,35 @@
                                                 @csrf
                                                 @method('delete')
 
-                                                <div class="btn-group">
-                                                    <button data-toggle="dropdown" type="button" class="btn-sm btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn-sm btn-purple dropdown-toggle"><span class="caret"></span></button><ul class="dropdown-menu" role="menu">
-                                                        <a href="/campaign/{{$campaign->id}}/edit">
-                                                            <li>
-                                                                <i class="fa fa-edit "></i> Edit
-                                                            </li>
+                                                <div class="nav-item dropdown">
+                                                    <a class="nav-link" data-toggle="dropdown" href="#">
+                                                        <button type="button" class="btn-sm btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn-sm btn-purple dropdown-toggle"><span class="caret"></span></button>
+
+                                                    </a>
+                                                    <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+
+                                                        <a href="/campaign/{{$campaign->id}}/edit" class="dropdown-item">
+                                                            <i class="fa fa-edit"></i> Edit
                                                         </a>
 
+                                                        <div class="dropdown-divider"></div>
+
                                                         @if($campaign->campaign_status == 1)
-                                                            <a class="btn-publish" onclick="return publishbox('{{$campaign->id}}?active=1','You Want To Unpublish!')"  title="Click for Unpublish">
-                                                                <li>
-                                                                    <i class="fa fa-unlock"></i> UnPublish
-                                                                </li>
+                                                            <a class="dropdown-item" style="cursor: pointer" onclick="return publishbox('{{$campaign->id}}?active=1','You Want To Unpublish!')"  title="Click for Unpublish">
+                                                                <i class="fa fa-unlock"></i> UnPublish
                                                             </a>
                                                         @else
-                                                            <a class="btn-publish" onclick="return publishbox('{{$campaign->id}}?active=0','You Want To Publish!')" title="Click for Publish">
-                                                                <li>
-                                                                    <i class="fa fa-lock"></i> Publish
-                                                                </li>
+                                                            <a class="dropdown-item" style="cursor: pointer" onclick="return publishbox('{{$campaign->id}}?active=0','You Want To Publish!')" title="Click for Publish">
+                                                                <i class="fa fa-lock"></i> Publish
                                                             </a>
                                                         @endif
 
-                                                        <li>
-                                                            <a class="submit" type="submit"><i class="fa fa-trash"></i> Delete</a>
-                                                        </li>
-                                                    </ul>
-                                                    {{--<button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Do you want to delete the item?')"><i class="fa fa-trash "></i></button>--}}
+                                                        <div class="dropdown-divider"></div>
+
+                                                        <a class="dropdown-item submit" type="submit">
+                                                            <i class="fa fa-trash"></i> Delete
+                                                        </a>
+                                                    </div>
                                                 </div>
 
                                             </form>
@@ -262,7 +264,7 @@
                 //     text: 'Candidates are successfully shortlisted!',
                 //     icon: 'success'
                 // }).then(function () {
-                window.location = "/campaign/"+url;
+                window.location = "/campaign/create";
                 // });
             } else {
 

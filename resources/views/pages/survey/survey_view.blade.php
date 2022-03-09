@@ -155,7 +155,7 @@
                             <div class="col-md-6">
                                 <label class="col-md-12 col-form-label" for="inputSuccess"> Campaign Number Of Days <span style="color: red">*</span></label>
                                 <div class="col-sm-12">
-                                    <input type="number" min="0" value="" name="campaign_num_of_days" class="form-control " id="campaign_num_of_days" placeholder="Campaign Number Of Days" required>
+                                    <input type="number" min="1" step="0.00" value="" name="campaign_num_of_days" class="form-control " id="campaign_num_of_days" placeholder="Campaign Number Of Days" required>
                                     <span id="campaign_num_of_days_status" style="color: red"></span>
                                 </div>
                             </div>
@@ -199,7 +199,7 @@
                             <div class="col-md-6">
                                 <label class="col-md-12 col-form-label" for="inputSuccess"> Campaign Target User <span style="color: red">*</span></label>
                                 <div class="col-sm-12">
-                                    <input type="number" min="1" value="" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
+                                    <input type="number" min="1" step="0.00" value="" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
                                     <span id="campaign_target_user_status" style="color: red"></span>
                                 </div>
                             </div>

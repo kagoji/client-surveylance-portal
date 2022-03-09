@@ -7,6 +7,7 @@ use Exception;
 use Db;
 use Auth;
 use Session;
+use App\Model\Campaign;
 use App\Exports\ExportReport;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -278,6 +279,15 @@ class QuestionAnswerController extends Controller
     {
         $question_info= \DB::table('question_tbl')
             ->where('id',$answer_question_id)->first();
+
+        $user = Auth::user();
+
+        $campaign = Campaign::where('id',$question_info->question_campaign_id)->first();
+        if($user->id != $campaign->campaign_requester_id){
+            return back()->with('error', 'Invalid Question Option!');
+        }
+
+
         $data['question_info'] = $question_info;
 
         $total_content= \DB::table('question_answer_tbl')
@@ -929,7 +939,7 @@ class QuestionAnswerController extends Controller
 
         $sheet_name = time().'_campaign';
 
-        return Excel::download(new ExportReport($data), 'invoices.xlsx');
+        return Excel::download(new ExportReport($data), 'Report.xlsx');
 
 
         /*return view('excelsheet.pages.admin-excel',compact('data'));

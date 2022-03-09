@@ -95,7 +95,7 @@
                                     @forelse($questions as $key=>$question)
                                     <tr>
                                         <td>{{ $questions->firstItem() + $key }}</td>
-                                        <td>{{$question->question_campaign_name }}</td>
+                                        <td><span style="color: #CE367F">{{$question->question_campaign_name }}</span></td>
                                         <td>{{$question->question_title}}</td>
                                         <td>{{$question->question_type}}</td>
                                         <td>{{$question->answer_type}}</td>
@@ -111,7 +111,7 @@
                                                 @csrf
                                                 @method('delete')
 
-                                                <div class="btn-group">
+                                               {{-- <div class="btn-group">
                                                     <button data-toggle="dropdown" type="button" class="btn-sm btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn-sm btn-purple dropdown-toggle"><span class="caret"></span></button><ul class="dropdown-menu" role="menu">
                                                         <a href="/question-edit/{{$question->id}}">
                                                         <li>
@@ -137,8 +137,41 @@
                                                             <a class="submit" type="submit"><i class="fa fa-trash"></i> Delete</a>
                                                         </li>
                                                     </ul>
-                                                    {{--<button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Do you want to delete the item?')"><i class="fa fa-trash "></i></button>--}}
+                                                    --}}{{--<button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Do you want to delete the item?')"><i class="fa fa-trash "></i></button>--}}{{--
+                                                </div>--}}
+
+
+                                                <div class="nav-item dropdown">
+                                                    <a class="nav-link" data-toggle="dropdown" href="#">
+                                                        <button type="button" class="btn-sm btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn-sm btn-purple dropdown-toggle"><span class="caret"></span></button>
+
+                                                    </a>
+                                                    <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+
+                                                        <a href="/question-edit/{{$question->id}}" class="dropdown-item">
+                                                            <i class="fa fa-edit"></i> Edit
+                                                        </a>
+
+                                                        <div class="dropdown-divider"></div>
+
+                                                        @if($question->question_published_status == 0)
+                                                            <a class="dropdown-item" style="cursor: pointer" onclick="return publishbox('{{$question->id}}?active=0','Do you want to publish the item!')"  title="Click for Publish">
+                                                                <i class="fa fa-lock"></i> UnPublish
+                                                            </a>
+                                                        @else
+                                                            <a class="dropdown-item" style="cursor: pointer" onclick="return publishbox('{{$question->id}}?active=1','Do you want to unpublish the item!')" title="Click for Unpublish">
+                                                                <i class="fa fa-unlock"></i> Publish
+                                                            </a>
+                                                        @endif
+
+                                                        <div class="dropdown-divider"></div>
+
+                                                        <a class="dropdown-item submit" type="submit">
+                                                            <i class="fa fa-trash"></i> Delete
+                                                        </a>
+                                                    </div>
                                                 </div>
+
 
                                             </form>
                                         </td>

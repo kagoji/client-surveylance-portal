@@ -150,7 +150,7 @@
                                                                     <h3 class="secTitle">Survey Results </h3>
                                                                 </div>
                                                                 <div class="row pc-40 float-right" >
-                                                                    <a style="margin-right: 1px" href="{{url('campaign/excel/'.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}"><button class="btn-export">Export This Report To Excel</button></a>
+                                                                    <a style="margin-right: 1px" href="{{url('campaign/excel/'.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}"><button class="btn-export"><i class="fa fa-file-excel"></i>   Export This Report To Excel</button></a>
                                                                 </div>
 
                                                             </div>

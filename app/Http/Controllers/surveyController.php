@@ -16,7 +16,14 @@ class surveyController extends Controller
     }
 
     public function survey(){
-        $categorys = Category::where('category_status',1)->get();
-        return view('pages.survey.survey_view', compact('categorys'));
+        try{
+            $categorys = Category::where('category_status',1)->get();
+            return view('pages.survey.survey_view', compact('categorys'));
+        }catch (\Exception $e) {
+            dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Something wrong!!!'];
+        }
     }
 }

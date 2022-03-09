@@ -12,12 +12,45 @@ class userLoginController extends Controller
         return view('login');
     }
 
+    public function login(Request $request){
+        try{
+//        return Auth::user()->id;
+            $email = $request->email;
+            $password = $request->password;
+            $remember_me = isset($request->remember)?true:false;
+
+            $credentials = array('email'=>$email,'password'=>$password,'user_role'=>'client');
+//            $credentials = $request->only('email', 'password');
+//        return $credentials;
+            if (Auth::attempt(['email' => $email, 'password' => $password,'user_role'=>'client'])) {
+                if(!empty($remember_me)){
+                    Auth::login(Auth::user()->id,true);
+                }
+                return redirect("/campaign");
+            }else{
+                return back()->with('error', 'login Credentials Not Match !');
+            }
+        }catch (\Exception $e) {
+            dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Something wrong!!!'];
+        }
+    }
+
     public function logout(Request $request) {
-        Auth::logout();
-        session()->forget('last_question');
-        session()->forget('question_array');
-        session()->forget('url');
-        Session::push('url','/login');
-        return redirect('/login');
+        try{
+            Auth::logout();
+            session()->forget('last_question');
+            session()->forget('question_array');
+            session()->forget('url');
+            Session::push('url','/login');
+            return redirect('/login');
+        }catch (\Exception $e) {
+            dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Something wrong!!!'];
+        }
     }
 }

@@ -19,7 +19,7 @@
                 </div>
             </div><!-- /.container-fluid -->
         </section>
-
+    @include('layouts.msg')
         <!-- Main content -->
         <section class="content">
                 <div class="card card-primary card-outline">
@@ -94,10 +94,10 @@
                                         <div class="panel panel-default">
                                             <div class="panel-heading">
                                                 <i class="fa fa-external-link-square"></i>                                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                                <div class="panel-tools">
+                                                {{--<div class="panel-tools">
                                                     <a class="btn btn-xs btn-link panel-collapse collapses" href="#"> </a>
                                                     <a class="btn btn-xs btn-link panel-close" href="#"> <i class="fa fa-times"></i> </a>
-                                                </div>
+                                                </div>--}}
                                             </div>
                                             <div class="panel-body">
 
@@ -151,7 +151,7 @@
 
                             <div class="tab-pane fade" id="profession" role="tabpanel" aria-labelledby="profession-tab">
                                 <div class="row page_row">
-                                    <div class="col-md-12 alert alert-default dash_pad_0">
+                                    <div class="col-md-12  alert-default dash_pad_0">
 
 
 
@@ -162,10 +162,10 @@
                                                     <div class="panel-heading">
                                                         <i class="fa fa-external-link-square"></i>
                                                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                                        <div class="panel-tools">
+                                                        {{--<div class="panel-tools">
                                                             <a class="btn btn-xs btn-link panel-collapse collapses" href="#"> </a>
                                                             <a class="btn btn-xs btn-link panel-close" href="#"> <i class="fa fa-times"></i> </a>
-                                                        </div>
+                                                        </div>--}}
                                                     </div>
                                                     <div class="panel-body">
 
@@ -224,7 +224,7 @@
 
                             <div class="tab-pane fade" id="gender" role="tabpanel" aria-labelledby="gender-tab">
                                 <div class="row page_row">
-                                    <div class="col-md-12 alert alert-default dash_pad_0">
+                                    <div class="col-md-12  alert-default dash_pad_0">
 
 
 
@@ -234,10 +234,10 @@
                                                 <div class="panel panel-default">
                                                     <div class="panel-heading">
                                                         <i class="fa fa-external-link-square"></i>
-                                                        <div class="panel-tools">
+                                                        {{--<div class="panel-tools">
                                                             <a class="btn btn-xs btn-link panel-collapse collapses" href="#"> </a>
                                                             <a class="btn btn-xs btn-link panel-close" href="#"> <i class="fa fa-times"></i> </a>
-                                                        </div>
+                                                        </div>--}}
                                                     </div>
                                                     <div class="panel-body">
 
@@ -295,7 +295,7 @@
 
                             <div class="tab-pane fade" id="location" role="tabpanel" aria-labelledby="location-tab">
                                 <div class="row page_row">
-                                    <div class="col-md-12 alert alert-default dash_pad_0">
+                                    <div class="col-md-12  alert-default dash_pad_0">
 
                                         <div class="row">
 
@@ -303,10 +303,10 @@
                                                 <div class="panel panel-default">
                                                     <div class="panel-heading">
                                                         <i class="fa fa-external-link-square"></i>
-                                                        <div class="panel-tools">
+                                                        {{--<div class="panel-tools">
                                                             <a class="btn btn-xs btn-link panel-collapse collapses" href="#"> </a>
                                                             <a class="btn btn-xs btn-link panel-close" href="#"> <i class="fa fa-times"></i> </a>
-                                                        </div>
+                                                        </div>--}}
                                                     </div>
                                                     <div class="panel-body">
 

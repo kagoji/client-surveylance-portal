@@ -93,7 +93,7 @@
                                             <div class="col-md-6">
                                                 <label class="col-md-6 col-form-label" for="inputSuccess"> Campaign Number Of Days <span style="color: red">*</span></label>
                                                 <div class="col-sm-12">
-                                                    <input type="number" min="0" value="{{ old('campaign_num_of_days') }}" name="campaign_num_of_days" class="form-control " id="campaign_num_of_days" placeholder="Campaign Number Of Days" required>
+                                                    <input type="number" step="0.00" min="0" value="{{ old('campaign_num_of_days') }}" name="campaign_num_of_days" class="form-control " id="campaign_num_of_days" placeholder="Campaign Number Of Days" required>
                                                     @error('campaign_num_of_days')
                                                     <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
@@ -145,7 +145,7 @@
                                             <div class="col-md-6">
                                                 <label class="col-md-6 col-form-label" for="inputSuccess"> Campaign Target User <span style="color: red">*</span></label>
                                                 <div class="col-sm-12">
-                                                    <input type="number" min="1" value="{{ old('campaign_target_user') }}" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
+                                                    <input type="number" step="0.00" min="1" value="{{ old('campaign_target_user') }}" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
                                                     @error('campaign_target_user')
                                                     <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror

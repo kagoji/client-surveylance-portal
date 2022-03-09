@@ -25,8 +25,15 @@ class campaignController extends Controller
 
     public function index()
     {
-        $campaigns = $this->campaign->getCampaignList();
-        return view('pages/campaign/campaign',compact('campaigns'));
+        try{
+            $campaigns = $this->campaign->getCampaignList();
+            return view('pages/campaign/campaign',compact('campaigns'));
+        }catch (\Exception $e) {
+            dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Something wrong!!!'];
+        }
     }
 
     /**
@@ -36,8 +43,15 @@ class campaignController extends Controller
      */
     public function create()
     {
-        $categorys = Category::where('category_status',1)->get();
-        return view('pages/campaign/create',compact('categorys'));
+        try{
+            $categorys = Category::where('category_status',1)->get();
+            return view('pages/campaign/create',compact('categorys'));
+        }catch (\Exception $e) {
+            dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Something wrong!!!'];
+        }
     }
 
     /**
@@ -48,13 +62,20 @@ class campaignController extends Controller
      */
     public function store(Request $request)
     {
-        $validation = $this->campaign->campaignValidation($request);
-        if($validation->fails()){
-            return back()->withErrors($validation)->withInput();
-        }
-        $success = $this->campaign->saveCampaign($request);
-        return redirect('/campaign')->with('success', 'Campaign Create Successfully!');
+        try{
+            $validation = $this->campaign->campaignValidation($request);
+            if($validation->fails()){
+                return back()->withErrors($validation)->withInput();
+            }
+            $success = $this->campaign->saveCampaign($request);
+            return redirect('/campaign')->with('success', 'Campaign Create Successfully!');
 //        return back()->with('success', 'Campaign Create Successfully!');
+        }catch (\Exception $e) {
+            dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Something wrong!!!'];
+        }
     }
 
     /**
@@ -65,8 +86,15 @@ class campaignController extends Controller
      */
     public function show($id,Request $request)
     {
-        $success = $this->campaign->activeCampaign($id,$request);
-        return back()->with('success', 'Campaign Status Update Successfully!');
+        try{
+            $success = $this->campaign->activeCampaign($id,$request);
+            return back()->with('success', 'Campaign Status Update Successfully!');
+        }catch (\Exception $e) {
+            dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Something wrong!!!'];
+        }
     }
 
     /**
@@ -77,13 +105,20 @@ class campaignController extends Controller
      */
     public function edit($id)
     {
-        $user = Auth::user();
-        $categorys = Category::where('category_status',1)->get();
-        $campaign = Campaign::where('id',$id)->first();
-        if($user->id != $campaign->campaign_requester_id){
-            return back()->with('error', 'Invalid Campaign!');
+        try{
+            $user = Auth::user();
+            $categorys = Category::where('category_status',1)->get();
+            $campaign = Campaign::where('id',$id)->first();
+            if($user->id != $campaign->campaign_requester_id){
+                return back()->with('error', 'Invalid Campaign!');
+            }
+            return view('pages/campaign/edit',compact('categorys','campaign'));
+        }catch (\Exception $e) {
+            dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Something wrong!!!'];
         }
-        return view('pages/campaign/edit',compact('categorys','campaign'));
     }
 
     /**
@@ -95,13 +130,20 @@ class campaignController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $validation = $this->campaign->campaignValidation($request);
-        if($validation->fails()){
-            return back()->withErrors($validation)->withInput();
+        try{
+            $validation = $this->campaign->campaignValidation($request);
+            if($validation->fails()){
+                return back()->withErrors($validation)->withInput();
+            }
+            $success = $this->campaign->updateCampaignDetail($request);
+            return redirect('/campaign')->with('success', 'Campaign Updated Successfully!');
+            return back()->with('success', 'Campaign Updated Successfully!');
+        }catch (\Exception $e) {
+            dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Something wrong!!!'];
         }
-        $success = $this->campaign->updateCampaignDetail($request);
-        return redirect('/campaign')->with('success', 'Campaign Updated Successfully!');
-        return back()->with('success', 'Campaign Updated Successfully!');
     }
 
     /**
@@ -112,19 +154,40 @@ class campaignController extends Controller
      */
     public function destroy($id)
     {
-        $campaign = Campaign::find($id);
-        $campaign->delete();
-        return back()->with('success', 'Campaign Was Deleted Successfully!');
+        try{
+            $campaign = Campaign::find($id);
+            $campaign->delete();
+            return back()->with('success', 'Campaign Was Deleted Successfully!');
+        }catch (\Exception $e) {
+            dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Something wrong!!!'];
+        }
     }
 
     public function storeCampaign(Request $request)
     {
-        $success = $this->campaign->saveCampaign($request);
-        return $success;
+        try{
+            $success = $this->campaign->saveCampaign($request);
+            return $success;
+        }catch (\Exception $e) {
+            dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Something wrong!!!'];
+        }
     }
     public function searchCampaign(Request $request)
     {
-        $campaigns = $this->campaign->getSelectedCampaignList($request);
-        return view('pages/campaign/campaign',compact('campaigns'));
+        try{
+            $campaigns = $this->campaign->getSelectedCampaignList($request);
+            return view('pages/campaign/campaign',compact('campaigns'));
+        }catch (\Exception $e) {
+            dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Something wrong!!!'];
+        }
     }
 }

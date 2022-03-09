@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Route;
     Route::get('/welcome', function () {
         return view('pages/welcome_user');
     });
+    Route::post('/login-submit', 'userLoginController@login');
     Route::get('logout', 'userLoginController@logout');
 //    Route::get('/admin-login', 'userLoginController@adminUser')->name('admin-login');
 //    Route::get('/', 'userRegistrationController@registrationUser')->name('/')->middleware(['check_url']);

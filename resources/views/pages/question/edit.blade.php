@@ -662,7 +662,7 @@
                         <div class="awesome-button">
                             <span class="fa fa-check checked-icon"></span>
                             <h2 class="awesome-heaading">Awesome</h2>
-                            <p class="booking-text">Your Question Has been Publish Successfully</p>
+                            <p class="booking-text">Your Question <br> Has been Publish Successfully</p>
                             <button type="button" class="ok-button" id="myBtn">Next</button>
                         </div>
                     </div>
