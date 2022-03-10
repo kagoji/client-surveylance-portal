@@ -32,8 +32,13 @@ class userRegistrationController extends Controller
     }
 
     public function RegistarUserView(){
-        session()->forget('url');
-        return view('pages.registration');
+        if(Auth::check()){
+            return back()->with('error', 'You Are Login');
+        }else{
+            session()->forget('url');
+            return view('pages.registration');
+        }
+
     }
 
     public function welcome(){

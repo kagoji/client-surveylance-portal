@@ -58,7 +58,7 @@
                         <div class="form-group ">
                             <label class="col-form-label" for="inputError">Password <span style="color: red">*</span></label>
                             <input type="password" name="password" class="form-control" id="password" value="{{ old('password') }}" placeholder="Password" required>
-                            <span id="togglePassword1" style="color: #343a40;margin-right: 15px;float: right; margin-top: -26px;" type="checkbox" onclick="myFunction()" class="fa fa-fw fa-eye-slash  field-icon toggle-password"></span>
+                            <span id="togglePassword1" style="color: #343a40;margin-right: 15px;float: right; margin-top: -26px;" type="checkbox" onclick="myFunction('togglePassword1','password')" class="fa fa-fw fa-eye-slash  field-icon toggle-password"></span>
                             {{--<div class="input-group-append">
                                 <div class="input-group-text">
                                     <span class="fas fa-eye-slash" id="togglePassword"></span>
@@ -74,7 +74,7 @@
                         <div class="form-group">
                             <label class="col-form-label" for="inputError">Confirm Password <span style="color: red">*</span></label>
                             <input type="password" name="confirm_password" class="form-control" id="confirm_password" value="{{ old('confirm_password') }}" placeholder="Confirm Password" required>
-                            <span id="togglePassword2" style="color: #343a40;margin-right: 15px;float: right; margin-top: -26px;" type="checkbox" onclick="myFunction2()" class="fa fa-fw fa-eye-slash  field-icon toggle-password"></span>
+                            <span id="togglePassword2" style="color: #343a40;margin-right: 15px;float: right; margin-top: -26px;" type="checkbox" onclick="myFunction('togglePassword2','confirm_password')" class="fa fa-fw fa-eye-slash  field-icon toggle-password"></span>
                             @error('confirm_password')
                             <div class="alert alert-danger">{{ $message }}</div>
                             @enderror
@@ -126,37 +126,27 @@
         }
     });
 
-    function myFunction() {
-        const togglePassword1 = document.querySelector("#togglePassword1");
-        const password = document.querySelector("#password");
+    // toggle password
+
+    function myFunction(togle,id) {
+        var toggle = "#"+togle;
+        var input_id = "#"+id;
+        const togglePassword1 = document.querySelector(toggle);
+        const password = document.querySelector(input_id);
 
         // toggle the type attribute
         const type = password.getAttribute("type") === "password" ? "text" : "password";
         password.setAttribute("type", type);
         if(type== "password"){
-            $("#togglePassword1").removeClass("fas fa-eye");
-            $("#togglePassword1").addClass("fas fa-eye-slash");
+            $(toggle).removeClass("fas fa-eye");
+            $(toggle).addClass("fas fa-eye-slash");
         }else{
-            $("#togglePassword1").removeClass("fas fa-eye-slash");
-            $("#togglePassword1").addClass("fas fa-eye");
+            $(toggle).removeClass("fas fa-eye-slash");
+            $(toggle).addClass("fas fa-eye");
         }
     }
 
-    function myFunction2() {
-        const togglePassword2 = document.querySelector("#togglePassword2");
-        const confirm_password = document.querySelector("#confirm_password");
 
-        // toggle the type attribute
-        const type = confirm_password.getAttribute("type") === "password" ? "text" : "password";
-        confirm_password.setAttribute("type", type);
-        if(type== "password"){
-            $("#togglePassword2").removeClass("fas fa-eye");
-            $("#togglePassword2").addClass("fas fa-eye-slash");
-        }else{
-            $("#togglePassword2").removeClass("fas fa-eye-slash");
-            $("#togglePassword2").addClass("fas fa-eye");
-        }
-    }
 </script>
 
 @endsection

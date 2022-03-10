@@ -162,10 +162,12 @@
                                                         </div>
                                                         <div class="form-group row">
                                                             <label class="col-form-label col-sm-4" for="inputSuccess"> Question Type<span style="color: red">*</span> </label>
-                                                            <div class="col-sm-8">
+                                                            <div class="col-sm-8" id="question_type_div">
                                                                 <select class="custom-select" name="question_type" id="question_type" required>
                                                                     <option value="">Select</option>
+                                                                    @if($question_detail->answer_type != 'rating')
                                                                     <option value="multi" {{ $question_detail->question_type == 'multi' ? 'selected' : '' }}>Multi</option>
+                                                                    @endif
                                                                     <option value="single" {{ $question_detail->question_type == 'single' ? 'selected' : '' }}>Single</option>
                                                                 </select>
                                                             </div>
@@ -646,8 +648,21 @@
                 $(".addImageOption").show();
             }*/
             var value = $(this).val();
+            if(value == 'rating') {
+                var ques_div = '<select class="custom-select" name="question_type" id="question_type" required>\n' +
+                    '<option value="">Select</option>\n' +
+                    '<option value="single">Single</option>\n' +
+                    '</select>';
+                $('#question_type_div').html(ques_div);
+            }
             if(value == 'image' || value == 'flash_image'){
                 // $('.optionSectionImage').removeAttr('hidden');
+                var ques_div = '<select class="custom-select" name="question_type" id="question_type" required>\n' +
+                    '<option value="">Select</option>\n' +
+                    '<option value="multi">Multi</option>\n' +
+                    '<option value="single">Single</option>\n' +
+                    '</select>';
+                $('#question_type_div').html(ques_div);
                 var image_opt_div = '<div class="optionSectionImage" id="optionSectionImage">'+
                     '<div class="form-group row">'+
                     '<label class="col-sm-4 col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>'+
@@ -677,7 +692,23 @@
                 $('#optionSection').remove();
                 $('#op_btn1').remove();
 
+
+                var div_value = $('#mydiv').data('myval');
+                if(div_value==1){
+                    $(".removeImageButton").hide();
+                }else {
+                    $(".removeImageButton").show();
+                }
+
             }else{
+                if(value != 'rating') {
+                    var ques_div = '<select class="custom-select" name="question_type" id="question_type" required>\n' +
+                        '<option value="">Select</option>\n' +
+                        '<option value="multi">Multi</option>\n' +
+                        '<option value="single">Single</option>\n' +
+                        '</select>';
+                    $('#question_type_div').html(ques_div);
+                }
                 var option_div = '<div class="optionSection" id="optionSection">' +
                     '<div class="form-group row">' +
                     '<label class="col-sm-4 col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>' +
@@ -698,6 +729,13 @@
                 $('#op_btn').html(btn_div);
                 $('#optionSectionImage').remove();
                 $('#op_btn2').remove();
+
+                var div_value = $('#mydiv').data('myval');
+                if(div_value==1){
+                    $(".removeButton").hide();
+                }else {
+                    $(".removeButton").show();
+                }
             }
         });
 
@@ -840,16 +878,16 @@
     <script>
         var div_value = $('#mydiv').data('myval');
         if(div_value==1){
-            $(".removeButton").hide();
+            $(".removeImageButton").hide();
         }else {
-            $(".removeButton").show();
+            $(".removeImageButton").show();
         }
 
         $(document).on('click','.addImageOption',function(){
             var a = $('#mydiv').data('myval'); //getter
             a+=1;
             $('#mydiv').data('myval',a);
-            $(".removeButton").show();
+            $(".removeImageButton").show();
             $(".optionSectionImage").append('<div class="optionSectionImage_'+a+'" id="optionSectionImage_'+a+'">'+
                 '<div class="form-group row">'+
                 '<label class="col-sm-4 col-form-label" for="inputSuccess"> Option '+a+'</label>'+
