@@ -110,7 +110,7 @@ class campaignRepository implements campaignRepositoryInterface
 
     public function updateCampaignDetail($request)
     {
-        // TODO: Implement saveCampaign() method.
+        // TODO: Implement updateCampaign() method.
         try {
             $user = Auth::user();
             if($request->hasFile('campaign_image')) {

@@ -209,6 +209,8 @@ class userRegistrationController extends Controller
         }
     }
 
+
+
     public function changePassword(){
 //        session()->forget('url');
         return view('pages.user.change_password');
@@ -368,8 +370,22 @@ class userRegistrationController extends Controller
         try{
             $data = Session::get('forget_mobile');
             $save_otp = $this->user->otpUpdateSave($data[0],'forget password');
-            session()->forget('forget_mobile');
-            return back()->with('success', 'OTP Send!');
+//            session()->forget('forget_mobile');
+            return redirect("/user-otp/$save_otp->secret_key")->with('success', 'OTP Send!');
+//            return back()->with('success', 'OTP Send!');
+        }catch (\Exception $e) {
+            dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Something wrong!!!'];
+        }
+    }
+
+    public function resendProfileOtp(){
+        try{
+            $user = Auth::user();
+            $save_otp = $this->user->otpUpdateSave($user->user_mobile,'registration');
+            return redirect("/privacy-profile-otp/$save_otp->secret_key/$user->user_mobile")->with('success', 'OTP Send!');
         }catch (\Exception $e) {
             dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();

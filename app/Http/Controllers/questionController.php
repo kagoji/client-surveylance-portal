@@ -57,7 +57,12 @@ class questionController extends Controller
             }
             $campaign_id = $_GET['campaign_category'];
             if($campaign_id > 0) {
+                $user = Auth::user();
                 $campaign_detail = Campaign::where('id',$campaign_id)->first();
+                if($user->id != $campaign_detail->campaign_requester_id){
+                    return back()->with('error', 'Invalid Campaign!');
+                }
+
                 $question = Question::where('question_campaign_id',$campaign_id)->get();
                 if(count($question)>0){
                     $question_count = count($question);
@@ -127,6 +132,11 @@ class questionController extends Controller
     public function edit($id)
     {
         try{
+            $user = Auth::user();
+            $question_detail = Question::where('id',$id)->first();
+            if($user->id != $question_detail->question_created_by){
+                return back()->with('error', 'Invalid Question!');
+            }
             $session = $this->question->questionEditSession($id);
             $question_detail = Question::where('id',$id)->first();
             return view('pages.question.edit', compact('question_detail'));

@@ -9,7 +9,8 @@
             <div class="card card-warning">
                 <div class="card-header" >
                     <h3 style="text-align: center">OTP Verification</h3>
-                    <div class="otp-color">Opt Expired After <span class="countdown"></span> Minutes</div>
+                    {{--<div class="otp-color">Opt Expired After <span class="countdown"></span> Minutes</div>--}}
+                    <div>Opt Expired After 5 Minutes</div>
                 </div>
                 <!-- /.card-header -->
                 <div class="card-body">

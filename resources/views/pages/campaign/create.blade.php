@@ -55,7 +55,7 @@
                                                 <label class="col-md-6 col-form-label" for="inputSuccess"> Campaign Category <span style="color: red">*</span></label>
                                                 <div class="col-sm-12">
                                                     <select class="custom-select" name="campaign_category" id="campaign_category" required>
-                                                        <option>Select</option>
+                                                        <option value="">Select</option>
                                                         @foreach($categorys as $category)
                                                             <option value="{{$category->id}}">{{$category->category_name}}</option>
                                                         @endforeach

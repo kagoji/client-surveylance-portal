@@ -1510,13 +1510,21 @@ readers do not read off random characters that represent icons */
   content: "\f360"; }
 
 .fa-eye:before {
-  content: "\f06e"; }
+  content: "\f06e";
+    position: absolute !important;
+    z-index: auto !important;
+    cursor: pointer !important;
+}
 
 .fa-eye-dropper:before {
   content: "\f1fb"; }
 
 .fa-eye-slash:before {
-  content: "\f070"; }
+  content: "\f070";
+    position: absolute !important;
+    z-index: auto !important;
+    cursor: pointer !important;
+}
 
 .fa-facebook:before {
   content: "\f09a"; }

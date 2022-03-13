@@ -32,6 +32,7 @@ use Illuminate\Support\Facades\Route;
     Route::get('/otp', 'userRegistrationController@otp')->name('otp');
     Route::get('/resent-otp', 'userRegistrationController@resentOtp')->name('resend-otp');
     Route::get('/resend-register-otp', 'userRegistrationController@resendRegisterOtp')->name('resend-register-otp');
+    Route::get('/resend-profile-otp', 'userRegistrationController@resendProfileOtp')->name('resend-profile-otp');
     Route::post('/otp-verify', 'userRegistrationController@otpVarify')->name('otp-verify');
 //Route::get('/registration-user', 'userRegistrationController@registrationUser')->name('registration-user');
 Route::get('/forget-password', 'userRegistrationController@forgetPassword')->name('forget-password');
