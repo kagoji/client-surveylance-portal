@@ -2,21 +2,7 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="c755077f-2776-4da9-86cd-1039cc3de86d" name="Default Changelist" comment="">
-      <change afterPath="$PROJECT_DIR$/resources/views/pages/campaign/index.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Http/Controllers/campaignController.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Http/Controllers/campaignController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Http/Controllers/userRegistrationController.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Http/Controllers/userRegistrationController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Http/Middleware/UrlCheckMiddleware.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Http/Middleware/UrlCheckMiddleware.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/layouts/sidebar.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/layouts/sidebar.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/pages/campaign/campaign.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/campaign/campaign.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/pages/question-answer/category-wise-countdown.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/question-answer/category-wise-countdown.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/pages/question/create.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/question/create.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/pages/question/edit.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/question/edit.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/pages/question/question_list.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/question/question_list.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/pages/question/single_edit.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/question/single_edit.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/pages/survey/survey_view.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/survey/survey_view.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/pages/user/edit.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/user/edit.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/routes/web.php" beforeDir="false" afterPath="$PROJECT_DIR$/routes/web.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/Repositories/userRepository.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Repositories/userRepository.php" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -80,13 +66,25 @@
           </provider>
         </entry>
       </file>
-      <file pinned="false" current-in-tab="true">
+      <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/app/Http/Controllers/userRegistrationController.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="519">
-              <caret line="95" column="141" selection-start-line="95" selection-start-column="141" selection-end-line="95" selection-end-column="141" />
+            <state relative-caret-position="150">
+              <caret line="185" column="43" lean-forward="true" selection-start-line="185" selection-start-column="43" selection-end-line="185" selection-end-column="43" />
               <folding>
                 <element signature="e#40#76#0#PHP" expanded="true" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/app/Repositories/userRepository.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="357">
+              <caret line="125" column="8" selection-start-line="125" selection-start-column="8" selection-end-line="125" selection-end-column="8" />
+              <folding>
+                <element signature="e#118#139#0#PHP" expanded="true" />
               </folding>
             </state>
           </provider>
@@ -114,15 +112,6 @@
         </entry>
       </file>
       <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/app/Http/Controllers/questionController.php">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="338">
-              <caret line="206" column="5" lean-forward="true" selection-start-line="203" selection-start-column="4" selection-end-line="206" selection-end-column="5" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/resources/views/pages/campaign/index.blade.php">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="187">
@@ -135,8 +124,6 @@
   </component>
   <component name="FindInProjectRecents">
     <findStrings>
-      <find>\n</find>
-      <find>{{isset($question_detail-&gt;question_option_1_image)?'':'required'}}</find>
       <find>removeImageButton</find>
       <find>show_image</find>
       <find>blah_1</find>
@@ -165,6 +152,8 @@
       <find>campaignValidation</find>
       <find>/all/admin/campaign/participate/question</find>
       <find>getCategoryPercentForSingleQuestionAnswer</find>
+      <find>otpUpdateSave</find>
+      <find>checkOtp</find>
     </findStrings>
     <replaceStrings>
       <replace>email</replace>
@@ -218,7 +207,6 @@
         <option value="$PROJECT_DIR$/vendor/laravel/ui/auth-backend/AuthenticatesUsers.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/question-answer/countdown.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/layouts/navbar.blade.php" />
-        <option value="$PROJECT_DIR$/app/Repositories/userRepository.php" />
         <option value="$PROJECT_DIR$/resources/views/layouts_login/master.blade.php" />
         <option value="$PROJECT_DIR$/app/Repositories/questionRepository.php" />
         <option value="$PROJECT_DIR$/config/app.php" />
@@ -255,6 +243,7 @@
         <option value="$PROJECT_DIR$/resources/views/pages/campaign/campaign.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/question/question_list.blade.php" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/userRegistrationController.php" />
+        <option value="$PROJECT_DIR$/app/Repositories/userRepository.php" />
       </list>
     </option>
   </component>
@@ -405,28 +394,6 @@
               <item name="survey" type="462c0819:PsiDirectoryNode" />
               <item name="app" type="462c0819:PsiDirectoryNode" />
               <item name="Http" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="survey" type="b2602c69:ProjectViewProjectNode" />
-              <item name="survey" type="462c0819:PsiDirectoryNode" />
-              <item name="app" type="462c0819:PsiDirectoryNode" />
-              <item name="Http" type="462c0819:PsiDirectoryNode" />
-              <item name="Controllers" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="survey" type="b2602c69:ProjectViewProjectNode" />
-              <item name="survey" type="462c0819:PsiDirectoryNode" />
-              <item name="app" type="462c0819:PsiDirectoryNode" />
-              <item name="Http" type="462c0819:PsiDirectoryNode" />
-              <item name="Controllers" type="462c0819:PsiDirectoryNode" />
-              <item name="Auth" type="462c0819:PsiDirectoryNode" />
-            </path>
-            <path>
-              <item name="survey" type="b2602c69:ProjectViewProjectNode" />
-              <item name="survey" type="462c0819:PsiDirectoryNode" />
-              <item name="app" type="462c0819:PsiDirectoryNode" />
-              <item name="Http" type="462c0819:PsiDirectoryNode" />
-              <item name="Middleware" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
               <item name="survey" type="b2602c69:ProjectViewProjectNode" />
@@ -638,12 +605,12 @@
       <workItem from="1646891217879" duration="9821000" />
       <workItem from="1647145816072" duration="8869000" />
       <workItem from="1647322118658" duration="594000" />
-      <workItem from="1647323381067" duration="8287000" />
+      <workItem from="1647323381067" duration="9392000" />
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="702450000" />
+    <option name="totallyTimeSpent" value="703555000" />
   </component>
   <component name="TodoView">
     <todo-panel id="selected-file">
@@ -825,13 +792,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="487">
           <caret line="32" column="112" selection-start-line="32" selection-start-column="112" selection-end-line="32" selection-end-column="112" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/app/Repositories/userRepository.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="396">
-          <caret line="161" column="33" selection-start-line="161" selection-start-column="23" selection-end-line="161" selection-end-column="33" />
         </state>
       </provider>
     </entry>
@@ -1038,10 +998,20 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/app/Http/Controllers/userRegistrationController.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="519">
-          <caret line="95" column="141" selection-start-line="95" selection-start-column="141" selection-end-line="95" selection-end-column="141" />
+        <state relative-caret-position="150">
+          <caret line="185" column="43" lean-forward="true" selection-start-line="185" selection-start-column="43" selection-end-line="185" selection-end-column="43" />
           <folding>
             <element signature="e#40#76#0#PHP" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Repositories/userRepository.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="357">
+          <caret line="125" column="8" selection-start-line="125" selection-start-column="8" selection-end-line="125" selection-end-column="8" />
+          <folding>
+            <element signature="e#118#139#0#PHP" expanded="true" />
           </folding>
         </state>
       </provider>

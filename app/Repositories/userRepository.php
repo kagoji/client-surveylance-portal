@@ -123,6 +123,8 @@ class userRepository implements userRepositoryInterface{
         $futureDate = $currentDate+(60*5);
         $expire_time = date("Y-m-d H:i:s", $futureDate);
 
+        OTP::where('msisdn', $request->user_mobile)->update(['otp_status' => 0]);
+
         if(!Auth::check()) {
             $user_otp = new OTP();
             $user_otp->msisdn = $request->user_mobile;
@@ -145,8 +147,6 @@ class userRepository implements userRepositoryInterface{
             $user_otp->save();
             return $user_otp;
         }
-
-
     }
 
     public function otpUpdateSave($Mobile,$type)
@@ -156,6 +156,7 @@ class userRepository implements userRepositoryInterface{
         $currentDate = strtotime($send_time);
         $futureDate = $currentDate+(60*5);
         $expire_time = date("Y-m-d H:i:s", $futureDate);
+        OTP::where('msisdn', $Mobile)->update(['otp_status' => 0]);
             $user_otp = new OTP();
             $user_otp->msisdn = $Mobile;
             $user_otp->otp_for = $type;
@@ -165,6 +166,16 @@ class userRepository implements userRepositoryInterface{
             $user_otp->verify_status = 0;
             $user_otp->save();
             return $user_otp;
+    }
+
+    public function checkOtp($mobile,$otp_number){
+        $send_time = date("Y-m-d H:i:s");
+        $otp = OTP::where('secret_key',$otp_number)->where('msisdn',$mobile)->where('expired_time','>', $send_time)->where('otp_status', 1)->orderBy('msisdn', 'desc')->first();
+        if($otp!=null){
+            return true;
+        }else{
+            return false;
+        }
     }
 
     public function userSave($data){
@@ -193,15 +204,7 @@ class userRepository implements userRepositoryInterface{
         return $client;
     }
 
-    public function checkOtp($mobile,$otp_number){
-        $send_time = date("Y-m-d H:i:s");
-        $otp = OTP::where('secret_key',$otp_number)->where('msisdn',$mobile)->where('expired_time','>', $send_time)->orderBy('msisdn', 'desc')->first();
-        if($otp!=null){
-            return true;
-        }else{
-            return false;
-        }
-    }
+
 
     public function checkMobile($mobile){
         return $otp = userModel::where('user_mobile',$mobile)->get();
