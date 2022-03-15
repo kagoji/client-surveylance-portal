@@ -101,7 +101,7 @@
 
                     <div class="image">
                         <img style="height: 30px; width: 30px" src="{{asset(Auth::user()->user_profile_image?Auth::user()->user_profile_image:'assets/images/profile.png')}}" class="img-circle elevation-2" alt="User Image">
-                                 <b style="color: purple; margin-left: 5px"><?php $user = explode(' ', Auth::user()->name); echo $user[0]; ?></b>
+                                 <b style="color: purple; margin-left: 5px"><?php $user = explode(' ', Auth::user()->name); echo ucfirst(strtolower($user[0])); ?></b>
                     </div>
 
 

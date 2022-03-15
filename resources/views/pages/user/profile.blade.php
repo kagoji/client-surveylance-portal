@@ -46,7 +46,7 @@
                                             <div class="col-md-12">
                                                 <div class="row">
                                                     <div class="col-md-12">
-                                                        <label class="col-md-12 col-form-label pl-0 default-colour" for="inputSuccess"><h5>{{$user->name}}</h5></label>
+                                                        <label class="col-md-12 col-form-label pl-0 default-colour" for="inputSuccess"><h5>{{ ucfirst(strtolower($user->name))  }}</h5></label>
                                                     </div>
                                                 </div>
                                             </div>
@@ -90,7 +90,7 @@
                                                 <div class="row">
                                                     <label class="col-md-3 col-form-label" for="inputSuccess"> <h5>User Name:</h5> </label>
                                                     <div class="col-md-8">
-                                                        <input type="text" class="form-control profileInputField" value="{{$user->name}}" readonly>
+                                                        <input type="text" class="form-control profileInputField" value="{{ucfirst(strtolower($user->name))}}" readonly>
                                                         {{--<label class="col-md-12 col-form-label pl-0" for="inputSuccess"><h5>{{$user->name}}</h5></label>--}}
                                                     </div>
                                                 </div>
