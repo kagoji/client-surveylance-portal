@@ -64,7 +64,7 @@
                                                         <div class="form-group row">
                                                             <label class="col-form-label col-sm-4" for="inputSuccess"> Question Point </label>
                                                             <div class="col-sm-8">
-                                                                <input type="number" value="{{$question_detail->question_points}}" name="question_points" class="form-control " id="question_points" placeholder="Question Point" required>
+                                                                <input type="number" readonly value="{{$question_detail->question_points}}" name="question_points" class="form-control " id="question_points" placeholder="Question Point" required>
                                                             </div>
                                                         </div>
 
@@ -648,12 +648,13 @@
                 $(".addImageOption").show();
             }*/
             var value = $(this).val();
-            if(value == 'rating') {
+            if(value == 'rating' || value == 'dropdown' || value == 'slider') {
                 var ques_div = '<select class="custom-select" name="question_type" id="question_type" required>\n' +
                     '<option value="">Select</option>\n' +
                     '<option value="single">Single</option>\n' +
                     '</select>';
                 $('#question_type_div').html(ques_div);
+                $("#question_type").val("single");
             }
             if(value == 'image' || value == 'flash_image'){
                 // $('.optionSectionImage').removeAttr('hidden');
@@ -701,7 +702,7 @@
                 }
 
             }else{
-                if(value != 'rating') {
+                if(value != 'rating' && value != 'dropdown' && value != 'slider') {
                     var ques_div = '<select class="custom-select" name="question_type" id="question_type" required>\n' +
                         '<option value="">Select</option>\n' +
                         '<option value="multi">Multi</option>\n' +

@@ -41,7 +41,7 @@
                             </li>
                         </ul>
                         <div class="tab-custom-content">
-                            <div class="col-md-12 text-center" style="color: #000000;"><strong><a class="btn btn-teal"> Question : {{isset($question_info->question_title)? $question_info->question_title : ''}}<br/> Option : {{isset($question_option)? $question_option : ''}}</a></strong></div>
+                            <div class="col-md-12 text-center" style="color: #000000;"><strong><a> Question : {{isset($question_info->question_title)? $question_info->question_title : ''}}<br/> Option : {{isset($question_option)? $question_option : ''}}</a></strong></div>
                         </div>
                         <div class="tab-content" id="custom-content-above-tabContent">
 

@@ -20,6 +20,7 @@ class UrlCheckMiddleware
         if(Session::get('url') ){
             $url_all =  Session::get('_previous');
             $url = $url_all['url'];
+//            echo $url;exit;
                 return redirect($url);
         }
         return $next($request);

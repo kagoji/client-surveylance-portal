@@ -65,6 +65,7 @@ Route::group(['middleware' => ['auth']], function() {
 
     //campaign
     Route::resource('/campaign', 'campaignController')->name('*','/campaign');
+    Route::get('/campaign-create', 'campaignController@campaignCreateType')->name('campaign-create');
     Route::post('/campaign-store', 'campaignController@storeCampaign')->name('campaign-store');
     Route::get('/campaign-search', 'campaignController@searchCampaign')->name('campaign-search');
 

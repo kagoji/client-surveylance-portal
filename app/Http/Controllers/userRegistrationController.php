@@ -84,7 +84,16 @@ class userRegistrationController extends Controller
             if($validation->fails()){
                 return back()->withErrors($validation)->withInput();
             }
-            $user_detail = userModel::where('user_mobile',$request->user_mobile)->where('email',$request->email)->get();
+            $user = Auth::user();
+            $mobile_check = User::where('user_mobile',$request->user_mobile)->where('user_role','client')->where('id','!=',$user->id)->get();
+            if(count($mobile_check)>0){
+                return back()->with('error', 'Mobile Number used')->withInput();
+            }
+            $mail_check = User::where('email',$request->email)->where('user_role','client')->where('id','!=',$user->id)->get();
+            if(count($mail_check)>0){
+                return back()->with('error', 'Email address used')->withInput();
+            }
+            $user_detail = userModel::where('user_mobile',$request->user_mobile)->where('email',$request->email)->where('user_role','client')->get();
             if(count($user_detail)>0){
                 return back()->with('warning', 'Nothing Change')->withInput();
             }else{
@@ -227,7 +236,7 @@ class userRegistrationController extends Controller
                 [
                     'password.required' => "Password is Required",
                     'password.regex' => "Password should contain at least a number",
-                    'password.same' => "Password and confirm password not match",
+                    'password.same' => "Password and confirm password did not match",
                     'confirm_password.required' => "Confirm Password is Required",
                 ]
             );

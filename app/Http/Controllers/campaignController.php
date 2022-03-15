@@ -166,6 +166,11 @@ class campaignController extends Controller
         }
     }
 
+    public function campaignCreateType()
+    {
+        return view('pages.campaign.index');
+    }
+
     public function storeCampaign(Request $request)
     {
         try{

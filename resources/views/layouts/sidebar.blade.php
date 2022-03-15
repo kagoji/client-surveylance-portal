@@ -117,7 +117,8 @@
                     </a>
                 </li>--}}
                 <li class="nav-item">
-                    <a href="/campaign" class="nav-link">
+                    {{--<a href="/campaign" class="nav-link">--}}
+                    <a href="/campaign-create" class="nav-link">
                         <i class="nav-icon fas fa-columns"></i>
                         <p>
                             My Campaign list

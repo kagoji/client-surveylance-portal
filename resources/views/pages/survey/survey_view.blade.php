@@ -271,7 +271,7 @@
                         <div class="form-group row">
                             <label class="col-sm-4 col-form-label" for="inputSuccess"> Description </label>
                             <div class="col-sm-8">
-                                <textarea class="form-control" name="campaign_description" id="campaign_description" placeholder="Campaign Title"></textarea>
+                                <textarea class="form-control" name="campaign_description" id="campaign_description" placeholder="Campaign Description"></textarea>
                             </div>
                         </div>
 
@@ -328,7 +328,7 @@
                     </div>
                     <div class="modal-footer justify-content-between">
                         <button type="button" id="survey_info_back" class="btn custom-btn" data-dismiss="modal">Back</button>
-                        <button type="submit" class="btn custom-btn">Creat</button>
+                        <button type="submit" class="btn custom-btn">Create</button>
                     </div>
                 </form>
             </div>

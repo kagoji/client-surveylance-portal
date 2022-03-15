@@ -53,7 +53,7 @@
                                     </div>
                                 </div>
                                     <div class="col-md-6">
-                                        <a href="/campaign/create"><button class="btn custom-btn float-right"><b>+</b> CREATE NEW CAMPAIGN</button></a>
+                                        <a href="/campaign-create"><button class="btn custom-btn float-right"><b>+</b> CREATE NEW CAMPAIGN</button></a>
                                     </div>
                                 </div>
 
@@ -93,7 +93,7 @@
 
                                                 <div class="nav-item dropdown">
                                                     <a class="nav-link" data-toggle="dropdown" href="#">
-                                                        <button type="button" class="btn-sm btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn-sm btn-purple dropdown-toggle"><span class="caret"></span></button>
+                                                        <button type="button" class="btn-sm btn-purple"><i class="fa fa-wrench"></i> Action</button><button class="btn-sm btn-purple dropdown-toggle"><span class="caret"></span></button>
 
                                                     </a>
                                                     <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
@@ -110,7 +110,7 @@
                                                             </a>
                                                         @else
                                                             <a class="dropdown-item" style="cursor: pointer" onclick="return publishbox('{{$campaign->id}}?active=0','You Want To Publish!')" title="Click for Publish">
-                                                                <i class="fa fa-lock"></i> Publish
+                                                                <i class="fa fa-lock"></i> Published
                                                             </a>
                                                         @endif
 

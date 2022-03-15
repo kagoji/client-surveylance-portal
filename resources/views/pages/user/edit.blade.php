@@ -109,7 +109,7 @@
                                     </div>
                                     <div class="card col-md-5" style="margin: 10px">
                                         <div class="card-header">
-                                            <h3>Privacy Info</h3>
+                                            <h3>Cantact Info</h3>
                                         </div>
                                         <form id="campaign_data" action="/privacy-profile-update" method="post" enctype="multipart/form-data">
                                             <div class="modal-body" style="margin-bottom: 5px">
