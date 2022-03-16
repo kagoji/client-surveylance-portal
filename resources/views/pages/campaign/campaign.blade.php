@@ -87,7 +87,7 @@
                                         <td>{{date("d/m/Y", strtotime($campaign->campaign_end_date))}}</td>
                                         <td style="color:{{$campaign->campaign_status==1?'Green':'Red'}} ">{{$campaign->campaign_status==1?'Publish':'Unpublish'}}</td>
                                         <td>
-                                            <form action="/campaign/{{$campaign->id}}" id="delete_form" method="POST">
+                                            <form action="/campaign/{{$campaign->id}}" id="delete_form_{{$key}}" method="POST">
                                                 @csrf
                                                 @method('delete')
 
@@ -116,7 +116,7 @@
 
                                                         <div class="dropdown-divider"></div>
 
-                                                        <a class="dropdown-item submit" type="submit">
+                                                        <a class="dropdown-item submit" onclick="deleteBox({{$key}})" type="submit">
                                                             <i class="fa fa-trash"></i> Delete
                                                         </a>
                                                     </div>
@@ -196,11 +196,15 @@
 
     });
 
-    const myForm = $("#delete_form");
-    $(".submit").click(function(){
+    // const myForm = $("#delete_form");
+    // $(".submit").click(function(){
+    function deleteBox(id) {
         /*if (confirm('Do you want to delete the item?')) {
             myForm.submit();
         }*/
+        var myForm_id = id;
+        var file_id = '#delete_form_'+myForm_id;
+        const myForm = $(file_id);
 
         swal({
             title: "Are you sure?",
@@ -219,7 +223,8 @@
                 // swal("Cancelled", "", "error");
             }
         })
-    });
+    };
+    // });
 
     function publishbox(url,msg) {
         swal({

@@ -161,11 +161,11 @@
                                                             </div>
                                                         </div>
                                                         <div class="form-group row">
-                                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Question Type<span style="color: red">*</span> </label>
+                                                            <label class="col-form-label col-sm-4" for="inputSuccess"> Question Type{{$question_detail->question_type}}<span style="color: red">*</span> </label>
                                                             <div class="col-sm-8" id="question_type_div">
                                                                 <select class="custom-select" name="question_type" id="question_type" required>
                                                                     <option value="">Select</option>
-                                                                    @if($question_detail->answer_type != 'rating')
+                                                                    @if($question_detail->answer_type != 'rating' && $question_detail->answer_type != 'dropdown' && $question_detail->answer_type != 'slider')
                                                                     <option value="multi" {{ $question_detail->question_type == 'multi' ? 'selected' : '' }}>Multi</option>
                                                                     @endif
                                                                     <option value="single" {{ $question_detail->question_type == 'single' ? 'selected' : '' }}>Single</option>

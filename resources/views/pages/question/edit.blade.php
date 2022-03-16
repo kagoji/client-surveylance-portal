@@ -173,7 +173,7 @@
                                                             <div class="col-sm-8" id="question_type_div">
                                                                 <select class="custom-select" name="question_type" id="question_type" required>
                                                                     <option value="">Select</option>
-                                                                    @if($question_detail->answer_type != 'rating')
+                                                                    @if($question_detail->answer_type != 'rating' && $question_detail->answer_type != 'dropdown' && $question_detail->answer_type != 'slider')
                                                                     <option value="multi" {{ $question_detail->question_type == 'multi' ? 'selected' : '' }}>Multi</option>
                                                                     @endif
                                                                     <option value="single" {{ $question_detail->question_type == 'single' ? 'selected' : '' }}>Single</option>

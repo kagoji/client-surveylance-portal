@@ -107,7 +107,7 @@
                                         <td style="color:{{$question->question_published_status==1?'Green':'Red'}} ">{{$question->question_published_status==1?'Publish':'Unpublish'}}</td>
 
                                         <td>
-                                            <form action="/question/{{$question->id}}" id="delete_form" method="POST">
+                                            <form action="/question/{{$question->id}}" id="delete_form_{{$key}}" method="POST">
                                                 @csrf
                                                 @method('delete')
 
@@ -166,7 +166,7 @@
 
                                                         <div class="dropdown-divider"></div>
 
-                                                        <a class="dropdown-item submit" type="submit">
+                                                        <a class="dropdown-item submit" onclick="deleteBox({{$key}})" type="submit">
                                                             <i class="fa fa-trash"></i> Delete
                                                         </a>
                                                     </div>
@@ -207,11 +207,12 @@
 
         });
 
-        const myForm = $("#delete_form");
-        $(".submit").click(function(){
-            /*if (confirm('Do you want to delete the item?')) {
-                myForm.submit();
-            }*/
+
+        function deleteBox(id) {
+            var myForm_id = id;
+            var file_id = '#delete_form_'+myForm_id;
+            const myForm = $(file_id);
+
             swal({
                 title: "Are you sure?",
                 text: "You Want To Delete!",
@@ -229,7 +230,7 @@
                     // swal("Cancelled", "", "error");
                 }
             })
-        });
+        };
 
 
         function publishbox(url,msg) {

@@ -24,7 +24,8 @@
                     <label>New Password</label>
                 </div>
                 <div class="input-group mb-3">
-                    <input type="password" name="password" class="form-control pass-word" id="password" value="{{ old('password') }}" placeholder="Password" required>
+                    <input type="password" name="password" style="position: relative" class="form-control pass-word" id="password" value="{{ old('password') }}" placeholder="Password" required>
+                    <span id="togglePassword1" style="color: #343a40;margin-right: 15px;float: right; margin-top: 10px;position: absolute;right: 0" type="checkbox" onclick="myFunction('togglePassword1','password')" class="fa fa-fw fa-eye-slash  field-icon toggle-password"></span>
                     {{--@error('user_mobile')--}}
                     {{--<div class="alert alert-danger">{{ $message }}</div>--}}
                     {{--@enderror--}}
@@ -33,7 +34,8 @@
                     <label>Update Password</label>
                 </div>
                 <div class="input-group mb-3">
-                    <input type="password" name="confirm_password" class="form-control pass-word" id="confirm_password" value="{{ old('confirm_password') }}" placeholder="Confirm Password" required>
+                    <input type="password" style="position: relative" name="confirm_password" class="form-control pass-word" id="confirm_password" value="{{ old('confirm_password') }}" placeholder="Confirm Password" required>
+                    <span id="togglePassword2" style="color: #343a40;margin-right: 15px;float: right; margin-top: 10px;position: absolute;right: 0;" type="checkbox" onclick="myFunction('togglePassword2','confirm_password')" class="fa fa-fw fa-eye-slash  field-icon toggle-password"></span>
                     {{--@error('user_mobile')--}}
                     {{--<div class="alert alert-danger">{{ $message }}</div>--}}
                     {{--@enderror--}}
@@ -53,19 +55,23 @@
     </div>
 </div>
 <script>
-    const togglePassword = document.querySelector("#togglePassword");
-    const password = document.querySelector("#password");
+    // toggle password
 
-    togglePassword.addEventListener("click", function () {
+    function myFunction(togle,id) {
+        var toggle = "#"+togle;
+        var input_id = "#"+id;
+        const togglePassword1 = document.querySelector(toggle);
+        const password = document.querySelector(input_id);
+
         // toggle the type attribute
         const type = password.getAttribute("type") === "password" ? "text" : "password";
         password.setAttribute("type", type);
         if(type== "password"){
-            $("#togglePassword").removeClass("fas fa-eye");
-            $("#togglePassword").addClass("fas fa-eye-slash");
+            $(toggle).removeClass("fas fa-eye");
+            $(toggle).addClass("fas fa-eye-slash");
         }else{
-            $("#togglePassword").removeClass("fas fa-eye-slash");
-            $("#togglePassword").addClass("fas fa-eye");
+            $(toggle).removeClass("fas fa-eye-slash");
+            $(toggle).addClass("fas fa-eye");
         }
-    });
+    }
 </script>
