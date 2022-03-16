@@ -254,7 +254,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="modal-footer justify-content-between">
+                                    <div class="modal-footer justify-content-end">
                                         <button type="submit" id="survey_info" class="btn custom-btn float-right">Create</button>
                                     </div>
                                 </form>

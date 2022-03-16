@@ -206,7 +206,7 @@
 
                                                     </div>
                                                 </div>
-                                                <div class="col-md-12" style="display: flex;justify-content: space-between;">
+                                                <div class="col-md-12" style="display: flex;justify-content: end;">
                                                     @if($last_question!=null)
                                                         <div class="btn pull-left">
                                                             <a href="/question/{{$last_question[0]}}/edit"><button type="button" id="survey_info" class="btn custom-btn float-right">Back</button></a>
