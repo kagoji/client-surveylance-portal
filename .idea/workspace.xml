@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="c755077f-2776-4da9-86cd-1039cc3de86d" name="Default Changelist" comment="">
-      <change beforePath="$PROJECT_DIR$/resources/views/pages/question/create.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/question/create.blade.php" afterDir="false" />
-    </list>
+    <list default="true" id="c755077f-2776-4da9-86cd-1039cc3de86d" name="Default Changelist" comment="" />
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -58,24 +56,6 @@
         </entry>
       </file>
       <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/resources/views/pages/campaign/index.blade.php">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="-1042">
-              <caret line="32" column="126" selection-start-line="32" selection-start-column="126" selection-end-line="32" selection-end-column="126" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/resources/views/pages/survey/survey_view.blade.php">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="247">
-              <caret line="491" column="78" lean-forward="true" selection-start-line="491" selection-start-column="39" selection-end-line="491" selection-end-column="78" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/resources/views/pages/question/create.blade.php">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="128">
@@ -91,10 +71,43 @@
         </entry>
       </file>
       <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/resources/views/pages/campaign/create.blade.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="253">
+              <caret line="256" column="80" selection-start-line="256" selection-start-column="80" selection-end-line="256" selection-end-column="80" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/resources/views/pages/campaign/edit.blade.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="270">
+              <caret line="263" column="55" lean-forward="true" selection-start-line="263" selection-start-column="55" selection-end-line="263" selection-end-column="55" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/app/Http/Controllers/questionController.php">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="406">
               <caret line="192" selection-start-line="192" selection-end-line="192" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/resources/views/pages/question/single_edit.blade.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="442">
+              <caret line="606" column="69" selection-start-line="606" selection-start-column="69" selection-end-line="606" selection-end-column="69" />
+              <folding>
+                <element signature="e#59838#59891#0#HTML" expanded="true" />
+                <element signature="n#style#0;n#span#0;n#label#0;n#div#0;n#div#0;n#!!top" expanded="true" />
+                <element signature="n#style#0;n#span#0;n#label#0;n#div#1;n#div#0;n#!!top" expanded="true" />
+                <element signature="n#style#0;n#span#0;n#label#0;n#div#0;n#div#0;n#!!top" expanded="true" />
+              </folding>
             </state>
           </provider>
         </entry>
@@ -211,8 +224,6 @@
         <option value="$PROJECT_DIR$/resources/views/pages/user/otp_varify.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/otp_varify.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/user/privacy_otp_varify.blade.php" />
-        <option value="$PROJECT_DIR$/resources/views/pages/campaign/create.blade.php" />
-        <option value="$PROJECT_DIR$/resources/views/pages/campaign/edit.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/user/change_password.blade.php" />
         <option value="$PROJECT_DIR$/public/plugins/fontawesome-free/css/all.css" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/userLoginController.php" />
@@ -228,13 +239,15 @@
         <option value="$PROJECT_DIR$/resources/views/pages/user/profile.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/layouts/navbar.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/question/edit.blade.php" />
-        <option value="$PROJECT_DIR$/resources/views/pages/question/single_edit.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/campaign/campaign.blade.php" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/questionController.php" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/campaignController.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/question/question_list.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/user/forget_password_update.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/question/create.blade.php" />
+        <option value="$PROJECT_DIR$/resources/views/pages/campaign/create.blade.php" />
+        <option value="$PROJECT_DIR$/resources/views/pages/campaign/edit.blade.php" />
+        <option value="$PROJECT_DIR$/resources/views/pages/question/single_edit.blade.php" />
       </list>
     </option>
   </component>
@@ -596,12 +609,12 @@
       <workItem from="1647145816072" duration="8869000" />
       <workItem from="1647322118658" duration="594000" />
       <workItem from="1647323381067" duration="11832000" />
-      <workItem from="1647404625422" duration="7410000" />
+      <workItem from="1647404625422" duration="7682000" />
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="713405000" />
+    <option name="totallyTimeSpent" value="713677000" />
   </component>
   <component name="TodoView">
     <todo-panel id="selected-file">
@@ -769,20 +782,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/resources/views/pages/campaign/create.blade.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="969">
-          <caret line="57" column="63" selection-start-line="57" selection-start-column="63" selection-end-line="57" selection-end-column="63" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/resources/views/pages/campaign/edit.blade.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="969">
-          <caret line="57" column="60" selection-start-line="57" selection-start-column="60" selection-end-line="57" selection-end-column="60" />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/public/plugins/fontawesome-free/css/all.css">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="278">
@@ -917,13 +916,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/resources/views/pages/question/single_edit.blade.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="238">
-          <caret line="153" column="89" selection-start-line="153" selection-start-column="83" selection-end-line="153" selection-end-column="89" />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/app/Model/Question.php">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="153">
@@ -1009,6 +1001,33 @@
           <caret line="208" column="73" selection-start-line="208" selection-start-column="73" selection-end-line="208" selection-end-column="73" />
           <folding>
             <element signature="e#16430#16483#0#HTML" expanded="true" />
+            <element signature="n#style#0;n#span#0;n#label#0;n#div#0;n#div#0;n#!!top" expanded="true" />
+            <element signature="n#style#0;n#span#0;n#label#0;n#div#1;n#div#0;n#!!top" expanded="true" />
+            <element signature="n#style#0;n#span#0;n#label#0;n#div#0;n#div#0;n#!!top" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/views/pages/campaign/create.blade.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="253">
+          <caret line="256" column="80" selection-start-line="256" selection-start-column="80" selection-end-line="256" selection-end-column="80" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/views/pages/campaign/edit.blade.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="270">
+          <caret line="263" column="55" lean-forward="true" selection-start-line="263" selection-start-column="55" selection-end-line="263" selection-end-column="55" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/views/pages/question/single_edit.blade.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="442">
+          <caret line="606" column="69" selection-start-line="606" selection-start-column="69" selection-end-line="606" selection-end-column="69" />
+          <folding>
+            <element signature="e#59838#59891#0#HTML" expanded="true" />
             <element signature="n#style#0;n#span#0;n#label#0;n#div#0;n#div#0;n#!!top" expanded="true" />
             <element signature="n#style#0;n#span#0;n#label#0;n#div#1;n#div#0;n#!!top" expanded="true" />
             <element signature="n#style#0;n#span#0;n#label#0;n#div#0;n#div#0;n#!!top" expanded="true" />

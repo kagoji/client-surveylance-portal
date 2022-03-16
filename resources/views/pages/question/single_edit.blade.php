@@ -607,7 +607,7 @@
                                                 <div class="col-md-12" style="display: flex;justify-content: end;">
 
                                                     <div class="btn text-right">
-                                                        <button type="submit" id="survey_info" class="btn btn-primary float-right">Update</button>
+                                                        <button type="submit" id="survey_info" class="btn custom-btn float-right">Update</button>
                                                     </div>
                                                 </div>
                                             </div>
