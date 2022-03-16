@@ -24,7 +24,7 @@
                     <label>New Password</label>
                 </div>
                 <div class="input-group mb-3">
-                    <input type="password" name="password" style="position: relative" class="form-control pass-word" id="password" value="{{ old('password') }}" placeholder="Password" required>
+                    <input type="password" name="password" style="position: relative;z-index: 0" class="form-control pass-word" id="password" value="{{ old('password') }}" placeholder="Password" required>
                     <span id="togglePassword1" style="color: #343a40;margin-right: 15px;float: right; margin-top: 10px;position: absolute;right: 0" type="checkbox" onclick="myFunction('togglePassword1','password')" class="fa fa-fw fa-eye-slash  field-icon toggle-password"></span>
                     {{--@error('user_mobile')--}}
                     {{--<div class="alert alert-danger">{{ $message }}</div>--}}
@@ -34,7 +34,7 @@
                     <label>Update Password</label>
                 </div>
                 <div class="input-group mb-3">
-                    <input type="password" style="position: relative" name="confirm_password" class="form-control pass-word" id="confirm_password" value="{{ old('confirm_password') }}" placeholder="Confirm Password" required>
+                    <input type="password" style="position: relative; z-index: 0" name="confirm_password" class="form-control pass-word" id="confirm_password" value="{{ old('confirm_password') }}" placeholder="Confirm Password" required>
                     <span id="togglePassword2" style="color: #343a40;margin-right: 15px;float: right; margin-top: 10px;position: absolute;right: 0;" type="checkbox" onclick="myFunction('togglePassword2','confirm_password')" class="fa fa-fw fa-eye-slash  field-icon toggle-password"></span>
                     {{--@error('user_mobile')--}}
                     {{--<div class="alert alert-danger">{{ $message }}</div>--}}
