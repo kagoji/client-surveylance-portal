@@ -409,6 +409,16 @@ cursor:pointer;
     color: #fff;
 }
 
+.f-password-icon{
+    color: #343a40;
+    margin-right: 15px;
+    float: right;
+    margin-top: -26px;
+    position: absolute;
+    cursor: pointer;
+    right: 0
+}
+
 .btn-export{
     background-color: #ce367f;
     /*font-weight: 600;*/

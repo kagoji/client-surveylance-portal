@@ -57,7 +57,7 @@
                                                             @endforeach
                                                         </select>
                                                     </div>
-                                                    <div class="col-md-2 left">
+                                                    <div class="col-md-2 left" style="max-width: inherit !important;">
                                                         <button type="submit" id="survey_info" class="btn custom-btn-search float-right">SEARCH</button>
                                                     </div>
                                                 </div>
