@@ -102,7 +102,7 @@
 
 
                                             </div>
-                                            <div class="modal-footer justify-content-between">
+                                            <div class="modal-footer justify-content-end">
                                                 <button type="submit" id="survey_info" class="btn custom-btn float-right">Update</button>
                                             </div>
                                         </form>
@@ -129,7 +129,7 @@
                                                 <div class="form-group row">
                                                     <label class="col-sm-4 col-form-label" for="inputSuccess"> Mobile Number <span style="color: red">*</span></label>
                                                     <div class="col-sm-8">
-                                                        <input type="number" value="{{ old('user_mobile',$user->user_mobile) }}" name="user_mobile" class="form-control " id="user_mobile" placeholder="Mobile Number" required>
+                                                        <input type="tel" value="{{ old('user_mobile',$user->user_mobile) }}" name="user_mobile" class="form-control " id="user_mobile" placeholder="Mobile Number" required>
                                                         @error('user_mobile')
                                                         <div class="alert alert-danger">{{ $message }}</div>
                                                         @enderror
@@ -163,7 +163,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="modal-footer justify-content-between">
+                                            <div class="modal-footer justify-content-end">
                                                 <button type="submit" id="survey_info" class="btn custom-btn float-right">Update</button>
                                             </div>
                                         </form>

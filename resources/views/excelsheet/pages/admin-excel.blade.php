@@ -11,7 +11,6 @@
 </head>
 
 <body>
-<?php echo '<pre>';print_r($data)?>
 
     <table class="table bestcrickterTable" cellpadding="0" cellspacing="0" style="width: 511px; margin-bottom: 40px;">
         <tr>

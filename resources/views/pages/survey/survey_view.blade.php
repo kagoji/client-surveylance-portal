@@ -227,7 +227,7 @@
                             </div>
                         </div>
 
-                        <div class="modal-footer justify-content-between">
+                        <div class="modal-footer justify-content-end">
                             <button type="button" id="survey_info" class="btn custom-btn float-right">Next</button>
                         </div>
                     </div>
@@ -278,7 +278,7 @@
                         <div class="form-group row">
                             <label class="col-sm-4 col-form-label" for="inputSuccess"> Campaign Image <span style="color: red">*</span></label>
                             <div class="col-sm-4">
-                                <input type="file" name="campaign_image" class="form-control" id="campaign_image" placeholder="Campaign Title" required>
+                                <input type="file" name="campaign_image" class="form-control" id="campaign_image" accept="image/png, image/gif, image/jpeg" placeholder="Campaign Title" required>
                             </div>
                             <div class="col-sm-4">
                                 <div class="image" >

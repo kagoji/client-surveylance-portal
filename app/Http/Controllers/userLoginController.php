@@ -14,7 +14,7 @@ class userLoginController extends Controller
 
     public function login(Request $request){
         try{
-//        return Auth::user()->id;
+        return Auth::user()->id;
             $email = $request->email;
             $password = $request->password;
             $remember_me = isset($request->remember)?true:false;

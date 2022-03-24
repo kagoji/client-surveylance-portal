@@ -4,7 +4,7 @@
 
 <div class="login-box">
     <div class="login-logo">
-        <a href="http://live-technologies.net/" target="_blank"><b>Live Technology</b></a>
+        <a href="http://live-technologies.net/" target="_blank"><b>SurveyLancer</b></a>
     </div>
     <!-- /.login-logo -->
     <div class="card">
@@ -17,7 +17,7 @@
                     <label>Enter Mobile Number</label>
                 </div>
                 <div class="input-group mb-3">
-                    <input type="number" value="{{ old('user_mobile') }}" name="user_mobile" class="form-control" id="user_mobile" placeholder="Mobile Number" required>
+                    <input type="tel" value="{{ old('user_mobile') }}" name="user_mobile" class="form-control mob-input" id="user_mobile" placeholder="Mobile Number" required>
                     {{--@error('user_mobile')--}}
                     {{--<div class="alert alert-danger">{{ $message }}</div>--}}
                     {{--@enderror--}}

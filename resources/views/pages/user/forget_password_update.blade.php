@@ -11,7 +11,7 @@
 
 <div class="login-box">
     <div class="login-logo">
-        <a href="http://live-technologies.net/" target="_blank"><b>Live Technology</b></a>
+        <a href="http://live-technologies.net/" target="_blank"><b>SurveyLancer</b></a>
     </div>
     <!-- /.login-logo -->
     <div class="card">

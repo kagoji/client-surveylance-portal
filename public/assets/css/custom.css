@@ -404,6 +404,17 @@ cursor:pointer;
     /*box-shadow: none !important;*/
 }
 
+/* Chrome, Safari, Edge, Opera */
+#mob-input {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+#mob-input {
+    -moz-appearance: textfield;
+}
+
 .custom-btn-search:hover{
     background: #007bff;
     color: #fff;

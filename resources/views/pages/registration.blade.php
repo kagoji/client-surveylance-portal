@@ -4,11 +4,11 @@
     <section class="content" style="margin-top: 100px">
         <div class="container-fluid">
             <!-- COLOR PALETTE -->
-            @include('layouts.msg')
+            {{--@include('layouts.msg')--}}
             <div class="card card-warning">
                 <div class="card-header" >
                     <h3 style="text-align: center">Create a free account</h3>
-                    <p style="text-align: center">Allrady have account <a href="/login" style="color: #0a53be">login</a></p>
+                    <p style="text-align: center">Allrady have an account? <a href="/login" style="color: #0a53be">login</a></p>
                 </div>
                 <!-- /.card-header -->
                 <div class="card-body">

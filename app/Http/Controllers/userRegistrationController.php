@@ -87,7 +87,7 @@ class userRegistrationController extends Controller
             $user = Auth::user();
             $mobile_check = User::where('user_mobile',$request->user_mobile)->where('user_role','client')->where('id','!=',$user->id)->get();
             if(count($mobile_check)>0){
-                return back()->with('error', 'Mobile Number used')->withInput();
+                return back()->with('error', 'This mobile number is already used')->withInput();
             }
             $mail_check = User::where('email',$request->email)->where('user_role','client')->where('id','!=',$user->id)->get();
             if(count($mail_check)>0){
@@ -95,7 +95,7 @@ class userRegistrationController extends Controller
             }
             $user_detail = userModel::where('user_mobile',$request->user_mobile)->where('email',$request->email)->where('user_role','client')->get();
             if(count($user_detail)>0){
-                return back()->with('warning', 'Nothing Change')->withInput();
+                return back()->with('warning', 'Nothing has changed')->withInput();
             }else{
                 $request->session()->forget('update_user_date');
                 $user_date = array();
@@ -108,7 +108,7 @@ class userRegistrationController extends Controller
                 return redirect("/privacy-profile-otp/$save_otp->secret_key/$save_otp->msisdn");
 //            return redirect("/privacy-profile-update")->with('success', 'Profile Update Successfully';
             }
-            return redirect("/view-profile")->with('success', 'Profile Update Successfully');
+            return redirect("/view-profile")->with('success', 'Profile Updated Successfully');
         } catch (\Exception $e) {
             dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();

@@ -10,7 +10,7 @@
                 <div class="card-header" >
                     <h3 style="text-align: center">OTP Verification</h3>
                     {{--<div class="otp-color">Opt Expired After <span class="countdown"></span> Minutes</div>--}}
-                    <div>Opt Expired After 5 Minutes</div>
+                    <div>OTP Expires After 5 Minutes</div>
                 </div>
                 <!-- /.card-header -->
                 <div class="card-body">
@@ -19,7 +19,7 @@
                         <!-- input states -->
                         <div class="form-group">
                             <label class="col-form-label" for="inputSuccess"> OTP </label>
-                            <input type="text" name="otp_number" class="form-control is-valid" id="inputSuccess" value="{{ old('otp_number') }}" placeholder="Otp" required>
+                            <input type="text" name="otp_number" class="form-control" id="inputSuccess" value="{{ old('otp_number') }}" placeholder="OTP" required>
                             @error('otp_number')
                             <div class="alert alert-danger">{{ $message }}</div>
                             @enderror
@@ -27,7 +27,7 @@
                         <div class="text-center form-group mt-3"><button class="form-control bg-success" type="submit">Submit</button></div>
                     </form>
                     <div class="text-center form-group mt-3"><a href="/"><button class="form-control bg-success" type="submit">Back</button></a></div>
-                    <p class="text-center form-group mt-3">Otp not send click here  <a href="/resend-register-otp">click</a></p>
+                    <p class="text-center form-group mt-3">Otp not send <a href="/resend-register-otp">click here</a></p>
                 </div>
                 <!-- /.card-body -->
             </div>
