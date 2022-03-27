@@ -62,6 +62,7 @@ class userRegistrationController extends Controller
             if($validation->fails()){
                 return back()->withErrors($validation)->withInput();
             }
+//            return 'kkjkjkj';
             $user = $this->user->updateUser($request);
             return redirect("/view-profile")->with('success', 'Profile Update Successfully');
         } catch (\Exception $e) {

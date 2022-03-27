@@ -19,22 +19,11 @@ class CreateClientsTable extends Migration
             $table->string('client_name_slug');
             $table->string('client_email')->index();
             $table->string('client_mobile')->unique()->index();
-            $table->string('client_join_date')->nullable();
-            $table->string('client_district')->nullable();
-            $table->string('client_address')->nullable();
-            $table->string('client_post_code')->nullable();
-            $table->string('client_nid')->nullable();
-            $table->string('client_zone')->nullable();
-            $table->foreign('client_zone')->nullable();
-            $table->string('client_profile_image')->nullable();
-            $table->integer('client_total_participate')->default(0);
-            $table->integer('client_total_success_participate')->nullable();
-            $table->float('client_total_earn')->default(0);
-            $table->float('client_total_paid')->default(0);
+            $table->string('client_designation')->nullable();
+            $table->string('client_company')->nullable();
             $table->string('client_status')->default(0);
-            $table->string('client_created_by')->nullable();
-            $table->string('client_updated_by')->nullable();
-            $table->timestamps();
+            $table->timestamp('created_at')->default(DB::raw('CURRENT_TIMESTAMP'));
+            $table->timestamp('updated_at')->default(DB::raw('CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP'));
         });
     }
 

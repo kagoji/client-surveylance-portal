@@ -17,7 +17,7 @@
                     <label>Enter Mobile Number</label>
                 </div>
                 <div class="input-group mb-3">
-                    <input type="tel" value="{{ old('user_mobile') }}" name="user_mobile" class="form-control mob-input" id="user_mobile" placeholder="Mobile Number" required>
+                    <input type="tel" onkeypress="return onlyNumberKey(event)" value="{{ old('user_mobile') }}" name="user_mobile" class="form-control mob-input" id="user_mobile" placeholder="Mobile Number" required>
                     {{--@error('user_mobile')--}}
                     {{--<div class="alert alert-danger">{{ $message }}</div>--}}
                     {{--@enderror--}}

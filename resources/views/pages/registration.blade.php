@@ -48,7 +48,7 @@
                         </div>
                         <div class="form-group">
                             <label class="col-form-label" for="inputSuccess"> Mobile Number <span style="color: red">*</span></label>
-                            <input type="number" name="user_mobile" class="form-control" autocomplete="off" id="user_mobile" value="{{ old('user_mobile') }}" placeholder="Mobile Number" required>
+                            <input type="tel" onkeypress="return onlyNumberKey(event)" name="user_mobile" class="form-control" autocomplete="off" id="user_mobile" value="{{ old('user_mobile') }}" placeholder="Mobile Number" required>
 
                             @error('user_mobile')
                             <div class="alert alert-danger">{{ $message }}</div>
@@ -103,7 +103,8 @@
 
 @section('js')
 <script>
-    $('#register').reset();
+    $('#user_mobile').reset();
+    $('#user_mobile').val('');
     $('#password').val('');
     $('#confirm_password').val('');
     $('#password').setAttribute( "autocomplete", "off" );

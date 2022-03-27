@@ -640,6 +640,11 @@ input::-webkit-input-placeholder {
      margin-top: -50px;
  }
 
+ .privacy-profile-content{
+     margin-bottom: 114px;
+ }
+
+
 @media screen and (max-width: 576px) {
     .optionSectionImage .image{
         margin-top: 5px !important;
@@ -659,6 +664,7 @@ margin-top: 4px;
 .SurveyorCountBoxContent{
 display: inline !important;
 }
+
 
 .graphTabContent{
 display: inline !important;
@@ -716,4 +722,8 @@ border: inherit !important;
     flex-direction: column-reverse;
     margin-bottom: 10px;
 }
+
+.privacy-profile-content{
+        margin-bottom: 0px !important;
+    }
 }

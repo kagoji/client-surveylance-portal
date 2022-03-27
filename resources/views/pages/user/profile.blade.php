@@ -37,7 +37,7 @@
                                 <div class="row">
                                     <div class="col-md-12 d-flex justify-content-center text-center">
                                         <div class="image" >
-                                            <img src="{{asset(isset($user->user_profile_image)?$user->user_profile_image:'/assets/images/profile.png')}}" height="142px" width="142px" class="img-circle elevation-2" style="margin-bottom: 12px" alt="User Image">
+                                            <img src="{{asset(isset($user->user_profile_image)?$user->user_profile_image:'/assets/images/profile.png')}}" height="172px" width="172px" class="img-circle elevation-2" style="margin-bottom: 28px" alt="User Image">
                                         </div>
                                     </div>
 
@@ -46,7 +46,7 @@
                                             <div class="col-md-12">
                                                 <div class="row">
                                                     <div class="col-md-12">
-                                                        <label class="col-md-12 col-form-label pl-0 default-colour" for="inputSuccess"><h5>{{ ucfirst(strtolower($user->name))  }}</h5></label>
+                                                        <label class="col-md-12 col-form-label pl-0 default-colour" for="inputSuccess"><h5>{{ ucwords(strtolower($user->name))  }}</h5></label>
                                                     </div>
                                                 </div>
                                             </div>
@@ -90,7 +90,7 @@
                                                 <div class="row">
                                                     <label class="col-md-3 col-form-label" for="inputSuccess"> <h5>User Name:</h5> </label>
                                                     <div class="col-md-8">
-                                                        <input type="text" class="form-control profileInputField" value="{{ucfirst(strtolower($user->name))}}" readonly>
+                                                        <input type="text" class="form-control profileInputField" value="{{ucwords(strtolower($user->name))}}" readonly>
                                                         {{--<label class="col-md-12 col-form-label pl-0" for="inputSuccess"><h5>{{$user->name}}</h5></label>--}}
                                                     </div>
                                                 </div>
@@ -115,12 +115,23 @@
                                             </div>
                                             <div class="col-md-12">
                                                 <div class="row">
-                                                    <label class="col-md-3 col-form-label" for="inputSuccess"> <h5>User Role:</h5> </label>
+                                                    <label class="col-md-3 col-form-label" for="inputSuccess"> <h5>Designation:</h5> </label>
                                                     <div class="col-md-8">
-                                                        <input type="text" class="form-control profileInputField" value="{{$user->user_role}}" readonly>
+                                                        <input type="text" class="form-control profileInputField" value="{{isset($user->designation)?$user->designation:''}}" readonly>
                                                     </div>
                                                 </div>
                                             </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="row">
+                                                    <label class="col-md-3 col-form-label" for="inputSuccess"> <h5>Company:</h5> </label>
+                                                    <div class="col-md-8">
+                                                        <input type="text" class="form-control profileInputField" value="{{isset($user->company)?$user->company:''}}" readonly>
+                                                    </div>
+                                                </div>
+                                            </div>
+
                                         </div>
                                     </div>
                                 </div>

@@ -374,7 +374,7 @@
                     <div class="awesome-button-section">
                         <div class="awesome-button">
                             <span class="fa fa-check checked-icon"></span>
-                            <h2 class="awesome-heaading">Awesome</h2>
+                            {{--<h2 class="awesome-heaading">Awesome</h2>--}}
                             <p class="booking-text default-colour">Please Go To My Campaign List<br> And Publish The Campaign</p>
 
                             <a href="/campaign"><button type="submit" class="ok-button custom-btn">Continue</button></a>

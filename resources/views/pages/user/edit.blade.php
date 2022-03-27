@@ -28,9 +28,9 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="card">
-                            {{--<div class="card-header">
-                                <h3 class="card-title">Profile Edit</h3>
-                            </div>--}}
+                        {{--<div class="card-header">
+                            <h3 class="card-title">Profile Edit</h3>
+                        </div>--}}
 
                         @include('layouts.msg')
 
@@ -47,7 +47,7 @@
                                                 {{--<input type="hidden" name="campaign_id" value="{{$user->id}}">--}}
                                                 <div class="form-group row">
                                                     <?php
-//                                                    $myName = explode(' ', $user->name);
+                                                    //                                                    $myName = explode(' ', $user->name);
                                                     $name = explode(' ', $user->name);
                                                     $total_name_count = count($name);
                                                     $name_count = intval(count($name)/2);
@@ -77,6 +77,24 @@
                                                     <div class="col-sm-8">
                                                         <input type="text" value="{{ old('last_name',isset($last_name)?$last_name:'') }}" name="last_name" class="form-control " id="last_name" placeholder="Last Name" required>
                                                         @error('last_name')
+                                                        <div class="alert alert-danger">{{ $message }}</div>
+                                                        @enderror
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row">
+                                                    <label class="col-sm-4 col-form-label" for="inputSuccess"> Designation</label>
+                                                    <div class="col-sm-8">
+                                                        <input type="text" value="{{ old('designation',isset($user->designation)?$user->designation:'') }}" name="designation" class="form-control " id="designation" placeholder="Designation">
+                                                        @error('designation')
+                                                        <div class="alert alert-danger">{{ $message }}</div>
+                                                        @enderror
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row">
+                                                    <label class="col-sm-4 col-form-label" for="inputSuccess"> Company</label>
+                                                    <div class="col-sm-8">
+                                                        <input type="text" value="{{ old('company',isset($user->company)?$user->company:'') }}" name="company" class="form-control " id="company" placeholder="Company">
+                                                        @error('company')
                                                         <div class="alert alert-danger">{{ $message }}</div>
                                                         @enderror
                                                     </div>
@@ -112,7 +130,7 @@
                                             <h3>Cantact Info</h3>
                                         </div>
                                         <form id="campaign_data" action="/privacy-profile-update" method="post" enctype="multipart/form-data">
-                                            <div class="modal-body" style="margin-bottom: 5px">
+                                            <div class="modal-body privacy-profile-content">
                                                 {!! csrf_field() !!}
                                                 {{--<input type="hidden" name="campaign_id" value="{{$user->id}}">--}}
 
@@ -129,7 +147,7 @@
                                                 <div class="form-group row">
                                                     <label class="col-sm-4 col-form-label" for="inputSuccess"> Mobile Number <span style="color: red">*</span></label>
                                                     <div class="col-sm-8">
-                                                        <input type="tel" value="{{ old('user_mobile',$user->user_mobile) }}" name="user_mobile" class="form-control " id="user_mobile" placeholder="Mobile Number" required>
+                                                        <input type="text" onkeypress="return onlyNumberKey(event)" value="{{ old('user_mobile',$user->user_mobile) }}" name="user_mobile" class="form-control" id="user_mobile" placeholder="Mobile Number" required>
                                                         @error('user_mobile')
                                                         <div class="alert alert-danger">{{ $message }}</div>
                                                         @enderror
