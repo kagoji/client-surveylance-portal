@@ -1,3 +1,9 @@
+##############################
+# IDE PhpStorm
+#############################
+.idea/*
+.idea/services.iml
+
 /node_modules
 /public/hot
 /public/storage
@@ -10,3 +16,23 @@ Homestead.json
 Homestead.yaml
 npm-debug.log
 yarn-error.log
+
+
+
+/public/images/
+/public/videos/
+/public/hls/
+/public/audio/
+/storage/xml_dumps/*
+/storage/errorlog
+/storage/listenerlog
+/storage/systemlog
+/storage/apilog
+/storage/eventlog
+/storage
+composer.lock
+npm-debug.log
+composer.phar
+*.log
+/config/database.php
+config/database.php
