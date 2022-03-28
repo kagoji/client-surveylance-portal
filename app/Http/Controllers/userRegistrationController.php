@@ -128,7 +128,7 @@ class userRegistrationController extends Controller
             if ($check_otp == true) {
                 $request->session()->forget('update_user_date');
                 $register_user = $this->user->privacyUpdateUser($data);
-                return redirect("/view-profile")->with('success', 'Profile Update Successfully');
+                return redirect("/view-profile")->with('success', 'Profile Updated Successfully');
             } else {
                 return back()->with('error_msg', 'OTP Not Match!');
             }
@@ -301,7 +301,7 @@ class userRegistrationController extends Controller
             $mobile_number = $request->user_mobile;
             $mobile_varify = $this->user->checkMobile($mobile_number);
             if(count($mobile_varify)<1){
-                return back()->with('error_msg', 'This Mobile Number is Not Valid User!')->withInput();
+                return back()->with('error_msg', 'Sorry! This mobile number is not registered to our portal.')->withInput();
             }
             session()->forget('forget_mobile');
             Session::push('forget_mobile',$mobile_number);

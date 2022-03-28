@@ -27,7 +27,7 @@
                         <div class="text-center form-group mt-3"><button class="form-control bg-success" type="submit">Submit</button></div>
                     </form>
                     <div class="text-center form-group mt-3"><a href="/"><button class="form-control bg-success" type="submit">Back</button></a></div>
-                    <p class="text-center form-group mt-3">Otp not send <a href="/resend-register-otp">click here</a></p>
+                    <p class="text-center form-group mt-3">OTP not sent? <a href="/resend-register-otp">click here</a></p>
                 </div>
                 <!-- /.card-body -->
             </div>
