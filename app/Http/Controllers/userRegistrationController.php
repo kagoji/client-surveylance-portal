@@ -33,7 +33,7 @@ class userRegistrationController extends Controller
 
     public function RegistarUserView(){
         if(Auth::check()){
-            return back()->with('error', 'You Are Login');
+            return back()->with('error_msg', 'You Are Login');
         }else{
             session()->forget('url');
             return view('pages.registration');
@@ -88,11 +88,11 @@ class userRegistrationController extends Controller
             $user = Auth::user();
             $mobile_check = User::where('user_mobile',$request->user_mobile)->where('user_role','client')->where('id','!=',$user->id)->get();
             if(count($mobile_check)>0){
-                return back()->with('error', 'This mobile number is already used')->withInput();
+                return back()->with('error_msg', 'This mobile number is already used')->withInput();
             }
             $mail_check = User::where('email',$request->email)->where('user_role','client')->where('id','!=',$user->id)->get();
             if(count($mail_check)>0){
-                return back()->with('error', 'Email address used')->withInput();
+                return back()->with('error_msg', 'Email address used')->withInput();
             }
             $user_detail = userModel::where('user_mobile',$request->user_mobile)->where('email',$request->email)->where('user_role','client')->get();
             if(count($user_detail)>0){
@@ -130,7 +130,7 @@ class userRegistrationController extends Controller
                 $register_user = $this->user->privacyUpdateUser($data);
                 return redirect("/view-profile")->with('success', 'Profile Update Successfully');
             } else {
-                return back()->with('error', 'OTP Not Match!');
+                return back()->with('error_msg', 'OTP Not Match!');
             }
         }catch (\Exception $e) {
             dd($e->getMessage());
@@ -146,15 +146,17 @@ class userRegistrationController extends Controller
         try{
             $validation = $this->user->userValidation($request);
             if($validation->fails()){
+//                dd(session()->all());
                 return back()->withErrors($validation)->withInput();
             }
+
             $mail_check = User::where('email',$request->email)->where('user_role','client')->get();
             if(count($mail_check)>0){
-                return back()->with('error', 'Email address used')->withInput();
+                return back()->with('error_msg', 'Email address used')->withInput();
             }
             $mobile_check = User::where('user_mobile',$request->user_mobile)->where('user_role','client')->get();
             if(count($mobile_check)>0){
-                return back()->with('error', 'Mobile Number used')->withInput();
+                return back()->with('error_msg', 'Mobile Number used')->withInput();
             }
             $request->session()->forget('user_date');
             $user_date = array();
@@ -196,7 +198,7 @@ class userRegistrationController extends Controller
                 }
                 return redirect("/");
             }else{
-                return redirect("/otp")->with('error', 'OTP Not Match!');
+                return redirect("/otp")->with('error_msg', 'OTP Not Match!');
             }
         }catch (\Exception $e) {
             dd($e->getMessage());
@@ -247,7 +249,7 @@ class userRegistrationController extends Controller
 
             if (Hash::check($request->input('old_password'), Auth::user()->password)) {
                 if ($request->input('old_password')==$request->password){
-                    return back()->with('error', 'New Password and Old Password Same')->withInput();
+                    return back()->with('error_msg', 'New Password and Old Password Same')->withInput();
                 }if($validation->fails()){
                     return back()->withErrors($validation)->withInput();
                 }else {
@@ -258,7 +260,7 @@ class userRegistrationController extends Controller
                 }
             }
             else {
-                return back()->with('error', 'Incorrect  password.')->withInput();
+                return back()->with('error_msg', 'Incorrect  password.')->withInput();
             }
         }catch (\Exception $e) {
             dd($e->getMessage());
@@ -299,7 +301,7 @@ class userRegistrationController extends Controller
             $mobile_number = $request->user_mobile;
             $mobile_varify = $this->user->checkMobile($mobile_number);
             if(count($mobile_varify)<1){
-                return back()->with('error', 'This Mobile Number is Not Valid User!')->withInput();
+                return back()->with('error_msg', 'This Mobile Number is Not Valid User!')->withInput();
             }
             session()->forget('forget_mobile');
             Session::push('forget_mobile',$mobile_number);
@@ -325,7 +327,7 @@ class userRegistrationController extends Controller
 //            session()->forget('forget_mobile');
                 return redirect("/forget-password-update");
             }else{
-                return back()->with('error', 'OTP Not Match!');
+                return back()->with('error_msg', 'OTP Not Match!');
             }
         }catch (\Exception $e) {
             dd($e->getMessage());

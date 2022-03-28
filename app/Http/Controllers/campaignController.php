@@ -110,7 +110,7 @@ class campaignController extends Controller
             $categorys = Category::where('category_status',1)->get();
             $campaign = Campaign::where('id',$id)->first();
             if($user->id != $campaign->campaign_requester_id){
-                return back()->with('error', 'Invalid Campaign!');
+                return back()->with('error_msg', 'Invalid Campaign!');
             }
             return view('pages/campaign/edit',compact('categorys','campaign'));
         }catch (\Exception $e) {

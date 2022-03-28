@@ -28,7 +28,7 @@ class userLoginController extends Controller
                 }
                 return redirect("/campaign");
             }else{
-                return back()->with('error', 'login Credentials Not Match !');
+                return back()->with('error_msg', 'login Credentials Not Match !');
             }
         }catch (\Exception $e) {
             dd($e->getMessage());
