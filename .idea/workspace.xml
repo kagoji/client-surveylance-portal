@@ -3,14 +3,6 @@
   <component name="ChangeListManager">
     <list default="true" id="c755077f-2776-4da9-86cd-1039cc3de86d" name="Default Changelist" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Http/Controllers/campaignController.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Http/Controllers/campaignController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Http/Controllers/userLoginController.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Http/Controllers/userLoginController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Http/Controllers/userRegistrationController.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Http/Controllers/userRegistrationController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Repositories/userRepository.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Repositories/userRepository.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/login.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/login.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/pages/campaign/create.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/campaign/create.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/pages/survey/survey_view.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/survey/survey_view.blade.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/pages/user/forget_password.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/user/forget_password.blade.php" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -47,8 +39,8 @@
       <file pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/app/Http/Controllers/userRegistrationController.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="1802">
-              <caret line="286" column="31" selection-start-line="286" selection-start-column="20" selection-end-line="286" selection-end-column="31" />
+            <state relative-caret-position="-2850">
+              <caret line="111" column="91" selection-start-line="111" selection-start-column="63" selection-end-line="111" selection-end-column="91" />
               <folding>
                 <element signature="e#40#76#0#PHP" expanded="true" />
               </folding>
@@ -605,12 +597,12 @@
       <workItem from="1648455708123" duration="4397000" />
       <workItem from="1648527397398" duration="2061000" />
       <workItem from="1648623781526" duration="1020000" />
-      <workItem from="1648703298577" duration="9436000" />
+      <workItem from="1648703298577" duration="10224000" />
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="770096000" />
+    <option name="totallyTimeSpent" value="770884000" />
   </component>
   <component name="TodoView">
     <todo-panel id="selected-file">
@@ -623,7 +615,6 @@
   </component>
   <component name="ToolWindowManager">
     <frame x="-7" y="-7" width="1550" height="838" extended-state="6" />
-    <editor active="true" />
     <layout>
       <window_info active="true" content_ui="combo" id="Project" order="0" visible="true" weight="0.32885906" />
       <window_info id="Structure" order="1" side_tool="true" weight="0.25" />
@@ -975,8 +966,8 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/app/Http/Controllers/userRegistrationController.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="1802">
-          <caret line="286" column="31" selection-start-line="286" selection-start-column="20" selection-end-line="286" selection-end-column="31" />
+        <state relative-caret-position="-2850">
+          <caret line="111" column="91" selection-start-line="111" selection-start-column="63" selection-end-line="111" selection-end-column="91" />
           <folding>
             <element signature="e#40#76#0#PHP" expanded="true" />
           </folding>
