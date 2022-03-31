@@ -4,6 +4,13 @@
     <link rel="stylesheet" href="{{asset('assets/css/custom-modal.css')}}">
     <link rel="stylesheet" href="{{asset('assets/css/custom.css')}}">
 @endsection
+<style>
+    .modal-bk-hide{
+        width: inherit !important;
+        left: inherit !important;
+        padding: 20px;
+    }
+</style>
 @section('content')
     {{--<div class="content-wrapper">--}}
     <!-- Content Header (Page header) -->
@@ -341,9 +348,9 @@
 
 
 
-    <div class="modal fade" id="modalSuccess" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal fade modal-bk-hide" id="modalSuccess" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
         <div class="modal-dialog modal-log" role="document">
-            <div class="modal-content">
+            <div class="modal-content" style="padding: 4px 17px 6px 16px;">
                 <div class="modal-header modal-head">
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 </div>
@@ -359,12 +366,11 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
 
-    <div class="modal fade" id="modalComplete" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal fade modal-bk-hide" id="modalComplete" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
         <div class="modal-dialog modal-log" role="document">
             <div class="modal-content">
                 <div class="modal-header modal-head">
@@ -377,7 +383,7 @@
                             {{--<h2 class="awesome-heaading">Awesome</h2>--}}
                             <p class="booking-text default-colour">Please Go To My Campaign List<br> And Publish The Campaign</p>
 
-                            <a href="/campaign"><button type="submit" class="ok-button custom-btn">Continue</button></a>
+                            <a href="/campaign" style="padding: 0px 10px 0px 10px"><button type="submit" class="ok-button custom-btn">Continue</button></a>
 
                         </div>
                     </div>
@@ -577,6 +583,8 @@
             $('button#survey_continue').on('click', function () {
                 $('#modalSuccess').modal('hide');
                 $('#modalComplete').modal('show');
+                $("#modalComplete").css({"display":"block"});
+                // $("#modalComplete").css({"display":"block"});
             });
 
             $("#campaign_data").submit(function(e) {

@@ -14,7 +14,7 @@ class userLoginController extends Controller
 
     public function login(Request $request){
         try{
-        return Auth::user()->id;
+//        return Auth::user()->id;
             $email = $request->email;
             $password = $request->password;
             $remember_me = isset($request->remember)?true:false;
@@ -28,7 +28,7 @@ class userLoginController extends Controller
                 }
                 return redirect("/campaign");
             }else{
-                return back()->with('error_msg', 'login Credentials Not Match !');
+                return back()->with('error_msg', 'This credentials do not match our records. !');
             }
         }catch (\Exception $e) {
             dd($e->getMessage());

@@ -57,7 +57,7 @@
                                                     <select class="custom-select" name="campaign_category" id="campaign_category" required>
                                                         <option value="">Select</option>
                                                         @foreach($categorys as $category)
-                                                            <option value="{{$category->id}}">{{$category->category_name}}</option>
+                                                            <option value="{{ $category->id }}"{{ old('campaign_category') == $category->id ? 'selected' : '' }}>{{$category->category_name}}</option>
                                                         @endforeach
                                                     </select>
                                                     @error('campaign_category')
@@ -102,7 +102,7 @@
                                             <div class="col-md-6">
                                                 <label class="col-form-label col-md-6" for="inputSuccess"> Campaign Total Cost <span style="color: red">*</span></label>
                                                 <div class="col-sm-12">
-                                                    <input type="number" min="0" maxlength="999999" value="{{ old('campaign_total_cost') }}" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign total cost in BDT" required>
+                                                    <input type="number" min="0" max="999999" value="{{ old('campaign_total_cost') }}" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign total cost in BDT" required>
                                                     @error('campaign_total_cost')
                                                     <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
@@ -305,7 +305,7 @@
                 var dtToday = new Date();
 
                 var month = dtToday.getMonth() + 1;
-                var day = dtToday.getDate() - 1;
+                var day = dtToday.getDate();
                 var year = dtToday.getFullYear();
                 if(month < 10)
                     month = '0' + month.toString();

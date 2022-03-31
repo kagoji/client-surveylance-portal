@@ -149,7 +149,7 @@ class userRegistrationController extends Controller
 //                dd(session()->all());
                 return back()->withErrors($validation)->withInput();
             }
-
+//            return back()->with('error_msg', 'Email address used')->withInput();
             $mail_check = User::where('email',$request->email)->where('user_role','client')->get();
             if(count($mail_check)>0){
                 return back()->with('error_msg', 'Email address used')->withInput();

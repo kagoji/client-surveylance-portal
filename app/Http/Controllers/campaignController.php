@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Model\Campaign;
 use App\Repositories\Interfaces\campaignRepositoryInterface;
 use App\Model\Category;
+use App\Model\Question;
 use Session;
 use Auth;
 
@@ -157,6 +158,14 @@ class campaignController extends Controller
         try{
             $campaign = Campaign::find($id);
             $campaign->delete();
+            if (isset($campaign)){
+                $question = Question::where('question_campaign_id',$id)->get();
+                if(isset($question) && count($question)>0) {
+                    $questionDelete = Question::where('question_campaign_id', $id)->delete();
+                }
+            }
+            $question = Question::find($id);
+            $question->delete();
             return back()->with('success', 'Campaign Was Deleted Successfully!');
         }catch (\Exception $e) {
             dd($e->getMessage());
