@@ -9,6 +9,7 @@ use Auth;
 use App\Repositories\questionRepository;
 use App\Model\Question;
 use Illuminate\Support\Facades\Session;
+use DB;
 
 class questionController extends Controller
 {
@@ -33,7 +34,9 @@ class questionController extends Controller
             foreach ($campaigns as $campaign){
                 array_push($campaign_array,$campaign->id);
             }
-            $questions = Question::whereIn('question_campaign_id',$campaign_array)->orderBy('question_campaign_id')->paginate(25);
+            $questions = DB::table('question_tbl')->select('question_tbl.*','campaign_tbl.campaign_name')
+                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
+            ->whereIn('question_campaign_id',$campaign_array)->orderBy('question_campaign_id')->paginate(25);
             return view('pages.question.question_list', compact('questions','campaigns'));
         }catch (\Exception $e) {
             dd($e->getMessage());
@@ -60,7 +63,7 @@ class questionController extends Controller
                 $user = Auth::user();
                 $campaign_detail = Campaign::where('id',$campaign_id)->first();
                 if($user->id != $campaign_detail->campaign_requester_id){
-                    return back()->with('error', 'Invalid Campaign!');
+                    return back()->with('error_msg', 'Invalid Campaign!');
                 }
 
                 $question = Question::where('question_campaign_id',$campaign_id)->get();
@@ -72,7 +75,7 @@ class questionController extends Controller
 //            return $question_count;
                 return view('pages.question.create', compact('campaign_detail','question_count'));
             }else{
-                return back()->with('error','please select campaign');
+                return back()->with('error_msg','please select campaign');
             }
         }catch (\Exception $e) {
             dd($e->getMessage());
@@ -135,7 +138,7 @@ class questionController extends Controller
             $user = Auth::user();
             $question_detail = Question::where('id',$id)->first();
             if($user->id != $question_detail->question_created_by){
-                return back()->with('error', 'Invalid Question!');
+                return back()->with('error_msg', 'Invalid Question!');
             }
             $session = $this->question->questionEditSession($id);
             $question_detail = Question::where('id',$id)->first();
@@ -226,7 +229,7 @@ class questionController extends Controller
             $user = Auth::user();
             $question_detail = Question::where('id',$id)->first();
             if($user->id != $question_detail->question_created_by){
-                return back()->with('error', 'Invalid Question!');
+                return back()->with('error_msg', 'Invalid Question!');
             }
             return view('pages.question.single_edit', compact('question_detail'));
         }catch (\Exception $e) {
@@ -245,7 +248,7 @@ class questionController extends Controller
                 ->where('question_position',$request->question_position)
                 ->get();
             if(count($question)>0){
-                return back()->with('error', 'Duplicate Question Position!');
+                return back()->with('error_msg', 'Duplicate Question Position!');
             }
 
             $success = $this->question->updateQuestionDetail($request,$request->question_id);

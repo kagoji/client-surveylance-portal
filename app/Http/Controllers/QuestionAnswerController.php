@@ -284,7 +284,7 @@ class QuestionAnswerController extends Controller
 
         $campaign = Campaign::where('id',$question_info->question_campaign_id)->first();
         if($user->id != $campaign->campaign_requester_id){
-            return back()->with('error', 'Invalid Question Option!');
+            return back()->with('error_msg', 'Invalid Question Option!');
         }
 
 

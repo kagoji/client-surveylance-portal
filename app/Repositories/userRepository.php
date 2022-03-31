@@ -22,7 +22,14 @@ class userRepository implements userRepositoryInterface{
             'fast_name' => 'required',
             'last_name' => 'required',
             'user_mobile' => 'required|regex:/(01)[0-9]/|max:11|min:11',
-            'email' => 'required',
+            /*'email' => [
+                'required',
+                'string',
+                'email',
+                'max:255',
+                'regex:/^\w+[-\.\w]*@(?!(?:outlook|myemail|yahoo)\.com$)\w+[-\.\w]*?\.\w{2,4}$/'
+            ],*/
+            'email' => 'required|email:rfc,dns',
             'password' => 'min:6|regex:/[0-9]/|required_with:confirm_password|same:confirm_password',
             'confirm_password' => 'required',
         ],

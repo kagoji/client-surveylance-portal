@@ -95,7 +95,7 @@
                                     @forelse($questions as $key=>$question)
                                     <tr>
                                         <td>{{ $questions->firstItem() + $key }}</td>
-                                        <td><span style="color: #CE367F">{{$question->question_campaign_name }}</span></td>
+                                        <td><span style="color: #CE367F">{{$question->campaign_name }}</span></td>
                                         <td>{{$question->question_title}}</td>
                                         <td>{{$question->question_type}}</td>
                                         <td>{{$question->answer_type}}</td>
