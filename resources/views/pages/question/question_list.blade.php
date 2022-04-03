@@ -156,11 +156,11 @@
 
                                                         @if($question->question_published_status == 0)
                                                             <a class="dropdown-item" style="cursor: pointer" onclick="return publishbox('{{$question->id}}?active=0','Do you want to publish the item!')"  title="Click for Publish">
-                                                                <i class="fa fa-lock"></i> UnPublish
+                                                                <i class="fa fa-unlock"></i> Published
                                                             </a>
                                                         @else
                                                             <a class="dropdown-item" style="cursor: pointer" onclick="return publishbox('{{$question->id}}?active=1','Do you want to unpublish the item!')" title="Click for Unpublish">
-                                                                <i class="fa fa-unlock"></i> Published
+                                                                <i class="fa fa-lock"></i> Unpublished
                                                             </a>
                                                         @endif
 
