@@ -94,6 +94,9 @@ class questionController extends Controller
     public function store(Request $request)
     {
         try{
+//            echo '<pre>';
+//            print_r($request->all());
+//            exit;
             $success = $this->question->saveQuestion($request);
             $session = $this->question->questionSession($success);
             $campaign_detail = Campaign::where('id',$request->question_campaign_id)->first();

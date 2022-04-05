@@ -115,14 +115,15 @@ class questionRepository
     private function imageUpload($request,$file_name){
 //        return $request->file('question_option_1_image');
         if($request->hasFile($file_name)) {
+            $random = rand(1,99);
             $file = $request->file($file_name);
-            $fileName = time() . '.' . $file->extension();
+            $fileName = $random.time() . '.' . $file->extension();
             $path = '/question_uploads/';
             $new_file = 'question_uploads/'.$fileName;
 //        $fileName = time().'.'.$request->dis_file->getClientOriginalName();
             $file->move(public_path($path), $fileName);
         }
-        return $new_file;
+//        return $new_file;
         return $file_name = isset($new_file)?$new_file:'';
     }
 

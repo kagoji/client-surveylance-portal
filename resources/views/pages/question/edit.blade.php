@@ -228,13 +228,13 @@
                                                                 <div class="form-group row">
                                                                     <label class="col-sm-4 col-form-label" for="inputSuccess"> Image <span style="color: red">*</span></label>
                                                                     <div class="col-sm-4">
-                                                                        <input type="file" value="" name="question_option_1_image" class="form-control" id="question_option_1_image" placeholder="Question Image 1" {{isset($question_detail->question_option_1_image)?'':'required'}}>
+                                                                        <input type="file" value="" name="question_option_1_image" onchange="show_image(1)" class="form-control" id="question_option_image_1" placeholder="Question Image 1" {{isset($question_detail->question_option_1_image)?'':'required'}}>
                                                                     </div>
                                                                     {{--<div class="col-md-4"></div>--}}
                                                                     <div class="col-sm-4">
                                                                         <div class="image" >
-                                                                            <img src="{{asset(isset($question_detail->question_option_1_image)?$question_detail->question_option_1_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah" class="img-circle elevation-2" alt="Option Image" >
-
+                                                                            {{--<img src="{{asset(isset($question_detail->question_option_1_image)?$question_detail->question_option_1_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah_1" class="img-circle elevation-2" alt="Option Image" >--}}
+                                                                            <img src="{{asset(isset($question_detail->question_option_1_image)?$question_detail->question_option_1_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah_1" class="img-circle elevation-2" alt="Option Image" >
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -252,12 +252,12 @@
                                                                     <div class="form-group row">
                                                                         <label class="col-sm-4 col-form-label" for="inputSuccess"> Image </label>
                                                                         <div class="col-sm-4">
-                                                                            <input type="file" value="" name="question_option_2_image" class="form-control" id="question_option_2_image" placeholder="Question Image 1" >
+                                                                            <input type="file" value="" name="question_option_2_image" onchange="show_image(2)" class="form-control" id="question_option_image_2" placeholder="Question Image 1" >
                                                                         </div>
                                                                         {{--<div class="col-md-4"></div>--}}
                                                                         <div class="col-sm-4">
                                                                             <div class="image" >
-                                                                                <img src="{{asset(isset($question_detail->question_option_2_image)?$question_detail->question_option_2_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah" class="img-circle elevation-2" alt="Option Image" >
+                                                                                <img src="{{asset(isset($question_detail->question_option_2_image)?$question_detail->question_option_2_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah_2" class="img-circle elevation-2" alt="Option Image" >
 
                                                                             </div>
                                                                         </div>
@@ -275,12 +275,12 @@
                                                                     <div class="form-group row">
                                                                         <label class="col-sm-4 col-form-label" for="inputSuccess"> Image </label>
                                                                         <div class="col-sm-4">
-                                                                            <input type="file" value="" name="question_option_3_image" class="form-control" id="question_option_3_image" placeholder="Question Image 1" >
+                                                                            <input type="file" value="" name="question_option_3_image" onchange="show_image(3)" class="form-control" id="question_option_image_3" placeholder="Question Image 1" >
                                                                         </div>
                                                                         {{--<div class="col-md-4"></div>--}}
                                                                         <div class="col-sm-4">
                                                                             <div class="image" >
-                                                                                <img src="{{asset(isset($question_detail->question_option_3_image)?$question_detail->question_option_3_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah" class="img-circle elevation-2" alt="Option Image" >
+                                                                                <img src="{{asset(isset($question_detail->question_option_3_image)?$question_detail->question_option_3_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah_3" class="img-circle elevation-2" alt="Option Image" >
 
                                                                             </div>
                                                                         </div>
@@ -298,12 +298,12 @@
                                                                     <div class="form-group row">
                                                                         <label class="col-sm-4 col-form-label" for="inputSuccess"> Image </label>
                                                                         <div class="col-sm-4">
-                                                                            <input type="file" value="" name="question_option_4_image" class="form-control" id="question_option_4_image" placeholder="Question Image 4" >
+                                                                            <input type="file" value="" name="question_option_4_image" onchange="show_image(4)" class="form-control" id="question_option_image_4" placeholder="Question Image 4" >
                                                                         </div>
                                                                         {{--<div class="col-md-4"></div>--}}
                                                                         <div class="col-sm-4">
                                                                             <div class="image" >
-                                                                                <img src="{{asset(isset($question_detail->question_option_4_image)?$question_detail->question_option_4_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah" class="img-circle elevation-2" alt="Option Image" >
+                                                                                <img src="{{asset(isset($question_detail->question_option_4_image)?$question_detail->question_option_4_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah_4" class="img-circle elevation-2" alt="Option Image" >
 
                                                                             </div>
                                                                         </div>
@@ -321,12 +321,12 @@
                                                                     <div class="form-group row">
                                                                         <label class="col-sm-4 col-form-label" for="inputSuccess"> Image </label>
                                                                         <div class="col-sm-4">
-                                                                            <input type="file" value="" name="question_option_5_image" class="form-control" id="question_option_5_image" placeholder="Question Image 5" >
+                                                                            <input type="file" value="" name="question_option_5_image" class="form-control" onchange="show_image(5)" id="question_option_image_5" placeholder="Question Image 5" >
                                                                         </div>
                                                                         {{--<div class="col-md-4"></div>--}}
                                                                         <div class="col-sm-4">
                                                                             <div class="image" >
-                                                                                <img src="{{asset(isset($question_detail->question_option_5_image)?$question_detail->question_option_5_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah" class="img-circle elevation-2" alt="Option Image" >
+                                                                                <img src="{{asset(isset($question_detail->question_option_5_image)?$question_detail->question_option_5_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah_5" class="img-circle elevation-2" alt="Option Image" >
 
                                                                             </div>
                                                                         </div>
@@ -344,12 +344,12 @@
                                                                     <div class="form-group row">
                                                                         <label class="col-sm-4 col-form-label" for="inputSuccess"> Image </label>
                                                                         <div class="col-sm-4">
-                                                                            <input type="file" value="" name="question_option_6_image" class="form-control" id="question_option_6_image" placeholder="Question Image 6" >
+                                                                            <input type="file" value="" name="question_option_6_image" class="form-control" onchange="show_image(6)" id="question_option_image_6" placeholder="Question Image 6" >
                                                                         </div>
                                                                         {{--<div class="col-md-4"></div>--}}
                                                                         <div class="col-sm-4">
                                                                             <div class="image" >
-                                                                                <img src="{{asset(isset($question_detail->question_option_6_image)?$question_detail->question_option_6_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah" class="img-circle elevation-2" alt="Option Image" >
+                                                                                <img src="{{asset(isset($question_detail->question_option_6_image)?$question_detail->question_option_6_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah_6" class="img-circle elevation-2" alt="Option Image" >
 
                                                                             </div>
                                                                         </div>
@@ -367,12 +367,12 @@
                                                                     <div class="form-group row">
                                                                         <label class="col-sm-4 col-form-label" for="inputSuccess"> Image </label>
                                                                         <div class="col-sm-4">
-                                                                            <input type="file" value="" name="question_option_7_image" class="form-control" id="question_option_7_image" placeholder="Question Image 1" >
+                                                                            <input type="file" value="" name="question_option_7_image" class="form-control" onchange="show_image(7)" id="question_option_image_7" placeholder="Question Image 1" >
                                                                         </div>
                                                                         {{--<div class="col-md-4"></div>--}}
                                                                         <div class="col-sm-4">
                                                                             <div class="image" >
-                                                                                <img src="{{asset(isset($question_detail->question_option_7_image)?$question_detail->question_option_7_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah" class="img-circle elevation-2" alt="Option Image" >
+                                                                                <img src="{{asset(isset($question_detail->question_option_7_image)?$question_detail->question_option_7_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah_7" class="img-circle elevation-2" alt="Option Image" >
 
                                                                             </div>
                                                                         </div>
@@ -391,12 +391,12 @@
                                                                     <div class="form-group row">
                                                                         <label class="col-sm-4 col-form-label" for="inputSuccess"> Image </label>
                                                                         <div class="col-sm-4">
-                                                                            <input type="file" value="" name="question_option_8_image" class="form-control" id="question_option_8_image" placeholder="Question Image 8" >
+                                                                            <input type="file" value="" name="question_option_8_image" class="form-control" onchange="show_image(8)" id="question_option_image_8" placeholder="Question Image 8" >
                                                                         </div>
                                                                         {{--<div class="col-md-4"></div>--}}
                                                                         <div class="col-sm-4">
                                                                             <div class="image" >
-                                                                                <img src="{{asset(isset($question_detail->question_option_8_image)?$question_detail->question_option_8_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah" class="img-circle elevation-2" alt="Option Image" >
+                                                                                <img src="{{asset(isset($question_detail->question_option_8_image)?$question_detail->question_option_8_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah_8" class="img-circle elevation-2" alt="Option Image" >
 
                                                                             </div>
                                                                         </div>
@@ -415,12 +415,12 @@
                                                                     <div class="form-group row">
                                                                         <label class="col-sm-4 col-form-label" for="inputSuccess"> Image </label>
                                                                         <div class="col-sm-4">
-                                                                            <input type="file" value="" name="question_option_9_image" class="form-control" id="question_option_9_image" placeholder="Question Image 9">
+                                                                            <input type="file" value="" name="question_option_9_image" class="form-control" onchange="show_image(9)" id="question_option_image_9" placeholder="Question Image 9">
                                                                         </div>
                                                                         {{--<div class="col-md-4"></div>--}}
                                                                         <div class="col-sm-4">
                                                                             <div class="image" >
-                                                                                <img src="{{asset(isset($question_detail->question_option_9_image)?$question_detail->question_option_9_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah" class="img-circle elevation-2" alt="Option Image" >
+                                                                                <img src="{{asset(isset($question_detail->question_option_9_image)?$question_detail->question_option_9_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah_9" class="img-circle elevation-2" alt="Option Image" >
 
                                                                             </div>
                                                                         </div>
@@ -439,12 +439,12 @@
                                                                     <div class="form-group row">
                                                                         <label class="col-sm-4 col-form-label" for="inputSuccess"> Image </label>
                                                                         <div class="col-sm-4">
-                                                                            <input type="file" value="" name="question_option_10_image" class="form-control" id="question_option_10_image" placeholder="Question Image 10">
+                                                                            <input type="file" value="" name="question_option_10_image" class="form-control" onchange="show_image(10)" id="question_option_image_10" placeholder="Question Image 10">
                                                                         </div>
                                                                         {{--<div class="col-md-4"></div>--}}
                                                                         <div class="col-sm-4">
                                                                             <div class="image" >
-                                                                                <img src="{{asset(isset($question_detail->question_option_10_image)?$question_detail->question_option_10_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah" class="img-circle elevation-2" alt="Option Image" >
+                                                                                <img src="{{asset(isset($question_detail->question_option_10_image)?$question_detail->question_option_10_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah_10" class="img-circle elevation-2" alt="Option Image" >
 
                                                                             </div>
                                                                         </div>
@@ -463,12 +463,12 @@
                                                                     <div class="form-group row">
                                                                         <label class="col-sm-4 col-form-label" for="inputSuccess"> Image </label>
                                                                         <div class="col-sm-4">
-                                                                            <input type="file" value="" name="question_option_11_image" class="form-control" id="question_option_11_image" placeholder="Question Image 11">
+                                                                            <input type="file" value="" name="question_option_11_image" class="form-control" onchange="show_image(11)" id="question_option_image_11" placeholder="Question Image 11">
                                                                         </div>
                                                                         {{--<div class="col-md-4"></div>--}}
                                                                         <div class="col-sm-4">
                                                                             <div class="image" >
-                                                                                <img src="{{asset(isset($question_detail->question_option_11_image)?$question_detail->question_option_11_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah" class="img-circle elevation-2" alt="Option Image" >
+                                                                                <img src="{{asset(isset($question_detail->question_option_11_image)?$question_detail->question_option_11_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah_11" class="img-circle elevation-2" alt="Option Image" >
 
                                                                             </div>
                                                                         </div>
@@ -811,6 +811,17 @@
                 document.getElementById(image_id).src = URL.createObjectURL(file)
             }
         }
+
+        // function show_image(id){
+        //     var file_id = '#question_option_image_'+id;
+        //     var image_id = 'blah_'+id;
+        //     // document.getElementById(image_id).removeAttr('src');
+        //     document.getElementById(image_id).removeAttribute('src');
+        //     var file = $(file_id+"[type=file]").get(0).files[0];
+        //     if (file) {
+        //         document.getElementById(image_id).src = URL.createObjectURL(file)
+        //     }
+        // }
 
 
     </script>
