@@ -87,8 +87,8 @@ class userRepository implements userRepositoryInterface{
             if($request->hasFile('user_profile_image')) {
                 $file = $request->file('user_profile_image');
                 $fileName = time() . '.' . $file->extension();
-                $path = '/user_uploads/';
-                $new_file = '/user_uploads/'.$fileName;
+                $path = '/common/user_uploads/';
+                $new_file = 'common/user_uploads/'.$fileName;
 //        $fileName = time().'.'.$request->dis_file->getClientOriginalName();
                 $file->move(public_path($path), $fileName);
             }

@@ -3,9 +3,96 @@
   <component name="ChangeListManager">
     <list default="true" id="c755077f-2776-4da9-86cd-1039cc3de86d" name="Default Changelist" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/Http/Controllers/questionController.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Http/Controllers/questionController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/Repositories/campaignRepository.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Repositories/campaignRepository.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/Repositories/questionRepository.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Repositories/questionRepository.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/resources/views/pages/question/edit.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/question/edit.blade.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/Repositories/userRepository.php" beforeDir="false" afterPath="$PROJECT_DIR$/app/Repositories/userRepository.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1642487702.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1642487727.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1642487791.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1642487920.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1642488067.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1642489144.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1642489218.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1642489252.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1642489313.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1642489340.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1642489358.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1642489439.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1642489468.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1642489472.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1642489725.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1642489765.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1642489843.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1642489930.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1642489965.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1642496697.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1643269917.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1643269945.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1643270118.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1643880122.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646546744.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646546744.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646546744.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646546885.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646546927.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646547087.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646547210.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646547504.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646547539.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646547542.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646547566.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646547644.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646561714.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646561724.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646561734.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646564991.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646564991.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646564991.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646565216.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646565216.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646638337.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646638337.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646638337.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646639639.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646639640.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646639652.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646639699.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646639699.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646639756.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646639757.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646639791.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646639842.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646639842.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646639842.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646639874.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646640384.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646640384.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646640403.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646640403.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646640449.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646733249.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646733249.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646733249.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646811428.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646811428.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1646897727.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1648707874.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1648707874.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1648707874.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1649138595.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1649138648.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1649138648.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1649138669.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1649138714.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1649138714.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1649142288.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/1649142288.webp" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/51649143086.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/741649143086.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/931649143151.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/941649143141.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/question_uploads/961649143086.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/resources/views/pages/question/single_edit.blade.php" beforeDir="false" afterPath="$PROJECT_DIR$/resources/views/pages/question/single_edit.blade.php" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
@@ -28,27 +115,6 @@
         </entry>
       </file>
       <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/resources/views/pages/survey/survey_view.blade.php">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="6545">
-              <caret line="385" column="81" selection-start-line="385" selection-start-column="81" selection-end-line="385" selection-end-column="81" />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/app/Http/Controllers/campaignController.php">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="2652">
-              <caret line="162" column="57" selection-start-line="162" selection-start-column="57" selection-end-line="162" selection-end-column="57" />
-              <folding>
-                <element signature="e#40#68#0#PHP" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/app/Http/Controllers/questionController.php">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="391">
@@ -60,7 +126,7 @@
           </provider>
         </entry>
       </file>
-      <file pinned="false" current-in-tab="true">
+      <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/app/Http/Controllers/userRegistrationController.php">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="187">
@@ -72,8 +138,43 @@
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/app/Repositories/questionRepository.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="422">
-              <caret line="126" column="27" selection-start-line="126" selection-start-column="27" selection-end-line="126" selection-end-column="27" />
+            <state relative-caret-position="133">
+              <caret line="109" column="32" selection-start-line="109" selection-start-column="32" selection-end-line="109" selection-end-column="32" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/resources/views/pages/question/single_edit.blade.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="468">
+              <caret line="457" column="163" selection-start-line="457" selection-start-column="163" selection-end-line="457" selection-end-column="163" />
+              <folding>
+                <element signature="n#style#0;n#span#0;n#label#0;n#div#0;n#div#0;n#!!top" expanded="true" />
+                <element signature="n#style#0;n#span#0;n#label#0;n#div#1;n#div#0;n#!!top" expanded="true" />
+                <element signature="n#style#0;n#span#0;n#label#0;n#div#0;n#div#0;n#!!top" expanded="true" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/app/Repositories/userRepository.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="235">
+              <caret line="90" column="29" selection-start-line="90" selection-start-column="29" selection-end-line="90" selection-end-column="29" />
+              <folding>
+                <element signature="e#118#139#0#PHP" expanded="true" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/app/Repositories/campaignRepository.php">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="235">
+              <caret line="119" column="37" selection-start-line="119" selection-start-column="37" selection-end-line="119" selection-end-column="37" />
             </state>
           </provider>
         </entry>
@@ -99,8 +200,8 @@
       <file pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/resources/views/pages/question/edit.blade.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="516">
-              <caret line="470" column="263" selection-start-line="470" selection-start-column="263" selection-end-line="470" selection-end-column="263" />
+            <state relative-caret-position="227">
+              <caret line="417" column="180" lean-forward="true" selection-start-line="417" selection-start-column="156" selection-end-line="417" selection-end-column="180" />
               <folding>
                 <element signature="e#64798#69811#0#HTML" />
                 <element signature="n#style#0;n#span#0;n#label#0;n#div#0;n#div#0;n#!!top" expanded="true" />
@@ -111,21 +212,10 @@
           </provider>
         </entry>
       </file>
-      <file pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/resources/views/pages/campaign/edit.blade.php">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="1037">
-              <caret line="61" column="190" selection-start-line="61" selection-start-column="121" selection-end-line="61" selection-end-column="190" />
-            </state>
-          </provider>
-        </entry>
-      </file>
     </leaf>
   </component>
   <component name="FindInProjectRecents">
     <findStrings>
-      <find>privacy-profile-otp</find>
-      <find>userOtp</find>
       <find>user-otp</find>
       <find>resentOtp</find>
       <find>aut</find>
@@ -151,9 +241,11 @@
       <find>modalComplete</find>
       <find>modalSuccess</find>
       <find>campaignSearch</find>
-      <find>show_image</find>
       <find>password_</find>
       <find>change-password</find>
+      <find>changePassword</find>
+      <find>$path</find>
+      <find>show_image</find>
     </findStrings>
     <replaceStrings>
       <replace>email</replace>
@@ -202,7 +294,6 @@
         <option value="$PROJECT_DIR$/app/Exports/ExportReport.php" />
         <option value="$PROJECT_DIR$/.env" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/surveyController.php" />
-        <option value="$PROJECT_DIR$/app/Repositories/campaignRepository.php" />
         <option value="$PROJECT_DIR$/public/plugins/fontawesome-free/css/all.css" />
         <option value="$PROJECT_DIR$/app/Http/Middleware/UrlCheckMiddleware.php" />
         <option value="$PROJECT_DIR$/routes/web.php" />
@@ -212,7 +303,6 @@
         <option value="$PROJECT_DIR$/resources/views/pages/campaign/campaign.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/question/create.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/campaign/edit.blade.php" />
-        <option value="$PROJECT_DIR$/resources/views/pages/question/single_edit.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/user/change_password.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/excelsheet/pages/admin-excel.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/question-answer/countdown2.blade.php" />
@@ -232,7 +322,6 @@
         <option value="$PROJECT_DIR$/resources/views/pages/user/privacy_otp_varify.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/layouts/sidebar.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/login.blade.php" />
-        <option value="$PROJECT_DIR$/app/Repositories/userRepository.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/registration.blade.php" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/userRegistrationController.php" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/userLoginController.php" />
@@ -243,8 +332,11 @@
         <option value="$PROJECT_DIR$/resources/views/layouts/master.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/question/question_list.blade.php" />
         <option value="$PROJECT_DIR$/resources/views/pages/question/edit.blade.php" />
-        <option value="$PROJECT_DIR$/app/Repositories/questionRepository.php" />
         <option value="$PROJECT_DIR$/app/Http/Controllers/questionController.php" />
+        <option value="$PROJECT_DIR$/app/Repositories/userRepository.php" />
+        <option value="$PROJECT_DIR$/app/Repositories/campaignRepository.php" />
+        <option value="$PROJECT_DIR$/app/Repositories/questionRepository.php" />
+        <option value="$PROJECT_DIR$/resources/views/pages/question/single_edit.blade.php" />
       </list>
     </option>
   </component>
@@ -405,6 +497,11 @@
               <item name="Http" type="462c0819:PsiDirectoryNode" />
               <item name="Controllers" type="462c0819:PsiDirectoryNode" />
               <item name="Auth" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="survey" type="b2602c69:ProjectViewProjectNode" />
+              <item name="survey" type="462c0819:PsiDirectoryNode" />
+              <item name="public" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
               <item name="survey" type="b2602c69:ProjectViewProjectNode" />
@@ -611,12 +708,12 @@
       <workItem from="1648959577673" duration="2021000" />
       <workItem from="1649047105450" duration="599000" />
       <workItem from="1649067445400" duration="670000" />
-      <workItem from="1649133446563" duration="6283000" />
+      <workItem from="1649133446563" duration="7337000" />
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="781081000" />
+    <option name="totallyTimeSpent" value="782135000" />
   </component>
   <component name="TodoView">
     <todo-panel id="selected-file">
@@ -656,20 +753,6 @@
     <option name="version" value="1" />
   </component>
   <component name="editorHistoryManager">
-    <entry file="file://$PROJECT_DIR$/resources/views/pages/question/single_edit.blade.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="10353">
-          <caret line="609" column="116" selection-start-line="609" selection-start-column="116" selection-end-line="609" selection-end-column="116" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/public/.env">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="323">
-          <caret line="19" column="20" selection-start-line="19" selection-start-column="20" selection-end-line="19" selection-end-column="20" />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/resources/views/pages/question-answer/countdown2.blade.php">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="366">
@@ -848,16 +931,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/app/Repositories/userRepository.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="459">
-          <caret line="32" column="48" selection-start-line="32" selection-start-column="48" selection-end-line="32" selection-end-column="48" />
-          <folding>
-            <element signature="e#118#139#0#PHP" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/resources/views/pages/registration.blade.php">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-459">
@@ -948,26 +1021,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/resources/views/pages/question/edit.blade.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="516">
-          <caret line="470" column="263" selection-start-line="470" selection-start-column="263" selection-end-line="470" selection-end-column="263" />
-          <folding>
-            <element signature="e#64798#69811#0#HTML" />
-            <element signature="n#style#0;n#span#0;n#label#0;n#div#0;n#div#0;n#!!top" expanded="true" />
-            <element signature="n#style#0;n#span#0;n#label#0;n#div#1;n#div#0;n#!!top" expanded="true" />
-            <element signature="n#style#0;n#span#0;n#label#0;n#div#0;n#div#0;n#!!top" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/app/Repositories/questionRepository.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="422">
-          <caret line="126" column="27" selection-start-line="126" selection-start-column="27" selection-end-line="126" selection-end-column="27" />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/app/Http/Controllers/questionController.php">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="391">
@@ -989,6 +1042,55 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="187">
           <caret line="11" selection-start-line="11" selection-end-line="11" selection-end-column="36" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Repositories/userRepository.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="235">
+          <caret line="90" column="29" selection-start-line="90" selection-start-column="29" selection-end-line="90" selection-end-column="29" />
+          <folding>
+            <element signature="e#118#139#0#PHP" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Repositories/campaignRepository.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="235">
+          <caret line="119" column="37" selection-start-line="119" selection-start-column="37" selection-end-line="119" selection-end-column="37" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/app/Repositories/questionRepository.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="133">
+          <caret line="109" column="32" selection-start-line="109" selection-start-column="32" selection-end-line="109" selection-end-column="32" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/views/pages/question/edit.blade.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="227">
+          <caret line="417" column="180" lean-forward="true" selection-start-line="417" selection-start-column="156" selection-end-line="417" selection-end-column="180" />
+          <folding>
+            <element signature="e#64798#69811#0#HTML" />
+            <element signature="n#style#0;n#span#0;n#label#0;n#div#0;n#div#0;n#!!top" expanded="true" />
+            <element signature="n#style#0;n#span#0;n#label#0;n#div#1;n#div#0;n#!!top" expanded="true" />
+            <element signature="n#style#0;n#span#0;n#label#0;n#div#0;n#div#0;n#!!top" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/resources/views/pages/question/single_edit.blade.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="468">
+          <caret line="457" column="163" selection-start-line="457" selection-start-column="163" selection-end-line="457" selection-end-column="163" />
+          <folding>
+            <element signature="n#style#0;n#span#0;n#label#0;n#div#0;n#div#0;n#!!top" expanded="true" />
+            <element signature="n#style#0;n#span#0;n#label#0;n#div#1;n#div#0;n#!!top" expanded="true" />
+            <element signature="n#style#0;n#span#0;n#label#0;n#div#0;n#div#0;n#!!top" expanded="true" />
+          </folding>
         </state>
       </provider>
     </entry>
