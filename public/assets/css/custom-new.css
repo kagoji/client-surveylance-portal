@@ -9,6 +9,13 @@
   align-items: center;
   justify-self: center;
   padding: 50px 0; }
+  .signUpWrap .centerContent {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center; }
   .signUpWrap .alert-danger {
     color: #ffffff;
     background-color: #DC3545;
@@ -65,7 +72,10 @@
       display: flex;
       -webkit-box-align: center;
       -ms-flex-align: center;
-      align-items: center; }
+      align-items: center;
+      -webkit-box-pack: center;
+      -ms-flex-pack: center;
+      justify-content: center; }
       .signUpWrap .signupContent .signupFormContent .signupTitle {
         font-size: 38px;
         color: #2e2e2e;

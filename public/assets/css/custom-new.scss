@@ -5,6 +5,10 @@
     align-items: center;
     justify-self: center;
     padding: 50px 0;
+    .centerContent {
+        display: flex;
+        justify-content: center;
+    }
     .alert-danger {
         color: #ffffff;
         background-color: #DC3545;
@@ -70,6 +74,7 @@
             min-height: 700px;
             display: flex;
             align-items: center;
+            justify-content: center;
             .signupTitle {
                 font-size: 38px;
                 color: #2e2e2e;
