@@ -191,6 +191,10 @@
   -ms-flex-pack: center;
   justify-content: center; }
   .welcomeWrap .welcomeInner .Flower-glad-section .welcomeImg {
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto; }
+  .welcomeWrap .welcomeInner .Flower-glad-section .welcomeTitle {
     color: #bf4488;
     font-size: 48px;
     line-height: 60px; }
