@@ -31,7 +31,7 @@
                             <div class="col-md-6 col-sm-6 col-sx-12">
                                 <div class="imgInner">
                                     <div class="logo">
-                                        <img src="{{asset('assets/img/signup/logo.png')}}" alt="logo">
+                                        <a href="/"><img src="{{asset('assets/img/signup/logo.png')}}" alt="logo"></a>
                                     </div>
                                     <div class="signupImg">
                                         <img src="{{asset('assets/img/signup/signup.png')}}" alt="signup" class='img-responsive' />
@@ -40,108 +40,61 @@
                             </div>
                             <div class="col-md-6 col-sm-6 col-sx-12">
                                 <div class="signupFormContent">
-                                    <h3 class="signupTitle text-center">Create a <span>Free</span> account</h3>
-                                    <p class="text-center signupPara">Grow your business with a Customer Satisfaction Survey</p>
-                                    <div class="signupForm">
-                                        <form action="/user-insert" autocomplete="off" id="register" method="post" role="form">
-                                        {!! csrf_field() !!}
-                                            <div class="row">
-                                                <div class="col-md-6 col-sm-12 col-xs-12">
-                                                    <div class="form-group">
-                                                        <div class="customInput">
-                                                            <div class="icon">
-                                                                <i class="fa fa-user"></i>
-                                                            </div>
-                                                            <input type="text" name="fast_name" class="form-control" placeholder="Fast Name" value="{{ old('fast_name') }}" required>
-                                                            @error('fast_name')
-                                                            <p class="alert alert-danger">{{ $message }}</p>
-                                                            @enderror
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-6 col-sm-12 col-xs-12">
-                                                    <div class="form-group">
-                                                        <div class="customInput">
-                                                            <div class="icon">
-                                                                <i class="fa fa-user"></i>
-                                                            </div>
-                                                            <input type="text" name="last_name" class="form-control" value="{{ old('last_name') }}" placeholder="Last Name" required>
-                                                            @error('last_name')
-                                                            <div class="alert alert-danger">{{ $message }}</div>
-                                                            @enderror
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-12 col-sm-12 col-xs-12">
-                                                    <div class="form-group">
-                                                        <div class="customInput">
-                                                            <div class="icon">
-                                                                <div class="fa fa-envelope"></div>
-                                                            </div>
-                                                            <input type="email" name="email" class="form-control" id="inputSuccess" value="{{ old('email') }}" placeholder="E-mail" required>
-                                                            @error('email')
-                                                            <div class="alert alert-danger">{{ $message }}</div>
-                                                            @enderror
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-12 col-sm-12 col-xs-12">
-                                                    <div class="form-group">
-                                                        <div class="customInput">
-                                                            <div class="icon">
-                                                                <div class="fa fa-phone"></div>
-                                                            </div>
-                                                            <input type="tel" onkeypress="return onlyNumberKey(event)" name="user_mobile" class="form-control" autocomplete="off" id="user_mobile" value="{{ old('user_mobile') }}" placeholder="Mobile Number" required>
-
-                                                            @error('user_mobile')
-                                                            <div class="alert alert-danger">{{ $message }}</div>
-                                                            @enderror
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-12 col-sm-12 col-xs-12">
-                                                    <div class="form-group">
-                                                        <div class="customInput">
-                                                            <div class="icon">
-                                                                <div class="fa fa-lock"></div>
-                                                            </div>
-                                                            <input type="password" name="password" class="form-control" id="password" value="{{ old('password') }}" placeholder="Password" required>
-                                                            <span id="togglePassword1" style="position: absolute;    top: 0;    right: 0;    height: 100%;    margin: 0;    display: flex;    align-items: center;    width: 30px;    justify-content: center;    cursor: pointer;" type="checkbox" onclick="myFunction('togglePassword1','password')" class="fa fa-fw fa-eye-slash  field-icon toggle-password"></span>
-                                                            {{--<div class="input-group-append">
-                                                                <div class="input-group-text">
-                                                                    <span class="fas fa-eye-slash" id="togglePassword"></span>
-                                                                    --}}{{--<span class="fas fa-lock"></span>--}}{{--
+                                    <div class="signupFormContentInner">
+                                        <h3 class="signupTitle text-center"> <span>Log in</span> </h3>
+                                        <p class="text-center signupPara">Grow your business with a Customer Satisfaction Survey </p>
+                                        <div class=""> @include('layouts.msg')</div>
+                                        <div class="signupForm">
+                                            {{--<form action="{{ route('login') }}" method="post">--}}
+                                            <form action="/login-submit" method="post">
+                                            {!! csrf_field() !!}
+                                                <div class="row">
+                                                    <div class="col-md-12 col-sm-12 col-xs-12">
+                                                        <div class="form-group">
+                                                            <div class="customInput">
+                                                                <div class="icon">
+                                                                    <div class="fa fa-envelope"></div>
                                                                 </div>
-                                                            </div>--}}
-
-                                                            @error('password')
-                                                            <div class="alert alert-danger">{{ $message }}</div>
-                                                            @enderror
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-12 col-sm-12 col-xs-12">
-                                                    <div class="form-group">
-                                                        <div class="customInput">
-                                                            <div class="icon">
-                                                                <div class="fa fa-lock"></div>
+                                                                <input id="email" type="email" placeholder="Email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
+                                                                @error('email')
+                                                                <span class="invalid-feedback" role="alert">
+                                                                    <strong>{{ $message }}</strong>
+                                                                </span>
+                                                                @enderror
                                                             </div>
-                                                            <input type="password" name="confirm_password" class="form-control" id="confirm_password" value="{{ old('confirm_password') }}" placeholder="Confirm Password" required>
-                                                            <span id="togglePassword2" style="position: absolute;    top: 0;    right: 0;    height: 100%;    margin: 0;    display: flex;    align-items: center;    width: 30px;    justify-content: center;    cursor: pointer;" type="checkbox" onclick="myFunction('togglePassword2','confirm_password')" class="fa fa-fw fa-eye-slash  field-icon toggle-password"></span>
-                                                            @error('confirm_password')
-                                                            <div class="alert alert-dangephp r">{{ $message }}</div>
-                                                            @enderror
                                                         </div>
                                                     </div>
-                                                </div>
-                                                <div class="col-md-12 col-sm-12 col-xs-12">
-                                                    <div class="signupBtnWrap">
-                                                        <button class="btn signupBtn"  type="submit">Sign Up</button>
+                                                    <div class="col-md-12 col-sm-12 col-xs-12">
+                                                        <div class="form-group">
+                                                            <div class="customInput">
+                                                                <div class="icon">
+                                                                    <div class="fa fa-lock"></div>
+                                                                </div>
+                                                                <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" id="password" value="{{ old('password') }}" placeholder="Password" required  autocomplete="current-password">
+                                                                <span id="togglePassword1" style="position: absolute;    top: 0;    right: 0;    height: 100%;    margin: 0;    display: flex;    align-items: center;    width: 30px;    justify-content: center;    cursor: pointer;" type="checkbox" onclick="myFunction('togglePassword1','password')" class="fa fa-fw fa-eye-slash  field-icon toggle-password"></span>
+                                                                {{--<div class="input-group-append">
+                                                                    <div class="input-group-text">
+                                                                        <span class="fas fa-eye-slash" id="togglePassword"></span>
+                                                                        --}}{{--<span class="fas fa-lock"></span>--}}{{--
+                                                                    </div>
+                                                                </div>--}}
+
+                                                                @error('password')
+                                                                <div class="alert alert-danger">{{ $message }}</div>
+                                                                @enderror
+                                                            </div>
+                                                        </div>
                                                     </div>
+                                                    <div class="col-md-12 col-sm-12 col-xs-12">
+                                                        <div class="signupBtnWrap">
+                                                            <button class="btn signupBtn"  type="submit">Sign In</button>
+                                                        </div>
+                                                    </div>
+                                                    <div class="alreadyHaveAnAccount text-center">Don't have an account? <a href="/sugn up">Sign up</a></div>
+                                                    <div class="alreadyHaveAnAccount text-center"> <a href="/forget-password">I forgot my password</a></div>
                                                 </div>
-                                                <div class="alreadyHaveAnAccount text-center">All ready have an account? <a href="/login">Sign in</a></div>
-                                            </div>
-                                        </form>
+                                            </form>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -153,7 +106,7 @@
     </div>
 
     <script src="{{asset('plugins/jquery/jquery.min.js')}}" ></script>
-    <script src="{{asset('plugins/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.j"></script>
 
     
 <script>

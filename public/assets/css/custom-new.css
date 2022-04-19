@@ -1,13 +1,20 @@
 .signUpWrap {
   position: relative;
-  height: 100vh;
+  min-height: 100vh;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
-  justify-self: center; }
+  justify-self: center;
+  padding: 50px 0; }
+  .signUpWrap .alert-danger {
+    color: #ffffff;
+    background-color: #DC3545;
+    border-color: #DC3545; }
+    .signUpWrap .alert-danger .close {
+      color: #fff; }
   .signUpWrap .container {
     max-width: 1350px;
     width: 100%; }
@@ -37,9 +44,9 @@
     border-radius: 14px; }
     .signUpWrap .signupContent .imgInner {
       text-align: center;
-      padding: 80px 0 150px; }
+      padding: 80px 50px 150px; }
       .signUpWrap .signupContent .imgInner .logo {
-        margin-bottom: 80px; }
+        margin-bottom: 75px; }
         .signUpWrap .signupContent .imgInner .logo img {
           max-width: 350px;
           width: 100%;
@@ -51,7 +58,14 @@
     .signUpWrap .signupContent .signupFormContent {
       background: #f8eede;
       padding: 50px 80px;
-      border-radius: 14px; }
+      border-radius: 14px;
+      min-height: 700px;
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-align: center;
+      -ms-flex-align: center;
+      align-items: center; }
       .signUpWrap .signupContent .signupFormContent .signupTitle {
         font-size: 38px;
         color: #2e2e2e;

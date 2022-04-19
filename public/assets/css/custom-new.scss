@@ -1,9 +1,18 @@
 .signUpWrap {
     position: relative;
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-self: center;
+    padding: 50px 0;
+    .alert-danger {
+        color: #ffffff;
+        background-color: #DC3545;
+        border-color: #DC3545;
+        .close {
+            color: #fff;
+        }
+    }
     .container {
         max-width: 1350px;
         width: 100%;
@@ -37,9 +46,9 @@
         border-radius: 14px;
         .imgInner {
             text-align: center;
-            padding: 80px 0 150px;
+            padding: 80px 50px 150px;
             .logo {
-                margin-bottom: 80px;
+                margin-bottom: 75px;
                 img {
                     max-width: 350px;
                     width: 100%;
@@ -58,6 +67,9 @@
             background: #f8eede;
             padding: 50px 80px ;
             border-radius: 14px;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
             .signupTitle {
                 font-size: 38px;
                 color: #2e2e2e;
