@@ -1,0 +1,149 @@
+.signUpWrap {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    .container {
+        max-width: 1350px;
+        width: 100%;
+    }
+    .icon_top {
+        position: absolute;
+        top: 0;
+        right: 0;
+        overflow: hidden;
+        img {
+            margin-right: -140px;
+            margin-top: -140px;
+            mix-blend-mode: luminosity;
+        }
+    }
+    .icon_bottom {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        overflow: hidden;
+        img {
+            mix-blend-mode: luminosity;
+            margin-left: -120px;
+            margin-bottom: -140px;
+        }
+    }
+    .signupContent {
+        background-color: #fff;
+        box-shadow: 0px 10px 30px 0px rgba(0, 0, 0, 0.1);
+        border-radius: 14px;
+        .imgInner {
+            text-align: center;
+            padding: 80px 0 150px;
+            .logo {
+                margin-bottom: 80px;
+                img {
+                    max-width: 350px;
+                    width: 100%;
+                    margin: 0 auto;
+                }
+            }
+            .signupImg {
+                img {
+                    max-width: 480px;
+                    width: 100%;
+                    margin: 0 auto;
+                }
+            }
+        }
+        .signupFormContent {
+            background: #f8eede;
+            padding: 50px 80px ;
+            border-radius: 14px;
+            .signupTitle {
+                font-size: 38px;
+                color: #2e2e2e;
+                line-height: 46px;
+                span {
+                    color: #bf4488;
+                    text-transform: uppercase;
+                    font-weight: 700;
+                }
+            }
+            .signupPara {
+                font-size: 16px;
+                font-weight: 400;
+                color: #000000;
+                margin-bottom: 40px;
+            }
+            .signupForm {
+                .form-group {
+                    margin-bottom: 25px;
+                    .customInput {
+                        position: relative;
+                        .icon {
+                            position: absolute;
+                            top: 0;
+                            left: 0;
+                            width: 40px;
+                            height: 100%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            color: #dbdbdb;
+                        }
+                        .form-control {
+                            border: none;
+                            background-color: #fff;
+                            border-radius: 7px;
+                            height: 54px;
+                            padding-left: 40px;
+                            color: #000000;
+                            &::placeholder {
+                                color: #dbdbdb;
+                            }
+                        }
+                        .showHide {
+                            position: absolute;
+                            top: 0;
+                            right: 0;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            width: 20px;
+                            height: 100%;
+                        }
+                    }
+                }
+                .signupBtnWrap {
+                    margin-bottom: 30px;
+                    .signupBtn {
+                        height: 60px;
+                        width: 100%;
+                        background: #ce367f;
+                        color: #fff;
+                        border-radius: 7px;
+                        border: none;
+                        font-size: 22px;
+                        font-weight: 600;
+                        box-shadow: 0px 10px 20px rgba(207, 54, 128, 0.28);
+                        transition: all 0.5s;
+                        outline: none;
+                        &:hover {
+                            box-shadow: none;
+                            background: #bb276e;
+                        }
+                    }
+                }
+                .alreadyHaveAnAccount {
+                    font-size: 16px;
+                    font-weight: 400;
+                    line-height: 25px;
+                    color: #000000;
+                    a {
+                        color: #bf4488;
+                        font-weight: 600;
+                    }
+                }
+            }
+        }
+    }
+}
