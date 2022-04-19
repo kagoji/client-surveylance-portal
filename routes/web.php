@@ -21,6 +21,9 @@ use Illuminate\Support\Facades\Route;
     Route::get('/welcome', function () {
         return view('pages/welcome_user');
     });
+    Route::get('/signup', function () {
+        return view('pages/signup');
+    });
     Route::post('/login-submit', 'userLoginController@login');
     Route::get('logout', 'userLoginController@logout');
 //    Route::get('/admin-login', 'userLoginController@adminUser')->name('admin-login');
@@ -51,7 +54,7 @@ Route::group(['middleware' => ['auth']], function() {
     });
 
     //user
-    Route::get('/welcome', 'userRegistrationController@welcome')->name('/welcome');
+    // Route::get('/welcome', 'userRegistrationController@welcome')->name('/welcome');
     Route::get('/view-profile', 'userRegistrationController@viewProfile')->name('view-profile');
     Route::get('/edit-profile/{id}', 'userRegistrationController@editProfile')->name('edit-profile');
     Route::get('/change-password', 'userRegistrationController@changePassword')->name('change-password');

@@ -1,0 +1,196 @@
+* {
+  margin: 0;
+  padding: 0; }
+
+.signUpWrap {
+  position: relative;
+  min-height: 100vh;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  justify-self: center;
+  padding: 50px 0; }
+  .signUpWrap .centerContent {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center; }
+  .signUpWrap .alert-danger {
+    color: #ffffff;
+    background-color: #dc3545;
+    border-color: #dc3545; }
+    .signUpWrap .alert-danger .close {
+      color: #fff; }
+  .signUpWrap .alert-success {
+    color: #ffffff;
+    background-color: #47af2c;
+    border-color: #47af2c; }
+    .signUpWrap .alert-success .close {
+      color: #fff; }
+  .signUpWrap .container {
+    max-width: 1350px;
+    width: 100%; }
+  .signUpWrap .icon_top {
+    position: absolute;
+    top: 0;
+    right: 0;
+    overflow: hidden; }
+    .signUpWrap .icon_top img {
+      margin-right: -140px;
+      margin-top: -140px;
+      mix-blend-mode: luminosity; }
+  .signUpWrap .icon_bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    overflow: hidden; }
+    .signUpWrap .icon_bottom img {
+      mix-blend-mode: luminosity;
+      margin-left: -120px;
+      margin-bottom: -140px; }
+  .signUpWrap .signupContent {
+    background-color: #fff;
+    -webkit-box-shadow: 0px 10px 30px 0px rgba(0, 0, 0, 0.1);
+    box-shadow: 0px 10px 30px 0px rgba(0, 0, 0, 0.1);
+    border-radius: 14px; }
+    .signUpWrap .signupContent .imgInner {
+      text-align: center;
+      padding: 80px 50px 150px; }
+      .signUpWrap .signupContent .imgInner .logo {
+        margin-bottom: 75px; }
+        .signUpWrap .signupContent .imgInner .logo img {
+          max-width: 350px;
+          width: 100%;
+          margin: 0 auto; }
+      .signUpWrap .signupContent .imgInner .signupImg img {
+        max-width: 480px;
+        width: 100%;
+        margin: 0 auto; }
+    .signUpWrap .signupContent .signupFormContent {
+      background: #f8eede;
+      padding: 50px 80px;
+      border-radius: 14px;
+      min-height: 700px;
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-align: center;
+      -ms-flex-align: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -ms-flex-pack: center;
+      justify-content: center; }
+      .signUpWrap .signupContent .signupFormContent .signupTitle {
+        font-size: 38px;
+        color: #2e2e2e;
+        line-height: 46px; }
+        .signUpWrap .signupContent .signupFormContent .signupTitle span {
+          color: #bf4488;
+          text-transform: uppercase;
+          font-weight: 700; }
+      .signUpWrap .signupContent .signupFormContent .signupPara {
+        font-size: 16px;
+        font-weight: 400;
+        color: #000000;
+        margin-bottom: 40px; }
+      .signUpWrap .signupContent .signupFormContent .signupForm .form-group {
+        margin-bottom: 25px; }
+        .signUpWrap .signupContent .signupFormContent .signupForm .form-group .customInput {
+          position: relative; }
+          .signUpWrap .signupContent .signupFormContent .signupForm .form-group .customInput .icon {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 40px;
+            height: 100%;
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-align: center;
+            -ms-flex-align: center;
+            align-items: center;
+            -webkit-box-pack: center;
+            -ms-flex-pack: center;
+            justify-content: center;
+            color: #dbdbdb; }
+          .signUpWrap .signupContent .signupFormContent .signupForm .form-group .customInput .form-control {
+            border: none;
+            background-color: #fff;
+            border-radius: 7px;
+            height: 54px;
+            padding-left: 40px;
+            color: #000000; }
+            .signUpWrap .signupContent .signupFormContent .signupForm .form-group .customInput .form-control::-webkit-input-placeholder {
+              color: #dbdbdb; }
+            .signUpWrap .signupContent .signupFormContent .signupForm .form-group .customInput .form-control:-ms-input-placeholder {
+              color: #dbdbdb; }
+            .signUpWrap .signupContent .signupFormContent .signupForm .form-group .customInput .form-control::-ms-input-placeholder {
+              color: #dbdbdb; }
+            .signUpWrap .signupContent .signupFormContent .signupForm .form-group .customInput .form-control::placeholder {
+              color: #dbdbdb; }
+          .signUpWrap .signupContent .signupFormContent .signupForm .form-group .customInput .showHide {
+            position: absolute;
+            top: 0;
+            right: 0;
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-align: center;
+            -ms-flex-align: center;
+            align-items: center;
+            -webkit-box-pack: center;
+            -ms-flex-pack: center;
+            justify-content: center;
+            width: 20px;
+            height: 100%; }
+      .signUpWrap .signupContent .signupFormContent .signupForm .signupBtnWrap {
+        margin-bottom: 30px; }
+        .signUpWrap .signupContent .signupFormContent .signupForm .signupBtnWrap .signupBtn {
+          height: 60px;
+          width: 100%;
+          background: #ce367f;
+          color: #fff;
+          border-radius: 7px;
+          border: none;
+          font-size: 22px;
+          font-weight: 600;
+          -webkit-box-shadow: 0px 10px 20px rgba(207, 54, 128, 0.28);
+          box-shadow: 0px 10px 20px rgba(207, 54, 128, 0.28);
+          -webkit-transition: all 0.5s;
+          -o-transition: all 0.5s;
+          transition: all 0.5s;
+          outline: none; }
+          .signUpWrap .signupContent .signupFormContent .signupForm .signupBtnWrap .signupBtn:hover {
+            -webkit-box-shadow: none;
+            box-shadow: none;
+            background: #bb276e; }
+      .signUpWrap .signupContent .signupFormContent .signupForm .alreadyHaveAnAccount {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 25px;
+        color: #000000; }
+        .signUpWrap .signupContent .signupFormContent .signupForm .alreadyHaveAnAccount a {
+          color: #bf4488;
+          font-weight: 600; }
+
+.welcomeWrap {
+  min-height: 100vh;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center; }
+  .welcomeWrap .welcomeInner .Flower-glad-section .welcomeImg {
+    color: #bf4488;
+    font-size: 48px;
+    line-height: 60px; }
