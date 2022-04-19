@@ -1,3 +1,7 @@
+* {
+  margin: 0;
+  padding: 0; }
+
 .signUpWrap {
   position: relative;
   min-height: 100vh;
@@ -18,9 +22,15 @@
     justify-content: center; }
   .signUpWrap .alert-danger {
     color: #ffffff;
-    background-color: #DC3545;
-    border-color: #DC3545; }
+    background-color: #dc3545;
+    border-color: #dc3545; }
     .signUpWrap .alert-danger .close {
+      color: #fff; }
+  .signUpWrap .alert-success {
+    color: #ffffff;
+    background-color: #47af2c;
+    border-color: #47af2c; }
+    .signUpWrap .alert-success .close {
       color: #fff; }
   .signUpWrap .container {
     max-width: 1350px;
@@ -168,3 +178,19 @@
         .signUpWrap .signupContent .signupFormContent .signupForm .alreadyHaveAnAccount a {
           color: #bf4488;
           font-weight: 600; }
+
+.welcomeWrap {
+  min-height: 100vh;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center; }
+  .welcomeWrap .welcomeInner .Flower-glad-section .welcomeImg {
+    color: #bf4488;
+    font-size: 48px;
+    line-height: 60px; }

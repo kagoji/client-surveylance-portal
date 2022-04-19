@@ -54,7 +54,7 @@ Route::group(['middleware' => ['auth']], function() {
     });
 
     //user
-    Route::get('/welcome', 'userRegistrationController@welcome')->name('/welcome');
+    // Route::get('/welcome', 'userRegistrationController@welcome')->name('/welcome');
     Route::get('/view-profile', 'userRegistrationController@viewProfile')->name('view-profile');
     Route::get('/edit-profile/{id}', 'userRegistrationController@editProfile')->name('edit-profile');
     Route::get('/change-password', 'userRegistrationController@changePassword')->name('change-password');

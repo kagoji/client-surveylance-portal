@@ -1,3 +1,8 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
 .signUpWrap {
     position: relative;
     min-height: 100vh;
@@ -11,8 +16,16 @@
     }
     .alert-danger {
         color: #ffffff;
-        background-color: #DC3545;
-        border-color: #DC3545;
+        background-color: #dc3545;
+        border-color: #dc3545;
+        .close {
+            color: #fff;
+        }
+    }
+    .alert-success {
+        color: #ffffff;
+        background-color: #47af2c;
+        border-color: #47af2c;
         .close {
             color: #fff;
         }
@@ -69,7 +82,7 @@
         }
         .signupFormContent {
             background: #f8eede;
-            padding: 50px 80px ;
+            padding: 50px 80px;
             border-radius: 14px;
             min-height: 700px;
             display: flex;
@@ -160,6 +173,26 @@
                         font-weight: 600;
                     }
                 }
+            }
+        }
+    }
+}
+
+.welcomeWrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .welcomeInner {
+        .Flower-glad-section {
+            .welcomeImg {
+                color: #bf4488;
+                font-size: 48px;
+                line-height: 60px;
+            }
+            .welcomeTitle {
+            }
+            p {
             }
         }
     }

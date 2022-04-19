@@ -6,18 +6,25 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    <title>Live Technology</title>
+    <title>SurveyLancer</title>
     <!-- Bootstrap -->
     <link rel="stylesheet" href="{{asset('plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css')}}">
-    {{--<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">--}}
-    <link href="css/style.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="{{asset('assets/css/custom-new.css')}}">
 
 </head>
 <body>
 
-<div class="Flower-glad-section" style="text-align:center;">
-    <img src="{{asset('assets/images/flower.png')}}"  alt="flower pic" class="bar">
-    <h2 class="glad-text">We're so glad you're here!</h2>
+<div class="welcomeWrap">
+    <div class="welcomeInner">
+        <div class="Flower-glad-section" style="text-align:center;">
+            <img src="{{asset('assets/img/signup/welcome.png')}}"  alt="welcome pic" class="welcomeImg">
+            <h1 class='welcomeTitle text-center'>Congratulations !!</h1>
+            <p class="text-center">Your account successfully created !!</p>
+        </div>
+    </div>
 </div>
 
 <script src="{{asset('plugins/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
@@ -28,7 +35,7 @@
 {{--<script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>--}}
 <script>
     setTimeout(function () {
-        window.location.replace('{{ url('survey') }}');
+        // window.location.replace('{{ url('survey') }}');
     }, 5000);
 </script>
 </body>
