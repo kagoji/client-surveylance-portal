@@ -137,10 +137,6 @@
   </component>
   <component name="FindInProjectRecents">
     <findStrings>
-      <find>user-otp</find>
-      <find>resentOtp</find>
-      <find>aut</find>
-      <find>campaignValidation</find>
       <find>/all/admin/campaign/participate/question</find>
       <find>getCategoryPercentForSingleQuestionAnswer</find>
       <find>otpUpdateSave</find>
@@ -167,6 +163,10 @@
       <find>changePassword</find>
       <find>$path</find>
       <find>show_image</find>
+      <find>privacy_otp_varify</find>
+      <find>otp_varify</find>
+      <find>/user-otp/</find>
+      <find>userOtp</find>
     </findStrings>
     <replaceStrings>
       <replace>email</replace>
@@ -607,12 +607,12 @@
       <workItem from="1649067445400" duration="670000" />
       <workItem from="1649133446563" duration="7932000" />
       <workItem from="1649657057154" duration="640000" />
-      <workItem from="1650347673445" duration="5151000" />
+      <workItem from="1650347673445" duration="5736000" />
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="788521000" />
+    <option name="totallyTimeSpent" value="789106000" />
   </component>
   <component name="TodoView">
     <todo-panel id="selected-file">
@@ -625,7 +625,6 @@
   </component>
   <component name="ToolWindowManager">
     <frame x="-7" y="-7" width="1550" height="838" extended-state="6" />
-    <editor active="true" />
     <layout>
       <window_info active="true" content_ui="combo" id="Project" order="0" visible="true" weight="0.32684565" />
       <window_info id="Structure" order="1" side_tool="true" weight="0.25" />
