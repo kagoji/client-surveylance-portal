@@ -31,18 +31,18 @@
                             <div class="col-md-12 col-sm-12 col-sx-12">
                                 <div class="signupFormContent">
                                     <div class="signupFormContentInner">
-                                        <h3 class="signupTitle text-center"> <span>OTP Verification</span> </h3>
-                                        <p class="text-center signupPara">OTP Expires After 5 Minutes </p>
+                                        <h3 class="signupTitle text-center">  <span>Forgot password</span> </h3>
+                                        <p class="text-center signupPara">Enter Mobile Number </p>
                                         <div class=""> @include('layouts.msg')</div>
                                         <div class="signupForm">
-                                            <form action="/otp-verify" method="post" role="form">
+                                             <form action="{{ route('forget-password-otp') }}" method="post">
                                             {!! csrf_field() !!}
                                                 <div class="row">
                                                     <div class="col-md-12 col-sm-12 col-xs-12">
                                                         <div class="form-group">
                                                             <div class="customInput">
-                                                            <input type="text" name="otp_number" class="form-control" id="inputSuccess" value="{{ old('otp_number') }}" placeholder="OTP" required>
-                                                            @error('otp_number')
+                                                            <input type="tel" onkeypress="return onlyNumberKey(event)" value="{{ old('user_mobile') }}" name="user_mobile" class="form-control mob-input" id="user_mobile" placeholder="Enter Mobile Number" required>
+                                                            @error('user_mobile')
                                                             <div class="alert alert-danger">{{ $message }}</div>
                                                             @enderror
                                                             </div>
@@ -53,8 +53,6 @@
                                                             <button class="btn signupBtn"  type="submit">Submit</button>
                                                         </div>
                                                     </div>
-                                                    <div class="alreadyHaveAnAccount text-center"> <a href="/">Back Page</a></div>
-                                                    <div class="alreadyHaveAnAccount text-center">OTP not sent? <a href="/resend-register-otp">click here</a></div>
                                                 </div>
                                             </form>
                                         </div>
