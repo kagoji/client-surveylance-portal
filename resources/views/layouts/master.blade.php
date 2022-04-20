@@ -28,6 +28,7 @@
 
     {{--<link rel="stylesheet" href="{{asset('assets/css/main.css')}}">--}}
     <link rel="stylesheet" href="{{asset('assets/css/custom.css')}}">
+    <link rel="stylesheet" href="{{asset('assets/css/custom-responsive.css')}}">
     <link rel="stylesheet" href="{{asset('assets/css/loader.css')}}">
     @yield('css')
 </head>

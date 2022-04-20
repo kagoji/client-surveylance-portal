@@ -122,7 +122,7 @@
                 </a>
                 <div class="dropdown-divider"></div>
                 <a href="/logout" class="dropdown-item">
-                    <i class="fas fa-door-closed"></i> Logout
+                    <i class="fas fa-door-closed mr-2"></i> Logout
                     {{--<span class="float-right text-muted text-sm">12 hours</span>--}}
                 </a>
             {{--<div class="dropdown-divider"></div>

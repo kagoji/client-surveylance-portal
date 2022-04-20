@@ -752,3 +752,25 @@ border-radius: 10px;
 background-color: #FFF;
 background-image: -webkit-gradient(linear, 40% 10%, 75% 84%, from(#ff97c9), to(#ff97c9), color-stop(0.6, #ff97c9));
 }
+
+
+
+
+/* responsive style */
+
+@media (max-width:991px) {
+    .AnalyticalReportMenueItemWrap .graphTabContent a {
+        font-size: 12px;
+        padding: 0 10px;
+    }
+}
+/* responsive style */
+
+@media (max-width: 767px) {
+    .AnalyticalReportMenueItemWrap .graphTabContent .graphTabItem:first-child {
+        border-radius: 20px 20px 0 0px !important;
+    }
+    .AnalyticalReportMenueItemWrap .graphTabContent .graphTabItem:last-child {
+        border-radius: 0 0px 20px 20px !important;
+    }
+}

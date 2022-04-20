@@ -100,11 +100,14 @@
                                                         <div class="panel-body">
                                                             <form method="get" action="{{url('/corelation/report')}}">
                                                                 <div class="row">
-                                                                    <div class="col-md-6">
-                                                                        <div class="form-group has-feedback ">
+                                                                    <div class="col-md-12">
+                                                                        
                                                                             <label for="search_from">
                                                                                 <strong>Search by Campaign : </strong>
                                                                             </label>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group has-feedback ">
                                                                             <select class="form-control custom-select" name="search_campaign_id">
                                                                                 <option {{(isset($_GET['search_campaign_id']) && ($_GET['search_campaign_id']==0)) ? 'selected' : ''}} value="0">Select Campaign</option>
 
@@ -116,7 +119,7 @@
                                                                             </select>
                                                                         </div>
                                                                     </div>
-                                                                    <div class="col-md-2" style="margin-top:32px;">
+                                                                    <div class="col-md-2">
                                                                         <div class="form-group">
                                                                             <input type="submit" class="btn custom-btn" value="Search">
                                                                         </div>
