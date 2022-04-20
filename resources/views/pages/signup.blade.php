@@ -16,48 +16,49 @@
 
 </head>
 <body>
-    <div class="signUpWrap">
-        <div class="icon_top">
-            <img class="" src="{{asset('assets/img/signup/icon_top.png')}}" alt="icon">
-        </div>
-        <div class="icon_bottom">
-            <img class="" src="{{asset('assets/img/signup/icon_bottom.png')}}" alt="icon">
-        </div>
+    <div class="signUpWrap createSurveyWrap">
         <div class="container">
-            <div class="row centerContent">
-                <div class="col-xs-6">
-                    <div class="signupContent">
-                        <div class="row">
-                            <div class="col-md-12 col-sm-12 col-sx-12">
-                                <div class="signupFormContent">
-                                    <div class="signupFormContentInner">
-                                        <h3 class="signupTitle text-center">  <span>Forgot password</span> </h3>
-                                        <p class="text-center signupPara">Enter Mobile Number </p>
-                                        <div class=""> @include('layouts.msg')</div>
-                                        <div class="signupForm">
-                                             <form action="{{ route('forget-password-otp') }}" method="post">
-                                            {!! csrf_field() !!}
-                                                <div class="row">
-                                                    <div class="col-md-12 col-sm-12 col-xs-12">
-                                                        <div class="form-group">
-                                                            <div class="customInput">
-                                                            <input type="tel" onkeypress="return onlyNumberKey(event)" value="{{ old('user_mobile') }}" name="user_mobile" class="form-control mob-input" id="user_mobile" placeholder="Enter Mobile Number" required>
-                                                            @error('user_mobile')
-                                                            <div class="alert alert-danger">{{ $message }}</div>
-                                                            @enderror
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-12 col-sm-12 col-xs-12">
-                                                        <div class="signupBtnWrap">
-                                                            <button class="btn signupBtn"  type="submit">Submit</button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
+            <div class="createSurveyTop">
+                <h4 class="text-center">Create A Survey</h4>
+                <h2 class="text-center">How would you like to get start?</h2>
+            </div>
+            <div class="row createSurveyRow">
+                <div class="col-md-4 col-sm-4 col-xs-12 createSurveyCol">
+                    <div class="createSurveySingleItem">
+                        <div class="itemInner">
+                            <div class="itemIcon">
+                                <img src="{{asset('assets/img/signup/icon_1.svg')}}" alt="icon">
+                            </div>
+                            <div class="itemInfo">
+                                <h5 class="text-center">Start from scratch</h5>
+                                <p class="text-center">Receive survey invitations and participate in open surveys based on
+                                        your interest.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-12 createSurveyCol">
+                    <div class="createSurveySingleItem">
+                        <div class="itemInner">
+                            <div class="itemIcon">
+                                <img src="{{asset('assets/img/signup/icon_1.svg')}}" alt="icon">
+                            </div>
+                            <div class="itemInfo">
+                                <h5 class="text-center">Create Your Survey</h5>
+                                <p class="text-center">Build your survey from scratch or copy and paste a survey that you've already written.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-12 createSurveyCol">
+                    <div class="createSurveySingleItem">
+                        <div class="itemInner">
+                            <div class="itemIcon">
+                                <img src="{{asset('assets/img/signup/icon_1.svg')}}" alt="icon">
+                            </div>
+                            <div class="itemInfo">
+                                <h5 class="text-center">Create Your Survey</h5>
+                                <p class="text-center">Build your survey from scratch or copy and paste a survey that you've already written.</p>
                             </div>
                         </div>
                     </div>
@@ -67,34 +68,12 @@
     </div>
 
     <script src="{{asset('plugins/jquery/jquery.min.js')}}" ></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.j"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js"></script>
 
     
 
 
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
-<script>
-    var timer2 = "5:01";
-    var interval = setInterval(function() {
-
-
-        var timer = timer2.split(':');
-        //by parsing integer, I avoid all extra string processing
-        var minutes = parseInt(timer[0], 10);
-        var seconds = parseInt(timer[1], 10);
-        --seconds;
-        minutes = (seconds < 0) ? --minutes : minutes;
-        if (minutes == 0 && seconds == 0)
-        // {
-            clearInterval(interval);
-        // }
-        seconds = (seconds < 0) ? 59 : seconds;
-        seconds = (seconds < 10) ? '0' + seconds : seconds;
-        //minutes = (minutes < 10) ?  minutes : minutes;
-        $('.countdown').html(minutes + ':' + seconds);
-        timer2 = minutes + ':' + seconds;
-    }, 10);
-</script>
 
 </body>
 </html>
