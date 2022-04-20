@@ -113,30 +113,28 @@
             </div>
             <div class="row createSurveyRow">
                 <div class="col-md-4 col-sm-4 col-xs-12 createSurveyCol">
-                    <a href="#" data-toggle="modal" data-target="#modal-primary">
-                    <div class="createSurveySingleItem">
+                    <div class="createSurveySingleItem" data-toggle="modal" data-target="#modal-primary">
                         <div class="itemInner">
                             <div class="itemIcon">
                                 <img src="{{asset('assets/img/signup/icon_1.svg')}}" alt="icon">
                             </div>
                             <div class="itemInfo">
-                                <h5 class="text-center">Start from scratch</h5>
-                                <p class="text-center">Receive survey invitations and participate in open surveys based on
+                                <h5>Start from scratch</h5>
+                                <p>Receive survey invitations and participate in open surveys based on
                                     your interest.</p>
                             </div>
                         </div>
                     </div>
-                    </a>
                 </div>
                 <div class="col-md-4 col-sm-4 col-xs-12 createSurveyCol">
                     <div class="createSurveySingleItem">
                         <div class="itemInner">
                             <div class="itemIcon">
-                                <img src="{{asset('assets/img/signup/icon_1.svg')}}" alt="icon">
+                                <img src="{{asset('assets/img/signup/icon_2.svg')}}" alt="icon">
                             </div>
                             <div class="itemInfo">
-                                <h5 class="text-center">Create Your Survey</h5>
-                                <p class="text-center">Build your survey from scratch or copy and paste a survey that you've already written.</p>
+                                <h5>Create Your Survey</h5>
+                                <p>Build your survey from scratch or ready written.</p>
                             </div>
                         </div>
                     </div>
@@ -145,11 +143,11 @@
                     <div class="createSurveySingleItem">
                         <div class="itemInner">
                             <div class="itemIcon">
-                                <img src="{{asset('assets/img/signup/icon_1.svg')}}" alt="icon">
+                                <img src="{{asset('assets/img/signup/icon_3.svg')}}" alt="icon">
                             </div>
                             <div class="itemInfo">
-                                <h5 class="text-center">Create Your Survey</h5>
-                                <p class="text-center">Build your survey from scratch or copy and paste a survey that you've already written.</p>
+                                <h5>Create Your Survey</h5>
+                                <p>Build your survey from scratch or copy and paste a survey that you've already written.</p>
                             </div>
                         </div>
                     </div>
