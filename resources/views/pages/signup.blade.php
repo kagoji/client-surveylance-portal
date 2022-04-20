@@ -45,7 +45,7 @@
                             </div>
                             <div class="itemInfo">
                                 <h5>Create Your Survey</h5>
-                                <p>Build your survey from scratch or copy and paste a survey that you've already written.</p>
+                                <p>Build your survey from scratch or ready written.</p>
                             </div>
                         </div>
                     </div>
