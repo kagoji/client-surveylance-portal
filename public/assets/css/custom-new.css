@@ -194,7 +194,15 @@
     max-width: 600px;
     width: 100%;
     margin: 0 auto; }
+  .welcomeWrap .welcomeInner .Flower-glad-section .welText {
+    margin-top: -100px; }
   .welcomeWrap .welcomeInner .Flower-glad-section .welcomeTitle {
     color: #bf4488;
     font-size: 48px;
-    line-height: 60px; }
+    line-height: 60px;
+    font-weight: 700; }
+  .welcomeWrap .welcomeInner .Flower-glad-section p {
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 37px;
+    color: #2A2A2A; }
