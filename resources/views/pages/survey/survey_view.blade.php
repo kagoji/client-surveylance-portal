@@ -16,7 +16,7 @@
     <!-- Content Header (Page header) -->
 
     <!-- Main content -->
-    <section class="content">
+    {{--<section class="content">
         <div class="container-fluid col-md-8" style="margin-top: 150px">
 
 
@@ -102,7 +102,61 @@
             <!-- END TYPOGRAPHY -->
         </div><!-- /.container-fluid -->
 
-    </section>
+    </section>--}}
+
+
+    <div class="signUpWrap createSurveyWrap">
+        <div class="container">
+            <div class="createSurveyTop">
+                <h4 class="text-center">Create A Survey</h4>
+                <h2 class="text-center">How would you like to get start?</h2>
+            </div>
+            <div class="row createSurveyRow">
+                <div class="col-md-4 col-sm-4 col-xs-12 createSurveyCol">
+                    <a href="#" data-toggle="modal" data-target="#modal-primary">
+                    <div class="createSurveySingleItem">
+                        <div class="itemInner">
+                            <div class="itemIcon">
+                                <img src="{{asset('assets/img/signup/icon_1.svg')}}" alt="icon">
+                            </div>
+                            <div class="itemInfo">
+                                <h5 class="text-center">Start from scratch</h5>
+                                <p class="text-center">Receive survey invitations and participate in open surveys based on
+                                    your interest.</p>
+                            </div>
+                        </div>
+                    </div>
+                    </a>
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-12 createSurveyCol">
+                    <div class="createSurveySingleItem">
+                        <div class="itemInner">
+                            <div class="itemIcon">
+                                <img src="{{asset('assets/img/signup/icon_1.svg')}}" alt="icon">
+                            </div>
+                            <div class="itemInfo">
+                                <h5 class="text-center">Create Your Survey</h5>
+                                <p class="text-center">Build your survey from scratch or copy and paste a survey that you've already written.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-4 col-xs-12 createSurveyCol">
+                    <div class="createSurveySingleItem">
+                        <div class="itemInner">
+                            <div class="itemIcon">
+                                <img src="{{asset('assets/img/signup/icon_1.svg')}}" alt="icon">
+                            </div>
+                            <div class="itemInfo">
+                                <h5 class="text-center">Create Your Survey</h5>
+                                <p class="text-center">Build your survey from scratch or copy and paste a survey that you've already written.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     {{--Modal--}}
     <div class="modal fade" id="modal-primary" style="overflow-y:scroll;">
@@ -129,7 +183,7 @@
                             <div class="col-md-6">
                                 <label class="col-md-12 col-form-label" for="inputSuccess"> Campaign Category <span style="color: red">*</span></label>
                                 <div class="col-sm-12 camp">
-                                    <select class="custom-select campaign_category" name="campaign_category" id="campaign_category" required>
+                                    <select class="custom-select campaign_category form-control" name="campaign_category" id="campaign_category" required>
                                         <option value="">Select</option>
                                         @foreach($categorys as $category)
                                             <option value="{{$category->id}}">{{$category->category_name}}</option>
@@ -179,7 +233,7 @@
                             <div class="col-md-6">
                                 <label class="col-form-label col-md-12" for="inputSuccess"> Campaign For <span style="color: red">*</span></label>
                                 <div class="col-sm-12">
-                                    <select class="custom-select campaign_for" name="campaign_for" id="campaign_for">
+                                    <select class="custom-select campaign_for form-control" name="campaign_for" id="campaign_for">
                                         <option value="">Select</option>
                                         <option value="1">Both</option>
                                         <option value="2">Surveyor</option>
@@ -191,7 +245,7 @@
                             <div class="col-md-6">
                                 <label class="col-md-12 col-form-label" for="inputSuccess"> Targer User Type <span style="color: red">*</span></label>
                                 <div class="col-sm-12">
-                                    <select class="custom-select target_user_type" name="target_user_type" id="target_user_type">
+                                    <select class="custom-select target_user_type form-control" name="target_user_type" id="target_user_type">
                                         <option value="">Select</option>
                                         <option value="1">All</option>
                                         <option value="2">MSISDN</option>
