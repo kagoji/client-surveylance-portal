@@ -62,7 +62,7 @@
                             <!-- /.card-header -->
                             <div class="card-body">
                                 <div class="table-responsive">
-                                <table id="dtHorizontalExample" class="table table-striped table-bordered table-sm" cellspacing="0" width="100%">
+                                <table id="dtHorizontalExample"  class="table table-striped table-bordered table-sm <?php echo count($campaigns) < 2 ? 'table_min_height':''  ?>" cellspacing="0" width="100%">
                                     <thead >
                                     <tr>
                                         <th style="width: 10px">SERIAL</th>

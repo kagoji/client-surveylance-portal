@@ -11,10 +11,22 @@
     background-color: #f8f2f3;
 }
 
-.table {
-    min-height: 200px;
+.table_min_height {
+    margin-bottom: 150px;
 }
 
+.table td .dropdown .nav-link {
+    display: inline-block;
+    padding: 0;margin: .5rem 1rem;
+}
+
+.table thead th {
+    vertical-align: middle;
+    border-bottom: none;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 400;
+}
 .table-bordered td {
     border: inherit !important;
     font-size: smaller;
@@ -701,10 +713,6 @@ input::-webkit-input-placeholder {
         padding-top: 16px !important;
         display: inherit !important;
         justify-content: center;
-    }
-
-    .qTitle {
-        margin-bottom: -30px !important;
     }
 
     .surveyResultBody .report-header {

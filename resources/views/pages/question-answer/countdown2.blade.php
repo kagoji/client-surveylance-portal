@@ -13,7 +13,7 @@
 @section('content')
     <link rel="stylesheet" href="{{ asset('assets/css/chartCustom.css') }}" type="text/css" />
 
-    <div class="content-wrapper">
+    <div class="content-wrapper" style='height: auto; overflow: hidden;'>
         <!-- Content Header (Page header) -->
         <section class="content-header">
             <div class="container-fluid">

@@ -117,7 +117,10 @@
                                                                 <div class="select_question">
 
                                                                 </div>
-                                                                <div class="col-md-2" style="margin-top:32px;">
+                                                                <div class="col-md-2">
+                                                                    <label class='mbHide'>
+                                                                        <strong> &nbsp; </strong>
+                                                                    </label>
                                                                     <div class="form-group">
                                                                         <input type="submit" class="btn custom-btn" value="Search">
                                                                     </div>
@@ -130,9 +133,10 @@
                                             <div class="col-sm-6 col-xs-12 p-35 pc-40">
                                                 <div class="panel-body campainTab">
                                                     <div class="form-group">
-                                                        <label for="search_from">
-                                                            <strong> &nbsp; </strong>
-                                                        </label>
+                                                        
+                                                        <label class='mbHide'>
+                                                                    <strong> &nbsp; </strong>
+                                                                </label>
                                                         <ul class="nav nav-tabs">
                                                             <li role="presentation"><a href="{{url('question/campaign/participate/countdown')}}"><span data-toggle="tooltip" title="Overall report of the survey.">General</span></a></li>
                                                             <li role="presentation" class="active"><a href="{{url('nps/report')}}"><span data-toggle="tooltip" title="Several analytical reports.">Analytical</span></a></li>
