@@ -127,13 +127,13 @@
             padding-left: 40px;
             color: #000000; }
             .signUpWrap .signupContent .signupFormContent .signupForm .form-group .customInput .form-control::-webkit-input-placeholder {
-              color: #dbdbdb; }
+              color: #bdb8b8; }
             .signUpWrap .signupContent .signupFormContent .signupForm .form-group .customInput .form-control:-ms-input-placeholder {
-              color: #dbdbdb; }
+              color: #bdb8b8; }
             .signUpWrap .signupContent .signupFormContent .signupForm .form-group .customInput .form-control::-ms-input-placeholder {
-              color: #dbdbdb; }
+              color: #bdb8b8; }
             .signUpWrap .signupContent .signupFormContent .signupForm .form-group .customInput .form-control::placeholder {
-              color: #dbdbdb; }
+              color: #bdb8b8; }
           .signUpWrap .signupContent .signupFormContent .signupForm .form-group .customInput .showHide {
             position: absolute;
             top: 0;

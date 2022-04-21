@@ -151,7 +151,7 @@
                                     <div class="campTabBody">
                                         <div class="container">
                                             <div class="row m-35 pc-40">
-                                                <div class="col-sm-8 col-xs-12 p-35 pc-40">
+                                                <div class="col-lg-8 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                                                     <div class="tabbable">
                                                         <div class="panel-body">
                                                             <form method="get" action="{{url('/corelation/report')}}">
@@ -209,7 +209,10 @@
                                                                         </div>
                                                                     </div>
 
-                                                                    <div class="col-md-2" style="margin-top:32px;">
+                                                                    <div class="col-md-2">
+                                                                        <label  class='mbHide'>
+                                                                            <strong> &nbsp; </strong>
+                                                                        </label>
                                                                         <div class="form-group">
                                                                             <input type="submit" class="btn custom-btn" value="Search">
                                                                         </div>
@@ -219,10 +222,10 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="col-sm-4 col-xs-12 p-35 pc-40">
+                                                <div class="col-lg-4 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                                                     <div class="panel-body campainTab">
                                                         <div class="form-group">
-                                                            <label for="search_from">
+                                                            <label class='mbHide'>
                                                                 <strong> &nbsp; </strong>
                                                             </label>
                                                             <ul class="nav nav-tabs">
@@ -303,12 +306,14 @@
                                             </div>
                                             <div class="row m-35 pc-40">
                                             </div>
+                                            <div class="row">
+                                                
                                             <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
-
-                                                <div class="npsSingleBox borderGray br20 p20" style="margin-bottom: 10px !important;">
-                                                    <h3 class="qTitle text-center">
+                                            <h3 class="qTitle text-center">
                                                         Corelation
                                                     </h3>
+                                                <div class="npsSingleBox borderGray br20 p20">
+                                                    
                                                     <div class="npsBarChartWrap">
                                                         <div id="top_x_div" style="width: 70%; height: 28px;"></div>
                                                     </div>
@@ -399,7 +404,7 @@
 
                                             </div>
 
-                                            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 p-35 pc-40">
+                                            <div class="col-lg-6 col-md-12 col-sm-12 col-xs-6 p-35 pc-40">
 
                                                 <div class="row">
                                                     <div class="col-md-12">
@@ -527,6 +532,7 @@
                                                     </div>
                                                 </div>
 
+                                            </div>
                                             </div>
 
                                         </div>

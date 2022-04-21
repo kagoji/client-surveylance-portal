@@ -387,7 +387,7 @@
     font-size: 24px;
     font-weight: 400;
     font-family: "Poppins", sans-serif;
-    margin-top: 20px;
+    margin-bottom: 20px;
 }
 
 .borderGray {
@@ -753,15 +753,23 @@ background-color: #FFF;
 background-image: -webkit-gradient(linear, 40% 10%, 75% 84%, from(#ff97c9), to(#ff97c9), color-stop(0.6, #ff97c9));
 }
 
+/* custom style */
 
-
-
+.content-wrapper .qTitle {
+    margin-top: 20px;
+}
 /* responsive style */
 
 @media (max-width:991px) {
     .AnalyticalReportMenueItemWrap .graphTabContent a {
         font-size: 12px;
         padding: 0 10px;
+    }
+    .npsSingleBox  {
+        margin-bottom: 40px;
+    }
+    .campainTab .nav {
+        margin: 0 auto 40px;
     }
 }
 /* responsive style */
@@ -772,5 +780,23 @@ background-image: -webkit-gradient(linear, 40% 10%, 75% 84%, from(#ff97c9), to(#
     }
     .AnalyticalReportMenueItemWrap .graphTabContent .graphTabItem:last-child {
         border-radius: 0 0px 20px 20px !important;
+    }
+    .btn-export {
+        margin-bottom: 20px;
+    }
+    .Title {
+        font-size: 24px;
+    }
+    .campainTab .nav {
+        margin-bottom: 15px;
+    }
+    .secTitle {
+        font-size: 16px;
+    }
+    .content .card-body {
+        padding: 0;
+    }
+    .SurveyorCountBox:last-child {
+        margin-bottom: 20px;
     }
 }

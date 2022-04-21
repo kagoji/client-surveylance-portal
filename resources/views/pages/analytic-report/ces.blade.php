@@ -116,7 +116,10 @@
                                                                 <div class="select_question">
 
                                                                 </div>
-                                                                <div class="col-md-2" style="margin-top:32px;">
+                                                                <div class="col-md-2">
+                                                                    <label class='mbHide'>
+                                                                        <strong> &nbsp; </strong>
+                                                                    </label>
                                                                     <div class="form-group">
                                                                         <input type="submit" class="btn custom-btn" value="Search">
                                                                     </div>
@@ -129,7 +132,7 @@
                                             <div class="col-sm-6 col-xs-12 p-35 pc-40">
                                                 <div class="panel-body campainTab">
                                                     <div class="form-group">
-                                                        <label for="search_from">
+                                                        <label for="search_from" class='mbHide'>
                                                             <strong> &nbsp; </strong>
                                                         </label>
                                                         <ul class="nav nav-tabs">
