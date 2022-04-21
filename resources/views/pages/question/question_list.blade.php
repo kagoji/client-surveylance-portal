@@ -58,7 +58,7 @@
                                                         </select>
                                                     </div>
                                                     <div class="col-md-2 left" style="max-width: inherit !important;">
-                                                        <button type="submit" id="survey_info" class="btn custom-btn-search float-right">SEARCH</button>
+                                                        <button type="submit" id="survey_info" class="btn custom-btn-search float-right mbMargin">SEARCH</button>
                                                     </div>
                                                 </div>
 

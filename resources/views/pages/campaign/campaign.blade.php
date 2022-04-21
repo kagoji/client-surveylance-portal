@@ -93,7 +93,7 @@
 
                                                 <div class="nav-item dropdown">
                                                     <a class="nav-link" data-toggle="dropdown" href="#">
-                                                        <button type="button" class="btn-sm btn-purple"><i class="fa fa-wrench"></i> Action</button><button class="btn-sm btn-purple dropdown-toggle"><span class="caret"></span></button>
+                                                        <button class="btn-sm btn-purple dropdown-toggle"><i class="fa fa-wrench"></i> Action<span class="caret"></span></button>
 
                                                     </a>
                                                     <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">

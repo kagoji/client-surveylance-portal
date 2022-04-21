@@ -20,6 +20,7 @@
     font-size: smaller;
     color: grey;
     font-family: "Yantramanav", sans-serif;
+    vertical-align: middle;
 }
 
 .table-bordered tr {

@@ -23,7 +23,7 @@
             <img src="{{asset('assets/img/signup/welcome.svg')}}"  alt="welcome pic" class="welcomeImg">
             <div class="welText">
                 <h1 class='welcomeTitle text-center'>Congratulations !!</h1>
-                <p class="text-center">Your account successfully <br> created !!</p>
+                <p class="text-center">Your account is successfully <br> created !!</p>
             </div>
         </div>
     </div>
