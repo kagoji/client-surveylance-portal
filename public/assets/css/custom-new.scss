@@ -30,9 +30,11 @@
             color: #fff;
         }
     }
-    .container {
-        max-width: 1350px;
-        width: 100%;
+    @media (min-width: 1450px) {
+        .container {
+            max-width: 1350px;
+            width: 100%;
+        }
     }
     .icon_top {
         position: absolute;
@@ -88,6 +90,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            .signupFormContentInner {
+                width: 100%;
+            }
             .signupTitle {
                 font-size: 38px;
                 color: #2e2e2e;
@@ -238,10 +243,12 @@
             color: #4a4947;
         }
     }
-    .createSurveyRow {
-        margin: 0 -30px;
-        .createSurveyCol {
-            padding: 0 30px;
+    @media (min-width: 1450px) {
+        .createSurveyRow {
+            margin: 0 -30px;
+            .createSurveyCol {
+                padding: 0 30px;
+            }
         }
     }
     .createSurveySingleItem {
@@ -253,12 +260,11 @@
         transition: all 0.5s;
         min-height: 204px;
         &:hover {
-            
-        box-shadow: 0px 18px 40px rgba(0, 0, 0, 0.2);
+            box-shadow: 0px 18px 40px rgba(0, 0, 0, 0.2);
         }
         .itemInner {
-        display: flex;
-        align-items: center;
+            display: flex;
+            align-items: center;
             .itemIcon {
                 margin-right: 20px;
                 img {
@@ -279,5 +285,80 @@
                 }
             }
         }
+    }
+}
+
+/* responsive style */
+
+@media (max-width: 1024px) {
+    .signUpWrap .signupContent .signupFormContent {
+        padding: 10px 30px;
+    }
+    .signUpWrap .signupContent .signupFormContent .signupTitle {
+        font-size: 30px;
+    }
+    .signUpWrap .signupContent .signupFormContent {
+        min-height: 400px;
+    }
+    .createSurveyWrap .createSurveySingleItem {
+        min-height: 240px;
+        padding: 30px;
+    }
+    .createSurveyWrap .createSurveySingleItem .itemInner {
+        display: block;
+    }
+    .createSurveyWrap .createSurveyTop h4 {
+        font-size: 22px;
+        padding-bottom: 5px;
+    }
+    .createSurveyWrap .createSurveyTop h2 {
+        font-size: 24px;
+    }
+    .createSurveyWrap .createSurveyTop {
+        margin-bottom: 50px;
+    }
+}
+
+@media (max-width: 991px) {
+    .signUpWrap .signupContent .signupFormContent .signupTitle {
+        font-size: 26px;
+    }
+    .signUpWrap .signupContent .signupFormContent {
+        padding-bottom: 30px;
+    }
+    .createSurveyWrap .createSurveySingleItem {
+        margin-bottom: 30px;
+        min-height: auto;
+    }
+}
+
+@media (max-width: 767px) {
+    .signUpWrap .signupContent .imgInner {
+        padding: 50px;
+    }
+    .welcomeWrap .welcomeInner .Flower-glad-section .welcomeTitle {
+        font-size: 26px;
+        line-height: 36px;
+    }
+    .welcomeWrap .welcomeInner .Flower-glad-section p {
+        font-size: 16px;
+        line-height: 26px;
+    }
+    .welcomeWrap .welcomeInner .Flower-glad-section .welText {
+        margin-top: -65px;
+    }
+    .welcomeInner {
+        padding: 0 30px;
+    }
+    .createSurveyWrap .createSurveySingleItem .itemInner .itemInfo h5 {
+        font-size: 16px;
+    }
+    .createSurveyWrap .createSurveyTop h2 {
+        font-size: 20px;
+        line-height: 28px;
+    }
+    .createSurveyWrap .createSurveyTop h4 {
+        font-size: 18px;
+        padding-bottom: 0px;
     }
 }

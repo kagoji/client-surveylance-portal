@@ -17,7 +17,8 @@
 
 .table td .dropdown .nav-link {
     display: inline-block;
-    padding: 0;margin: .5rem 1rem;
+    padding: 0;
+    margin: 0.5rem 1rem;
 }
 
 .table thead th {
@@ -646,6 +647,18 @@ input::-webkit-input-placeholder {
     margin-bottom: 114px;
 }
 
+
+
+
+@media (max-width: 767px) {
+    .AnalyticalReportMenueItemWrap .graphTabContent .graphTabItem:first-child {
+        border-radius: 20px 20px 0 0px !important;
+    }
+    .AnalyticalReportMenueItemWrap .graphTabContent .graphTabItem:last-child {
+        border-radius: 0 0px 20px 20px !important;
+    }
+}
+
 @media screen and (max-width: 576px) {
     .optionSectionImage .image {
         margin-top: 5px !important;
@@ -722,16 +735,5 @@ input::-webkit-input-placeholder {
 
     .privacy-profile-content {
         margin-bottom: 0px !important;
-    }
-}
-
-/* responsive style */
-
-@media (max-width: 767px) {
-    .AnalyticalReportMenueItemWrap .graphTabContent .graphTabItem:first-child {
-        border-radius: 20px 20px 0 0px !important;
-    }
-    .AnalyticalReportMenueItemWrap .graphTabContent .graphTabItem:last-child {
-        border-radius: 0 0px 20px 20px !important;
     }
 }
