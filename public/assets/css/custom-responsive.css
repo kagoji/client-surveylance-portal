@@ -2,11 +2,23 @@
 
 /* Ipad */
 
+@media (max-width:1024px) {
+
+    .content .card-body{
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .graphTabItem, .graphTabContent .nav-tabs li a{
+        font-size: 12px;
+    }
+}
+/* Ipad */
+
 @media (max-width:991px) {
-    
+
     .mbHide {
         display: none;
-    } 
+    }
 }
 /* responsive style */
 

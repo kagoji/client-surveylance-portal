@@ -92,12 +92,12 @@
 
                                 <div class="campTabBody">
                                     <div class="container">
-                                        <div class="row m-35 pc-40">
+                                        <div class="row m-35 pc-40 align-items-end">
                                             <div class="col-sm-6 col-xs-12 p-35 pc-40">
                                                 <div class="tabbable">
                                                     <div class="panel-body">
                                                         <form method="get" action="{{url('/csat/report')}}">
-                                                            <div class="row">
+                                                            <div class="row align-items-end">
                                                                 <div class="col-md-5">
                                                                     <div class="form-group has-feedback ">
                                                                         <label for="search_from">

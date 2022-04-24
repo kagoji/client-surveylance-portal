@@ -647,7 +647,7 @@
 
 @media (max-width: 1440px) {
     .mc-40 {
-        margin: 0 -15x;
+        margin: 0 -15px;
     }
     .p-70 {
         padding: 0 40px;
@@ -670,7 +670,16 @@
     .FollowUpWrap .FollowUpTable tr.cesScore td h5::before {
         left: 45px;
     }
+
+    .content .card-body{
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .graphTabItem, .graphTabContent .nav-tabs li a{
+        font-size: 12px;
+    }
 }
+/* Ipad */
 
 
 
@@ -769,7 +778,7 @@ background-image: -webkit-gradient(linear, 40% 10%, 75% 84%, from(#ff97c9), to(#
         margin-bottom: 40px;
     }
     .campainTab .nav {
-        margin: 0 auto 40px;
+        margin: 0 auto 30px;
     }
 }
 /* responsive style */

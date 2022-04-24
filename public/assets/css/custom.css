@@ -684,7 +684,6 @@ input::-webkit-input-placeholder {
         border: inherit !important;
         box-shadow: 0px 10px 20px rgb(0 0 0 / 14%) !important;
         border-bottom: 1px solid;
-        margin-left: 30px;
     }
 
     .graphTabItem {
