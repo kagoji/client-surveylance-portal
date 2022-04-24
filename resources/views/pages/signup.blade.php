@@ -23,7 +23,7 @@
                 <h2 class="text-center">How would you like to get start?</h2>
             </div>
             <div class="row createSurveyRow">
-                <div class="col-md-4 col-sm-4 col-xs-12 createSurveyCol">
+                <div class="col-md-4 col-sm-6 col-xs-12 createSurveyCol">
                     <div class="createSurveySingleItem">
                         <div class="itemInner">
                             <div class="itemIcon">
@@ -37,7 +37,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4 col-sm-4 col-xs-12 createSurveyCol">
+                <div class="col-md-4 col-sm-6 col-xs-12 createSurveyCol">
                     <div class="createSurveySingleItem">
                         <div class="itemInner">
                             <div class="itemIcon">
@@ -50,7 +50,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4 col-sm-4 col-xs-12 createSurveyCol">
+                <div class="col-md-4 col-sm-6 col-xs-12 createSurveyCol">
                     <div class="createSurveySingleItem">
                         <div class="itemInner">
                             <div class="itemIcon">
