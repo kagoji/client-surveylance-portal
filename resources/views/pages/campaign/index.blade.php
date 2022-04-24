@@ -1,5 +1,7 @@
 @extends('layouts.master')
-
+@section('css')
+    {{--<link rel="stylesheet" href="{{asset('assets/css/custom-new.css')}}">--}}
+@endsection
 @section('content')
 
     <div class="content-wrapper">
@@ -40,65 +42,65 @@
                             <div class="row justify-content-center" >
                                 <div class="col-md-7 col-sm-12 d-flex justify-content-center" >
 
-                                <div class="col-md-4 col-sm-12">
-                                    <a href="/campaign/create">
-                                        <div class="ourFeatureItem">
-                                            <div class="row">
-                                                <div class="col-md-12 center">
-                                                    <h5>Start from scratch</h5>
-                                                </div>
-                                                <div class="icon col-md-3">
-                                                    <img src="{{asset('/image/scratch.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
-                                                </div>
-                                                <div class="col-md-12">
-                                                    <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
-                                                        your interest.</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <!-- /.card -->
-                                </div>
-                                <!-- ./col -->
-                                <div class="col-md-4 col-sm-12">
-                                    <a href="#">
-                                        <div class="ourFeatureItem">
-                                            <div class="row">
-                                                <div class="col-md-12 center">
-                                                    <h5>Start from template</h5>
-                                                </div>
-                                                <div class="icon col-md-3">
-                                                    <img src="{{asset('/image/templates.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
-                                                </div>
-                                                <div class="col-md-12">
-                                                    <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
-                                                        your interest.</p>
+                                    <div class="col-md-4 col-sm-12">
+                                        <a href="/campaign/create">
+                                            <div class="ourFeatureItem">
+                                                <div class="row">
+                                                    <div class="col-md-12 center">
+                                                        <h5>Start from scratch</h5>
+                                                    </div>
+                                                    <div class="icon col-md-3">
+                                                        <img src="{{asset('/image/scratch.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
+                                                            your interest.</p>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </a>
-                                    <!-- /.card -->
-                                </div>
-                                <!-- ./col -->
-                                <div class="col-md-4 col-sm-12">
-                                    <a href="#">
-                                        <div class="ourFeatureItem">
-                                            <div class="row">
-                                                <div class="col-md-12 center">
-                                                    <h5>Build it for me</h5>
-                                                </div>
-                                                <div class="icon col-md-3">
-                                                    <img src="{{asset('/image/help.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
-                                                </div>
-                                                <div class="col-md-12">
-                                                    <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
-                                                        your interest.</p>
+                                        </a>
+                                        <!-- /.card -->
+                                    </div>
+                                    <!-- ./col -->
+                                    <div class="col-md-4 col-sm-12">
+                                        <a href="#">
+                                            <div class="ourFeatureItem">
+                                                <div class="row">
+                                                    <div class="col-md-12 center">
+                                                        <h5>Start from template</h5>
+                                                    </div>
+                                                    <div class="icon col-md-3">
+                                                        <img src="{{asset('/image/templates.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
+                                                            your interest.</p>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </a>
-                                    <!-- /.card -->
-                                </div>
+                                        </a>
+                                        <!-- /.card -->
+                                    </div>
+                                    <!-- ./col -->
+                                    <div class="col-md-4 col-sm-12">
+                                        <a href="#">
+                                            <div class="ourFeatureItem">
+                                                <div class="row">
+                                                    <div class="col-md-12 center">
+                                                        <h5>Build it for me</h5>
+                                                    </div>
+                                                    <div class="icon col-md-3">
+                                                        <img src="{{asset('/image/help.png')}}" class="img-responsive" alt="Image" width="55px" height="55px">
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <p style="color: #555555; margin-top: 5px">Receive survey invitations and participate in open surveys based on
+                                                            your interest.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                        <!-- /.card -->
+                                    </div>
 
                                 </div>
                                 <div class="col-md-7 inh-background ">
@@ -110,7 +112,7 @@
                                 </div>
                             </div>
 
-                                <!-- ./col -->
+                            <!-- ./col -->
 
                             <!-- /.card-body -->
 
