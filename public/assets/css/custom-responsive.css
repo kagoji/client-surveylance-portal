@@ -8,6 +8,10 @@
         padding-left: 0;
         padding-right: 0;
     }
+    .profile-content.content .card-body{
+          padding-left: 15px;
+          padding-right: 15px;
+      }
     .graphTabItem, .graphTabContent .nav-tabs li a{
         font-size: 12px;
     }

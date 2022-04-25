@@ -116,9 +116,9 @@
                         </div>
                     </div>
                     <div class="col-md-12 col-sm-12 col-xs-12 createSurveyCol inh-background pt-5">
-                        <a href="/campaign">
+                        <a href="/question">
                             <div class="card">
-                                <button class="custom-btn">Campaign List</button>
+                                <button class="custom-btn">Question List</button>
                             </div>
                         </a>
                     </div>

@@ -21,7 +21,7 @@
         </section>
 
         <!-- Main content -->
-        <section class="content">
+        <section class="content profile-content">
             <div class="container-fluid">
                 @include('layouts.msg')
                 {{--<div class="row">--}}
