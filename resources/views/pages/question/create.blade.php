@@ -362,7 +362,7 @@
                     '<div class="form-group row">'+
                     '<label class="col-sm-4 col-form-label" for="inputSuccess"> Image<span style="color: red">*</span></label>'+
                     '<div class="col-sm-4">'+
-                    '<input type="file" value="" name="question_option_1_image" class="form-control" onchange="show_image(1)" id="question_option_image_1" placeholder="Question Option 1" required>'+
+                    '<input type="file" accept="image/*" value="" name="question_option_1_image" class="form-control" onchange="show_image(1)" id="question_option_image_1" placeholder="Question Option 1" required>'+
                     '</div>'+
                     '<div class="col-sm-4">'+
                     '<div class="image" >'+
@@ -528,7 +528,7 @@
                 '<div class="form-group row">'+
                 '<label class="col-sm-4 col-form-label" for="inputSuccess"> Image</label>'+
                 '<div class="col-sm-4">'+
-                '<input type="file" value="" name="question_option_'+a+'_image" onchange="show_image('+a+')" class="form-control question_image_'+a+'" id="question_option_image_'+a+'" placeholder="Question Image">'+
+                '<input type="file" accept="image/*" value="" name="question_option_'+a+'_image" onchange="show_image('+a+')" class="form-control question_image_'+a+'" id="question_option_image_'+a+'" placeholder="Question Image">'+
                 '</div>'+
                 '<div class="col-sm-4">'+
                 '<div class="image">'+

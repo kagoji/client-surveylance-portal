@@ -66,7 +66,7 @@
         <div class="signUpWrap createSurveyWrap">
             <div class="container">
                 <div class="createSurveyTop">
-                    <h4 class="text-center">Create A Survey</h4>
+                    <h4 class="text-center">Create A Campaign</h4>
                     <h2 class="text-center">How would you like to get start?</h2>
                 </div>
                 <div class="row createSurveyRow justify-content-center">

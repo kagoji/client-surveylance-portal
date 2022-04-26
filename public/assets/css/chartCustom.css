@@ -384,7 +384,7 @@
 .qTitle {
     margin: 0;
     color: #231e4a;
-    font-size: 24px;
+    font-size: 18px;
     font-weight: 400;
     font-family: "Poppins", sans-serif;
     margin-bottom: 20px;
@@ -807,5 +807,8 @@ background-image: -webkit-gradient(linear, 40% 10%, 75% 84%, from(#ff97c9), to(#
     }
     .SurveyorCountBox:last-child {
         margin-bottom: 20px;
+    }
+    .qTitleWrap {
+        display: block !important;
     }
 }

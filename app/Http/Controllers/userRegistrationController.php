@@ -363,11 +363,20 @@ class userRegistrationController extends Controller
             $user = userModel::where('user_mobile',$data[0])->first();
             $request->session()->forget('forget_mobile');
             $credentials = array('email'=>$user->email,'password'=>$request->password,'user_role'=>'client');
+
+//            $credentials = array('email'=>$email,'password'=>$password,'user_role'=>'client');
+////            $credentials = $request->only('email', 'password');
+////        return $credentials;
+//            if (Auth::attempt(['email' => $email, 'password' => $password,'user_role'=>'client']))
+
+
 //            $credentials = $request->only('email', 'password');
-            if (Auth::attempt($credentials)) {
+//            if (Auth::attempt(['email' => $user->email, 'password' => $request->password, 'user_role'=>'client'])) {
+            if (Auth::attempt(['email' => $user->email, 'password' => $request->password])) {
                 return redirect("/campaign");
             }else{
                 return redirect("/login");
+//                return back();
             }
         }catch (\Exception $e) {
             dd($e->getMessage());

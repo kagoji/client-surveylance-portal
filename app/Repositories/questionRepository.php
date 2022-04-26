@@ -308,7 +308,9 @@ class questionRepository
         foreach ($campaigns as $campaign){
             array_push($campaign_array,$campaign->id);
         }
-        $questions = Question::select('*');
+
+        $questions = Question::select('*','campaign_tbl.campaign_name');
+        $questions = $questions->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id');
         if($request->campaign_id != null){
             $questions = $questions->where('question_campaign_id',$request->campaign_id);
         }if($request->campaign_id == null){

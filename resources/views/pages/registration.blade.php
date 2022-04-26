@@ -28,6 +28,7 @@
                                 <div class="signupFormContentInner">
                                     <h3 class="signupTitle text-center">Create a <span>Free</span> account</h3>
                                     <p class="text-center signupPara">Grow your business with a Customer Satisfaction Survey</p>
+                                    <div class=""> @include('layouts.msg')</div>
                                     <div class="signupForm">
                                         <form action="/user-insert" autocomplete="off" id="register" method="post" role="form">
                                         {!! csrf_field() !!}

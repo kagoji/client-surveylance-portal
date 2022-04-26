@@ -286,6 +286,20 @@
     }
 }
 
+
+
+// only modal
+
+.modal  {
+    &.modal-bk-hide {
+        pointer-events: none;
+        width: 100% !important;
+        .modal-content{
+            pointer-events: auto;
+        }
+    }
+}
+
 /* responsive style */
 
 @media (max-width: 1024px) {

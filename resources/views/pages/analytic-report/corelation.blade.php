@@ -94,7 +94,7 @@
 
                                     <div class="campTabBody">
                                         <div class="container">
-                                            <div class="row m-35 pc-40">
+                                            <div class="row m-35 pc-40 align-items-end">
                                                 <div class="col-sm-6 col-xs-12 p-35 pc-40">
                                                     <div class="tabbable">
                                                         <div class="panel-body">
@@ -150,7 +150,7 @@
 
                                     <div class="campTabBody">
                                         <div class="container">
-                                            <div class="row m-35 pc-40">
+                                            <div class="row m-35 pc-40 align-items-end">
                                                 <div class="col-lg-8 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                                                     <div class="tabbable">
                                                         <div class="panel-body">

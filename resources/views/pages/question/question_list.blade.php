@@ -42,16 +42,14 @@
                                                         ?>
 
                                                         <select class="custom-select" name="question_published_status" id="question_published_status">
-                                                            <option value="">Select Status</option>
-                                                            <option value="">All</option>
+                                                            <option value="">Select All Status</option>
                                                             <option value="{{ old('question_published_status','1') }}" {{ $status == '1' ? 'selected' : '' }}>Published</option>
                                                             <option value="{{ old('question_published_status','0') }}" {{ $status == '0' ? 'selected' : '' }}>Unpublished</option>
                                                         </select>
                                                     </div>
                                                     <div class="col-md-4">
                                                         <select class="custom-select" name="campaign_id" id="campaign_id">
-                                                            <option value="">Select Campaign</option>
-                                                            <option value="">All</option>
+                                                            <option value="">Select All Campaign</option>
                                                             @foreach($campaigns as $campaign)
                                                                 <option value="{{ old('campaign_id',$campaign->id) }}" {{ $campaign_id == $campaign->id ? 'selected' : '' }}>{{$campaign->campaign_title}}</option>
                                                             @endforeach
