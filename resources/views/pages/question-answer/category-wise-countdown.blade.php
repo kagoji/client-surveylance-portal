@@ -10,12 +10,12 @@
                     <div class="col-sm-6">
                         <h1>Campaign Wise Participate Count</h1>
                     </div>
-                    <div class="col-sm-6">
+                    {{--<div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <li class="breadcrumb-item"><a href="/home">Home</a></li>
                             <li class="breadcrumb-item active">Campaign Wise Participate Count</li>
                         </ol>
-                    </div>
+                    </div>--}}
                 </div>
             </div><!-- /.container-fluid -->
         </section>
