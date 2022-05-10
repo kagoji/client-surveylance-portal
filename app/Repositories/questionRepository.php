@@ -11,6 +11,7 @@ use Auth;
 use App\Model\Question;
 use App\Model\Campaign;
 use Illuminate\Support\Facades\Session;
+use DB;
 
 
 class questionRepository
@@ -309,7 +310,7 @@ class questionRepository
             array_push($campaign_array,$campaign->id);
         }
 
-        $questions = Question::select('*','campaign_tbl.campaign_name');
+        $questions = DB::table('question_tbl')->select('question_tbl.*','campaign_tbl.campaign_name','campaign_tbl.id as campaign_id');
         $questions = $questions->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id');
         if($request->campaign_id != null){
             $questions = $questions->where('question_campaign_id',$request->campaign_id);

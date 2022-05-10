@@ -10,7 +10,7 @@
         </div>
         <div class="container">
             <div class="row centerContent">
-                <div class="col-xs-6">
+                <div class="col-xs-10">
                     <div class="signupContent">
                         <div class="row">
                             <div class="col-md-12 col-sm-12 col-sx-12">
