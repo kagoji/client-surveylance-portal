@@ -30,7 +30,8 @@ class userRepository implements userRepositoryInterface{
                 'regex:/^\w+[-\.\w]*@(?!(?:outlook|myemail|yahoo)\.com$)\w+[-\.\w]*?\.\w{2,4}$/'
             ],*/
             'email' => 'required|email:rfc,dns',
-            'password' => 'min:6|regex:/[0-9]/|required_with:confirm_password|same:confirm_password',
+//            'password' => 'min:6|regex:/[0-9]/|required_with:confirm_password|same:confirm_password',
+            'password' => 'min:6|required_with:confirm_password|same:confirm_password',
             'confirm_password' => 'required',
         ],
             [
@@ -38,10 +39,11 @@ class userRepository implements userRepositoryInterface{
                 'last_name.required' => "Last Name is Required",
                 'email.required' => "Email is Required",
                 'user_mobile.required' => "Mobile Number is Required",
-                'user_mobile.regex' => "Mobile Number not valid",
-//                'user_mobile.max' => "Mobile Number not valid",
+                'user_mobile.regex' => "Please enter a valid Mobile Number",
+//                'user_mobile.max' => "Please enter a valid Mobile Number",
                 'password.required' => "Password is Required",
-                'password.regex' => "Password should contain at least a number",
+                'password.min' => "Password should contain at least 6 digit",
+//                'password.regex' => "Password should contain at least a number",
                 'password.same' => "Password and confirm password not match",
                 'confirm_password.required' => "Confirm Password is Required",
             ]

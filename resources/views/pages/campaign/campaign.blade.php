@@ -268,7 +268,7 @@
     function confirmCampaign() {
         swal({
             title: "Please create a campaign first!!!",
-            text: "Are you want to create campaign?",
+            text: "Do you want to create a campaign?",
             icon: "success",
             buttons: [
                 'No',

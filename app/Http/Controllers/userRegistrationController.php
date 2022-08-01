@@ -152,11 +152,11 @@ class userRegistrationController extends Controller
 //            return back()->with('error_msg', 'Email address used')->withInput();
             $mail_check = User::where('email',$request->email)->where('user_role','client')->get();
             if(count($mail_check)>0){
-                return back()->with('error_msg', 'Email address used')->withInput();
+                return back()->with('error_msg', 'Email address is already used')->withInput();
             }
             $mobile_check = User::where('user_mobile',$request->user_mobile)->where('user_role','client')->get();
             if(count($mobile_check)>0){
-                return back()->with('error_msg', 'Mobile Number used')->withInput();
+                return back()->with('error_msg', 'Mobile Number is already used')->withInput();
             }
             $request->session()->forget('user_date');
             $user_date = array();
