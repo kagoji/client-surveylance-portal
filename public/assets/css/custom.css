@@ -386,6 +386,25 @@
     color: #fff;
 }
 
+
+.createBtnItemWrap a .custom-btn {
+    padding: 0 30px;
+    font-size: 12px
+}
+.createBtnItemWrap a button b {
+    margin-right: 5px;
+}
+.createBtnItemWrap a  {
+    margin-right: 20px;
+    display: inline-block;
+}
+.createBtnItemWrap a:last-child {
+    margin-right: 0;
+}
+.createBtnItemWrap a + a button {
+    background: #6c757d;
+}
+
 .btn-publish {
     cursor: pointer !important;
 }
