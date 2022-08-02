@@ -4,11 +4,11 @@
 ###############
 */
 .content-wrapper {
-    background-color: #f8f2f3;
+    /* background-color: #f8f2f3; */
 }
 
 .content {
-    background-color: #f8f2f3;
+    /* background-color: #f8f2f3; */
 }
 
 .table_min_height {
@@ -756,4 +756,11 @@ input::-webkit-input-placeholder {
     .privacy-profile-content {
         margin-bottom: 0px !important;
     }
+}
+
+
+
+.crfeateCampainContainer {
+    max-width: 970px;
+    width: 100%;
 }
