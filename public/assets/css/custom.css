@@ -775,6 +775,8 @@ input::-webkit-input-placeholder {
 }
 .formBox .form-check {
     display: flex;
+    position: relative;
+    padding-left: 1.25rem;
 }
 .formBox .form-check .form-check-label {
     /* font-size: 14px; */
@@ -783,6 +785,20 @@ input::-webkit-input-placeholder {
 .formBox .form-check input[type="checkbox"] {
     cursor: pointer;
     /* top: 3px; */
+    position: absolute;
+    margin-top: 0.3rem;
+    margin-left: 0;
+    left: 0px;
+}
+.formBox.popUp .form-check {
+    padding-left: 20px;
+}
+.formBox.popUp .form-check input[type="checkbox"] {
+    margin-left: 0;
+    left: 0px;
+}
+.formInput .image {
+    box-shadow: 0 3px 6px rgba(0,0,0,.16),0 3px 6px rgba(0,0,0,.23)!important;
 }
 
 .formInput textarea.form-control {
