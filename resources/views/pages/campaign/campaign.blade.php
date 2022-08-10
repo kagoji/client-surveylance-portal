@@ -53,7 +53,7 @@
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="createBtnItemWrap d-flex align-items-center justify-content-end nh-background" style="margin-left: 21px;display: inline-block">
+                                    <div class="createBtnItemWrap d-flex align-items-center justify-content-end nh-background" style="display: inline-block">
                                         <a href="/campaign-create"><button class="btn custom-btn  float-right"><b>+</b> CREATE NEW CAMPAIGN</button></a>
                                         <?php if (count($campaigns) > 0) { ?>
                                             <a href="/question-create">
