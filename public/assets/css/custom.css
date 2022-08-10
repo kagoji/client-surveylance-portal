@@ -813,6 +813,9 @@ input::-webkit-input-placeholder {
     outline: none;
     font-size: 14px;
 }
+.formInput .form-control[readonly] {
+    background-color: #e9ecef;
+}
 .formInput .campaign_image_Wrap input[type="file"] {
     display: none;
 }
