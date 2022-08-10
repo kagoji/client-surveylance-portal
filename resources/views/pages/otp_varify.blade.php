@@ -1,7 +1,7 @@
 @extends('layouts_login.master')
 
 @section('content')
-    <div class="signUpWrap">
+    <div class="signUpWrap forgotPassWrap">
         <div class="icon_top">
             <img class="" src="{{asset('assets/img/signup/icon_top.png')}}" alt="icon">
         </div>
@@ -9,6 +9,9 @@
             <img class="" src="{{asset('assets/img/signup/icon_bottom.png')}}" alt="icon">
         </div>
         <div class="container">
+        <div class="logo text-center">
+            <a href="/"><img src="{{asset('assets/img/signup/logo.png')}}" alt="logo"></a>
+        </div>
             <div class="row centerContent">
                 <div class="col-xs-10">
                     <div class="signupContent">
@@ -38,8 +41,8 @@
                                                             <button class="btn signupBtn"  type="submit">Submit</button>
                                                         </div>
                                                     </div>
+                                                    <div class="alreadyHaveAnAccount text-center"> Resent OTP <a href="/resend-register-otp">click here</a></div>
                                                     <div class="alreadyHaveAnAccount text-center"> <a href="/">Back Page</a></div>
-                                                    <div class="alreadyHaveAnAccount text-center">OTP not sent? <a href="/resend-register-otp">click here</a></div>
                                                 </div>
                                             </form>
                                         </div>
