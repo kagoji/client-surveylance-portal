@@ -183,9 +183,9 @@
 
                                                     <div id="op_div">
                                                         <div class="optionSection" id="optionSection">
-                                                            <div class="form-group row">
-                                                                <label class="col-sm-4 col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>
-                                                                <div class="col-sm-5">
+                                                            <div class="form-group formBox">
+                                                                <label class="col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>
+                                                                <div class="formInput">
                                                                     <input type="text" value="" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required>
                                                                 </div>
                                                             </div>
@@ -355,20 +355,60 @@
                 '<option value="single">Single</option>\n' +
                 '</select>';
             $('#question_type_div').html(ques_div);
-            var image_opt_div = '<div class="optionSectionImage" id="optionSectionImage">' +
-                '<div class="form-group row">' +
-                '<label class="col-sm-4 col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>' +
-                '<div class="col-sm-4">' +
-                '<input type="text" value="" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required></div></div>' +
-                '<div class="form-group row">' +
-                '<label class="col-sm-4 col-form-label" for="inputSuccess"> Image<span style="color: red">*</span></label>' +
-                '<div class="col-sm-4">' +
-                '<input type="file" accept="image/*" value="" name="question_option_1_image" class="form-control" onchange="show_image(1)" id="question_option_image_1" placeholder="Question Option 1" required>' +
-                '</div>' +
-                '<div class="col-sm-4">' +
-                '<div class="image" >' +
-                '<img src="' + '/assets/images/no_image.png' + '" height="80px" width="80px" id="blah_1" class="img-circle elevation-2" alt="Option Image" >' +
-                '</div></div></div></div>';
+
+
+            var image_opt_div =
+                `<div class="optionSectionImage" id="optionSectionImage">
+                    <div class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>
+                         <div class="formInput">
+                            <input type="text" value="" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required>
+                         </div>
+                    </div>
+                    <div class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Campaign Image<span style="color: red">*</span> </label>
+                        <div class="row">
+                            <div class="formInput col-md-8">
+                                <div class="campaign_image_Wrap">
+                                    <input type="file" accept="image/*" value="" name="question_option_1_image" class="form-control" onchange="show_image(1)" id="question_option_image_1" placeholder="Question Option 1" required>
+                                    <label for="question_option_image_1" class="campaign_image_label">
+                                        <span>Upload Image</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 formInput">
+                                <div class="form-group formBox">
+                                    <div class="image elevation-2">
+                                        <img src="/assets/images/no_image.png" id="blah_1" class=" img-fluid" alt="Option Image">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+              </div>
+
+
+
+
+`;
+
+
+            // var image_opt_div = '<div class="optionSectionImage" id="optionSectionImage">' +
+            //     '<div class="form-group row">' +
+            //     '<label class="col-sm-4 col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>' +
+            //     '<div class="col-sm-4">' +
+            //     '<input type="text" value="" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required></div></div>' +
+            //
+            //
+            //     '<div class="form-group row">' +
+            //     '<label class="col-sm-4 col-form-label" for="inputSuccess"> Image<span style="color: red">*</span></label>' +
+            //     '<div class="col-sm-4">' +
+            //     '<input type="file" accept="image/*" value="" name="question_option_1_image" class="form-control" onchange="show_image(1)" id="question_option_image_1" placeholder="Question Option 1" required>' +
+            //     '</div>' +
+            //     '<div class="col-sm-4">' +
+            //     '<div class="image" >' +
+            //     '<img src="' + '/assets/images/no_image.png' + '" height="80px" width="80px" id="blah_1" class="img-circle elevation-2" alt="Option Image" >' +
+            //     '</div></div></div></div>';
 
             var image_btn_div = '<div class="row" id="op_btn2">' +
                 '<div class="col-md-4"></div>' +
@@ -400,12 +440,17 @@
                     '</select>';
                 $('#question_type_div').html(ques_div);
             }
-            var option_div = '<div class="optionSection" id="optionSection">' +
-                '<div class="form-group row">' +
-                '<label class="col-sm-4 col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>' +
-                '<div class="col-sm-5">' +
-                '<input type="text" value="" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required>' +
-                '</div></div></div>';
+
+
+
+            var option_div = `<div class="optionSection" id="optionSection">
+                <div class="form-group formBox">
+                <label class="col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>
+                 <div class="formInput">
+                    <input type="text" value="" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required>
+                  </div>
+                 </div>
+              </div>`;
 
             var btn_div = '<div class="row" id="op_btn1">' +
                 '<div class="col-md-4"></div>' +
@@ -455,11 +500,15 @@
         a += 1;
         $('#mydiv').data('myval', a);
         $(".removeButton").show();
-        $(".optionSection").append('<div id="optionParents_' + a + '" class="form-group row"><label class="col-sm-4 col-form-label" for="inputSuccess"> Option ' + a + ' </label>\n' +
-            '                                                            <div class="col-sm-5">\n' +
-            '                                                                <input type="text" value="" name="question_option_' + a + '" class="form-control" id="question_option_' + a + '" placeholder="Question Option ' + a + '">\n' +
-            '                                                            </div>\n' +
-            '                                                            </div>');
+
+
+        $(".optionSection").append(`<div id='optionParents_${a}' class="form-group formBox">
+            <label class="col-form-label" for="inputSuccess"> Option ${a}<span style="color: red">*</span></label>
+        <div class="formInput">
+            <input type="text" value="" name="question_option_${a}" class="form-control" id="question_option_${a}" placeholder="Question Option ${a}" required>
+        </div>
+        </div>`);
+
         if (a == 11) {
             $(".addnewOption").hide();
         }
@@ -517,20 +566,57 @@
         a += 1;
         $('#mydiv').data('myval', a);
         $(".removeImageButton").show();
-        $(".optionSectionImage").append('<div class="optionSectionImage_' + a + '" id="optionSectionImage_' + a + '">' +
-            '<div class="form-group row">' +
-            '<label class="col-sm-4 col-form-label" for="inputSuccess"> Option ' + a + '</label>' +
-            '<div class="col-sm-4">' +
-            '<input type="text" value="" name="question_option_' + a + '" class="form-control" id="question_option_' + a + '" placeholder="Question Option ' + a + '"></div></div>' +
-            '<div class="form-group row">' +
-            '<label class="col-sm-4 col-form-label" for="inputSuccess"> Image</label>' +
-            '<div class="col-sm-4">' +
-            '<input type="file" accept="image/*" value="" name="question_option_' + a + '_image" onchange="show_image(' + a + ')" class="form-control question_image_' + a + '" id="question_option_image_' + a + '" placeholder="Question Image">' +
-            '</div>' +
-            '<div class="col-sm-4">' +
-            '<div class="image">' +
-            '<img src="' + '/assets/images/no_image.png' + '" height="80px" width="80px" id="blah_' + a + '" class="img-circle elevation-2" alt="Option Image" >' +
-            '</div></div></div></div>');
+        // $(".optionSectionImage").append('<div class="optionSectionImage_' + a + '" id="optionSectionImage_' + a + '">' +
+        //     '<div class="form-group row">' +
+        //     '<label class="col-sm-4 col-form-label" for="inputSuccess"> Option ' + a + '</label>' +
+        //     '<div class="col-sm-4">' +
+        //     '<input type="text" value="" name="question_option_' + a + '" class="form-control" id="question_option_' + a + '" placeholder="Question Option ' + a + '"></div></div>' +
+        //     '<div class="form-group row">' +
+        //     '<label class="col-sm-4 col-form-label" for="inputSuccess"> Image</label>' +
+        //     '<div class="col-sm-4">' +
+        //     '<input type="file" accept="image/*" value="" name="question_option_' + a + '_image" onchange="show_image(' + a + ')" class="form-control question_image_' + a + '" id="question_option_image_' + a + '" placeholder="Question Image">' +
+        //     '</div>' +
+        //     '<div class="col-sm-4">' +
+        //     '<div class="image">' +
+        //     '<img src="' + '/assets/images/no_image.png' + '" height="80px" width="80px" id="blah_' + a + '" class="img-circle elevation-2" alt="Option Image" >' +
+        //     '</div></div></div></div>');
+
+
+
+
+        $(".optionSectionImage").append(`
+                    <div class="optionSectionImage_${a}" id="optionSectionImage_${a}">
+                        <div class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Option ${a}<span style="color: red">*</span></label>
+                         <div class="formInput">
+                            <input type="text" value="" name="question_option_${a}" class="form-control" id="question_option_${a}" placeholder="Question Option ${a}" required>
+                         </div>
+                    </div>
+                    <div class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Campaign Image<span style="color: red">*</span> </label>
+                        <div class="row">
+                            <div class="formInput col-md-8">
+                                <div class="campaign_image_Wrap">
+                                    <input type="file" accept="image/*" value="" name="question_option_${a}_image" class="form-control" onchange="show_image(${a})" id="question_option_image_${a}" placeholder="Question Option ${a}" required>
+                                    <label for="question_option_image_${a}" class="campaign_image_label">
+                                        <span>Upload Image</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 formInput">
+                                <div class="form-group formBox">
+                                    <div class="image elevation-2">
+                                        <img src="/assets/images/no_image.png" id="blah_${a}" class=" img-fluid" alt="Option Image">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`);
+
+
+
+
         if (a == 11) {
             $(".addImageOption").hide();
         }
