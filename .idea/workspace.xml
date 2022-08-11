@@ -599,12 +599,12 @@
       <workItem from="1659519947605" duration="594000" />
       <workItem from="1659855538013" duration="1795000" />
       <workItem from="1660121688615" duration="635000" />
-      <workItem from="1660127556418" duration="4668000" />
+      <workItem from="1660127556418" duration="5230000" />
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="842967000" />
+    <option name="totallyTimeSpent" value="843529000" />
   </component>
   <component name="TodoView">
     <todo-panel id="selected-file">
@@ -617,7 +617,6 @@
   </component>
   <component name="ToolWindowManager">
     <frame x="-7" y="-7" width="1550" height="838" extended-state="6" />
-    <editor active="true" />
     <layout>
       <window_info active="true" content_ui="combo" id="Project" order="0" visible="true" weight="0.17785235" />
       <window_info id="Structure" order="1" side_tool="true" weight="0.25" />
