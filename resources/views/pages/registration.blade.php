@@ -176,8 +176,10 @@
         if (valuee.includes(ourSubstring) && valuee.includes(ourSubstring2)) {
             $('#email').val(valuee);
             $('#user_mobile').val('');
+            $('#user_mobile').removeAttr('readonly');
         } else {
             $('#user_mobile').val(valuee);
+            $("#user_mobile").attr("readonly",true);
             $('#email').val('');
         }
 
