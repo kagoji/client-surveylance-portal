@@ -29,7 +29,9 @@ class userRepository implements userRepositoryInterface{
                 'max:255',
                 'regex:/^\w+[-\.\w]*@(?!(?:outlook|myemail|yahoo)\.com$)\w+[-\.\w]*?\.\w{2,4}$/'
             ],*/
-            'email' => 'required|email:rfc,dns',
+
+            'email' => $request->email != ''?'email:rfc,dns':'nullable',
+//            'email' => 'required|email:rfc,dns',
 //            'password' => 'min:6|regex:/[0-9]/|required_with:confirm_password|same:confirm_password',
             'password' => 'min:6|required_with:confirm_password|same:confirm_password',
             'confirm_password' => 'required',
@@ -165,10 +167,21 @@ class userRepository implements userRepositoryInterface{
         $currentDate = strtotime($send_time);
         $futureDate = $currentDate+(60*5);
         $expire_time = date("Y-m-d H:i:s", $futureDate);
+
+        // sms or mail send
+
+        if($type=='email'){
+            // email send code
+        }else{
+            // sms send code
+        }
+
+
+
         OTP::where('msisdn', $Mobile)->update(['otp_status' => 0]);
             $user_otp = new OTP();
             $user_otp->msisdn = $Mobile;
-            $user_otp->otp_for = $type;
+            $user_otp->otp_for = "Change Password";
             $user_otp->secret_key = $random_num;
             $user_otp->send_time = $send_time;
             $user_otp->expired_time = $expire_time;

@@ -65,7 +65,20 @@
                                                             <div class="icon">
                                                                 <div class="fa fa-envelope"></div>
                                                             </div>
-                                                            <input type="email" name="email" class="form-control" id="inputSuccess" value="{{ old('email') }}" placeholder="E-mail" required>
+                                                            <input type="text" name="email" class="form-control" id="email_mobile" onchange="myInputMobEmail($(this).val())" value="{{ old('email') }}" placeholder="E-mail Or Mobile Number" required>
+                                                            @error('email')
+                                                            <div class="alert alert-danger">{{ $message }}</div>
+                                                            @enderror
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xs-12" hidden>
+                                                    <div class="form-group">
+                                                        <div class="customInput">
+                                                            <div class="icon">
+                                                                <div class="fa fa-envelope"></div>
+                                                            </div>
+                                                            <input type="email" name="email" class="form-control" id="email" value="{{ old('email') }}" placeholder="E-mail">
                                                             @error('email')
                                                             <div class="alert alert-danger">{{ $message }}</div>
                                                             @enderror
@@ -152,6 +165,28 @@
     $('#password').val('');
     $('#confirm_password').val('');
     $('#password').setAttribute( "autocomplete", "off" );
+
+    
+    function myInputMobEmail(lkl) {
+        var valuee = $('#email_mobile').val();
+        // let typr = typeof(lkl);
+        // var last4 = valuee.slice(-4);
+        let ourSubstring = "@";
+        let ourSubstring2 = ".com";
+        if (valuee.includes(ourSubstring) && valuee.includes(ourSubstring2)) {
+            $('#email').val(valuee);
+            $('#user_mobile').val('');
+        } else {
+            $('#user_mobile').val(valuee);
+            $('#email').val('');
+        }
+
+    }
+
+
+
+
+
 </script>
 
 
@@ -160,6 +195,7 @@
     const password = document.querySelector("#password");
 
     togglePassword.addEventListener("click", function () {
+
         // toggle the type attribute
         const type = password.getAttribute("type") === "password" ? "text" : "password";
         password.setAttribute("type", type);
@@ -175,6 +211,7 @@
     // toggle password
 
     function myFunction(togle,id) {
+        alert('dfdsf');
         var toggle = "#"+togle;
         var input_id = "#"+id;
         const togglePassword1 = document.querySelector(toggle);

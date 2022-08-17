@@ -20,7 +20,7 @@
                             <div class="signupFormContent">
                                 <div class="signupFormContentInner">
                                     <h3 class="signupTitle text-center"> <span>Forgot password </span> </h3>
-                                    <p class="text-center signupPara">Enter Mobile Number </p>
+                                    <p class="text-center signupPara">Select Email Or Mobile Number </p>
                                     <div class=""> @include('layouts.msg')</div>
                                     <div class="signupForm">
                                         <form action="{{ route('forget-password-otp') }}" method="post">
@@ -28,8 +28,29 @@
                                             <div class="row">
                                                 <div class="col-md-12 col-sm-12 col-xs-12">
                                                     <div class="form-group">
+                                                        <div class="customInput text-center">
+                                                            <input type="radio" onclick="myInputMobEmail($(this).val())" id="age1" name="age" value="email" checked>
+                                                            <label for="age1">Email</label>
+                                                            <input type="radio" onclick="myInputMobEmail($(this).val())" id="age2" name="age" value="user_mobile">
+                                                            <label for="age2">Phone Number</label>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xs-12" id="email-content">
+                                                    <div class="form-group">
                                                         <div class="customInput">
-                                                            <input type="tel" onkeypress="return onlyNumberKey(event)" value="{{ old('user_mobile') }}" name="user_mobile" class="form-control mob-input" id="user_mobile" placeholder="Enter Mobile Number" required>
+                                                            <input type="email" onkeypress="return onlyNumberKey(event)"  value="{{ old('email') }}" name="email" class="form-control mob-input" id="email" placeholder="Enter Email" required>
+                                                            @error('email')
+                                                            <div class="alert alert-danger">{{ $message }}</div>
+                                                            @enderror
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xs-12" id="phone-content" hidden>
+                                                    <div class="form-group">
+                                                        <div class="customInput">
+                                                            <input type="tel" onkeypress="return onlyNumberKey(event)" value="{{ old('user_mobile') }}" name="user_mobile" class="form-control mob-input" id="user_mobile" placeholder="Enter Mobile Number">
                                                             @error('user_mobile')
                                                             <div class="alert alert-danger">{{ $message }}</div>
                                                             @enderror
@@ -84,6 +105,24 @@
         $('.countdown').html(minutes + ':' + seconds);
         timer2 = minutes + ':' + seconds;
     }, 10);
+
+
+    function myInputMobEmail(data) {
+        if (data == 'email') {
+            $('#email-content').removeAttr('hidden');
+            $("#phone-content").attr("hidden",true);
+            $('#user_mobile').removeAttr('required');
+            $("#email").attr("required",true);
+            $("#user_mobile").val("");
+        } else {
+            $('#phone-content').removeAttr('hidden');
+            $("#email-content").attr("hidden",true);
+            $('#email').removeAttr('required');
+            $("#user_mobile").attr("required",true);
+            $("#email").val("");
+        }
+
+    }
 </script>
 
 @endsection

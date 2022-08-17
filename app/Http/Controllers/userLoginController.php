@@ -15,21 +15,34 @@ class userLoginController extends Controller
     public function login(Request $request){
         try{
 //        return Auth::user()->id;
-            $email = $request->email;
+            $user_mobile = $request->user_mobile??"";
+            $email = $request->email??"";
             $password = $request->password;
             $remember_me = isset($request->remember)?true:false;
 
             $credentials = array('email'=>$email,'password'=>$password,'user_role'=>'client');
 //            $credentials = $request->only('email', 'password');
 //        return $credentials;
-            if (Auth::attempt(['email' => $email, 'password' => $password,'user_role'=>'client'])) {
-                if(!empty($remember_me)){
-                    Auth::login(Auth::user()->id,true);
+            if($user_mobile!=''&&$email==''){
+                if (Auth::attempt(['user_mobile' => $user_mobile, 'password' => $password,'user_role'=>'client'])) {
+                    if(!empty($remember_me)){
+                        Auth::login(Auth::user()->id,true);
+                    }
+                    return redirect("/campaign");
+                }else{
+                    return back()->with('error_msg', 'This credentials do not match our records. !');
                 }
-                return redirect("/campaign");
             }else{
-                return back()->with('error_msg', 'This credentials do not match our records. !');
+                if (Auth::attempt(['email' => $email, 'password' => $password,'user_role'=>'client'])) {
+                    if(!empty($remember_me)){
+                        Auth::login(Auth::user()->id,true);
+                    }
+                    return redirect("/campaign");
+                }else{
+                    return back()->with('error_msg', 'This credentials do not match our records. !');
+                }
             }
+
         }catch (\Exception $e) {
             dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();

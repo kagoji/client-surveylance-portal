@@ -40,8 +40,38 @@
                                                             <div class="icon">
                                                                 <div class="fa fa-envelope"></div>
                                                             </div>
-                                                            <input id="email" type="email"  placeholder="Email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
+                                                            <input id="email_mobile" type="text" onchange="myInputMobEmail($(this).val())"  placeholder="Email Or Mobile Number" class="form-control @error('email_mobile') is-invalid @enderror" name="email_mobile" value="{{ old('email_mobile') }}" required autocomplete="email_mobile" autofocus>
                                                             @error('email')
+                                                            <span class="invalid-feedback" role="alert">
+                                                                    <strong>{{ $message }}</strong>
+                                                                </span>
+                                                            @enderror
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xs-12 hidden">
+                                                    <div class="form-group">
+                                                        <div class="customInput">
+                                                            <div class="icon">
+                                                                <div class="fa fa-envelope"></div>
+                                                            </div>
+                                                            <input id="email" type="email"  placeholder="Email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" autocomplete="email" autofocus>
+                                                            @error('email')
+                                                            <span class="invalid-feedback" role="alert">
+                                                                    <strong>{{ $message }}</strong>
+                                                                </span>
+                                                            @enderror
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 col-sm-12 col-xs-12 hidden">
+                                                    <div class="form-group">
+                                                        <div class="customInput">
+                                                            <div class="icon">
+                                                                <div class="fa fa-envelope"></div>
+                                                            </div>
+                                                            <input id="user_mobile" type="text"  placeholder="Mobile Number" class="form-control @error('user_mobile') is-invalid @enderror" name="user_mobile" value="{{ old('user_mobile') }}" autocomplete="user_mobile" autofocus>
+                                                            @error('user_mobile')
                                                             <span class="invalid-feedback" role="alert">
                                                                     <strong>{{ $message }}</strong>
                                                                 </span>
@@ -102,6 +132,21 @@
     $('#password').val('');
     $('#confirm_password').val('');
     $('#password').setAttribute( "autocomplete", "off" );
+
+
+    function myInputMobEmail(lkl) {
+        var valuee = $('#email_mobile').val();
+        // let typr = typeof(lkl);
+        // var last4 = valuee.slice(-4);
+        let ourSubstring = "@";
+        let ourSubstring2 = ".com";
+        if (valuee.includes(ourSubstring) && valuee.includes(ourSubstring2)) {
+            $('#email').val(valuee);
+        } else {
+            $('#user_mobile').val(valuee);
+        }
+
+    }
 </script>
 
 

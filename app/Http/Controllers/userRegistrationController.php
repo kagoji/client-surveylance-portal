@@ -38,7 +38,6 @@ class userRegistrationController extends Controller
             session()->forget('url');
             return view('pages.registration');
         }
-
     }
 
     public function welcome(){
@@ -52,10 +51,10 @@ class userRegistrationController extends Controller
 
 
     public function editProfile($id){
-
         $user = Auth::user();
         return view('pages.user.edit',compact('user'));
     }
+
     public function updateProfile(Request $request){
         try{
             $validation = $this->user->updateUserValidation($request);
@@ -162,7 +161,7 @@ class userRegistrationController extends Controller
             $user_date = array();
             $user_date['name']=$request->fast_name.' '.$request->last_name;
             $user_date['name_slug']=$request->fast_name.'_'.$request->last_name;
-            $user_date['email']=$request->email;
+            $user_date['email']=$request->email??'';
             $user_date['user_mobile']=$request->user_mobile;
             $user_date['password']=$request->password;
             Session::push('user_date',$user_date);
@@ -287,28 +286,40 @@ class userRegistrationController extends Controller
     public function passwordOtp(Request $request){
         try{
             $validator = Validator::make($request->all(), [
-                'user_mobile' => 'required|regex:/(01)[0-9]/|max:11|min:11'
+                'user_mobile' => $request->user_mobile != ''?'required|regex:/(01)[0-9]/|max:11|min:11':'nullable',
+                'email' => $request->email != ''?'email:rfc,dns':'nullable',
             ],
                 [
                     'user_mobile.required' => "Mobile Number is Required",
-                    'user_mobile.regex' => "Mobile Number not valid"
+                    'user_mobile.regex' => "Mobile Number not valid",
+                    'email.required' => "Email is Required",
                 ]
             );
 
             if($validator->fails()){
                 return back()->withErrors($validator)->withInput();
             }
-            $mobile_number = $request->user_mobile;
+
+            if($request->user_mobile==NULL && $request->email!=''){
+                $email = $request->email;
+                $user = User::where('email',$email)->first();
+                $mobile_number = $user->user_mobile;
+                $type = 'email';
+            }else{
+                $mobile_number = $request->user_mobile;
+                $type = 'mobile_number';
+            }
+
             $mobile_varify = $this->user->checkMobile($mobile_number);
             if(count($mobile_varify)<1){
                 return back()->with('error_msg', 'Sorry! This mobile number is not registered to our portal.')->withInput();
             }
             session()->forget('forget_mobile');
             Session::push('forget_mobile',$mobile_number);
-            $save_otp = $this->user->otpUpdateSave($request->user_mobile,'change password');
+            $save_otp = $this->user->otpUpdateSave($mobile_number,$type);
             $success = $save_otp->secret_key;
-//        return $request->all();
-//            return view('pages.user.otp_varify',compact('success'));
+//          return $request->all();
+//          return view('pages.user.otp_varify',compact('success'));
             return redirect("/user-otp/$success");
         }catch (\Exception $e) {
             dd($e->getMessage());
