@@ -16,7 +16,7 @@
                             <div class="col-md-6 col-sm-6 col-sx-12">
                                 <div class="imgInner">
                                     <div class="logo">
-                                        <a href="/"><img src="{{asset('assets/img/signup/logo.png')}}" alt="logo"></a>
+                                        <a href="/"><img src="{{asset('assets/img/signup/logo_old.png')}}" alt="logo"></a>
                                     </div>
                                     <div class="signupImg">
                                         <img src="{{asset('assets/img/signup/signup.png')}}" alt="signup" class='img-responsive' />

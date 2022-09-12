@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 use App\Model\Category;
+use DB;
 
 class surveyController extends Controller
 {
@@ -18,7 +19,8 @@ class surveyController extends Controller
     public function survey(){
         try{
             $categorys = Category::where('category_status',1)->get();
-            return view('pages.survey.survey_view', compact('categorys'));
+            $districts = DB::table('districts')->get();
+            return view('pages.survey.survey_view', compact('categorys','districts'));
         }catch (\Exception $e) {
             dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();

@@ -9,6 +9,7 @@ use App\Model\Category;
 use App\Model\Question;
 use Session;
 use Auth;
+use DB;
 
 class campaignController extends Controller
 {
@@ -46,7 +47,8 @@ class campaignController extends Controller
     {
         try{
             $categorys = Category::where('category_status',1)->get();
-            return view('pages/campaign/create',compact('categorys'));
+            $districts = DB::table('districts')->get();
+            return view('pages/campaign/create',compact('categorys','districts'));
         }catch (\Exception $e) {
             dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -64,6 +66,9 @@ class campaignController extends Controller
     public function store(Request $request)
     {
         try{
+//            echo '<pre>';
+//            print_r(implode(",", $request->campaign_zone));
+//            exit;
             $validation = $this->campaign->campaignValidation($request);
             if($validation->fails()){
                 return back()->withErrors($validation)->withInput();
@@ -110,10 +115,11 @@ class campaignController extends Controller
             $user = Auth::user();
             $categorys = Category::where('category_status',1)->get();
             $campaign = Campaign::where('id',$id)->first();
+            $districts = DB::table('districts')->get();
             if($user->id != $campaign->campaign_requester_id){
                 return back()->with('error_msg', 'Invalid Campaign!');
             }
-            return view('pages/campaign/edit',compact('categorys','campaign'));
+            return view('pages/campaign/edit',compact('categorys','campaign','districts'));
         }catch (\Exception $e) {
             dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -183,6 +189,9 @@ class campaignController extends Controller
     public function storeCampaign(Request $request)
     {
         try{
+//            echo '<pre>';
+//            print_r($request->all());
+//            exit;
             $success = $this->campaign->saveCampaign($request);
             return $success;
         }catch (\Exception $e) {

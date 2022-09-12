@@ -3,12 +3,32 @@
 <link rel="stylesheet" href="{{asset('plugins/daterangepicker/daterangepicker.css')}}">
 <link rel="stylesheet" href="{{asset('assets/css/custom-modal.css')}}">
 <link rel="stylesheet" href="{{asset('assets/css/custom.css')}}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/css/bootstrap-multiselect.css" />
 @endsection
 <style>
     .modal-bk-hide {
         width: inherit !important;
         left: inherit !important;
         padding: 20px;
+    }
+    #framework button {
+        width: inherit!important;
+    }
+
+    .campaign_zone_div .dropdown-menu.show {
+        display: block;
+        height: 250px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .campaign_zone_div .btn-group {
+        width: 100%;
+
+    }
+    .campaign_zone_div .btn-group button {
+        width: 100%;
+        overflow: hidden;
     }
 </style>
 @section('content')
@@ -140,7 +160,7 @@
                 </div>
             </div>
             <div class="col-md-4 col-sm-6 col-xs-12 createSurveyCol">
-                <div class="createSurveySingleItem">
+                <div class="createSurveySingleItem"data-toggle="modal" data-target="#contactInfo">
                     <div class="itemInner">
                         <div class="itemIcon">
                             <img src="{{asset('assets/img/signup/icon_3.svg')}}" alt="icon">
@@ -219,7 +239,7 @@
                             <div class="form-group formBox">
                                 <label class="col-form-label" for="inputSuccess"> Campaign Number Of Days <span style="color: red">*</span></label>
                                 <div class="formInput">
-                                    <input type="number" min="1" step="0.00" value="" name="campaign_num_of_days" class="form-control " id="campaign_num_of_days" placeholder="Campaign Number Of Days" required>
+                                    <input readonly type="number" min="1" step="0.00" value="" name="campaign_num_of_days" class="form-control " id="campaign_num_of_days" placeholder="Campaign Number Of Days" required>
                                     <span id="campaign_num_of_days_status" style="color: red"></span>
                                 </div>
                             </div>
@@ -281,8 +301,15 @@
                         <div class="col-md-4 col-sm-6 col-12">
                             <div class="form-group formBox">
                                 <label class=" col-form-label" for="inputSuccess"> Campaign Zone Detail </label>
-                                <div class="formInput">
-                                    <input type="text" value="" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail" required>
+                                <div class="formInput campaign_zone_div">
+                                    {{--<input type="text" value="" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail" required>--}}
+                                    <select id="campaign_zone" name="campaign_zone2[]" multiple class="form-control" required>
+                                        @forelse($districts as $key=>$district)
+                                            <option value="{{$district->id}}">{{$district->district_name}}</option>
+                                        @empty
+                                            <option value="">Empty</option>
+                                        @endforelse
+                                    </select>
                                 </div>
                             </div>
                         </div>
@@ -333,7 +360,7 @@
                     <input type="hidden" value="" name="target_user_type" id="target_user_type2">
                     <input type="hidden" value="" name="campaign_target_user" id="campaign_target_user2">
                     <input type="hidden" value="" name="campaign_physical_prize" id="campaign_physical_prize2">
-                    <input type="hidden" value="" name="campaign_zone" id="campaign_zone2">
+                    <input type="hidden" value="" name="campaign_zone[]" id="campaign_zone2">
                     <input type="hidden" value="" name="campaign_total_num_of_zone" id="campaign_total_num_of_zone2">
 
                     <div class="row">
@@ -483,6 +510,30 @@
     </div>
 </div>
 
+<div class="modal fade modal-bk-hide" id="contactInfo" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-log" role="document">
+        <div class="modal-content" style="padding: 4px 17px 6px 16px;width: 460px;">
+            <div class="modal-header modal-head">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body modal-mainbody">
+                <div class="awesome-button-section">
+                    <div class="awesome-button">
+                        <span class="fa fa-check checked-icon"></span>
+                        <h2 class="awesome-heaading">Contact Information</h2>
+                        <p class="booking-text default-colour">
+                            Please Contact To: +88018-47184424<br>
+                            Or Email Us To: info@live-techonologies.net
+                        </p>
+                        <button type="submit" id="contact_continue" class="ok-button custom-btn">OK</button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 @endsection
 
@@ -498,6 +549,8 @@
 <script src="{{asset('plugins/dropzone/min/dropzone.min.js')}}"></script>
 <script src="{{asset('dist/js/adminlte.min.js')}}"></script>
 <script src="{{asset('dist/js/demo.js')}}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-3-typeahead/4.0.2/bootstrap3-typeahead.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/js/bootstrap-multiselect.js"></script>
 
 
 
@@ -505,12 +558,49 @@
 <script type="text/javascript">
     $(document).ready(function() {
 
-        campaign_image.onchange = evt => {
-            const [file] = campaign_image.files
-            if (file) {
-                blah.src = URL.createObjectURL(file)
+        // campaign_image.onchange = evt => {
+        //     const [file] = campaign_image.files
+        //     if (file) {
+        //         blah.src = URL.createObjectURL(file)
+        //     }
+        // };
+
+        var _URL = window.URL || window.webkitURL;
+        $("#campaign_image").change(function (e) {
+            var file, img;
+            if ((file = this.files[0])) {
+                img = new Image();
+                var objectUrl = _URL.createObjectURL(file);
+                img.onload = function () {
+                    // alert(this.width + " " + this.height);
+                    if (this.width > 600 || this.height > 600) {
+                        swal("File size Must Be 600/600");
+                        $(campaign_image).val(''); //for clearing with Jquery
+                        document.getElementById('blah').src="{{asset('/assets/images/no_image.png')}}";
+                    } else {
+                        const [file] = campaign_image.files
+                        if (file) {
+                            blah.src = URL.createObjectURL(file)
+                        }
+                    }
+                };
+                img.src = objectUrl;
             }
-        };
+        });
+
+        /*campaign_image.onchange = evt => {
+            const fileSize = campaign_image.files[0].size / 1024 / 1024; // in MiB
+            if (fileSize > 2) {
+                swal("File size exceeds 2 MiB");
+                $(campaign_image).val(''); //for clearing with Jquery
+                document.getElementById('blah').src="{{asset('/assets/images/no_image.png')}}";
+            } else {
+                const [file] = campaign_image.files
+                if (file) {
+                    blah.src = URL.createObjectURL(file)
+                }
+            }
+        }*/
 
         $(function() {
             var dtToday = new Date();
@@ -531,6 +621,24 @@
             var campaign_start_date = $("#campaign_start_date").val();
             $("#campaign_end_date").prop('disabled', false);
             $("#campaign_end_date").attr("min", campaign_start_date);
+        });
+
+        $("#campaign_end_date").change(function() {
+            let start_date = $('#campaign_start_date').val();
+            let end_date = $('#campaign_end_date').val();
+            const date1 = new Date(start_date);
+            const date2 = new Date(end_date);
+            const diffInMs = Math.abs(date2 - date1);
+            const result = diffInMs / (1000 * 60 * 60 * 24)+1;
+            $("#campaign_num_of_days").val(result);
+        });
+
+        $('#campaign_zone').multiselect({
+            nonSelectedText: 'Select Zone',
+            enableFiltering: true,
+            enableCaseInsensitiveFiltering: true,
+            // buttonWidth:'400px'
+            buttonHeight:'40px'
         });
 
 
@@ -588,6 +696,14 @@
             var campaign_target_user = $("#campaign_target_user").val();
             var campaign_physical_prize = $("#campaign_physical_prize").val();
             var campaign_zone = $("#campaign_zone").val();
+            // console.log(typeof campaign_zone);
+            // var campaign_zone = campaign_zone_0.split(",");
+
+
+            // var campaign_zone = $("input[name='campaign_zone[]']")
+            //     .map(function(){return $(this).val();}).get();
+
+
             var campaign_total_num_of_zone = $("#campaign_total_num_of_zone").val();
 
             // removeAttr( 'style' );
@@ -694,6 +810,7 @@
             $("#campaign_zone2").val(campaign_zone);
             $("#campaign_total_num_of_zone2").val(campaign_total_num_of_zone);
 
+
             if (campaign_title !== "" && campaign_start_date !== "" && campaign_end_date !== "" && campaign_category !== "" && campaign_num_of_days !== "" && campaign_for !== "" && target_user_type !== "" && campaign_target_user !== "" && campaign_total_cost !== "") {
                 $('#modalDescription').modal('show');
             }
@@ -712,6 +829,13 @@
                 "display": "block"
             });
             // $("#modalComplete").css({"display":"block"});
+        });
+
+        $('button#contact_continue').on('click', function() {
+            $('#contactInfo').modal('hide');
+            $("#modalComplete").css({
+                "display": "block"
+            });
         });
 
         $("#campaign_data").submit(function(e) {

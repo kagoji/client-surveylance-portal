@@ -1,6 +1,29 @@
 @extends('layouts.master')
 @section('css')
     <link rel="stylesheet" href="{{asset('plugins/daterangepicker/daterangepicker.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/css/bootstrap-multiselect.css" />
+    <style>
+        #framework button {
+            width: inherit!important;
+        }
+
+        .campaign_zone_div .dropdown-menu.show {
+            display: block;
+            height: 250px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .campaign_zone_div .btn-group {
+            width: 100%;
+
+        }
+        .campaign_zone_div .btn-group button {
+            width: 100%;
+            overflow: hidden;
+        }
+
+    </style>
 @endsection
 @section('content')
 
@@ -105,7 +128,7 @@
                                             <div class="col-md-6">
                                                 <label class="col-md-6 col-form-label" for="inputSuccess"> Campaign Number Of Days <span style="color: red">*</span></label>
                                                 <div class="col-md-12">
-                                                    <input type="number" min="0" value="{{ old('campaign_num_of_days',$campaign->campaign_num_of_days) }}" name="campaign_num_of_days" class="form-control " id="campaign_num_of_days" placeholder="Campaign Number Of Days" required>
+                                                    <input readonly type="number" min="0" value="{{ old('campaign_num_of_days',$campaign->campaign_num_of_days) }}" name="campaign_num_of_days" class="form-control " id="campaign_num_of_days" placeholder="Campaign Number Of Days" required>
                                                     @error('campaign_num_of_days')
                                                     <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
@@ -175,8 +198,19 @@
                                         <div class="form-group row">
                                             <div class="col-md-6">
                                                 <label class=" col-md-6 col-form-label" for="inputSuccess"> Campaign Zone Detail </label>
-                                                <div class="col-md-12">
-                                                    <input type="text" value="{{ old('campaign_zone',$campaign->campaign_zone) }}" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail">
+                                                <div class="formInput campaign_zone_div">
+                                                    {{--<input type="text" value="{{ old('campaign_zone',$campaign->campaign_zone) }}" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail">--}}
+
+                                                <?php $height = explode(",", $campaign->campaign_zone); ?>
+
+                                                    <select id="campaign_zone" name="campaign_zone[]" multiple class="form-control" >
+                                                        @forelse($districts as $key=>$district)
+                                                            <?php $selected = (array_search($district->id,$height) ? 'selected="selected"' : ''); ?>
+                                                            <option value="{{$district->id}}" {{$selected}}>{{$district->district_name}}</option>
+                                                        @empty
+                                                            <option value="">Empty</option>
+                                                        @endforelse
+                                                    </select>
                                                     @error('campaign_zone')
                                                     <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
@@ -209,7 +243,7 @@
 
                                         <div class="form-group row">
                                             <div class="col-md-6">
-                                                <label class="col-md-6 col-form-label" for="inputSuccess"> Campaign Image </label>
+                                                <label class="col-md-6 col-form-label" for="inputSuccess"> Campaign Image(600/600) </label>
                                                 <div class="col-md-6">
                                                     <input type="file" name="campaign_image" class="form-control" id="campaign_image" placeholder="Campaign Image" accept="image/png, image/gif, image/jpeg">
                                                     @error('campaign_image')
@@ -282,6 +316,10 @@
 
     <script src="{{asset('plugins/select2/js/select2.full.min.js')}}"></script>
     <script src="{{asset('plugins/daterangepicker/daterangepicker.js')}}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-3-typeahead/4.0.2/bootstrap3-typeahead.min.js"></script>
+    {{--<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" />--}}
+    {{--<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>--}}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/js/bootstrap-multiselect.js"></script>
     {{--<script src="{{asset('plugins/bootstrap4-duallistbox/jquery.bootstrap-duallistbox.min.js')}}"></script>
     <script src="{{asset('plugins/inputmask/jquery.inputmask.min.js')}}"></script>
     <script src="{{asset('plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.min.js')}}"></script>
@@ -300,12 +338,48 @@
             format: 'L'
         });
 
-        campaign_image.onchange = evt => {
-            const [file] = campaign_image.files
-            if (file) {
-                campaign_image_view.src = URL.createObjectURL(file)
+        var _URL = window.URL || window.webkitURL;
+        $("#campaign_image").change(function (e) {
+            var file, img;
+            if ((file = this.files[0])) {
+                img = new Image();
+                var objectUrl = _URL.createObjectURL(file);
+                img.onload = function () {
+                    // alert(this.width + " " + this.height);
+                    if (this.width > 600 || this.height > 600) {
+                        swal("File size Must Be 600/600");
+                        $(campaign_image).val(''); //for clearing with Jquery
+                        document.getElementById('blah').src="{{asset('/assets/images/no_image.png')}}";
+                    } else {
+                        const [file] = campaign_image.files
+                        if (file) {
+                            blah.src = URL.createObjectURL(file)
+                        }
+                    }
+                };
+                img.src = objectUrl;
             }
-        }
+        });
+
+        // campaign_image.onchange = evt => {
+        //     const [file] = campaign_image.files
+        //     if (file) {
+        //         campaign_image_view.src = URL.createObjectURL(file)
+        //     }
+        // }
+        /*campaign_image.onchange = evt => {
+            const fileSize = campaign_image.files[0].size / 1024 / 1024; // in MiB
+            if (fileSize > 2) {
+                swal("File size exceeds 2 MiB");
+                $(campaign_image).val(''); //for clearing with Jquery
+                document.getElementById('blah').src="{{asset('/assets/images/no_image.png')}}";
+            } else {
+                const [file] = campaign_image.files
+                if (file) {
+                    blah.src = URL.createObjectURL(file)
+                }
+            }
+        }*/
         var dbdate = '<?php echo $campaign->campaign_start_date; ?>';
         $(document).ready(function() {
             $(function(){
@@ -338,6 +412,23 @@
             $("#campaign_start_date").change(function () {
                 var campaign_start_date = $("#campaign_start_date").val();
                 $("#campaign_end_date").attr("min", campaign_start_date);
+            });
+            $("#campaign_end_date").change(function() {
+                let start_date = $('#campaign_start_date').val();
+                let end_date = $('#campaign_end_date').val();
+                const date1 = new Date(start_date);
+                const date2 = new Date(end_date);
+                const diffInMs = Math.abs(date2 - date1);
+                const result = diffInMs / (1000 * 60 * 60 * 24)+1;
+                $("#campaign_num_of_days").val(result);
+            });
+
+            $('#campaign_zone').multiselect({
+                nonSelectedText: 'Select Zone',
+                enableFiltering: true,
+                enableCaseInsensitiveFiltering: true,
+                // buttonWidth:'400px'
+                buttonHeight:'40px'
             });
         });
 

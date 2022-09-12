@@ -83,7 +83,8 @@ class campaignRepository implements campaignRepositoryInterface
             $campaign->target_user_type = $request->target_user_type;
             $campaign->campaign_target_user = $request->campaign_target_user;
             $campaign->campaign_physical_prize = $request->campaign_physical_prize;
-            $campaign->campaign_zone = $request->campaign_zone;
+//            $campaign->campaign_zone = $request->campaign_zone;
+            $campaign->campaign_zone = implode(",", $request->campaign_zone);
             $campaign->campaign_total_num_of_zone = $request->campaign_total_num_of_zone;
             $campaign->is_conditional_question = isset($request->is_conditional_question)?$request->is_conditional_question:0;
             $campaign->is_paid_campaign = isset($request->is_paid_campaign)?$request->is_paid_campaign:0;
@@ -142,7 +143,8 @@ class campaignRepository implements campaignRepositoryInterface
             $campaign->target_user_type = $request->target_user_type;
             $campaign->campaign_target_user = $request->campaign_target_user;
             $campaign->campaign_physical_prize = $request->campaign_physical_prize;
-            $campaign->campaign_zone = $request->campaign_zone;
+//            $campaign->campaign_zone = $request->campaign_zone;
+            $campaign->campaign_zone = implode(",", $request->campaign_zone);
             $campaign->campaign_total_num_of_zone = $request->campaign_total_num_of_zone;
             $campaign->is_conditional_question = isset($request->is_conditional_question)?$request->is_conditional_question:0;
             $campaign->is_paid_campaign = isset($request->is_paid_campaign)?$request->is_paid_campaign:0;

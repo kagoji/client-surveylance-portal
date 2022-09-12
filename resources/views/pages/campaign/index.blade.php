@@ -1,6 +1,7 @@
 @extends('layouts.master')
 @section('css')
     <link rel="stylesheet" href="{{asset('assets/css/custom-new.css')}}">
+    <link rel="stylesheet" href="{{asset('assets/css/custom-modal.css')}}">
 @endsection
 @section('content')
 
@@ -100,7 +101,7 @@
                         </div>
                     </div>
                     <div class="col-md-4 col-sm-6 col-xs-12 createSurveyCol">
-                        <div class="createSurveySingleItem">
+                        <div class="createSurveySingleItem" data-toggle="modal" data-target="#modalSuccess">
                             <div class="itemInner">
                                 <div class="itemIcon">
                                     <img src="{{asset('assets/img/signup/icon_3.svg')}}" alt="icon">
@@ -118,6 +119,29 @@
                                 <button class="custom-btn">Campaign List</button>
                             </div>
                         </a>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade modal-bk-hide" id="modalSuccess" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+                <div class="modal-dialog modal-log" role="document">
+                    <div class="modal-content" style="padding: 4px 17px 6px 16px;width: 460px;">
+                        <div class="modal-header modal-head">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        </div>
+                        <div class="modal-body modal-mainbody">
+                            <div class="awesome-button-section">
+                                <div class="awesome-button">
+                                    <span class="fa fa-check checked-icon"></span>
+                                    <h2 class="awesome-heaading">Contact Information</h2>
+                                    <p class="booking-text default-colour">
+                                        Please Contact To: +88018-47184424<br>
+                                        Or Email Us To: info@live-techonologies.net
+                                    </p>
+                                    <button type="submit" id="survey_continue" class="ok-button custom-btn">OK</button>
+
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -225,4 +249,15 @@
         <!-- /.content -->
     </div>
 
+@endsection
+
+@section('js')
+<script>
+    $('button#survey_continue').on('click', function() {
+    $('#modalSuccess').modal('hide');
+    $("#modalComplete").css({
+    "display": "block"
+    });
+    });
+</script>
 @endsection
