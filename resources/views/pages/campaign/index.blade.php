@@ -71,7 +71,7 @@
                     <h2 class="text-center">How would you like to get start?</h2>
                 </div>
                 <div class="row createSurveyRow justify-content-center">
-                    <div class="col-md-4 col-sm-6 col-xs-12 createSurveyCol">
+                    <div class="col-md-5 col-sm-6 col-xs-12 createSurveyCol">
                         <a href="/campaign/create">
                             <div class="createSurveySingleItem" data-toggle="modal" data-target="#modal-primary">
                                 <div class="itemInner">
@@ -87,7 +87,7 @@
                             </div>
                         </a>
                     </div>
-                    <div class="col-md-4 col-sm-6 col-xs-12 createSurveyCol">
+                    {{--<div class="col-md-4 col-sm-6 col-xs-12 createSurveyCol">
                         <div class="createSurveySingleItem">
                             <div class="itemInner">
                                 <div class="itemIcon">
@@ -99,21 +99,21 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-md-4 col-sm-6 col-xs-12 createSurveyCol">
+                    </div>--}}
+                    <div class="col-md-5 col-sm-6 col-xs-12 createSurveyCol">
                         <div class="createSurveySingleItem" data-toggle="modal" data-target="#modalSuccess">
                             <div class="itemInner">
                                 <div class="itemIcon">
                                     <img src="{{asset('assets/img/signup/icon_3.svg')}}" alt="icon">
                                 </div>
                                 <div class="itemInfo">
-                                    <h5>Create Your Survey</h5>
+                                    <h5>Help me to create survey</h5>
                                     <p>Build your survey from scratch or copy and paste a survey that you've already written.</p>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-12 col-sm-12 col-xs-12 createSurveyCol inh-background pt-5">
+                    <div class="col-md-10 col-sm-12 col-xs-12 createSurveyCol inh-background pt-5">
                         <a href="/campaign">
                             <div class="card">
                                 <button class="custom-btn">Campaign List</button>

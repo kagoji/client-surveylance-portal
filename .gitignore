@@ -30,6 +30,7 @@ yarn-error.log
 /storage/apilog
 /storage/eventlog
 /storage
+public/common/campaign_uploads/
 composer.lock
 npm-debug.log
 composer.phar

@@ -243,7 +243,7 @@
 
                                         <div class="form-group row">
                                             <div class="col-md-6">
-                                                <label class="col-md-6 col-form-label" for="inputSuccess"> Campaign Image(600/600) </label>
+                                                <label class="col-md-6 col-form-label" for="inputSuccess"> Campaign Image(Max:600*600) </label>
                                                 <div class="col-md-6">
                                                     <input type="file" name="campaign_image" class="form-control" id="campaign_image" placeholder="Campaign Image" accept="image/png, image/gif, image/jpeg">
                                                     @error('campaign_image')

@@ -132,7 +132,7 @@
             <h2 class="text-center">How would you like to get start?</h2>
         </div>
         <div class="row createSurveyRow">
-            <div class="col-md-4 col-sm-6 col-xs-12 createSurveyCol">
+            <div class="col-md-6 col-sm-6 col-xs-12 createSurveyCol">
                 <div class="createSurveySingleItem" data-toggle="modal" data-target="#modal-primary">
                     <div class="itemInner">
                         <div class="itemIcon">
@@ -146,7 +146,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4 col-sm-6 col-xs-12 createSurveyCol">
+            {{--<div class="col-md-4 col-sm-6 col-xs-12 createSurveyCol">
                 <div class="createSurveySingleItem">
                     <div class="itemInner">
                         <div class="itemIcon">
@@ -158,15 +158,15 @@
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="col-md-4 col-sm-6 col-xs-12 createSurveyCol">
+            </div>--}}
+            <div class="col-md-6 col-sm-6 col-xs-12 createSurveyCol">
                 <div class="createSurveySingleItem"data-toggle="modal" data-target="#contactInfo">
                     <div class="itemInner">
                         <div class="itemIcon">
                             <img src="{{asset('assets/img/signup/icon_3.svg')}}" alt="icon">
                         </div>
                         <div class="itemInfo">
-                            <h5>Create Your Survey</h5>
+                            <h5>Help me to create survey</h5>
                             <p>Build your survey from scratch or copy and paste a survey that you've already written.</p>
                         </div>
                     </div>
@@ -375,7 +375,7 @@
                         </div>
                         <div class="col-md-12">
                             <div class="form-group formBox">
-                                <label class="col-form-label" for="inputSuccess"> Campaign Image<span style="color: red">*</span> </label>
+                                <label class="col-form-label" for="inputSuccess"> Campaign Image (Max:600*600)<span style="color: red">*</span> </label>
                                 <div class="row">
                                     <div class="formInput col-md-8">
                                         <div class=" campaign_image_Wrap">

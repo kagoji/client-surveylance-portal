@@ -232,7 +232,7 @@
 
                                         <div class="col-md-12">
                                             <div class="form-group formBox">
-                                                <label class="col-form-label" for="inputSuccess"> Campaign Image(Max:2mb)<span style="color: red">*</span> </label>
+                                                <label class="col-form-label" for="inputSuccess"> Campaign Image(Max:600*600)<span style="color: red">*</span> </label>
                                                 <div class="row">
                                                 <div class="formInput col-md-8">
                                                     <div class=" campaign_image_Wrap">
