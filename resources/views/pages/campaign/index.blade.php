@@ -2,6 +2,15 @@
 @section('css')
     <link rel="stylesheet" href="{{asset('assets/css/custom-new.css')}}">
     <link rel="stylesheet" href="{{asset('assets/css/custom-modal.css')}}">
+    <style>
+        .createSurveyWrap .createSurveySingleItem .itemInner .itemInfo h5 {
+            font-size: 19px;
+            font-weight: 600;
+            line-height: 33px;
+            color: #bf4488;
+            margin-bottom: 5px;
+        }
+    </style>
 @endsection
 @section('content')
 
@@ -71,7 +80,7 @@
                     <h2 class="text-center">How would you like to get start?</h2>
                 </div>
                 <div class="row createSurveyRow justify-content-center">
-                    <div class="col-md-5 col-sm-6 col-xs-12 createSurveyCol">
+                    <div class="col-md-4 col-sm-6 col-xs-12 createSurveyCol">
                         <a href="/campaign/create">
                             <div class="createSurveySingleItem" data-toggle="modal" data-target="#modal-primary">
                                 <div class="itemInner">
@@ -87,7 +96,7 @@
                             </div>
                         </a>
                     </div>
-                    {{--<div class="col-md-4 col-sm-6 col-xs-12 createSurveyCol">
+                    <div class="col-md-4 col-sm-6 col-xs-12 createSurveyCol">
                         <div class="createSurveySingleItem">
                             <div class="itemInner">
                                 <div class="itemIcon">
@@ -99,8 +108,8 @@
                                 </div>
                             </div>
                         </div>
-                    </div>--}}
-                    <div class="col-md-5 col-sm-6 col-xs-12 createSurveyCol">
+                    </div>
+                    <div class="col-md-4 col-sm-6 col-xs-12 createSurveyCol">
                         <div class="createSurveySingleItem" data-toggle="modal" data-target="#modalSuccess">
                             <div class="itemInner">
                                 <div class="itemIcon">
@@ -113,7 +122,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-10 col-sm-12 col-xs-12 createSurveyCol inh-background pt-5">
+                    <div class="col-md-12 col-sm-12 col-xs-12 createSurveyCol inh-background pt-5">
                         <a href="/campaign">
                             <div class="card">
                                 <button class="custom-btn">Campaign List</button>

@@ -94,6 +94,10 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/ces/report',array('as'=>'CES Report' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@CesReport'));
     Route::get('/csat/report',array('as'=>'CSAT Report' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@CsatReport'));
     Route::get('/all/admin/campaign/participate/question-{question_id}/{option}',array('as'=>'Campaign Wise Participate Count' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@question'));
+
+    //category
+    Route::get('/category', 'categoryController@index')->name('campaign-create');
+    Route::get('/demo-question/{id}', 'categoryController@demoQuestion')->name('edit-profile');
 });
 
 
