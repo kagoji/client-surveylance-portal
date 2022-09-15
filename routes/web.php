@@ -98,6 +98,10 @@ Route::group(['middleware' => ['auth']], function() {
     //category
     Route::get('/category', 'categoryController@index')->name('campaign-create');
     Route::get('/demo-question/{id}', 'categoryController@demoQuestion')->name('edit-profile');
+
+    //demo campaign
+    Route::get('/demo-campaign-create', 'demoCampaignController@create')->name('demo-campaign-create');
+    Route::post('/demo-campaign-store', 'demoCampaignController@store')->name('demo-campaign-store');
 });
 
 
