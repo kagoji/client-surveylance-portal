@@ -14,7 +14,7 @@ class categoryController extends Controller
     }
 
     public function demoQuestion($id){
-        echo $id;
+//        echo $id;
         $questions = DB::table('demo_question_tbl')->where('question_category',$id)->paginate(15);
         return view('pages/category/question',compact('questions'));
     }

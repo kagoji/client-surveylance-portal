@@ -97,11 +97,16 @@ Route::group(['middleware' => ['auth']], function() {
 
     //category
     Route::get('/category', 'categoryController@index')->name('campaign-create');
-    Route::get('/demo-question/{id}', 'categoryController@demoQuestion')->name('edit-profile');
+//    Route::get('/demo-question/{id}', 'categoryController@demoQuestion')->name('edit-profile');
 
     //demo campaign
     Route::get('/demo-campaign-create', 'demoCampaignController@create')->name('demo-campaign-create');
     Route::post('/demo-campaign-store', 'demoCampaignController@store')->name('demo-campaign-store');
+    Route::get('/demo-question-create', 'demoCampaignController@store_questions')->name('demo-question-create');
+    Route::get('/demo-question-list', 'demoCampaignController@demo_question')->name('demo-question-list');
+    Route::get('/demo-question-discourage', 'demoQuestionController@discourage')->name('demo-question-discourage');
+    Route::get('/demo-question-publish', 'demoQuestionController@publish')->name('demo-question-publish');
+    Route::resource('/demo-question', 'demoQuestionController')->name('*','demo-question');
 });
 
 

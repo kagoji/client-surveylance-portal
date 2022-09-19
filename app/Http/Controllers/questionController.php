@@ -99,6 +99,11 @@ class questionController extends Controller
 //            exit;
             $success = $this->question->saveQuestion($request);
             $session = $this->question->questionSession($success);
+
+//            echo '<pre>';
+//            print_r(Session::get('last_question'));
+//            print_r(Session::get('question_array'));
+//            exit;
             $campaign_detail = Campaign::where('id',$request->question_campaign_id)->first();
             return redirect('/question/create/?campaign_category='.$request->question_campaign_id);
         }catch (\Exception $e) {
@@ -144,6 +149,10 @@ class questionController extends Controller
                 return back()->with('error_msg', 'Invalid Question!');
             }
             $session = $this->question->questionEditSession($id);
+//            echo '<pre>';
+//            print_r(Session::get('last_question'));
+//            print_r(Session::get('question_array'));
+//            exit;
             $question_detail = Question::where('id',$id)->first();
             return view('pages.question.edit', compact('question_detail'));
         }catch (\Exception $e) {

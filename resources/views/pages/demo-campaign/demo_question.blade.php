@@ -97,7 +97,7 @@
                         </a>
                     </div>--}}
                     <div class="col-md-6 col-sm-6 col-xs-12 createSurveyCol">
-                        <a href="/demo-campaign-create">
+                        <a href="/demo-question-create">
                         <div class="createSurveySingleItem">
                             <div class="itemInner">
                                 <div class="itemIcon">

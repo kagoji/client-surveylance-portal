@@ -322,4 +322,53 @@ class questionRepository
         $questions = $questions->orderBy('question_campaign_id')->paginate(10);
         return $questions;
     }
+
+    public function saveBatchQuestion($question_list){
+        $user = Auth::user();
+        $campaign_name = Session::get('last_campaign_title');
+        $campaign_id = Session::get('last_campaign_id');
+
+        foreach ($question_list as $key=>$questions) {
+
+//            $question = $questions->question_type;
+            $question = new Question();
+            $question->question_campaign_name = $campaign_name[0]??'demo campaign';
+            $question->question_campaign_id = $campaign_id[0]??0;
+            $question->question_type = $questions->question_type??'';
+            $question->answer_type = 'mcq';
+            $question->question_title = $questions->question_title??'';
+            $question->question_points = 0;
+            $question->question_position = $key+1;
+            $question->question_option_1 = isset($questions->question_option_1) ? $questions->question_option_1 : '';
+            $question->question_option_2 = isset($questions->question_option_2) ? $questions->question_option_2 : '';
+            $question->question_option_3 = isset($questions->question_option_3) ? $questions->question_option_3 : '';
+            $question->question_option_4 = isset($questions->question_option_4) ? $questions->question_option_4 : '';
+            $question->question_option_5 = isset($questions->question_option_5) ? $questions->question_option_5 : '';
+            $question->question_option_6 = isset($questions->question_option_6) ? $questions->question_option_6 : '';
+            $question->question_option_7 = isset($questions->question_option_7) ? $questions->question_option_7 : '';
+            $question->question_option_8 = isset($questions->question_option_8) ? $questions->question_option_8 : '';
+            $question->question_option_9 = isset($questions->question_option_9) ? $questions->question_option_9 : '';
+            $question->question_option_10 = isset($questions->question_option_10) ? $questions->question_option_10 : '';
+            $question->question_option_11 = isset($questions->question_option_11) ? $questions->question_option_11 : '';
+            $question->is_nps = 0;
+            $question->is_ces = 0;
+            $question->is_csat = 0;
+            $question->question_image = '';
+            $question->question_created_by = $user->id;
+            $question->save();
+        }
+        return $question;
+    }
+
+    public function deleteQuestionByCampaign($campaign_id){
+        $question = Question::where('question_campaign_id' ,$campaign_id);
+        $question->delete();
+    }
+
+    public function publishQuestionByCampaign($campaign_id){
+        $question = Question::where('question_campaign_id' ,$campaign_id)
+            ->update(['question_published_status' => 1,'question_status'=>1]);
+    }
+
+
 }
