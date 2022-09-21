@@ -4,7 +4,7 @@
     <link rel="stylesheet" href="{{asset('assets/css/custom-modal.css')}}">
     <style>
         .createSurveyWrap .createSurveySingleItem .itemInner .itemInfo h5 {
-            font-size: 19px;
+            font-size: 16px;
             font-weight: 600;
             line-height: 33px;
             color: #bf4488;
