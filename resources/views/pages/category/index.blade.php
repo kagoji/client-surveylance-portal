@@ -1,5 +1,18 @@
-@extends('layouts.master')
 
+@extends('layouts.master')
+@section('css')
+    <link rel="stylesheet" href="{{asset('assets/css/custom-new.css')}}">
+    <link rel="stylesheet" href="{{asset('assets/css/custom-modal.css')}}">
+    <style>
+        .createSurveyWrap .createSurveySingleItem .itemInner .itemInfo h5 {
+            font-size: 19px;
+            font-weight: 600;
+            line-height: 33px;
+            color: #bf4488;
+            margin-bottom: 5px;
+        }
+    </style>
+@endsection
 @section('content')
 
     <div class="content-wrapper">
@@ -8,98 +21,135 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="default-colour">Category List</h1>
+                        {{--<h1>Question</h1>--}}
                     </div>
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
-                            {{--<li class="breadcrumb-item"><a href="/home">Home</a></li>
-                            <li class="breadcrumb-item active">Question</li>--}}
+                            {{--<li class="breadcrumb-item"><a href="/home">Home</a></li>--}}
+                            {{--<li class="breadcrumb-item active">Question</li>--}}
                         </ol>
                     </div>
                 </div>
-            </div><!-- /.container-fluid -->
+            </div>
+            <!-- /.container-fluid -->
         </section>
 
-        <!-- Main content -->
-        <section class="content">
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="card">
-                            <div class="card-header">
-                                <div class="row d-flex align-items-center">
-                                    <div class="col-md-6">
+        <style>
+            .signUpWrap {
+                min-height: auto;
+            }
+            .createSurveyWrap .createSurveyTop {
+                margin-bottom: 40px;
+            }
+            .createSurveyWrap .createSurveyTop h4 {
+                padding-bottom: 5px;
+            }
+            .createSurveyWrap .createSurveyTop h2 {
+                margin: 10px 0  20px;
+            }
+            .signUpWrap .container {
+                max-width: 1140px;
+            }
+            .createSurveyWrap .createSurveyRow  {
+                margin: 0 -7.5px;
+            }
+            .createSurveyWrap .createSurveyRow  .createSurveyCol {
+                padding: 0 7.5px;
+            }
+            .createSurveyWrap .createSurveySingleItem{
+                min-height: 125px;
+            }
+            @media (max-width: 991px) {
+                .createSurveyWrap .createSurveySingleItem {
+                    min-height: 230px;
+                }
+            }
+            @media (max-width: 767px) {
+                .createSurveyWrap .createSurveySingleItem {
+                    min-height: auto ;
+                }
+                .createSurveyWrap .createSurveyRow .createSurveyCol.pt-5 {
+                    padding-top: 0 !important;
+                }
+                .signUpWrap {
+                    padding-top: 0;
+                }
+            }
+        </style>
 
+        <div class="signUpWrap createSurveyWrap">
+            <div class="container">
+                <div class="createSurveyTop">
+                    <h4 class="text-center">Template List</h4>
+                    {{--<h2 class="text-center">You May create update or delete question</h2>--}}
+                </div>
+                <div class="row createSurveyRow">
+                    @forelse($categories as $key=>$categorie)
+                        <div class="col-md-4 col-sm-4 col-xs-12 createSurveyCol">
+                            <div class="createSurveySingleItem mb-2">
 
+                                <div class="itemInner">
+                                    <div class="itemIcon">
+                                        <img src="{{asset('assets/img/signup/icon_2.svg')}}" alt="icon">
+                                        {{--<img src="{{asset('assets/images/bg_3.png')}}" alt="icon">--}}
                                     </div>
-                                    {{--<div class="col-md-6">
-                                        <a href="/question-create"><button class="custom-btn float-right"><b>+</b> CREATE QUESTIONNAIRE</button></a>
-                                    </div>--}}
+                                    <div class="itemInfo">
+                                        <h5><b>Type:</b> {{$categorie->category_name}}</h5>
+                                        <span><b>Question Total:</b>  {{$categorie->TOTAL}}</span><br>
+                                    </div>
                                 </div>
+                                {{--<a href="/demo-question-view/{{$categorie->id}}">--}}
+                                    <div class="card" style="margin-top: 10px" onclick="getQuestion({{$categorie->id}})">
+                                        <button class="custom-btn">Detail</button>
+                                    </div>
+                                {{--</a>--}}
                             </div>
-                        @include('layouts.msg')
-                            <!-- /.card-header -->
-                            <div class="card-body">
-                                <div class="table-responsive">
-                                <table id="dtHorizontalExample" class="table table-striped table-bordered table-sm <?php echo count($categories) < 2 ? 'table_min_height':''  ?>" cellspacing="0" width="100%">
-                                    <thead style="white-space: nowrap;">
-                                    <tr>
-                                        <th style="width: 10px">SERIAL</th>
-                                        <th>CATEGORY NAME</th>
-                                        <th>STATUS</th>
-                                        <th style="width: 160px">ACTION</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    @forelse($categories as $key=>$category)
-                                    <tr>
-                                        <td>{{ $categories->firstItem() + $key }}</td>
-                                        <td><span style="color: #CE367F">{{$category->category_name??'' }}</span></td>
-                                        <td style="color:{{$category->category_status==1?'Green':'Red'}} ">{{$category->category_status==1?'Publish':'Unpublish'}}</td>
+                        </div>
+                    @empty
+                        <tr><td colspan="12">No data found!</td></tr>
+                    @endforelse
 
-                                        <td>
-                                            <a href="/demo-question/{{$category->id}}" class="btn">
-                                                <i class="fa fa-eye"></i> Questions
-                                            </a>
+                </div>
+            </div>
+
+        </div>
 
 
 
+    </div>
 
 
-                                        </td>
-                                    </tr>
-                                    @empty
-                                        <tr><td colspan="12">No data found!</td></tr>
-                                    @endforelse
-
-                                    </tbody>
-                                </table>
-                                </div>
-                            </div>
-                            <!-- /.card-body -->
-                            <div class="card-footer clearfix">
-                                {{ $categories->links() }}
-                            </div>
+    <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog modal-log" role="document">
+            <div class="modal-content">
+                <div class="modal-header modal-head">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body modal-mainbody">
+                    <div class="awesome-button-section">
+                        <div class="awesome-button">
+                            <span class="fa fa-check checked-icon"></span>
+                            <h2 class="awesome-heaading" id="all_question">Awesome</h2>
+                            <p class="booking-text">Your Question <br> Has been Publish Successfully</p>
+                            <button type="button" class="ok-button" id="myBtn">Next</button>
                         </div>
                     </div>
                 </div>
-            </div><!-- /.container-fluid -->
-        </section>
-        <!-- /.content -->
+
+            </div>
+        </div>
     </div>
 
 @endsection
 
 @section('js')
     <script>
-        $(document).ready(function () {
-            $('#dtHorizontalExample').DataTable({
-                "scrollX": true
-            });
-
-        });
-
-
+        // $('button#survey_continue').on('click', function() {
+        // $('#modalSuccess').modal('hide');
+        // $("#modalComplete").css({
+        // "display": "block"
+        // });
+        // });
         function deleteBox(id) {
             var myForm_id = id;
             var file_id = '#delete_form_'+myForm_id;
@@ -123,31 +173,20 @@
                 }
             })
         };
+        function getQuestion(id) {
+            // alert(id)
+            $.ajax({
+                url: '/demo-question-modal/'+id,
+                type: "GET",
+                success: function(data) {
+                    console.log(data);
 
-
-        function publishbox(url,msg) {
-            swal({
-                title: "Are you sure?",
-                text: msg,
-                icon: "success",
-                buttons: [
-                    'No',
-                    'Yes, I am sure!'
-                ],
-                dangerMode: true,
-            }).then(function (isConfirm) {
-                if (isConfirm) {
-                    // swal({
-                    //     title: 'Shortlisted!',
-                    //     text: 'Candidates are successfully shortlisted!',
-                    //     icon: 'success'
-                    // }).then(function () {
-                    window.location = "/question/"+url;
-                    // });
-                } else {
-
+                    // $("#all_question").html(data);
+                    $('#all_question').html(data);
+                    $("#myModal").modal();
                 }
-            })
+            });
         }
     </script>
 @endsection
+
