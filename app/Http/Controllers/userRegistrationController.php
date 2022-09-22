@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Model\OTP;
 use App\Repositories\userRepository;
 use App\User;
 use Illuminate\Http\Request;
@@ -72,9 +73,9 @@ class userRegistrationController extends Controller
         }
     }
 
-    public function privacyProfileOtp($otp,$mob){
+    public function privacyProfileOtp($mob){
 //        return $save_otp = $otp;
-        return view('pages.user.privacy_otp_varify',compact('otp','mob'));
+        return view('pages.user.privacy_otp_varify',compact('mob'));
     }
 
 
@@ -104,8 +105,12 @@ class userRegistrationController extends Controller
                 Session::push('update_user_date',$user_date);
                 $data = Session::get('update_user_date');
                 $save_otp = $this->user->otpSave($request,'privacy');
-//            return view('pages.user.privacy_otp_varify',compact('save_otp'));
-                return redirect("/privacy-profile-otp/$save_otp->secret_key/$save_otp->msisdn");
+
+                $message = 'Surveylancer Client verification OTP code is ' . $save_otp->secret_key;
+
+                $otp_send = OTP::SendSMS($request->user_mobile, $message);
+
+                return redirect("/privacy-profile-otp/$save_otp->msisdn");
 //            return redirect("/privacy-profile-update")->with('success', 'Profile Update Successfully';
             }
             return redirect("/view-profile")->with('success', 'Profile Updated Successfully');
@@ -166,9 +171,23 @@ class userRegistrationController extends Controller
             $user_date['password']=$request->password;
             Session::push('user_date',$user_date);
 
-            $save_otp = $this->user->otpSave($request,'registration');
+            $today = date('Y-m-d');
+            $client_otp_info = \DB::table('otp_tbl')->where('msisdn', $request->user_mobile)->where('send_date', $today)->count();
+            if ($client_otp_info <= 10) {
+                $save_otp = $this->user->otpSave($request,'registration');
 
-            return redirect("/otp")->with('success', 'OTP is:'.$save_otp->secret_key);
+                $message = 'Surveylancer Client verification OTP code is ' . $save_otp->secret_key;
+
+                $otp_send = OTP::SendSMS($request->user_mobile, $message);
+
+                return redirect("/otp")->with('success', 'OTP send to your mobile '.$request->user_mobile);
+            }else {
+                return redirect('/otp')->with('errormessage', "Today limit is over, try tomorrow.");
+            }
+
+
+
+
         }catch (\Exception $e) {
             dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -210,8 +229,22 @@ class userRegistrationController extends Controller
     public function resendRegisterOtp(){
         try{
             $data = Session::get('user_date');
-            $save_otp = $this->user->otpUpdateSave($data[0]['user_mobile'],'registration');
-            return redirect("/otp")->with('success', 'OTP is:'.$save_otp->secret_key);
+
+
+            $today = date('Y-m-d');
+            $client_otp_info = \DB::table('otp_tbl')->where('msisdn', $data[0]['user_mobile'])->where('send_date', $today)->count();
+            if ($client_otp_info <= 10) {
+                $save_otp = $this->user->otpUpdateSave($data[0]['user_mobile'],'registration');
+
+                $message = 'Surveylancer Client verification OTP code is ' . $save_otp->secret_key;
+
+                $otp_send = OTP::SendSMS($data[0]['user_mobile'], $message);
+
+                return redirect("/otp")->with('success', 'OTP send to your mobile '.$data[0]['user_mobile']);
+            }else {
+                return redirect('/otp')->with('errormessage', "Today limit is over, try tomorrow.");
+            }
+
         }catch (\Exception $e) {
             dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -278,8 +311,8 @@ class userRegistrationController extends Controller
         return view('pages.user.forget_password');
     }
 
-    public function userOtp($otp){
-        $success = $otp;
+    public function userOtp($mobile){
+        $success = $mobile;
         return view('pages.user.otp_varify',compact('success'));
     }
 
@@ -316,11 +349,23 @@ class userRegistrationController extends Controller
             }
             session()->forget('forget_mobile');
             Session::push('forget_mobile',$mobile_number);
-            $save_otp = $this->user->otpUpdateSave($mobile_number,$type);
-            $success = $save_otp->secret_key;
-//          return $request->all();
-//          return view('pages.user.otp_varify',compact('success'));
-            return redirect("/user-otp/$success");
+
+
+            $today = date('Y-m-d');
+            $client_otp_info = \DB::table('otp_tbl')->where('msisdn', $mobile_number)->where('send_date', $today)->count();
+            if ($client_otp_info <= 10) {
+                $save_otp = $this->user->otpUpdateSave($mobile_number,$type);
+
+                $message = 'Surveylancer Client verification OTP code is ' . $save_otp->secret_key;
+
+                $otp_send = OTP::SendSMS($mobile_number, $message);
+
+                return redirect("/user-otp/$mobile_number")->with('success', 'OTP send to your mobile '.$mobile_number);
+            }else {
+                return redirect("/user-otp/$mobile_number")->with('errormessage', "Today limit is over, try tomorrow.");
+            }
+
+
         }catch (\Exception $e) {
             dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -392,10 +437,25 @@ class userRegistrationController extends Controller
     public function resentOtp(){
         try{
             $data = Session::get('forget_mobile');
-            $save_otp = $this->user->otpUpdateSave($data[0],'forget password');
+
 //            session()->forget('forget_mobile');
-            return redirect("/user-otp/$save_otp->secret_key")->with('success', 'OTP Send!');
+            //return redirect("/user-otp/$save_otp->secret_key")->with('success', 'OTP Send!');
 //            return back()->with('success', 'OTP Send!');
+
+            $today = date('Y-m-d');
+            $client_otp_info = \DB::table('otp_tbl')->where('msisdn', $data[0])->where('send_date', $today)->count();
+            if ($client_otp_info <= 10) {
+                $save_otp = $this->user->otpUpdateSave($data[0],'forget password');
+
+                $message = 'Surveylancer Client verification OTP code is ' . $save_otp->secret_key;
+
+                $otp_send = OTP::SendSMS($data[0], $message);
+
+                return redirect("/user-otp/$data[0]")->with('success', 'OTP Send!');
+            }else {
+                return redirect('/forget-password')->with('errormessage', "Today limit is over, try tomorrow.");
+            }
+
         }catch (\Exception $e) {
             dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -407,8 +467,20 @@ class userRegistrationController extends Controller
     public function resendProfileOtp(){
         try{
             $user = Auth::user();
-            $save_otp = $this->user->otpUpdateSave($user->user_mobile,'registration');
-            return redirect("/privacy-profile-otp/$save_otp->secret_key/$user->user_mobile")->with('success', 'OTP Send!');
+
+            $today = date('Y-m-d');
+            $client_otp_info = \DB::table('otp_tbl')->where('msisdn', $user->user_mobile)->where('send_date', $today)->count();
+            if ($client_otp_info <= 10) {
+                $save_otp = $this->user->otpUpdateSave($user->user_mobile,'registration');
+
+                $message = 'Surveylancer Client verification OTP code is ' . $save_otp->secret_key;
+
+                $otp_send = OTP::SendSMS($user->user_mobile, $message);
+
+                return redirect("/privacy-profile-otp/$user->user_mobile")->with('success', 'OTP Send!');
+            }else {
+                return redirect('/view-profile')->with('errormessage', "Today limit is over, try tomorrow.");
+            }
         }catch (\Exception $e) {
             dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();

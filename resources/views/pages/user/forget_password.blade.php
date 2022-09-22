@@ -20,14 +20,14 @@
                             <div class="signupFormContent">
                                 <div class="signupFormContentInner">
                                     <h3 class="signupTitle text-center"> <span>Forgot password </span> </h3>
-                                    <p class="text-center signupPara">Select Email Or Mobile Number </p>
+                                    <p class="text-center signupPara">Your Mobile Number </p>
                                     <div class=""> @include('layouts.msg')</div>
                                     <div class="signupForm">
                                         <form action="{{ route('forget-password-otp') }}" method="post">
                                             {!! csrf_field() !!}
                                             <div class="row">
                                                 <div class="col-md-12 col-sm-12 col-xs-12">
-                                                    <div class="form-group">
+                                                    {{--<div class="form-group">
                                                         <div class="customInput text-center">
                                                             <input type="radio" onclick="myInputMobEmail($(this).val())" id="age1" name="age" value="email" checked>
                                                             <label for="age1">Email</label>
@@ -35,9 +35,9 @@
                                                             <label for="age2">Phone Number</label>
 
                                                         </div>
-                                                    </div>
+                                                    </div>--}}
                                                 </div>
-                                                <div class="col-md-12 col-sm-12 col-xs-12" id="email-content">
+                                                {{--<div class="col-md-12 col-sm-12 col-xs-12" id="email-content">
                                                     <div class="form-group">
                                                         <div class="customInput">
                                                             <input type="email" onkeypress="return onlyNumberKey(event)"  value="{{ old('email') }}" name="email" class="form-control mob-input" id="email" placeholder="Enter Email" required>
@@ -46,11 +46,11 @@
                                                             @enderror
                                                         </div>
                                                     </div>
-                                                </div>
-                                                <div class="col-md-12 col-sm-12 col-xs-12" id="phone-content" hidden>
+                                                </div>--}}
+                                                <div class="col-md-12 col-sm-12 col-xs-12" id="phone-content">
                                                     <div class="form-group">
                                                         <div class="customInput">
-                                                            <input type="tel" onkeypress="return onlyNumberKey(event)" value="{{ old('user_mobile') }}" name="user_mobile" class="form-control mob-input" id="user_mobile" placeholder="Enter Mobile Number">
+                                                            <input type="tel" value="{{ old('user_mobile') }}" name="user_mobile" class="form-control mob-input" id="user_mobile" placeholder="Enter Mobile Number">
                                                             @error('user_mobile')
                                                             <div class="alert alert-danger">{{ $message }}</div>
                                                             @enderror

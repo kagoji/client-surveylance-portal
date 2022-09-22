@@ -17,7 +17,7 @@
                             <div class="col-md-12 col-sm-12 col-sx-12">
                                 <div class="signupFormContent">
                                     <div class="signupFormContentInner">
-                                        <h3 class="signupTitle text-center"> <span>OTP Verification {{$otp}}</span> </h3>
+                                        <h3 class="signupTitle text-center"> <span>OTP Verification</span> </h3>
                                         <h3 class="text-center"> <span>OTP Send To {{$mob}}</span> </h3>
                                         <p class="text-center signupPara">OTP Expires After 5 Minutes </p>
                                         <div class=""> @include('layouts.msg')</div>

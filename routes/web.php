@@ -31,7 +31,7 @@ use Illuminate\Support\Facades\Route;
     Route::get('/', 'userRegistrationController@registrationUser')->name('/')->middleware(['check_url']);
     Route::get('/user-registration', 'userRegistrationController@RegistarUserView')->name('user-registration');
     Route::post('/user-insert', 'userRegistrationController@saveRegistarUser')->name('user-insert');
-    Route::get('/user-otp/{otp}', 'userRegistrationController@userOtp')->name('user-otp');
+    Route::get('/user-otp/{mobile}', 'userRegistrationController@userOtp')->name('user-otp');
     Route::get('/otp', 'userRegistrationController@otp')->name('otp');
     Route::get('/resent-otp', 'userRegistrationController@resentOtp')->name('resend-otp');
     Route::get('/resend-register-otp', 'userRegistrationController@resendRegisterOtp')->name('resend-register-otp');
@@ -65,7 +65,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::post('/profile-update', 'userRegistrationController@updateProfile')->name('profile-update');
     Route::get('/survey', 'surveyController@survey')->name('survey');
     Route::post('/privacy-profile-update', 'userRegistrationController@updatePrivacyProfile')->name('privacy-profile-update');
-    Route::get('/privacy-profile-otp/{otp}/{mob}', 'userRegistrationController@privacyProfileOtp')->name('privacy-profile-otp');
+    Route::get('/privacy-profile-otp/{mob}', 'userRegistrationController@privacyProfileOtp')->name('privacy-profile-otp');
     Route::post('/submit-privacy-profile-update', 'userRegistrationController@submitUpdatePrivacyProfile')->name('submit-privacy-profile-update');
 
 

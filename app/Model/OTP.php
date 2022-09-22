@@ -54,7 +54,7 @@ class OTP extends Model
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 		$htmlText = curl_exec($ch);
 		
-		\App\OTP::SMSLogWrite($mobileno,$plaintext,$htmlText);
+		\App\Model\OTP::SMSLogWrite($mobileno,$plaintext,$htmlText);
 		curl_close($ch);
 		
 		//echo $htmlText;
