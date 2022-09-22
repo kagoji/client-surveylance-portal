@@ -82,6 +82,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/question-campaign', 'questionController@questionCampaign')->name('question-campaign');
     Route::get('/publish-question', 'questionController@publishQuestion')->name('publish-question');
     Route::get('/search-question', 'questionController@searchQuestion')->name('search-question');
+    Route::get('/campaign-question-list/campaign/{id}', 'questionController@campaignQuestion')->name('question-edit');
 
 
     //report
@@ -108,6 +109,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/demo-question-discourage', 'demoQuestionController@discourage')->name('demo-question-discourage');
     Route::get('/demo-question-publish', 'demoQuestionController@publish')->name('demo-question-publish');
     Route::resource('/demo-question', 'demoQuestionController')->name('*','demo-question');
+    Route::get('/demo-question-create-modal', 'demoQuestionController@demoQuestionCreate')->name('demo-question');
 });
 
 

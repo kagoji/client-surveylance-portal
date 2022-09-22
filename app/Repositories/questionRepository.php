@@ -322,6 +322,13 @@ class questionRepository
         $questions = $questions->orderBy('question_campaign_id')->paginate(10);
         return $questions;
     }
+    public function getCampaignQuestionList($campaign){
+            $questions = DB::table('question_tbl')->select('question_tbl.*','campaign_tbl.campaign_name','campaign_tbl.id as campaign_id');
+            $questions = $questions->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id');
+            $questions = $questions->where('question_campaign_id',$campaign);
+            $questions = $questions->orderBy('question_campaign_id')->paginate(10);
+            return $questions;
+        }
 
     public function saveBatchQuestion($question_list){
         $user = Auth::user();

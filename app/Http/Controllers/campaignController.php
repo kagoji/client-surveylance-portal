@@ -74,7 +74,8 @@ class campaignController extends Controller
                 return back()->withErrors($validation)->withInput();
             }
             $success = $this->campaign->saveCampaign($request);
-            return redirect('/campaign')->with('success', 'Campaign Create Successfully!');
+            return redirect('/question/create?campaign_category='.$success->id)->with('success', 'Campaign Create Successfully!');
+//            return redirect('/campaign')->with('success', 'Campaign Create Successfully!');
 //        return back()->with('success', 'Campaign Create Successfully!');
         }catch (\Exception $e) {
             dd($e->getMessage());

@@ -23,6 +23,11 @@
             overflow: hidden;
         }
 
+        select[readonly]
+        {
+            pointer-events: none;
+        }
+
     </style>
 @endsection
 @section('content')
@@ -77,10 +82,10 @@
                                             <div class="form-group formBox">
                                                 <label class="col-form-label" for="inputSuccess"> Campaign Category <span style="color: red">*</span></label>
                                                 <div class="formInput">
-                                                    <select class="custom-select" name="campaign_category" id="campaign_category" required>
+                                                    <select class="custom-select" name="campaign_category" readonly id="campaign_category" required>
                                                         <option value="">Select</option>
                                                         @foreach($categorys as $category)
-                                                        <option value="{{ $category->id }}" {{ old('campaign_category') == $category->id ? 'selected' : '' }}>{{$category->category_name}}</option>
+                                                        <option value="{{ $category->id }}" {{ $current_category == $category->id ? 'selected' : '' }}>{{$category->category_name}}</option>
                                                         @endforeach
                                                     </select>
                                                     @error('campaign_category')
@@ -178,10 +183,10 @@
                                         </div>
                                         <div class="col-md-4 col-sm-6 col-12">
                                             <div class="form-group formBox">
-                                                <label class=" col-form-label" for="inputSuccess"> Campaign Zone Detail </label>
+                                                <label class=" col-form-label" for="inputSuccess"> <span style="color: red">*</span> Campaign Zone Detail </label>
                                                 <div class="formInput campaign_zone_div">
                                                     {{--<input type="text" value="{{ old('campaign_zone') }}" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail">--}}
-                                                    <select id="campaign_zone" name="campaign_zone[]" multiple class="form-control" >
+                                                    <select id="campaign_zone" name="campaign_zone[]" required multiple class="form-control" >
                                                         @forelse($districts as $key=>$district)
                                                         <option value="{{$district->id}}">{{$district->district_name}}</option>
                                                         @empty

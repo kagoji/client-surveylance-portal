@@ -54,16 +54,16 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="createBtnItemWrap d-flex align-items-center justify-content-end nh-background" style="display: inline-block">
-                                        <a href="/campaign-create"><button class="btn custom-btn  float-right"><b>+</b> CREATE NEW CAMPAIGN</button></a>
-                                        <?php if (count($campaigns) > 0) { ?>
-                                            <a href="/question-create">
-                                                <button class="custom-btn float-left"><b>+</b> CREATE QUESTIONNAIRE</button>
-                                            </a>
-                                        <?php } else { ?>
-                                            <a onclick="return confirmCampaign()">
-                                                <button class="custom-btn float-left"><b>+</b> CREATE QUESTIONNAIRE</button>
-                                            </a>
-                                        <?php } ?>
+                                        <a href="/campaign/create"><button class="btn custom-btn  float-right"><b>+</b> CREATE NEW CAMPAIGN</button></a>
+                                        {{--<?php if (count($campaigns) > 0) { ?>--}}
+                                            {{--<a href="/question-create">--}}
+                                                {{--<button class="custom-btn float-left"><b>+</b> CREATE QUESTIONNAIRE</button>--}}
+                                            {{--</a>--}}
+                                        {{--<?php } else { ?>--}}
+                                            {{--<a onclick="return confirmCampaign()">--}}
+                                                {{--<button class="custom-btn float-left"><b>+</b> CREATE QUESTIONNAIRE</button>--}}
+                                            {{--</a>--}}
+                                        {{--<?php } ?>--}}
                                     </div>
 
                                 </div>
@@ -93,7 +93,7 @@
                                         <tr>
                                             <td>{{ $campaigns->firstItem() + $key }}</td>
                                             {{--<td>{{$campaign->campaign_name}}</td>--}}
-                                            <td><span style="color: #CE367F">{{$campaign->campaign_title}}</span><br>{{date("F j, Y, g:i a",strtotime($campaign->created_at))}}</td>
+                                            <td><span style="color: #CE367F"><a href="/campaign-question-list/campaign/{{$campaign->id}}">{{$campaign->campaign_title}}</a></span><br>{{date("F j, Y, g:i a",strtotime($campaign->created_at))}}</td>
                                             <td>{{$campaign->getCategory->category_name??''}}</td>
                                             <td>{{date("d/m/Y", strtotime($campaign->campaign_start_date))}}</td>
                                             <td>{{date("d/m/Y", strtotime($campaign->campaign_end_date))}}</td>

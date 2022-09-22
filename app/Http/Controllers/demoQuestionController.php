@@ -174,7 +174,7 @@ class demoQuestionController extends Controller
 
     public function discourage(){
         $campaign_id = Session::get('last_campaign_id');
-        $this->question->deleteQuestionByCampaign($campaign_id);
+        $this->question->deleteQuestionByCampaign($campaign_id[0]);
 //        $question = Question::where('question_campaign_id' ,$campaign_id);
 //        $question->delete();
         session()->forget('last_campaign_category');
@@ -191,6 +191,36 @@ class demoQuestionController extends Controller
         session()->forget('last_campaign_category');
         session()->forget('last_campaign_title');
         session()->forget('last_campaign_id');
-        return redirect('/question')->with('success', 'Question Publish Successfully!');
+        $url = '/campaign-question-list/campaign/'.$campaign_id[0];
+        return redirect($url)->with('success', 'Question Publish Successfully!');
+    }
+
+    public function demoQuestionCreate(){
+        try{
+            $campaign_id = Session::get('last_campaign_id');
+            if($campaign_id > 0) {
+                $user = Auth::user();
+                $campaign_detail = Campaign::where('id',$campaign_id)->first();
+                if($user->id != $campaign_detail->campaign_requester_id){
+                    return back()->with('error_msg', 'Invalid Campaign!');
+                }
+
+                $question = Question::where('question_campaign_id',$campaign_id)->get();
+                if(count($question)>0){
+                    $question_count = count($question);
+                }else{
+                    $question_count = 0;
+                }
+//            return $question_count;
+                return view('pages.demo-question.create_modal', compact('campaign_detail','question_count'));
+            }else{
+                return back()->with('error_msg','please select campaign');
+            }
+        }catch (\Exception $e) {
+            dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Something wrong!!!'];
+        }
     }
 }

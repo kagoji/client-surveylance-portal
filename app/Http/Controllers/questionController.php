@@ -303,4 +303,27 @@ class questionController extends Controller
             return ['status' => false, 'message' => 'Something wrong!!!'];
         }
     }
+
+    public function campaignQuestion($id){
+        try{
+
+            $user = Auth::user();
+            $campaign_detail = Campaign::where('id',$id)->first();
+            if($user->id != $campaign_detail->campaign_requester_id){
+                return back()->with('error_msg', 'Invalid Campaign!');
+            }
+
+            $user = Auth::user();
+            $campaigns = Campaign::where('campaign_requester_id',$user->id)->get();
+            $questions = $this->question->getCampaignQuestionList($id);
+            $campaign_id = $id;
+
+            return view('pages.question.campaign_question', compact('questions','campaigns','campaign_id'));
+        }catch (\Exception $e) {
+            dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Something wrong!!!'];
+        }
+    }
 }

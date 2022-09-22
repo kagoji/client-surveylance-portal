@@ -27,8 +27,10 @@ class demoCampaignController extends Controller
 //        return view('pages/demo-campaign/demo_question');
         try{
             $categorys = Category::where('category_status',1)->get();
+            $select_category = Session::get('campaign_category');
+            $current_category = $select_category[0];
             $districts = DB::table('districts')->get();
-            return view('pages/demo-campaign/create',compact('categorys','districts'));
+            return view('pages/demo-campaign/create',compact('categorys','districts','current_category'));
         }catch (\Exception $e) {
             dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -51,8 +53,20 @@ class demoCampaignController extends Controller
             Session::push('last_campaign_category',$success->campaign_category);
             Session::push('last_campaign_title',$success->campaign_name);
             Session::push('last_campaign_id',$success->id);
+
+
+            $campaign_category_id = Session::get('last_campaign_category');
+            $demo_question_list_store = DB::table('demo_question_tbl')->where('question_category',$request->campaign_category)->get();
+            if(count($demo_question_list_store)==0){
+                return redirect('/campaign')->with('error_msg', 'No question found for such type of category!');
+            }else{
+                $save_question = $this->question->saveBatchQuestion($demo_question_list_store);
+                return redirect('/demo-question-list')->with('success', 'Question Added Successfully!');
+            }
+
+
 //            return redirect('/campaign')->with('success', 'Campaign Create Successfully!');
-            return view('pages/demo-campaign/demo_question');
+//            return view('pages/demo-campaign/demo_question');
 //        return back()->with('success', 'Campaign Create Successfully!');
         }catch (\Exception $e) {
             dd($e->getMessage());

@@ -208,12 +208,17 @@
 
                                                 </div>
                                             </div>
-                                            <div class="col-md-12" style="display: flex;justify-content: end;">
+                                            <div class="col-md-12" style="display: flex;justify-content: space-between;">
                                                 @if($last_question!=null)
                                                 <div class="btn pull-left">
-                                                    <a href="/question/{{$last_question[0]}}/edit"><button type="button" id="survey_info" class="btn custom-btn float-right">Back</button></a>
+                                                    <a href="/question/{{$last_question[0]}}/edit"><button type="button" id="survey_info" class="btn custom-btn float-left">Back</button></a>
                                                 </div>
                                                 @endif
+                                                    @if($last_question==null)
+                                                        <div class="btn pull-left">
+                                                            <a href="/campaign"><button type="button" id="survey_info" class="btn custom-btn float-left">Exit</button></a>
+                                                        </div>
+                                                    @endif
                                                 <div class="btn text-right">
                                                     <button type="submit" id="survey_info" class="btn custom-btn float-right">Save & Next</button>
                                                 </div>
@@ -225,7 +230,7 @@
                                 @if($last_question!=null)
                                 <div class="col-md-12">
                                     <div class="card">
-                                        <button class="btn custom-btn publish_qus">PUBLISH QUESTIONNAIRE</button>
+                                        <button style="background-color: royalblue" class="btn custom-btn publish_qus">PUBLISH QUESTIONNAIRE</button>
                                     </div>
 
                                 </div>
