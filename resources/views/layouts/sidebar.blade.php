@@ -117,14 +117,38 @@
                     </a>
                 </li>--}}
 
-                <li class="nav-item">
-                    {{--<a href="/campaign" class="nav-link">--}}
+               {{-- <li class="nav-item">
+                    --}}{{--<a href="/campaign" class="nav-link">--}}{{--
                     <a href="/campaign-create" class="nav-link">
                         <i class="nav-icon fas fa-columns"></i>
                         <p>
                             Campaign
                         </p>
                     </a>
+                </li>--}}
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon fas fa-columns"></i>
+                        <p>
+                            Campaign
+                            <i class="right fas fa-angle-left"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="/campaign-create" class="nav-link">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>List</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/campaign/create" class="nav-link">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Create</p>
+                            </a>
+                        </li>
+
+                    </ul>
                 </li>
                 <li class="nav-item">
                     <a href="/question-create" class="nav-link">
