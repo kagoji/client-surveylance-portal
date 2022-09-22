@@ -37,6 +37,9 @@
                                                 <?php
                                                 $status = isset($_GET['campaign_status']) ? $_GET['campaign_status'] : '';
                                                 ?>
+                                                    <div class="col-md-3">
+                                                        <label><h5>Select Status: </h5></label>
+                                                    </div>
                                                 <div class="col-md-4">
                                                     <select class="custom-select" onchange="campaignSearch(this)" name="campaign_status" id="campaign_status">
                                                         <option value="">All</option>
