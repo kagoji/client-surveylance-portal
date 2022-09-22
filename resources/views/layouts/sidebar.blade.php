@@ -126,6 +126,15 @@
                         </p>
                     </a>
                 </li>--}}
+
+                 <li class="nav-item">
+                    <a href="/dashboard" class="nav-link">
+                        <i class="nav-icon fas fa-columns"></i>
+                        <p>
+                            Dashboard
+                        </p>
+                    </a>
+                </li>
                 <li class="nav-item">
                     <a href="#" class="nav-link">
                         <i class="nav-icon fas fa-columns"></i>
@@ -136,13 +145,13 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="/campaign-create" class="nav-link">
+                            <a href="campaign" class="nav-link">
                                 <i class="far fa-circle nav-icon"></i>
                                 <p>List</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="/campaign/create" class="nav-link">
+                            <a href="/campaign-create" class="nav-link">
                                 <i class="far fa-circle nav-icon"></i>
                                 <p>Create</p>
                             </a>
@@ -151,7 +160,8 @@
                     </ul>
                 </li>
                 <li class="nav-item">
-                    <a href="/question-create" class="nav-link">
+                    {{--<a href="/question-create" class="nav-link">--}}
+                    <a href="/question" class="nav-link">
                         <i class="nav-icon fas fa-columns"></i>
                         <p>
                             Question
@@ -159,7 +169,8 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="/question/campaign/participate/countdown" class="nav-link">
+                    {{--<a href="/question/campaign/participate/countdown" class="nav-link">--}}
+                    <a href="/question-report" class="nav-link">
                         <i class="nav-icon fas fa-columns"></i>
                         <p>
                             Report
@@ -168,7 +179,7 @@
                 </li>
                 <li class="nav-item">
                     {{--<a href="/campaign" class="nav-link">--}}
-                    <a href="/category" class="nav-link">
+                    <a href="/template" class="nav-link">
                         <i class="nav-icon fas fa-columns"></i>
                         <p>
                             Template

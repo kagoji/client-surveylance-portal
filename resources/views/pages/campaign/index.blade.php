@@ -97,7 +97,7 @@
                         </a>
                     </div>
                     <div class="col-md-4 col-sm-6 col-xs-12 createSurveyCol">
-                        <a href="/category">
+                        <a href="/template">
                         {{--<a href="/demo-campaign-create">--}}
                         <div class="createSurveySingleItem">
                             <div class="itemInner">
@@ -106,7 +106,7 @@
                                 </div>
                                 <div class="itemInfo">
                                     <h5>Create Your Survey</h5>
-                                    <p>Build your survey from scratch or ready written.</p>
+                                    <p>Build your survey from ready template.</p>
                                 </div>
                             </div>
                         </div>
@@ -125,13 +125,13 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-12 col-sm-12 col-xs-12 createSurveyCol inh-background pt-5">
+                    {{--<div class="col-md-12 col-sm-12 col-xs-12 createSurveyCol inh-background pt-5">
                         <a href="/campaign">
                             <div class="card">
                                 <button class="custom-btn">Campaign List</button>
                             </div>
                         </a>
-                    </div>
+                    </div>--}}
                 </div>
             </div>
             <div class="modal fade modal-bk-hide" id="modalSuccess" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">

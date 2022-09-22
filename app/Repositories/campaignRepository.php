@@ -39,7 +39,7 @@ class campaignRepository implements campaignRepositoryInterface
                 'campaign_total_cost.required' => "Campaign Total Cost is Required",
                 'campaign_for.required' => "Campaign For is Required",
                 'target_user_type.required' => "Target User Type is Required",
-                'campaign_target_user.required' => "Campaign Target User is Required",
+                'campaign_target_user.required' => "Campaign Total Target User is Required",
 //                'campaign_image.required' => "Campaign Image is Required",
 
             ]
@@ -85,7 +85,8 @@ class campaignRepository implements campaignRepositoryInterface
             $campaign->campaign_physical_prize = $request->campaign_physical_prize;
 //            $campaign->campaign_zone = $request->campaign_zone;
             $campaign->campaign_zone = isset($request->campaign_zone)?implode(",", $request->campaign_zone):'';
-            $campaign->campaign_total_num_of_zone = $request->campaign_total_num_of_zone;
+//            $campaign->campaign_total_num_of_zone = $request->campaign_total_num_of_zone;
+            $campaign->campaign_total_num_of_zone = isset($request->campaign_zone)?count($request->campaign_zone):0;
             $campaign->is_conditional_question = isset($request->is_conditional_question)?$request->is_conditional_question:0;
             $campaign->is_paid_campaign = isset($request->is_paid_campaign)?$request->is_paid_campaign:0;
             $campaign->is_hidden_campaign = isset($request->is_hidden_campaign)?$request->is_hidden_campaign:0;

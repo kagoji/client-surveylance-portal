@@ -176,9 +176,9 @@
 
                                         <div class="form-group row">
                                             <div class="col-md-6">
-                                                <label class="col-md-6 col-form-label" for="inputSuccess"> Campaign Target User <span style="color: red">*</span></label>
+                                                <label class="col-md-6 col-form-label" for="inputSuccess"> Campaign Total Target User <span style="color: red">*</span></label>
                                                 <div class="col-md-12">
-                                                    <input type="number" min="1" value="{{ old('campaign_target_user',$campaign->campaign_target_user) }}" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
+                                                    <input type="number" min="1" value="{{ old('campaign_target_user',$campaign->campaign_target_user) }}" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Total Target User" required>
                                                     @error('campaign_target_user')
                                                     <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
@@ -216,7 +216,7 @@
                                                     @enderror
                                                 </div>
                                             </div>
-                                            <div class="col-md-6">
+                                            {{--<div class="col-md-6">
                                                 <label class=" col-md-6 col-form-label" for="inputSuccess"> Campaign Number Of Zone </label>
                                                 <div class="col-md-12">
                                                     <input type="number" min="0" value="{{ old('campaign_total_num_of_zone',$campaign->campaign_total_num_of_zone) }}" name="campaign_total_num_of_zone" class="form-control " id="campaign_total_num_of_zone" placeholder="Campaign Number Of Zone">
@@ -224,7 +224,7 @@
                                                     <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
                                                 </div>
-                                            </div>
+                                            </div>--}}
                                         </div>
 
                                         <div class="form-group row">

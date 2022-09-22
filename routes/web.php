@@ -52,6 +52,9 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/home', function () {
         return view('dashboard');
     });
+    //Dashboard
+
+    Route::get('/dashboard', 'dashboardController@index')->name('view-profile');
 
     //user
     // Route::get('/welcome', 'userRegistrationController@welcome')->name('/welcome');
@@ -86,6 +89,7 @@ Route::group(['middleware' => ['auth']], function() {
 
 
     //report
+    Route::get('/question-report', 'QuestionAnswerController@getQuestionReport')->name('campaign-create');
     Route::get('/admin/campaign/participate/countdown',array('as'=>'Campaign Survey Countdown' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getAllContentCountdown'));
     Route::get('/question/campaign/participate/countdown',array('as'=>'Campaign Survey Countdown' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getAllQuestionContentCountdown'));
     Route::get('/corelation/report',array('as'=>'Corelation Report' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@CorelationReport'));
@@ -97,7 +101,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/all/admin/campaign/participate/question-{question_id}/{option}',array('as'=>'Campaign Wise Participate Count' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@question'));
 
     //category
-    Route::get('/category', 'categoryController@index')->name('campaign-create');
+    Route::get('/template', 'categoryController@index')->name('campaign-create');
     Route::get('/demo-question-view/{id}', 'categoryController@demoQuestion')->name('edit-profile');
     Route::get('/demo-question-modal/{id}', 'categoryController@demoQuestionModal')->name('edit-profile');
 

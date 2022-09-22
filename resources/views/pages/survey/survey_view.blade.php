@@ -132,7 +132,7 @@
             <h2 class="text-center">How would you like to get start?</h2>
         </div>
         <div class="row createSurveyRow">
-            <div class="col-md-6 col-sm-4 col-xs-12 createSurveyCol">
+            <div class="col-md-4 col-sm-4 col-xs-12 createSurveyCol">
                 <div class="createSurveySingleItem" data-toggle="modal" data-target="#modal-primary">
                     <div class="itemInner">
                         <div class="itemIcon">
@@ -154,12 +154,12 @@
                         </div>
                         <div class="itemInfo">
                             <h5>Create Your Survey</h5>
-                            <p>Build your survey from scratch or ready written.</p>
+                            <p>Build your survey from ready Template.</p>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-6 col-sm-4 col-xs-12 createSurveyCol">
+            <div class="col-md-4 col-sm-4 col-xs-12 createSurveyCol">
                 <div class="createSurveySingleItem"data-toggle="modal" data-target="#contactInfo">
                     <div class="itemInner">
                         <div class="itemIcon">
@@ -283,9 +283,9 @@
                         </div>
                         <div class="col-md-4 col-sm-6 col-12">
                             <div class="form-group formBox">
-                                <label class="col-form-label" for="inputSuccess"> Campaign Target User <span style="color: red">*</span></label>
+                                <label class="col-form-label" for="inputSuccess"> Campaign Total Target User <span style="color: red">*</span></label>
                                 <div class="formInput">
-                                    <input type="number" min="1" step="0.00" value="" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
+                                    <input type="number" min="1" step="0.00" value="" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Total Target User" required>
                                     <span id="campaign_target_user_status" style="color: red"></span>
                                 </div>
                             </div>
@@ -313,7 +313,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-8 col-sm-6 col-12">
+                        {{--<div class="col-md-8 col-sm-6 col-12">
                             <div class="form-group formBox">
                                 <label class=" col-form-label" for="inputSuccess"> Campaign Number Of Zone </label>
                                 <div class="formInput">
@@ -321,7 +321,7 @@
                                     <span id="campaign_total_num_of_zone_status" style="color: red"></span>
                                 </div>
                             </div>
-                        </div>
+                        </div>--}}
                     </div>
 
                     <div class="modal-footer justify-content-end">

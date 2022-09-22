@@ -28,7 +28,7 @@ class userLoginController extends Controller
                     if(!empty($remember_me)){
                         Auth::login(Auth::user()->id,true);
                     }
-                    return redirect("/campaign");
+                    return redirect("/dashboard");
                 }else{
                     return back()->with('error_msg', 'This credentials do not match our records. !');
                 }
@@ -37,7 +37,7 @@ class userLoginController extends Controller
                     if(!empty($remember_me)){
                         Auth::login(Auth::user()->id,true);
                     }
-                    return redirect("/campaign");
+                    return redirect("/dashboard");
                 }else{
                     return back()->with('error_msg', 'This credentials do not match our records. !');
                 }

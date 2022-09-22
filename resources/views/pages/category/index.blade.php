@@ -85,6 +85,10 @@
                 </div>
                 <div class="row createSurveyRow">
                     @forelse($categories as $key=>$categorie)
+                        @if($categorie->TOTAL==0)
+                            @continue
+                        @endif
+
                         <div class="col-md-4 col-sm-4 col-xs-12 createSurveyCol">
                             <div class="createSurveySingleItem mb-2">
 

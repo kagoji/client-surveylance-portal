@@ -172,9 +172,9 @@
                                         </div>
                                         <div class="col-md-4 col-sm-6 col-12">
                                             <div class="form-group formBox">
-                                                <label class="col-form-label" for="inputSuccess"> Campaign Target User <span style="color: red">*</span></label>
+                                                <label class="col-form-label" for="inputSuccess"> Campaign Total Target User <span style="color: red">*</span></label>
                                                 <div class="formInput">
-                                                    <input type="number" step="0.00" min="1" value="{{ old('campaign_target_user') }}" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Target User" required>
+                                                    <input type="number" step="0.00" min="1" value="{{ old('campaign_target_user') }}" name="campaign_target_user" class="form-control " id="campaign_target_user" placeholder="Campaign Total Target User" required>
                                                     @error('campaign_target_user')
                                                     <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
@@ -211,7 +211,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-md-8 col-sm-6 col-12">
+                                        {{--<div class="col-md-8 col-sm-6 col-12">
                                             <div class="form-group formBox">
                                                 <label class=" col-form-label" for="inputSuccess"> Campaign Number Of Zone </label>
                                                 <div class="formInput">
@@ -221,7 +221,7 @@
                                                     @enderror
                                                 </div>
                                             </div>
-                                        </div>
+                                        </div>--}}
 
                                         <div class="col-md-12">
                                             <div class="form-group formBox">

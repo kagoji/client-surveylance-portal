@@ -2015,6 +2015,11 @@ class QuestionAnswerController extends Controller
     /********************************************
     ## Show the list of all Content
      *********************************************/
+    public function getQuestionReport(){
+        $user = Auth::user();
+        $campaign = \App\Campaign::where('campaign_requester_id',$user->id)->first();
+        return redirect('/question/campaign/participate/countdown?search_campaign_id='.$campaign->id);
+    }
     public function getAllQuestionContentCountdown()
     {
         try{
