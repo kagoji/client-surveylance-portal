@@ -100,10 +100,12 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/csat/report',array('as'=>'CSAT Report' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@CsatReport'));
     Route::get('/all/admin/campaign/participate/question-{question_id}/{option}',array('as'=>'Campaign Wise Participate Count' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@question'));
 
-    //category
+    //template
     Route::get('/template', 'categoryController@index')->name('campaign-create');
     Route::get('/demo-question-view/{id}', 'categoryController@demoQuestion')->name('edit-profile');
     Route::get('/demo-question-modal/{id}', 'categoryController@demoQuestionModal')->name('edit-profile');
+    Route::get('/demo-campaign-modal', 'demoCampaignController@demoCampaignModal')->name('edit-profile');
+    Route::get('/demo-survey-question-modal/{id}', 'demoCampaignController@demoQuestionModal')->name('edit-profile');
 
     //demo campaign
     Route::get('/demo-campaign-create', 'demoCampaignController@create')->name('demo-campaign-create');

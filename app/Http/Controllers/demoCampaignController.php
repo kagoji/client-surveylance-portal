@@ -56,11 +56,12 @@ class demoCampaignController extends Controller
 
 
             $campaign_category_id = Session::get('last_campaign_category');
+            $campaign_name = Session::get('last_campaign_title');
             $demo_question_list_store = DB::table('demo_question_tbl')->where('question_category',$request->campaign_category)->get();
             if(count($demo_question_list_store)==0){
                 return redirect('/campaign')->with('error_msg', 'No question found for such type of category!');
             }else{
-                $save_question = $this->question->saveBatchQuestion($demo_question_list_store);
+                $save_question = $this->question->saveBatchQuestion($demo_question_list_store,$success->id,$success->campaign_name);
                 return redirect('/demo-question-list')->with('success', 'Question Added Successfully!');
             }
 
@@ -101,6 +102,110 @@ class demoCampaignController extends Controller
         $campaign_id = Session::get('last_campaign_id');
         $demo_question_list = Question::where('question_campaign_id',$campaign_id[0])->get();
         return view('pages/demo-campaign/demo_question_list',compact('demo_question_list'));
+    }
+
+    public function demoCampaignModal(){
+        $categories = DB::select(DB::raw("SELECT category_tbl.*,(SELECT COUNT(*) FROM demo_question_tbl
+                      WHERE demo_question_tbl.question_category = category_tbl.id) AS TOTAL FROM category_tbl"));
+
+        return view('pages/demo-campaign/campaign_modal',compact('categories'));
+    }
+
+
+    public function demoQuestionModal($id){
+        $demo_question_list = DB::table('demo_question_tbl')->where('question_category',$id)->get();
+        if(count($demo_question_list)>0) {
+            $data = '<div class="signUpWrap createSurveyWrap">
+                <div class="container">
+                    <div class="createSurveyTop" style="margin-bottom: 20px">
+                        <h4 class="text-center">Question List</h4>                        
+                    </div>
+                    <div class="row createSurveyRow">';
+            foreach ($demo_question_list as $key => $demo_question) {
+                $data .= '<div class="col-md-12 col-sm-12 col-xs-12 createSurveyCol">
+                                <div class="createSurveySingleItem mb-2">
+                                    <div class="itemInner">                                        
+                                        <div class="itemInfo">';
+
+                $data .= '<h5><b>' . ($key + 1) . '</b>' . '. ' . $demo_question->question_title . '</h5>';
+                if ($demo_question->answer_type == "mcq") {
+                    for ($i = 11; $i >= 1; $i--) {
+                        $options = "question_option_" . $i;
+                        if (isset($demo_question->$options) && !empty($demo_question->$options)) {
+                            $data .= '    <input type = "radio"  name = "question_' . $demo_question->id . '" >
+                          <label for="" >' . $demo_question->$options . '</label ><br >';
+                        }
+                    }
+                }
+                if ($demo_question->answer_type == "matrix") {
+                    for ($i = 11; $i >= 1; $i--) {
+                        $options = "question_option_" . $i;
+                        if (isset($demo_question->$options) && !empty($demo_question->$options)) {
+                            $data .= '    <input type = "checkbox"  name = "question_' . $demo_question->id . '" >
+                          <label for="" >' . $demo_question->$options . '</label ><br >';
+                        }
+                    }
+                }
+
+                if ($demo_question->answer_type == "dropdown") {
+                    $data .= '<select class="form-control" id="cars" name="cars">
+                            <option value="">Select One</option>';
+                    for ($i = 11; $i >= 1; $i--) {
+                        $options = "question_option_" . $i;
+                        if (isset($demo_question->$options) && !empty($demo_question->$options)) {
+                            $data .= '<option value="' . $demo_question->$options . '_' . $i . '">' . $demo_question->$options . '</option>';
+                        }
+                    }
+                    $data .= '</select>';
+                }
+                if ($demo_question->answer_type == "rating") {
+
+                }
+
+                $data .= '</div>
+                         </div>
+                            </div>
+                                </div>';
+            }
+
+            $data .= '</div>
+                <div class="row mt-4">
+                    <div class="col-md-6 col-sm-6 col-xs-12 createSurveyCol inh-background pt-5">
+                            <div class="card">
+                                <button style=" display: inline-block;width: 100%;" onclick="createCampaign('.$id.')" class="custom-btn">Choose as a campaign</button>
+                            </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12 createSurveyCol inh-background pt-5">
+                            <div class="card">
+                                <button style=" display: inline-block;width: 100%;" type="button" class="custom-btn" data-dismiss="modal" aria-label="Close">Close</button>
+                            </div>
+                    </div>
+                    </div>
+                </div>
+            </div>';
+        }else{
+            $data = '<div class="signUpWrap createSurveyWrap">
+                <div class="container">
+                    <div class="createSurveyTop">
+                        <h4 class="text-center">Question List</h4>                        
+                    </div>
+                    <div class="row createSurveyRow">';
+            $data .= '<div class="col-md-12 col-sm-12 col-xs-12 createSurveyCol">
+                                <div class="createSurveySingleItem mb-2">
+                                    <div class="itemInner">                                        
+                                        <div class="itemInfo"><h1>No Question Available</h1>';
+
+            $data .= '</div>
+                         </div>
+                            </div>
+                                </div>';
+
+            $data .= '</div>
+                    
+                </div>
+            </div>';
+        }
+        return $data;
     }
 
 }

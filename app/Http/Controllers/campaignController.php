@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Repositories\questionRepository;
 use Illuminate\Http\Request;
 use App\Model\Campaign;
 use App\Repositories\Interfaces\campaignRepositoryInterface;
@@ -18,11 +19,12 @@ class campaignController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function __construct(campaignRepositoryInterface $campaignRepository)
+    public function __construct(campaignRepositoryInterface $campaignRepository,questionRepository $question)
     {
         session()->forget('url');
         Session::push('url','/campaign');
         $this->campaign = $campaignRepository;
+        $this->question = $question;
     }
 
     public function index()
@@ -194,6 +196,10 @@ class campaignController extends Controller
 //            print_r($request->all());
 //            exit;
             $success = $this->campaign->saveCampaign($request);
+            if ($request->demo_question==1){
+                $demo_question_list_store = DB::table('demo_question_tbl')->where('question_category',$request->campaign_category)->get();
+                $save_question = $this->question->saveBatchQuestion($demo_question_list_store,$success->id,$success->campaign_name);
+            }
             return $success;
         }catch (\Exception $e) {
             dd($e->getMessage());

@@ -330,17 +330,17 @@ class questionRepository
             return $questions;
         }
 
-    public function saveBatchQuestion($question_list){
+    public function saveBatchQuestion($question_list,$campaign_id,$campaign_name){
         $user = Auth::user();
-        $campaign_name = Session::get('last_campaign_title');
-        $campaign_id = Session::get('last_campaign_id');
+//        $campaign_name = Session::get('last_campaign_title');
+//        $campaign_id = Session::get('last_campaign_id');
 
         foreach ($question_list as $key=>$questions) {
 
 //            $question = $questions->question_type;
             $question = new Question();
-            $question->question_campaign_name = $campaign_name[0]??'demo campaign';
-            $question->question_campaign_id = $campaign_id[0]??0;
+            $question->question_campaign_name = $campaign_name??'demo campaign';
+            $question->question_campaign_id = $campaign_id??0;
             $question->question_type = $questions->question_type??'';
             $question->answer_type = 'mcq';
             $question->question_title = $questions->question_title??'';
