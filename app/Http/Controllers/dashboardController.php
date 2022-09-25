@@ -27,7 +27,7 @@ class dashboardController extends Controller
             $user = Auth::user();
 
             $campaign_ids = \App\Campaign::where('campaign_requester_id',$user->id)->pluck('id');
-            $data['total_campaign_count'] = $campaign_ids;
+            $data['total_campaign_count'] = count($campaign_ids);
 
             $data['total_participate'] = count($campaign_ids)>0 ? \App\CampaignParticipate::whereIn('participate_campaign_id', $campaign_ids)->count():0;
             $data['total_individual_participant'] = count($campaign_ids)>0 ? \App\CampaignParticipate::whereIn('participate_campaign_id', $campaign_ids)
@@ -46,6 +46,7 @@ class dashboardController extends Controller
                 $data['total_valid_participate'] = count($campaign_ids)>0 ? \App\CampaignParticipate::whereIn('participate_campaign_id', $campaign_ids)
                     ->where('campaign_participate_tbl.campaign_participate_mobile', '!=', Null)
                     ->count():0;
+
 
 
             return view('pages.dashboard.dashboard',$data);

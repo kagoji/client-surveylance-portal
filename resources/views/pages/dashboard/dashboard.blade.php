@@ -61,9 +61,9 @@
                                                                     <div class="row">
                                                                         <div class="col-md-6 col-sm-12 col-xs-12">
                                                                             <div class="singleBox bgGray br20 p20">
-                                                                                <h1 class="singleBoxTitle">{{isset($response_rate)? $response_rate : 0}}%</h1>
+                                                                                <h1 class="singleBoxTitle">{{isset($total_campaign_count)? $total_campaign_count : 0}}</h1>
                                                                                 <!-- <h5 class="singleBoxSubTitle">Response Rate</h5> -->
-                                                                                <h5 class="singleBoxSubTitle">Completation Status</h5>
+                                                                                <h5 class="singleBoxSubTitle">Total Campaign</h5>
                                                                                 <div class="icon">
                                                                                     <img src="{{asset('assets/images/sustainability.png')}}" alt="icon" class="img-responsive">
                                                                                 </div>
