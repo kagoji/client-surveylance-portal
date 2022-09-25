@@ -342,7 +342,7 @@ class questionRepository
             $question->question_campaign_name = $campaign_name??'demo campaign';
             $question->question_campaign_id = $campaign_id??0;
             $question->question_type = $questions->question_type??'';
-            $question->answer_type = 'mcq';
+            $question->answer_type = $questions->answer_type??'';
             $question->question_title = $questions->question_title??'';
             $question->question_points = 0;
             $question->question_position = $key+1;

@@ -197,6 +197,8 @@ class campaignController extends Controller
 //            exit;
             $success = $this->campaign->saveCampaign($request);
             if ($request->demo_question==1){
+                session()->forget('last_campaign_id');
+                Session::push('last_campaign_id',$success->id);
                 $demo_question_list_store = DB::table('demo_question_tbl')->where('question_category',$request->campaign_category)->get();
                 $save_question = $this->question->saveBatchQuestion($demo_question_list_store,$success->id,$success->campaign_name);
             }
