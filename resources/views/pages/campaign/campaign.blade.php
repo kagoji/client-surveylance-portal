@@ -87,7 +87,7 @@
                                             <th>START DATE</th>
                                             <th>END DATE</th>
                                             <th>STATUS</th>
-                                            <th style="width: 160px">ACTION</th>
+                                            <th style="width: 80px">Preview</th>
                                             <th style="width: 160px">ACTION</th>
                                         </tr>
                                     </thead>
@@ -102,6 +102,11 @@
                                             <td>{{date("d/m/Y", strtotime($campaign->campaign_start_date))}}</td>
                                             <td>{{date("d/m/Y", strtotime($campaign->campaign_end_date))}}</td>
                                             <td style="color:{{$campaign->campaign_status==1?'Green':'Red'}} ">{{$campaign->campaign_status==1?'Publish':'Unpublish'}}</td>
+                                            <td>
+                                                <div class="card" style="margin-top: 10px" onclick="getQuestion({{$campaign->id}})">
+                                                    <button class="btn-purple btn-sm"><i class="fa fa-eye"></i></button>
+                                                </div>
+                                            </td>
                                             <td>
                                                 <form action="/campaign/{{$campaign->id}}" id="delete_form_{{$key}}" method="POST">
                                                     @csrf
@@ -140,9 +145,7 @@
 
                                                 </form>
                                             </td>
-                                            <td><div class="card" style="margin-top: 10px" onclick="getQuestion({{$campaign->id}})">
-                                                    <button class="btn-purple btn">Question view</button>
-                                                </div></td>
+
                                             {{--<td>--}}
                                             {{--<form action="/question/{{$question->id}}" method="POST">--}}
                                             {{--@csrf--}}
