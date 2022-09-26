@@ -207,7 +207,7 @@
                                                 </div>
                                             @endif
 
-                                            @if($demo_question->answer_type=='flash_image')
+                                            @if($demo_question->answer_type=='flash_image2')
                                                 <div class="question-body clearfix notranslate ">
                                                     <div class="answer-option-colanswer-option-col-2">
                                                         <div class="flashImgWrap">
