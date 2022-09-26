@@ -31,6 +31,7 @@ yarn-error.log
 /storage/eventlog
 /storage
 public/common/campaign_uploads/
+public/common/question_uploads/
 composer.lock
 npm-debug.log
 composer.phar
