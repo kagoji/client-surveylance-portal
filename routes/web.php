@@ -74,6 +74,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/campaign-create', 'campaignController@campaignCreateType')->name('campaign-create');
     Route::post('/campaign-store', 'campaignController@storeCampaign')->name('campaign-store');
     Route::get('/campaign-search', 'campaignController@searchCampaign')->name('campaign-search');
+    Route::get('/view-question-modal/{id}', 'campaignController@demoQuestionModal')->name('demo-question-modal');
 
     Route::get('/campaign/excel/{campaign_id}',array('as'=>'Campaign Excel' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@CampaignExcelReport'));
 
@@ -103,9 +104,9 @@ Route::group(['middleware' => ['auth']], function() {
     //template
     Route::get('/template', 'categoryController@index')->name('campaign-create');
     Route::get('/demo-question-view/{id}', 'categoryController@demoQuestion')->name('edit-profile');
-    Route::get('/demo-question-modal/{id}', 'categoryController@demoQuestionModal')->name('edit-profile');
+    Route::get('/demo-question-modal/{id}', 'categoryController@demoQuestionModal')->name('demo-question-modal');
     Route::get('/demo-campaign-modal', 'demoCampaignController@demoCampaignModal')->name('edit-profile');
-    Route::get('/demo-survey-question-modal/{id}', 'demoCampaignController@demoQuestionModal')->name('edit-profile');
+    Route::get('/demo-survey-question-modal/{id}', 'demoCampaignController@demoQuestionModal')->name('demo-survey-question-modal');
 
     //demo campaign
     Route::get('/demo-campaign-create', 'demoCampaignController@create')->name('demo-campaign-create');

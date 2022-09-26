@@ -1,80 +1,6 @@
-@extends('layouts.master')
-    @section('css')
-        <link rel="stylesheet" href="{{asset('assets/css/custom-new.css')}}">
-        <link rel="stylesheet" href="{{asset('assets/css/custom-modal.css')}}">
-        <style>
-            .createSurveyWrap .createSurveySingleItem .itemInner .itemInfo h5 {
-                font-size: 19px;
-                font-weight: 600;
-                line-height: 33px;
-                color: #bf4488;
-                margin-bottom: 5px;
-            }
-        </style>
-    @endsection
-    @section('content')
 
-        <div class="content-wrapper">
-            <!-- Content Header (Page header) -->
-            <section class="content-header">
-                <div class="container-fluid">
-                    <div class="row mb-2">
-                        <div class="col-sm-6">
-                            {{--<h1>Question</h1>--}}
-                        </div>
-                        <div class="col-sm-6">
-                            <ol class="breadcrumb float-sm-right">
-                                {{--<li class="breadcrumb-item"><a href="/home">Home</a></li>--}}
-                                {{--<li class="breadcrumb-item active">Question</li>--}}
-                            </ol>
-                        </div>
-                    </div>
-                </div>
-                <!-- /.container-fluid -->
-            </section>
-
-            <style>
-                .signUpWrap {
-                    min-height: auto;
-                }
-                .createSurveyWrap .createSurveyTop {
-                    margin-bottom: 40px;
-                }
-                .createSurveyWrap .createSurveyTop h4 {
-                    padding-bottom: 5px;
-                }
-                .createSurveyWrap .createSurveyTop h2 {
-                    margin: 10px 0  20px;
-                }
-                .signUpWrap .container {
-                    max-width: 1140px;
-                }
-                .createSurveyWrap .createSurveyRow  {
-                    margin: 0 -7.5px;
-                }
-                .createSurveyWrap .createSurveyRow  .createSurveyCol {
-                    padding: 0 7.5px;
-                }
-                .createSurveyWrap .createSurveySingleItem{
-                    min-height: 125px;
-                }
-                @media (max-width: 991px) {
-                    .createSurveyWrap .createSurveySingleItem {
-                        min-height: 230px;
-                    }
-                }
-                @media (max-width: 767px) {
-                    .createSurveyWrap .createSurveySingleItem {
-                        min-height: auto ;
-                    }
-                    .createSurveyWrap .createSurveyRow .createSurveyCol.pt-5 {
-                        padding-top: 0 !important;
-                    }
-                    .signUpWrap {
-                        padding-top: 0;
-                    }
-                }
-            </style>
+<link rel="stylesheet" href="{{asset('assets/css/various-question.css')}}">
+        @if(count($demo_question_list)>0)
 
             <div class="signUpWrap createSurveyWrap">
                 <div class="container">
@@ -88,10 +14,6 @@
                                 <div class="createSurveySingleItem mb-2">
 
                                     <div class="itemInner">
-                                        {{--<div class="itemIcon">--}}
-                                            {{--<img src="{{asset('assets/img/signup/icon_2.svg')}}" alt="icon">--}}
-                                            {{--<img src="{{asset('assets/images/bg_3.png')}}" alt="icon">--}}
-                                        {{--</div>--}}
                                         <div class="itemInfo">
                                             <h5><b>{{$key+1}}.</b> {{$demo_question->question_title}}</h5>
                                             @if($demo_question->answer_type=='mcq')
@@ -109,8 +31,8 @@
 
                                                     @endif
                                                 @endfor
-
                                             @endif
+
                                             @if($demo_question->answer_type=='matrix')
                                                 @for ($i = 11; $i >= 1; $i--)
                                                     @php
@@ -130,8 +52,9 @@
                                                        {{--checked>--}}
                                                 {{--<label for="scales">Scales</label><br>--}}
                                             @endif
+
                                             @if($demo_question->answer_type=='dropdown')
-                                                <select id="cars" name="cars">
+                                                <select class="form-control" id="cars" name="cars">
                                                     <option value="">Select One</option>
                                                     @for ($i = 11; $i >= 1; $i--)
                                                         @php
@@ -143,7 +66,48 @@
                                                     @endfor
                                                 </select>
                                             @endif
+
+
+
                                             @if($demo_question->answer_type=='rating')
+                                                <div class="question-row clearfix" tabindex="-1">
+                                                    <div id="campaign_question-field"
+                                                         data-question-type="single_choice_vertical_two_col"
+                                                         data-rq-question-type="single_choice_vertical_two_col"
+                                                         class="question-container">
+                                                        <div class="likelyQuestion">
+                                                            <div class="likelyQuestionInner">
+                                                                <h6 class="likelyPara">
+                                                                    <span>NOT AT ALL LIKELY</span>
+                                                                    <span>EXTREMELY LIKELY</span>
+                                                                </h6>
+                                                                <div class="likelyWrap">
+                                                                    <div class="likeItem">
+
+                                                                        @for ($i = 11; $i >= 1; $i--)
+                                                                            @php
+                                                                                $options = 'question_option_' . $i;
+                                                                            @endphp
+                                                                            @if (isset($demo_question->$options) && !empty($demo_question->$options))
+                                                                                <input hidden type="radio"
+                                                                                       name="question_{{ $demo_question->id }}[]"
+                                                                                       value="{{ $demo_question->$options }}_{{ $i }}"
+                                                                                       id="question_{{ $demo_question->id }}_{{ $i }}">
+                                                                                <label
+                                                                                        for="question_{{ $demo_question->id }}_{{ $i }}">{{ $i - 1 }}</label>
+                                                                            @endif
+                                                                        @endfor
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            @endif
+
+                                            @if($demo_question->answer_type=='ratwing')
 
                                             @endif
 
@@ -158,56 +122,58 @@
                         @endforelse
 
                     </div>
-                    <div class="col-md-12 col-sm-12 col-xs-12 createSurveyCol inh-background pt-5">
+                    {{--<div class="col-md-12 col-sm-12 col-xs-12 createSurveyCol inh-background pt-5">
                         <a href="/demo-campaign-create">
                             <div class="card">
                                 <button class="custom-btn">Campaign Create</button>
                             </div>
                         </a>
+                    </div>--}}
+                    <div class="row">
+                        <div class="col-md-6 col-sm-6 col-xs-12 createSurveyCol inh-background pt-5">
+                            <a href="/demo-campaign-create">
+                                <div class="card">
+                                    <button class="custom-btn">Choose as a campaign</button>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-6 col-sm-6 col-xs-12 createSurveyCol inh-background pt-5">
+                            <a href="/demo-campaign-create">
+                                <div class="card">
+                                    <button type="button" class="custom-btn" data-dismiss="modal" aria-label="Close">Close</button>
+                                </div>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
 
             </div>
+        @else
+                <div class="signUpWrap createSurveyWrap">
+                    <div class="container">
+                        <div class="createSurveyTop">
+                            <h4 class="text-center">Question List</h4>
+                        </div>
+                        <div class="row createSurveyRow">
+                            <div class="col-md-12 col-sm-12 col-xs-12 createSurveyCol">
+                                <div class="createSurveySingleItem mb-2">
+                                    <div class="itemInner">
+                                        <div class="itemInfo"><h1>No Question Available</h1>
+
+                                            </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+        @endif
 
 
 
-        </div>
 
-    @endsection
-
-    @section('js')
-        <script>
-            // $('button#survey_continue').on('click', function() {
-            // $('#modalSuccess').modal('hide');
-            // $("#modalComplete").css({
-            // "display": "block"
-            // });
-            // });
-            function deleteBox(id) {
-                var myForm_id = id;
-                var file_id = '#delete_form_'+myForm_id;
-                const myForm = $(file_id);
-
-                swal({
-                    title: "Are you sure?",
-                    text: "You Want To Delete!",
-                    icon: "success",
-                    buttons: [
-                        'No',
-                        'Yes, I am sure!'
-                    ],
-                    dangerMode: true,
-                    confirmButtonColor: "#ce367f",
-                }).then(function (isConfirm) {
-                    if (isConfirm) {
-                        myForm.submit();
-                    } else {
-                        // swal("Cancelled", "", "error");
-                    }
-                })
-            };
-        </script>
-    @endsection
 
 

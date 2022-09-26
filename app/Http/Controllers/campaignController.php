@@ -222,4 +222,13 @@ class campaignController extends Controller
             return ['status' => false, 'message' => 'Something wrong!!!'];
         }
     }
+
+    public function demoQuestionModal($id){
+//        echo $id;
+
+        $demo_question_list = DB::table('question_tbl')->where('question_campaign_id',$id)->get();
+        return view('pages/campaign/question_list_modal',compact('demo_question_list'));
+
+
+    }
 }

@@ -102,8 +102,9 @@
                                         <span><b>Question Total:</b>  {{$categorie->TOTAL}}</span><br>
                                     </div>
                                 </div>
-                                {{--<a href="/demo-question-view/{{$categorie->id}}">--}}
+                                {{--<a href="/demo-question-modal/{{$categorie->id}}">--}}
                                     <div class="card" style="margin-top: 10px" onclick="getQuestion({{$categorie->id}})">
+                                    {{--<div class="card" style="margin-top: 10px">--}}
                                         <button class="custom-btn">Detail</button>
                                     </div>
                                 {{--</a>--}}

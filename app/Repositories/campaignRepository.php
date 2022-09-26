@@ -106,7 +106,7 @@ class campaignRepository implements campaignRepositoryInterface
 
     public function getCampaignList(){
         $user = Auth::user();
-        $campaign = Campaign::where('campaign_requester_id',$user->id)->paginate(15);
+        $campaign = Campaign::where('campaign_requester_id',$user->id)->orderBy('created_at','DESC')->paginate(15);
         return $campaign;
     }
 

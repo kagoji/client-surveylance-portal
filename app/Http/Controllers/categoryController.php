@@ -24,7 +24,7 @@ class categoryController extends Controller
 
         Session::push('campaign_category',$id);
         $demo_question_list = DB::table('demo_question_tbl')->where('question_category',$id)->paginate(15);
-        return view('pages/demo-question/demo_question_list',compact('demo_question_list'));
+        return view('pages/demo-question/demo_question_list_modal',compact('demo_question_list'));
     }
 
     public function demoQuestionModal($id){
@@ -32,6 +32,9 @@ class categoryController extends Controller
         session()->forget('campaign_category');
         Session::push('campaign_category',$id);
         $demo_question_list = DB::table('demo_question_tbl')->where('question_category',$id)->get();
+        return view('pages/demo-question/demo_question_list_modal',compact('demo_question_list'));
+
+
         if(count($demo_question_list)>0) {
             $data = '<div class="signUpWrap createSurveyWrap">
                 <div class="container">
@@ -128,5 +131,6 @@ class categoryController extends Controller
             </div>';
         }
         return $data;
+
     }
 }
