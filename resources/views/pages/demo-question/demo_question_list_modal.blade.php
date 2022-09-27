@@ -5,7 +5,7 @@
             <div class="signUpWrap createSurveyWrap">
                 <div class="container">
                     <div class="createSurveyTop">
-                        <h4 class="text-center">Question List</h4>
+                        <h4 class="text-center"> Question List</h4>
                         {{--<h2 class="text-center">You May create update or delete question</h2>--}}
                     </div>
                     <div class="row createSurveyRow">
@@ -16,7 +16,7 @@
                                     <div class="itemInner">
                                         <div class="itemInfo">
                                             <h5><b>{{$key+1}}.</b> {{$demo_question->question_title}}</h5>
-                                            @if($demo_question->answer_type=='mcq')
+                                            @if($demo_question->answer_type=='mcq' && $demo_question->question_type=='single')
                                                 @for ($i = 11; $i >= 1; $i--)
                                                     @php
                                                         $options = 'question_option_' . $i;
@@ -33,7 +33,7 @@
                                                 @endfor
                                             @endif
 
-                                            @if($demo_question->answer_type=='matrix')
+                                            @if($demo_question->answer_type=='mcq' && $demo_question->question_type=='multi')
                                                 @for ($i = 11; $i >= 1; $i--)
                                                     @php
                                                         $options = 'question_option_' . $i;
@@ -51,6 +51,14 @@
                                                 {{--<input type="checkbox" id="scales" name="scales"--}}
                                                        {{--checked>--}}
                                                 {{--<label for="scales">Scales</label><br>--}}
+                                            @endif
+
+                                            @if($demo_question->answer_type=='text')
+                                                <input type="text" class="form-control"
+                                                       name="question_{{ $demo_question->id }}[]"
+                                                       value=""
+                                                       id="question_{{ $demo_question->id }}_{{ $i }}">
+
                                             @endif
 
                                             @if($demo_question->answer_type=='dropdown')

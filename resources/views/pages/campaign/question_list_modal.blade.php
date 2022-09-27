@@ -15,8 +15,8 @@
 
                                     <div class="itemInner">
                                         <div class="itemInfo">
-                                            <h5><b>{{$key+1}}.</b> {{$demo_question->question_title}}</h5>
-                                            @if($demo_question->answer_type=='mcq')
+                                            <h5><b>{{$key+1}}.</b> {{$demo_question->question_title }}</h5>
+                                            @if($demo_question->answer_type=='mcq' && $demo_question->question_type=='single')
                                                 @for ($i = 11; $i >= 1; $i--)
                                                     @php
                                                         $options = 'question_option_' . $i;
@@ -33,7 +33,7 @@
                                                 @endfor
                                             @endif
 
-                                            @if($demo_question->answer_type=='matrix')
+                                            @if($demo_question->answer_type=='mcq' && $demo_question->question_type=='multi')
                                                 @for ($i = 11; $i >= 1; $i--)
                                                     @php
                                                         $options = 'question_option_' . $i;
