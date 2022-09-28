@@ -101,7 +101,7 @@
                                                                                        name="question_{{ $demo_question->id }}[]"
                                                                                        value="{{ $demo_question->$options }}_{{ $i }}"
                                                                                        id="question_{{ $demo_question->id }}_{{ $i }}">
-                                                                                <label
+                                                                                <label style="min-width:55px"
                                                                                         for="question_{{ $demo_question->id }}_{{ $i }}">{{ $i - 1 }}</label>
                                                                             @endif
                                                                         @endfor
