@@ -421,7 +421,7 @@ class userRegistrationController extends Controller
             $credentials = array('email'=>$user->email,'password'=>$request->password,'user_role'=>'client');
 //            $credentials = $request->only('email', 'password');
             if (Auth::attempt($credentials)) {
-                return redirect("/campaign");
+                return redirect("/dashboard");
             }else{
                 return redirect("/login");
             }

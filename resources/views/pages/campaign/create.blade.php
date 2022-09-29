@@ -423,11 +423,27 @@
         $('#campaign_zone').multiselect({
             nonSelectedText: 'Select Zone',
             enableFiltering: true,
+            enableAll: true,
             enableCaseInsensitiveFiltering: true,
             // buttonWidth:'400px'
             buttonHeight:'40px'
         });
+
+        $('#campaign_zone').multiselect({
+            columns: 4,
+            placeholder: 'Select Languages',
+            search: true,
+            selectAll: true
+        });
+
+        // $("#campaign_zone").click(function () {
+        //
+        //     $("#YourMultiSelectId").multiselect("deselectAll", true);
+        //     $("#YourMultiSelectId").multiselect('updateButtonText');
+        // });
     });
+
+
 </script>
 
 

@@ -28,7 +28,8 @@ class questionRepository
                 $file = $request->file('question_image');
                 $fileName = time() . '.' . $file->extension();
                 $path = '/common/question_uploads/';
-                $new_file = 'common/question_uploads/'.$fileName;
+                $hostwithHttp = request()->getSchemeAndHttpHost();
+                $new_file = $hostwithHttp.'/common/question_uploads/'.$fileName;
 //        $fileName = time().'.'.$request->dis_file->getClientOriginalName();
                 $file->move(public_path($path), $fileName);
             }
@@ -120,7 +121,8 @@ class questionRepository
             $file = $request->file($file_name);
             $fileName = $random.time() . '.' . $file->extension();
             $path = '/common/question_uploads/';
-            $new_file = 'common/question_uploads/'.$fileName;
+            $hostwithHttp = request()->getSchemeAndHttpHost();
+            $new_file = $hostwithHttp.'/common/question_uploads/'.$fileName;
 //        $fileName = time().'.'.$request->dis_file->getClientOriginalName();
             $file->move(public_path($path), $fileName);
         }
@@ -150,7 +152,8 @@ class questionRepository
                 $file = $request->file('question_image');
                 $fileName = time() . '.' . $file->extension();
                 $path = '/common/question_uploads/';
-                $new_file = 'common/question_uploads/'.$fileName;
+                $hostwithHttp = request()->getSchemeAndHttpHost();
+                $new_file = $hostwithHttp.'/common/question_uploads/'.$fileName;
 //        $fileName = time().'.'.$request->dis_file->getClientOriginalName();
                 $file->move(public_path($path), $fileName);
             }

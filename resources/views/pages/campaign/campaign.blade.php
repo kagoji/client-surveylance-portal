@@ -209,7 +209,7 @@
 </div>
 
 <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-    <div class="modal-dialog modal-log" style="max-width: 690px" role="document">
+    <div class="modal-dialog modal-log" style="max-width: 720px" role="document">
         <div class="modal-content" style="width: 100%">
             <div class="modal-header modal-head">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>

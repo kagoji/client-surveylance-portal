@@ -28,6 +28,7 @@
     $last_question = Session::get('last_question')== null?0:Session::get('last_question');
     $question_array = Session::get('question_array')== null?0:Session::get('question_array');
     $position =  $question_array!=null?array_search($question_detail->id, $question_array):0;
+    $campaign_id = $_GET['campaign_category'];
     ?>
 
     <!-- Main content -->
@@ -629,11 +630,26 @@
 
                                         </form>
                                     </div>
-                                    <div class="col-md-12">
+                                    {{--<div class="col-md-12">
                                         <div class="card">
                                             <button class="btn custom-btn publish_qus">PUBLISH QUESTIONNAIRE</button>
                                         </div>
+                                    </div>--}}
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="card">
+                                                <a style="background-color: royalblue" href="/campaign-question-list/campaign/{{$campaign_id}}">
+                                                    <button style="background-color: royalblue" class="btn custom-btn">Save & Complete</button>
+                                                </a>
+                                            </div>
 
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="card">
+                                                <button style="background-color: royalblue" class="btn custom-btn publish_qus">Save & Publish</button>
+                                            </div>
+
+                                        </div>
                                     </div>
 
 

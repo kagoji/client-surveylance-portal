@@ -14,6 +14,7 @@
     $position =  $question_array != null ? count($question_array) : 0;
     $update_position = 1 + $question_count;
     $new_possition = Session::get('question_array') == null ? $question_count + 1 : $update_position;
+    $campaign_id = $_GET['campaign_category'];
     ?>
 
     <!-- Main content -->
@@ -228,12 +229,22 @@
                                     </form>
                                 </div>
                                 @if($last_question!=null)
-                                <div class="col-md-12">
-                                    <div class="card">
-                                        <button style="background-color: royalblue" class="btn custom-btn publish_qus">PUBLISH QUESTIONNAIRE</button>
-                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="card">
+                                                <a href="/campaign-question-list/campaign/{{$campaign_id}}">
+                                                    <button style="background-color: royalblue" class="btn custom-btn">Save & Complete</button>
+                                                </a>
+                                            </div>
 
-                                </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="card">
+                                                <button style="background-color: royalblue" class="btn custom-btn publish_qus">Save & Publish</button>
+                                            </div>
+
+                                        </div>
+                                    </div>
                                 @endif
                                 <!-- /.card -->
                                 {{--</div>--}}
