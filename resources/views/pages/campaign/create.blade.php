@@ -24,6 +24,10 @@
             overflow: hidden;
         }
 
+        .ms-options-wrap > .ms-options > ul label {
+            padding: 0px 4px;
+        }
+
     </style>
 @endsection
 @section('content')
@@ -364,8 +368,8 @@
             var objectUrl = _URL.createObjectURL(file);
             img.onload = function () {
                 // alert(this.width + " " + this.height);
-                if (this.width > 600 || this.height > 600) {
-                    swal("File size Must Be 600/600");
+                if (this.width < 400 || this.height < 280) {
+                    swal("File size Must Be Greater Than 400/280");
                     $(campaign_image).val(''); //for clearing with Jquery
                     document.getElementById('blah').src="{{asset('/assets/images/no_image.png')}}";
                 } else {

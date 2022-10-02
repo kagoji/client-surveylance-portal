@@ -1,7 +1,8 @@
 @extends('layouts.master')
 @section('css')
     <link rel="stylesheet" href="{{asset('plugins/daterangepicker/daterangepicker.css')}}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/css/bootstrap-multiselect.css" />
+    {{--<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/css/bootstrap-multiselect.css" />--}}
+    <link rel="stylesheet" href="{{asset('assets/multiselect/jquery.multiselect.css')}}">
     <style>
         #framework button {
             width: inherit!important;
@@ -21,6 +22,9 @@
         .campaign_zone_div .btn-group button {
             width: 100%;
             overflow: hidden;
+        }
+        .ms-options-wrap > .ms-options > ul label {
+            padding: 0px 4px;
         }
 
     </style>
@@ -319,7 +323,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-3-typeahead/4.0.2/bootstrap3-typeahead.min.js"></script>
     {{--<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" />--}}
     {{--<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>--}}
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/js/bootstrap-multiselect.js"></script>
+    {{--<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/js/bootstrap-multiselect.js"></script>--}}
+    {{--multiselect--}}
+    <script src="{{asset('assets/multiselect/jquery.multiselect.js')}}"></script>
     {{--<script src="{{asset('plugins/bootstrap4-duallistbox/jquery.bootstrap-duallistbox.min.js')}}"></script>
     <script src="{{asset('plugins/inputmask/jquery.inputmask.min.js')}}"></script>
     <script src="{{asset('plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.min.js')}}"></script>
@@ -346,8 +352,8 @@
                 var objectUrl = _URL.createObjectURL(file);
                 img.onload = function () {
                     // alert(this.width + " " + this.height);
-                    if (this.width > 600 || this.height > 600) {
-                        swal("File size Must Be 600/600");
+                    if (this.width < 400 || this.height < 280) {
+                        swal("File size Must greater than 400/280");
                         $(campaign_image).val(''); //for clearing with Jquery
                         document.getElementById('blah').src="{{asset('/assets/images/no_image.png')}}";
                     } else {
@@ -424,11 +430,10 @@
             });
 
             $('#campaign_zone').multiselect({
-                nonSelectedText: 'Select Zone',
-                enableFiltering: true,
-                enableCaseInsensitiveFiltering: true,
-                // buttonWidth:'400px'
-                buttonHeight:'40px'
+                columns: 1,
+                placeholder: 'Select Zone',
+                search: true,
+                selectAll: true
             });
         });
 

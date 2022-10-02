@@ -33,6 +33,7 @@
         width: 100%;
         overflow: hidden;
     }*/
+
 </style>
 @section('content')
 {{--<div class="content-wrapper">--}}
@@ -205,7 +206,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-3-typeahead/4.0.2/bootstrap3-typeahead.min.js"></script>
 <script src="{{asset('assets/multiselect/jquery.multiselect.js')}}"></script>
 {{--<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/js/bootstrap-multiselect.js"></script>--}}
-<script src="{{asset('dist/js/pages/survey.js')}}"></script>
+<script src="{{asset('pages/survey.js')}}"></script>
 
 
 
@@ -220,13 +221,15 @@
         //         selectAll: true
         //     });
         // });
-        $('.campaign_zone_div > #campaign_zone').multiselect({
-            columns: 4,
-            placeholder: 'Select Zone',
-            search: true,
-            selectAll: true
-        });
+        // $('.campaign_zone_div > #campaign_zone').multiselect({
+        //     columns: 4,
+        //     placeholder: 'Select Zone',
+        //     search: true,
+        //     selectAll: true
+        // });
     });
+
+
 </script>
 
 @endsection

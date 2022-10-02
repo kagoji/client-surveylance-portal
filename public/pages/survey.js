@@ -1,3 +1,5 @@
+
+triggetmultiselect();
 function getCampaign() {
     // alert(id)
     $.ajax({
@@ -23,7 +25,6 @@ function createCampaign(id) {
 $(document).ready(function() {
 
 
-
     var _URL = window.URL || window.webkitURL;
     $("#campaign_image").change(function (e) {
         var file, img;
@@ -32,7 +33,7 @@ $(document).ready(function() {
             var objectUrl = _URL.createObjectURL(file);
             img.onload = function () {
                 // alert(this.width + " " + this.height);
-                if (this.width > 600 || this.height > 600) {
+                if (this.width < 400 || this.height < 280) {
                     swal("File size Must Be 600/600");
                     $(campaign_image).val(''); //for clearing with Jquery
                     document.getElementById('blah').src="{{asset('/assets/images/no_image.png')}}";
@@ -80,13 +81,7 @@ $(document).ready(function() {
         $("#campaign_num_of_days").val(result);
     });
 
-    $('#campaign_zone').multiselect({
-        nonSelectedText: 'Select Zone',
-        enableFiltering: true,
-        enableCaseInsensitiveFiltering: true,
-        // buttonWidth:'400px'
-        buttonHeight:'40px'
-    });
+
 
 
 
@@ -283,6 +278,15 @@ $(document).ready(function() {
 
 
 });
+
+function triggetmultiselect(){
+    $('#campaign_zone').multiselect({
+        columns: 1,
+        placeholder: 'Select Zone',
+        search: true,
+        selectAll: true
+    });
+}
 
 
 

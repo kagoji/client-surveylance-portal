@@ -122,10 +122,10 @@
                             </div>
                         </div>
                         <div class="col-md-4 col-sm-6 col-12">
-                            {{--<div class="form-group formBox">
+                            <div class="form-group formBox">
                                 <label class=" col-form-label" for="inputSuccess"> Campaign Zone Detail </label>
                                 <div class="formInput campaign_zone_div">
-                                    --}}{{--<input type="text" value="" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail" required>--}}{{--
+                                    <input type="hidden" value="" name="campaign_zone" class="form-control " id="campaign_zone12" placeholder="Campaign Zone Detail" required>
                                     <select id="campaign_zone" name="campaign_zone2[]" multiple class="form-control" required>
                                         @forelse($districts as $key=>$district)
                                             <option value="{{$district->id}}">{{$district->district_name}}</option>
@@ -134,11 +134,11 @@
                                         @endforelse
                                     </select>
                                 </div>
-                            </div>--}}
-                            <div class="formInput campaign_zone_div">
-                                {{--<input type="text" value="{{ old('campaign_zone') }}" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail">--}}
+                            </div>
+                            {{--<div class="formInput campaign_zone_div">
+                                --}}{{--<input type="text" value="{{ old('campaign_zone') }}" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail">--}}{{--
                                 <select id="campaign_zone" name="campaign_zone[]" multiple class="form-control" >
-                                    {{--<option value="all">All</option>--}}
+                                    --}}{{--<option value="all">All</option>--}}{{--
                                     @forelse($districts as $key=>$district)
                                         <option value="{{$district->id}}">{{$district->district_name}}</option>
                                     @empty
@@ -149,7 +149,7 @@
                                 @error('campaign_zone')
                                 <div class="alert alert-danger">{{ $message }}</div>
                                 @enderror
-                            </div>
+                            </div>--}}
                         </div>
                         {{--<div class="col-md-8 col-sm-6 col-12">
                             <div class="form-group formBox">
