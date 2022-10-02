@@ -273,7 +273,12 @@ $(document).ready(function() {
 
     // get template modal
 
-
+    // $('#campaign_zone').multiselect({
+    //     columns: 4,
+    //     placeholder: 'Select Zone',
+    //     search: true,
+    //     selectAll: true
+    // });
 
 
 

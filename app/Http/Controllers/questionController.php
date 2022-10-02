@@ -36,7 +36,7 @@ class questionController extends Controller
             }
             $questions = DB::table('question_tbl')->select('question_tbl.*','campaign_tbl.campaign_name')
                 ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
-            ->whereIn('question_campaign_id',$campaign_array)->orderBy('question_campaign_id')->paginate(25);
+            ->whereIn('question_campaign_id',$campaign_array)->orderBy('question_campaign_id')->orderBy('id','DESC')->paginate(25);
             return view('pages.question.question_list', compact('questions','campaigns'));
         }catch (\Exception $e) {
             dd($e->getMessage());

@@ -69,14 +69,24 @@ class questionRepository
                 $question_option_11_image = $this->imageUpload($request,'question_option_11_image');
             }
 
+            if ($request->answer_type=='checkbox'){
+                $answerType = 'mcq';
+                $questionType = 'multi';
+            }else{
+                $answerType = $request->answer_type;
+                $questionType = 'single';
+            }
+
+//            echo $answerType . $questionType;exit;
+
 
 //            return $question_option_1_image;
 
             $question = new Question();
             $question->question_campaign_name = $request->question_campaign_name;
             $question->question_campaign_id = $request->question_campaign_id;
-            $question->question_type = $request->question_type;
-            $question->answer_type = $request->answer_type;
+            $question->question_type = $questionType;
+            $question->answer_type = $answerType;
             $question->question_title = $request->question_title;
             $question->question_points = $request->question_points;
             $question->question_position = $ques_position;
@@ -193,12 +203,20 @@ class questionRepository
                 $question_option_11_image = $this->imageUpload($request,'question_option_11_image');
             }
 
+            if ($request->answer_type=='checkbox'){
+                $answerType = 'mcq';
+                $questionType = 'multi';
+            }else{
+                $answerType = $request->answer_type;
+                $questionType = 'single';
+            }
+
             $question = new Question();
             $question = Question::find($id);
             $question->question_campaign_name = $request->question_campaign_name;
             $question->question_campaign_id = $request->question_campaign_id;
-            $question->question_type = $request->question_type;
-            $question->answer_type = $request->answer_type;
+            $question->question_type = $questionType;
+            $question->answer_type = $answerType;
             $question->question_title = $request->question_title;
             $question->question_points = $request->question_points;
             $question->question_position = $request->question_position;
@@ -322,14 +340,14 @@ class questionRepository
         }if($request->question_published_status!=null){
             $questions = $questions->where('question_published_status',$request->question_published_status);
         }
-        $questions = $questions->orderBy('question_campaign_id')->paginate(10);
+        $questions = $questions->orderBy('question_campaign_id')->orderBy('id','DESC')->paginate(10);
         return $questions;
     }
     public function getCampaignQuestionList($campaign){
             $questions = DB::table('question_tbl')->select('question_tbl.*','campaign_tbl.campaign_name','campaign_tbl.id as campaign_id');
             $questions = $questions->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id');
             $questions = $questions->where('question_campaign_id',$campaign);
-            $questions = $questions->orderBy('question_campaign_id')->paginate(10);
+            $questions = $questions->orderBy('question_campaign_id')->orderBy('id','DESC')->paginate(10);
             return $questions;
         }
 

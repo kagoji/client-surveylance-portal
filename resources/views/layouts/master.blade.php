@@ -66,7 +66,7 @@
 
     {{----custom loader------}}
 
-    <div id="loader">
+    <div id="loader" style="margin-left: 5%; margin-bottom: 50%">
         <img id="loading-image" src="{{asset('assets/images/loader.svg')}}" alt="Loading..." />
     </div>
 

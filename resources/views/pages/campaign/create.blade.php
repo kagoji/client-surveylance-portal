@@ -1,7 +1,8 @@
 @extends('layouts.master')
 @section('css')
 <link rel="stylesheet" href="{{asset('plugins/daterangepicker/daterangepicker.css')}}">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/css/bootstrap-multiselect.css" />
+<link rel="stylesheet" href="{{asset('assets/multiselect/jquery.multiselect.css')}}">
+{{--<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/css/bootstrap-multiselect.css" />--}}
     <style>
         #framework button {
             width: inherit!important;
@@ -182,6 +183,7 @@
                                                 <div class="formInput campaign_zone_div">
                                                     {{--<input type="text" value="{{ old('campaign_zone') }}" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail">--}}
                                                     <select id="campaign_zone" name="campaign_zone[]" multiple class="form-control" >
+                                                        {{--<option value="all">All</option>--}}
                                                         @forelse($districts as $key=>$district)
                                                         <option value="{{$district->id}}">{{$district->district_name}}</option>
                                                         @empty
@@ -325,11 +327,16 @@
 
 <script src="{{asset('plugins/select2/js/select2.full.min.js')}}"></script>
 <script src="{{asset('plugins/daterangepicker/daterangepicker.js')}}"></script>
+
+ {{--multiselect--}}
+<script src="{{asset('assets/multiselect/jquery.multiselect.js')}}"></script>
+{{--<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/js/bootstrap-multiselect.js"></script>--}}
 {{--<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>--}}
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-3-typeahead/4.0.2/bootstrap3-typeahead.min.js"></script>
 {{--<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" />--}}
 {{--<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>--}}
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/js/bootstrap-multiselect.js"></script>
+
 {{--<script src="{{asset('plugins/bootstrap4-duallistbox/jquery.bootstrap-duallistbox.min.js')}}"></script>
 <script src="{{asset('plugins/inputmask/jquery.inputmask.min.js')}}"></script>
 <script src="{{asset('plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.min.js')}}"></script>
@@ -420,18 +427,18 @@
             $("#campaign_num_of_days").val(result);
         });
 
-        $('#campaign_zone').multiselect({
-            nonSelectedText: 'Select Zone',
-            enableFiltering: true,
-            enableAll: true,
-            enableCaseInsensitiveFiltering: true,
-            // buttonWidth:'400px'
-            buttonHeight:'40px'
-        });
+        // $('#campaign_zone').multiselect({
+        //     nonSelectedText: 'Select Zone',
+        //     enableFiltering: true,
+        //     enableAll: true,
+        //     enableCaseInsensitiveFiltering: true,
+        //     // buttonWidth:'400px'
+        //     buttonHeight:'40px'
+        // });
 
         $('#campaign_zone').multiselect({
-            columns: 4,
-            placeholder: 'Select Languages',
+            columns: 1,
+            placeholder: 'Select Zone',
             search: true,
             selectAll: true
         });

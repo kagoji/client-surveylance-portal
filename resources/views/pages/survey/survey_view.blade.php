@@ -1,12 +1,15 @@
 @extends('layouts_login.master')
 @section('css')
 <link rel="stylesheet" href="{{asset('plugins/daterangepicker/daterangepicker.css')}}">
+<link rel="stylesheet" href="{{asset('assets/multiselect/jquery.multiselect.css')}}">
 <link rel="stylesheet" href="{{asset('assets/css/custom-modal.css')}}">
 <link rel="stylesheet" href="{{asset('assets/css/custom.css')}}">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/css/bootstrap-multiselect.css" />
+<link rel="stylesheet" href="{{asset('assets/css/style.css')}}">
+
+{{--<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/css/bootstrap-multiselect.css" />--}}
 @endsection
 <style>
-    .modal-bk-hide {
+    /*.modal-bk-hide {
         width: inherit !important;
         left: inherit !important;
         padding: 20px;
@@ -29,7 +32,7 @@
     .campaign_zone_div .btn-group button {
         width: 100%;
         overflow: hidden;
-    }
+    }*/
 </style>
 @section('content')
 {{--<div class="content-wrapper">--}}
@@ -186,9 +189,11 @@
 @endsection
 
 @section('js')
-<script src="http://ajax.aspnetcdn.com/ajax/jquery.validate/1.11.1/jquery.validate.min.js"></script>
+
+    <script src="{{asset('plugins/jquery-ui/jquery-ui.min.js')}}"></script>
+    <script src="http://ajax.aspnetcdn.com/ajax/jquery.validate/1.11.1/jquery.validate.min.js"></script>
 <script src="{{asset('plugins/daterangepicker/daterangepicker.js')}}"></script>
-<script src="{{asset('plugins/select2/js/select2.full.min.js')}}"></script>
+{{--<script src="{{asset('plugins/select2/js/select2.full.min.js')}}"></script>--}}
 <script src="{{asset('plugins/bootstrap4-duallistbox/jquery.bootstrap-duallistbox.min.js')}}"></script>
 <script src="{{asset('plugins/inputmask/jquery.inputmask.min.js')}}"></script>
 <script src="{{asset('plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.min.js')}}"></script>
@@ -198,14 +203,30 @@
 <script src="{{asset('dist/js/adminlte.min.js')}}"></script>
 <script src="{{asset('dist/js/demo.js')}}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-3-typeahead/4.0.2/bootstrap3-typeahead.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/js/bootstrap-multiselect.js"></script>
+<script src="{{asset('assets/multiselect/jquery.multiselect.js')}}"></script>
+{{--<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/js/bootstrap-multiselect.js"></script>--}}
 <script src="{{asset('dist/js/pages/survey.js')}}"></script>
 
 
 
 
 <script type="text/javascript">
-
+    $(document).ready(function() {
+        // $('.campaign_zone_div').on('onload', '#campaign_zone', function (e) {
+        //     $(this).multiselect({
+        //         columns: 4,
+        //         placeholder: 'Select Zone',
+        //         search: true,
+        //         selectAll: true
+        //     });
+        // });
+        $('.campaign_zone_div > #campaign_zone').multiselect({
+            columns: 4,
+            placeholder: 'Select Zone',
+            search: true,
+            selectAll: true
+        });
+    });
 </script>
 
 @endsection
