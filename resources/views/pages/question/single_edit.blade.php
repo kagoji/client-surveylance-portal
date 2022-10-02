@@ -160,7 +160,7 @@
                                                                 <select class="custom-select" name="answer_type" id="answer_type" required>
                                                                     <option value="">Select</option>
                                                                     <option value="mcq" {{ $question_detail->answer_type == 'mcq' ? 'selected' : '' }}>Question with single answer</option>
-                                                                    <option value="mcq" {{ $question_detail->answer_type == 'mcq' ? 'selected' : '' }}>Question With multiple answer</option>
+                                                                    <option value="checkbox" {{ $question_detail->answer_type == 'mcq' ? 'selected' : '' }}>Question With multiple answer</option>
                                                                     <option value="rating" {{ $question_detail->answer_type == 'rating' ? 'selected' : '' }}>Classification according to grade between 1 to 10</option>
                                                                     <option value="matrix" {{ $question_detail->answer_type == 'matrix' ? 'selected' : '' }}>Matrix</option>
                                                                     <option value="dropdown" {{ $question_detail->answer_type == 'dropdown' ? 'selected' : '' }}>List Option With Drop-down</option>
