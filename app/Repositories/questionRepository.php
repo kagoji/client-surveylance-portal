@@ -118,6 +118,7 @@ class questionRepository
             $question->question_image = $file_name;
             $question->question_created_by = $user->id;
             $question->save();
+            \App\Model\Campaign::SurveyPortalCacheClear();
             return $question;
         } catch (Exception $e) {
             echo 'Caught exception: ', $e->getMessage(), "\n";
@@ -272,6 +273,7 @@ class questionRepository
             }
             $question->question_updated_by = $user->id;
             $question->save();
+            \App\Model\Campaign::SurveyPortalCacheClear();
             return $question;
         } catch (Exception $e) {
             echo 'Caught exception: ', $e->getMessage(), "\n";
@@ -301,11 +303,13 @@ class questionRepository
             $question->question_published_status = 0;
             $question->question_status = 0;
             $question->save();
+            \App\Model\Campaign::SurveyPortalCacheClear();
         }else{
             $question = Question::find($id);
             $question->question_published_status = 1;
             $question->question_status = 1;
             $question->save();
+            \App\Model\Campaign::SurveyPortalCacheClear();
         }
         return $question;
     }
@@ -316,6 +320,7 @@ class questionRepository
             $question = Question::whereIn('id', $question_array)->update(['question_published_status' => 1,'question_status'=>1]);
             session()->forget('last_question');
             session()->forget('question_array');
+            \App\Model\Campaign::SurveyPortalCacheClear();
             return $question;
         }else{
             $question = null;
@@ -384,6 +389,7 @@ class questionRepository
             $question->question_image = '';
             $question->question_created_by = $user->id;
             $question->save();
+            \App\Model\Campaign::SurveyPortalCacheClear();
         }
         return $question;
     }
@@ -391,11 +397,13 @@ class questionRepository
     public function deleteQuestionByCampaign($campaign_id){
         $question = Question::where('question_campaign_id' ,$campaign_id);
         $question->delete();
+        \App\Model\Campaign::SurveyPortalCacheClear();
     }
 
     public function publishQuestionByCampaign($campaign_id){
         $question = Question::where('question_campaign_id' ,$campaign_id)
             ->update(['question_published_status' => 1,'question_status'=>1]);
+        \App\Model\Campaign::SurveyPortalCacheClear();
     }
 
 

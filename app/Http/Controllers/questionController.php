@@ -235,6 +235,7 @@ class questionController extends Controller
         try{
             $question = Question::find($id);
             $question->delete();
+            \App\Model\Campaign::SurveyPortalCacheClear();
             return back()->with('success', 'Question Was Deleted Successfully!');
         }catch (\Exception $e) {
             dd($e->getMessage());

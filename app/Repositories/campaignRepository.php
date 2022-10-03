@@ -111,6 +111,7 @@ class campaignRepository implements campaignRepositoryInterface
             $campaign->campaign_description = $request->campaign_description;
             $campaign->campaign_image = $file_name;
             $campaign->save();
+            \App\Model\Campaign::SurveyPortalCacheClear();
             return $campaign;
         } catch (Exception $e) {
             echo 'Caught exception: ', $e->getMessage(), "\n";
@@ -174,6 +175,7 @@ class campaignRepository implements campaignRepositoryInterface
                 $campaign->campaign_image = $file_name;
             }
             $campaign->save();
+            \App\Model\Campaign::SurveyPortalCacheClear();
             return $campaign;
         } catch (Exception $e) {
             echo 'Caught exception: ', $e->getMessage(), "\n";

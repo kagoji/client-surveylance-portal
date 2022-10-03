@@ -174,6 +174,7 @@ class campaignController extends Controller
                     $questionDelete = Question::where('question_campaign_id', $id)->delete();
                 }
             }
+            \App\Model\Campaign::SurveyPortalCacheClear();
             return back()->with('success', 'Campaign Was Deleted Successfully!');
         }catch (\Exception $e) {
             dd($e->getMessage());
