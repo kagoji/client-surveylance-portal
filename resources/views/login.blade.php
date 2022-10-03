@@ -38,10 +38,10 @@
                                                     <div class="form-group">
                                                         <div class="customInput">
                                                             <div class="icon">
-                                                                <div class="fa fa-envelope"></div>
+                                                                <div class="fa fa-mobile"></div>
                                                             </div>
-                                                            <input id="email_mobile" type="text" onchange="myInputMobEmail($(this).val())"  placeholder="Email Or Mobile Number" class="form-control @error('email_mobile') is-invalid @enderror" name="email_mobile" value="{{ old('email_mobile') }}" required autocomplete="email_mobile" autofocus>
-                                                            @error('email')
+                                                            <input id="user_mobile" type="text"  placeholder="Mobile Number" class="form-control @error('user_mobile') is-invalid @enderror" name="user_mobile" value="{{ old('user_mobile') }}"  autofocus required>
+                                                            @error('user_mobile')
                                                             <span class="invalid-feedback" role="alert">
                                                                     <strong>{{ $message }}</strong>
                                                                 </span>
@@ -49,7 +49,7 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="col-md-12 col-sm-12 col-xs-12 hidden">
+                                                {{-- <div class="col-md-12 col-sm-12 col-xs-12 hidden">
                                                     <div class="form-group">
                                                         <div class="customInput">
                                                             <div class="icon">
@@ -78,14 +78,14 @@
                                                             @enderror
                                                         </div>
                                                     </div>
-                                                </div>
+                                                </div> --}}
                                                 <div class="col-md-12 col-sm-12 col-xs-12">
                                                     <div class="form-group">
                                                         <div class="customInput">
                                                             <div class="icon">
                                                                 <div class="fa fa-lock"></div>
                                                             </div>
-                                                            <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" id="password" value="{{ old('password') }}" placeholder="Password" required  autocomplete="current-password">
+                                                            <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" id="password" value="{{ old('password') }}" placeholder="Password" required  autocomplete="current-password" required>
                                                             <span id="togglePassword1" style="position: absolute;    top: 0;    right: 0;    height: 100%;    margin: 0;    display: flex;    align-items: center;    width: 30px;    justify-content: center;    cursor: pointer;" type="checkbox" onclick="myFunction('togglePassword1','password')" class="fa fa-fw fa-eye-slash  field-icon toggle-password"></span>
                                                             {{--<div class="input-group-append">
                                                                 <div class="input-group-text">
