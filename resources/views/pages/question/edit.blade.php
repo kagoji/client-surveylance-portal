@@ -634,8 +634,8 @@
                                                 </div>
                                             </div>
 
-                                        </form>
-                                    </div>
+
+                                    {{--</div>--}}
                                     {{--<div class="col-md-12">
                                         <div class="card">
                                             <button class="btn custom-btn publish_qus">PUBLISH QUESTIONNAIRE</button>
@@ -644,19 +644,21 @@
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="card">
-                                                <a style="background-color: royalblue; text-align: center" href="/campaign-question-list/campaign/{{$campaign_id}}">
-                                                    <button style="background-color: royalblue" class="btn custom-btn">Save & Complete</button>
-                                                </a>
+                                                {{--<a style="background-color: royalblue; text-align: center" href="/campaign-question-list/campaign/{{$campaign_id}}">--}}
+                                                    <button type="submit" name="save_question" id="question_info" style="background-color: royalblue; text-align: center" class="btn custom-btn" value="save_complete">Save & Complete</button>
+                                                {{--</a>--}}
                                             </div>
 
                                         </div>
                                         <div class="col-md-6">
                                             <div class="card">
-                                                <button style="background-color: royalblue" class="btn custom-btn publish_qus">Save & Publish</button>
+                                                {{--<button style="background-color: royalblue" class="btn custom-btn publish_qus1">Save & Publish</button>--}}
+                                                <button type="submit" name="save_question" style="background-color: royalblue" id="question_info" class="btn custom-btn publish_qus1" value="save_publish">Save & Publish</button>
                                             </div>
 
                                         </div>
                                     </div>
+                                    </form>
 
 
                                     <!-- /.card -->

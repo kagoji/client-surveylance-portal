@@ -94,18 +94,27 @@ class questionController extends Controller
     public function store(Request $request)
     {
         try{
-            echo '<pre>';
-            print_r($request->all());
-            exit;
+//            echo '<pre>';
+//            print_r($request->all());
+//            exit;
             $success = $this->question->saveQuestion($request);
             $session = $this->question->questionSession($success);
 
-//            echo '<pre>';
-//            print_r(Session::get('last_question'));
-//            print_r(Session::get('question_array'));
-//            exit;
-            $campaign_detail = Campaign::where('id',$request->question_campaign_id)->first();
-            return redirect('/question/create/?campaign_category='.$request->question_campaign_id);
+            if($request->save_question=='save_publish'){
+//                echo 'ccxcx';exit;
+                return $this->publishQuestion($request->question_campaign_id);
+//                return redirect('/publish-question');
+            }elseIf($request->save_question=='save_complete'){
+                return redirect('/campaign-question-list/campaign/'.$request->question_campaign_id);
+            }else{
+                $campaign_detail = Campaign::where('id',$request->question_campaign_id)->first();
+                return redirect('/question/create/?campaign_category='.$request->question_campaign_id);
+            }
+
+
+
+//            $campaign_detail = Campaign::where('id',$request->question_campaign_id)->first();
+//            return redirect('/question/create/?campaign_category='.$request->question_campaign_id);
         }catch (\Exception $e) {
             dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -176,18 +185,31 @@ class questionController extends Controller
             $success = $this->question->updateQuestionDetail($request,$id);
             $question_array = Session::get('question_array')== null?0:Session::get('question_array');
 
-            $key = array_search($id, $question_array);
-            $total_question = count($question_array);
-            session()->forget('last_question');
-            Session::push('last_question',$question_array[$key]);
-            if($total_question == $key+1){
-                return redirect('/question/create/?campaign_category='.$request->question_campaign_id);
+
+            if($request->save_question=='save_publish'){
+//                echo 'ccxcx';exit;
+                return $this->publishQuestion($request->question_campaign_id);
+//                return redirect('/publish-question');
+            }elseIf($request->save_question=='save_complete'){
+                return redirect('/campaign-question-list/campaign/'.$request->question_campaign_id);
             }else{
-                $question_id = $question_array[$key+1];
-                return redirect('/question/'.$question_id.'/edit/');
-                $question_detail = Question::where('id',$question_id)->first();
-                return view('pages.question.edit', compact('question_detail'));
+                $key = array_search($id, $question_array);
+                $total_question = count($question_array);
+                session()->forget('last_question');
+                Session::push('last_question',$question_array[$key]);
+                if($total_question == $key+1){
+                    return redirect('/question/create/?campaign_category='.$request->question_campaign_id);
+                }else{
+                    $question_id = $question_array[$key+1];
+                    return redirect('/question/'.$question_id.'/edit/');
+                    $question_detail = Question::where('id',$question_id)->first();
+                    return view('pages.question.edit', compact('question_detail'));
+                }
             }
+
+
+
+
         }catch (\Exception $e) {
             dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -273,11 +295,14 @@ class questionController extends Controller
         }
     }
 
-    public function publishQuestion()
+    public function publishQuestion($campaign_id)
     {
         try{
+
             $success = $this->question->publishAllQuestion();
-            return $success;
+            return redirect('/campaign-question-list/campaign/'.$campaign_id)->with('success', 'Question Published Successfully!');
+
+//            return $success;
         }catch (\Exception $e) {
             dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();

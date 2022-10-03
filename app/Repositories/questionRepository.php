@@ -314,8 +314,8 @@ class questionRepository
         $question_array = Session::get('question_array')== null?0:Session::get('question_array');
         if($question_array != null){
             $question = Question::whereIn('id', $question_array)->update(['question_published_status' => 1,'question_status'=>1]);
-//            session()->forget('last_question');
-//            session()->forget('question_array');
+            session()->forget('last_question');
+            session()->forget('question_array');
             return $question;
         }else{
             $question = null;

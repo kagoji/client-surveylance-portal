@@ -227,26 +227,27 @@
                                                         </div>
                                                     @endif
                                                 <div class="btn text-right">
-                                                    <button type="submit" id="survey_info" class="btn custom-btn float-right save_data" value="save_next">Save & Next</button>
+                                                    <button type="submit" id="question_info" name="save_question" class="btn custom-btn float-right" value="save_next">Save & Next</button>
                                                 </div>
                                             </div>
                                         </div>
 
-                                    </form>
-                                </div>
+
+                                {{--</div>--}}
                                 @if($last_question!=null)
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="card">
-                                                <a style="background-color: royalblue; text-align: center" href="/campaign-question-list/campaign/{{$campaign_id}}">
-                                                    <button type="submit" style="background-color: royalblue; text-align: center" class="btn custom-btn save_data">Save & Complete</button>
-                                                </a>
+                                                {{--<a style="background-color: royalblue; text-align: center" href="/campaign-question-list/campaign/{{$campaign_id}}">--}}
+                                                    <button type="submit" name="save_question" id="question_info" style="background-color: royalblue; text-align: center" class="btn custom-btn" value="save_complete">Save & Complete</button>
+                                                {{--</a>--}}
                                             </div>
 
                                         </div>
                                         <div class="col-md-6">
                                             <div class="card">
-                                                <button type="submit" style="background-color: royalblue" class="btn custom-btn publish_qus save_data">Save & Publish</button>
+                                                <button type="submit" name="save_question" style="background-color: royalblue" id="question_info" class="btn custom-btn publish_qus1" value="save_publish">Save & Publish</button>
+
                                             </div>
 
                                         </div>
@@ -254,6 +255,7 @@
                                 @endif
                                 <!-- /.card -->
                                 {{--</div>--}}
+                                </form>
                             </div>
                         </div>
                     </div>
@@ -780,37 +782,74 @@
         //
         //
         //
-        //     // $.ajax({
-        //     //     type: "POST",
-        //     //     url: actionUrl,
-        //     //     data: formData, // serializes the form's elements.
-        //     //     success: function(data) {
-        //     //         console.log(data); // show response from the php script.
-        //     //         $('#modalDescription').modal('hide');
-        //     //         $('#modalSuccess').modal('show');
-        //     //     },
-        //     //     cache: false,
-        //     //     contentType: false,
-        //     //     processData: false
-        //     // });
+            $.ajax({
+                type: "POST",
+                url: actionUrl,
+                data: formData, // serializes the form's elements.
+                success: function(data) {
+                    console.log(data); // show response from the php script.
+                    $('#modalDescription').modal('hide');
+                    $('#modalSuccess').modal('show');
+                },
+                cache: false,
+                contentType: false,
+                processData: false
+            });
         //
         // });
         jQuery( document ).ready( function( $ ) {
 
-            $( '#question_data' ).on( 'submit', function(e) {
-                e.preventDefault();
-
-                var inputType = $('.save_data').val();
-                console.log(inputType);
-
-                // $.ajax({
-                //     type: "POST",
-                //     url: host+'/comment/add',
-                // }).done(function( msg ) {
-                //     alert( msg );
-                // });
-
+            $("#question_data button").click(function(ev){
+                // var form = $(this);
+                // var formData = new FormData(this);
+                // ev.preventDefault()// cancel form submission
+                if($(this).attr("value")=="save_next"){
+                //     var url = '/question';
+                //     $.ajax({
+                //         type: "POST",
+                //         url: actionUrl,
+                //         data: formData, // serializes the form's elements.
+                //         success: function(data) {
+                //             console.log(data); // show response from the php script.
+                //             // $('#modalDescription').modal('hide');
+                //             // $('#modalSuccess').modal('show');
+                //         },
+                //         cache: false,
+                //         contentType: false,
+                //         processData: false
+                //     });
+                    alert('next');
+                }
+                if($(this).attr("value")=="save_complete"){
+                    alert('complete');
+                }
+                if($(this).attr("value")=="save_publish"){
+                    alert('publish');
+                }
+                // $("#my-form").submit(); if you want to submit the form
             });
         });
+
+        // let form = document.getElementById("question_data");
+        // form.addEventListener("submit", handleSubmit);
+        //
+        // function handleSubmit(event) {
+        //     event.preventDefault()
+        //     submitter = event.submitter.value
+        //     switch (submitter) {
+        //         case "save_next":
+        //             alert(1)
+        //             break;
+        //         case "save_complete":
+        //             alert(2)
+        //             break;
+        //         case "save_publish":
+        //             alert(3)
+        //             break;
+        //     }
+        //
+        // }
+
+
     </script>
 @endsection
