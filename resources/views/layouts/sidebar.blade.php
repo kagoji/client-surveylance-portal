@@ -129,7 +129,7 @@
 
                  <li class="nav-item">
                     <a href="/dashboard" class="nav-link">
-                        <i class="nav-icon fas fa-columns"></i>
+                        <i class="nav-icon fas fa-laptop"></i>
                         <p>
                             Dashboard
                         </p>
@@ -137,7 +137,7 @@
                 </li>
                 <li class="nav-item">
                     <a href="#" class="nav-link">
-                        <i class="nav-icon fas fa-columns"></i>
+                        <i class="nav-icon fas fa-map"></i>
                         <p>
                             Campaign
                             <i class="right fas fa-angle-left"></i>
@@ -162,7 +162,7 @@
                 <li class="nav-item">
                     {{--<a href="/question-create" class="nav-link">--}}
                     <a href="/question" class="nav-link">
-                        <i class="nav-icon fas fa-columns"></i>
+                        <i class="nav-icon fas fa-newspaper"></i>
                         <p>
                             Question
                         </p>
@@ -171,7 +171,7 @@
                 <li class="nav-item">
                     {{--<a href="/question/campaign/participate/countdown" class="nav-link">--}}
                     <a href="/question-report" class="nav-link">
-                        <i class="nav-icon fas fa-columns"></i>
+                        <i class="nav-icon fas fa-signal"></i>
                         <p>
                             Report
                         </p>
@@ -180,7 +180,7 @@
                 <li class="nav-item">
                     {{--<a href="/campaign" class="nav-link">--}}
                     <a href="/template" class="nav-link">
-                        <i class="nav-icon fas fa-columns"></i>
+                        <i class="nav-icon fas fa-shopping-basket"></i>
                         <p>
                             Template
                         </p>

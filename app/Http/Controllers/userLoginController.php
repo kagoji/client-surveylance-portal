@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use Auth;
 use Session;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+
 
 class userLoginController extends Controller
 {
@@ -13,38 +15,33 @@ class userLoginController extends Controller
     }
 
     public function login(Request $request){
+        
         try{
-//        return Auth::user()->id;
+
+            $validator = Validator::make($request->all(), [
+                'user_mobile' => 'required|numeric|digits:11',
+                'password' => 'required',
+            ]);
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
+
             $user_mobile = $request->user_mobile??"";
-            $email = $request->email??"";
             $password = $request->password;
             $remember_me = isset($request->remember)?true:false;
 
-            $credentials = array('email'=>$email,'password'=>$password,'user_role'=>'client');
-//            $credentials = $request->only('email', 'password');
-//        return $credentials;
-            if($user_mobile!=''&&$email==''){
-                if (Auth::attempt(['user_mobile' => $user_mobile, 'password' => $password,'user_role'=>'client'])) {
-                    if(!empty($remember_me)){
-                        Auth::login(Auth::user()->id,true);
-                    }
-                    return redirect("/dashboard");
-                }else{
-                    return back()->with('error_msg', 'This credentials do not match our records. !');
+            $credentials = array('user_mobile'=>$user_mobile,'password'=>$password,'user_role'=>'client');
+
+            if (Auth::attempt($credentials)) {
+                if(!empty($remember_me)){
+                    Auth::login(Auth::user()->id,true);
                 }
+                return redirect("/dashboard");
             }else{
-                if (Auth::attempt(['email' => $email, 'password' => $password,'user_role'=>'client'])) {
-                    if(!empty($remember_me)){
-                        Auth::login(Auth::user()->id,true);
-                    }
-                    return redirect("/dashboard");
-                }else{
-                    return back()->with('error_msg', 'This credentials do not match our records. !');
-                }
+                return back()->with('error_msg', 'This credentials do not match our records. !');
             }
 
         }catch (\Exception $e) {
-            dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -61,7 +58,7 @@ class userLoginController extends Controller
             Session::push('url','/login');
             return redirect('/login');
         }catch (\Exception $e) {
-            dd($e->getMessage());
+
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
