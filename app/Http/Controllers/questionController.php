@@ -101,10 +101,13 @@ class questionController extends Controller
             $session = $this->question->questionSession($success);
 
             if($request->save_question=='save_publish'){
-//                echo 'ccxcx';exit;
+                session()->forget('last_question');
+                session()->forget('question_array');
                 return $this->publishQuestion($request->question_campaign_id);
 //                return redirect('/publish-question');
             }elseIf($request->save_question=='save_complete'){
+                session()->forget('last_question');
+                session()->forget('question_array');
                 return redirect('/campaign-question-list/campaign/'.$request->question_campaign_id);
             }else{
                 $campaign_detail = Campaign::where('id',$request->question_campaign_id)->first();
@@ -187,10 +190,13 @@ class questionController extends Controller
 
 
             if($request->save_question=='save_publish'){
-//                echo 'ccxcx';exit;
+                session()->forget('last_question');
+                session()->forget('question_array');
                 return $this->publishQuestion($request->question_campaign_id);
 //                return redirect('/publish-question');
             }elseIf($request->save_question=='save_complete'){
+                session()->forget('last_question');
+                session()->forget('question_array');
                 return redirect('/campaign-question-list/campaign/'.$request->question_campaign_id);
             }else{
                 $key = array_search($id, $question_array);
