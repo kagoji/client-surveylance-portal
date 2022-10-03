@@ -44,7 +44,7 @@
                             <div class="col-md-12">
                                 {{--<div class="card-body">--}}
                                 <div class="cardw">
-                                    <form id="campaign_data" action="{{ url('/question') }}" method="post" enctype="multipart/form-data">
+                                    <form id="question_data" action="{{ url('/question') }}" method="post" enctype="multipart/form-data">
                                         <div class="row">
                                             <div class="col-md-6" style="padding: 10px">
                                                 <div class="cardw" style="padding: 10px">
@@ -63,7 +63,7 @@
 
 
                                                     <div class="form-group formBox">
-                                                        <label class="col-form-label" for="inputSuccess"> Question Position</label>
+                                                        <label class="col-form-label" for="inputSuccess"> Question Position1</label>
                                                         <div class="formInput">
                                                             <input type="number" readonly value="{{$new_possition}}" name="question_position" class="form-control " id="campaign_total_cost" placeholder="Question Position">
                                                         </div>
@@ -227,7 +227,7 @@
                                                         </div>
                                                     @endif
                                                 <div class="btn text-right">
-                                                    <button type="submit" id="survey_info" class="btn custom-btn float-right">Save & Next</button>
+                                                    <button type="submit" id="survey_info" class="btn custom-btn float-right save_data" value="save_next">Save & Next</button>
                                                 </div>
                                             </div>
                                         </div>
@@ -239,14 +239,14 @@
                                         <div class="col-md-6">
                                             <div class="card">
                                                 <a style="background-color: royalblue; text-align: center" href="/campaign-question-list/campaign/{{$campaign_id}}">
-                                                    <button style="background-color: royalblue; text-align: center" class="btn custom-btn">Save & Complete</button>
+                                                    <button type="submit" style="background-color: royalblue; text-align: center" class="btn custom-btn save_data">Save & Complete</button>
                                                 </a>
                                             </div>
 
                                         </div>
                                         <div class="col-md-6">
                                             <div class="card">
-                                                <button style="background-color: royalblue" class="btn custom-btn publish_qus">Save & Publish</button>
+                                                <button type="submit" style="background-color: royalblue" class="btn custom-btn publish_qus save_data">Save & Publish</button>
                                             </div>
 
                                         </div>
@@ -345,7 +345,7 @@
                         <h2 class="awesome-heaading">Awesome</h2>
                         <p class="booking-text">Please Go to My Campaign List<br> And published the campaign</p>
 
-                        <a href="/campaign"><button type="button" class="ok-button">Continue</button></a>
+                        <a href="/campaign-question-list/campaign/{{$campaign_id}}"><button type="button" class="ok-button">Continue</button></a>
 
                     </div>
                 </div>
@@ -768,5 +768,49 @@
             }
             $("#hintModal").modal();
         }
+    </script>
+
+    <script>
+        // $("#question_data").submit(function(e) {
+        //     e.preventDefault(); // avoid to execute the actual submit of the form.
+        //     var form = $(this);
+        //     var actionUrl = form.attr('action');
+        //     var formData = new FormData(this);
+        //     console.log(actionUrl);
+        //
+        //
+        //
+        //     // $.ajax({
+        //     //     type: "POST",
+        //     //     url: actionUrl,
+        //     //     data: formData, // serializes the form's elements.
+        //     //     success: function(data) {
+        //     //         console.log(data); // show response from the php script.
+        //     //         $('#modalDescription').modal('hide');
+        //     //         $('#modalSuccess').modal('show');
+        //     //     },
+        //     //     cache: false,
+        //     //     contentType: false,
+        //     //     processData: false
+        //     // });
+        //
+        // });
+        jQuery( document ).ready( function( $ ) {
+
+            $( '#question_data' ).on( 'submit', function(e) {
+                e.preventDefault();
+
+                var inputType = $('.save_data').val();
+                console.log(inputType);
+
+                // $.ajax({
+                //     type: "POST",
+                //     url: host+'/comment/add',
+                // }).done(function( msg ) {
+                //     alert( msg );
+                // });
+
+            });
+        });
     </script>
 @endsection

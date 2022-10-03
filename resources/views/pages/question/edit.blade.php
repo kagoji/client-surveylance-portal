@@ -733,7 +733,7 @@
                 </div>
                 <div class="modal-footer">
                     {{--<button type="button" class="btn btn-default" data-dismiss="modal">Next</button>--}}
-                    <a href="/campaign"><button type="button">Continue</button></a>
+                    <a href="/campaign-question-list/campaign/{{$campaign_id}}"><button type="button">Continue</button></a>
                 </div>
             </div>
 

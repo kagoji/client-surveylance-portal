@@ -94,9 +94,9 @@ class questionController extends Controller
     public function store(Request $request)
     {
         try{
-//            echo '<pre>';
-//            print_r($request->all());
-//            exit;
+            echo '<pre>';
+            print_r($request->all());
+            exit;
             $success = $this->question->saveQuestion($request);
             $session = $this->question->questionSession($success);
 
