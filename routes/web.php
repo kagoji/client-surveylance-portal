@@ -74,7 +74,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/campaign-create', 'campaignController@campaignCreateType')->name('campaign-create');
     Route::post('/campaign-store', 'campaignController@storeCampaign')->name('campaign-store');
     Route::get('/campaign-search', 'campaignController@searchCampaign')->name('campaign-search');
-    Route::get('/view-question-modal/{id}', 'campaignController@demoQuestionModal')->name('demo-question-modal');
+    Route::get('/view-question-modal/{id}', 'campaignController@demoQuestionModal')->name('view-question-modal');
 
     Route::get('/campaign/excel/{campaign_id}',array('as'=>'Campaign Excel' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@CampaignExcelReport'));
 

@@ -861,7 +861,7 @@ input::-webkit-input-placeholder {
 }
 .signUpWrap {
     position: relative;
-    min-height: 100vh;
+    min-height: 55vh;
     display: flex;
     align-items: center;
     justify-self: center;

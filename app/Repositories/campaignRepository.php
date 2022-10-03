@@ -12,6 +12,7 @@ namespace App\Repositories;
 use App\Repositories\Interfaces\campaignRepositoryInterface;
 use App\Model\Campaign;
 use Auth;
+use Intervention\Image\Facades\Image;
 use Validator;
 
 class campaignRepository implements campaignRepositoryInterface
@@ -55,13 +56,24 @@ class campaignRepository implements campaignRepositoryInterface
         try {
             $user = Auth::user();
             if($request->hasFile('campaign_image')) {
-                $file = $request->file('campaign_image');
-                $fileName = time() . '.' . $file->extension();
+
+
+                $image = $request->file('campaign_image');
                 $hostwithHttp = request()->getSchemeAndHttpHost();
-                $path = '/common/campaign_uploads/';
+                $fileName = time() . '.' . $image->extension();
+                $destinationPath = public_path('/common/campaign_uploads/');
                 $file_path = $hostwithHttp.'/common/campaign_uploads/'.$fileName;
-//        $fileName = time().'.'.$request->dis_file->getClientOriginalName();
-                $file->move(public_path($path), $fileName);
+                $img = Image::make($image->path());
+                $img->resize(440, 280)->save($destinationPath.'/'.$fileName);
+
+
+//                $file = $request->file('campaign_image');
+//                $fileName = time() . '.' . $file->extension();
+//                $hostwithHttp = request()->getSchemeAndHttpHost();
+//                $path = '/common/campaign_uploads/';
+//                $file_path = $hostwithHttp.'/common/campaign_uploads/'.$fileName;
+////        $fileName = time().'.'.$request->dis_file->getClientOriginalName();
+//                $file->move(public_path($path), $fileName);
             }
             $file_name = isset($file_path)?$file_path:'';
 
@@ -117,13 +129,13 @@ class campaignRepository implements campaignRepositoryInterface
         try {
             $user = Auth::user();
             if($request->hasFile('campaign_image')) {
-                $file = $request->file('campaign_image');
-                $fileName = time() . '.' . $file->extension();
+                $image = $request->file('campaign_image');
                 $hostwithHttp = request()->getSchemeAndHttpHost();
-                $path = '/common/campaign_uploads/';
+                $fileName = time() . '.' . $image->extension();
+                $destinationPath = public_path('/common/campaign_uploads/');
                 $file_path = $hostwithHttp.'/common/campaign_uploads/'.$fileName;
-//        $fileName = time().'.'.$request->dis_file->getClientOriginalName();
-                $file->move(public_path($path), $fileName);
+                $img = Image::make($image->path());
+                $img->resize(440, 280)->save($destinationPath.'/'.$fileName);
             }
             $file_name = isset($file_path)?$file_path:'';
 //            Post::find(3);
