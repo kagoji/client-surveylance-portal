@@ -96,7 +96,7 @@ class campaignController extends Controller
     public function show($id,Request $request)
     {
         try{
-            $success = $this->campaign->activeCampaign($id,$request);
+            $success = $this->campaign->activeCampaign($id,$request);            
             return back()->with('success', 'Campaign Status Update Successfully!');
         }catch (\Exception $e) {
             dd($e->getMessage());
@@ -164,6 +164,8 @@ class campaignController extends Controller
      */
     public function destroy($id)
     {
+
+//        return $id;
         try{
             $campaign = Campaign::find($id);
             $campaign->delete();
@@ -173,8 +175,8 @@ class campaignController extends Controller
                     $questionDelete = Question::where('question_campaign_id', $id)->delete();
                 }
             }
-            $question = Question::find($id);
-            $question->delete();
+//            $question = Question::find($id);
+//            $question->delete();
             return back()->with('success', 'Campaign Was Deleted Successfully!');
         }catch (\Exception $e) {
             dd($e->getMessage());

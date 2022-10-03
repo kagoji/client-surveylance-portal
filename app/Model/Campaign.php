@@ -80,4 +80,32 @@ class Campaign extends Model
             ->get();
         return $data;
     }
+
+    /********************************************
+    ## SurveyPortalCacheClear
+     *********************************************/
+    public static function SurveyPortalCacheClear(){
+
+        try{
+
+            $url = "https://surveylancer.com/clear-cache";
+            $ch = curl_init($url);
+            curl_setopt($ch, CURLOPT_FOLLOWLOCATION, 1);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+            $htmlText = curl_exec($ch);
+            curl_close($ch);
+
+            $message = $url.' | API Response '.trim($htmlText);
+            \App\System::CustomLogWritter("cacheClear","cache_clear_log",$message);
+            return trim($htmlText);
+
+        }catch(\Exception $e){
+
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return 0;
+        }
+
+    }
+
 }

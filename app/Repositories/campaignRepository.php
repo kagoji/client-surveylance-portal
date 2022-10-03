@@ -186,11 +186,13 @@ class campaignRepository implements campaignRepositoryInterface
             $campaign->campaign_status = 0;
             $campaign->campaign_published_status = 0;
             $campaign->save();
+            \App\Model\Campaign::SurveyPortalCacheClear();
         }else{
             $campaign = Campaign::find($id);
             $campaign->campaign_status = 1;
             $campaign->campaign_published_status = 1;
             $campaign->save();
+            \App\Model\Campaign::SurveyPortalCacheClear();
         }
 
         return $campaign;
