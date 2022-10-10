@@ -34,7 +34,7 @@ $(document).ready(function() {
             img.onload = function () {
                 // alert(this.width + " " + this.height);
                 if (this.width < 400 || this.height < 280) {
-                    swal("File size Must Be 600/600");
+                    swal("File size Must Be Minimum 400/280");
                     $(campaign_image).val(''); //for clearing with Jquery
                     document.getElementById('blah').src="{{asset('/assets/images/no_image.png')}}";
                 } else {

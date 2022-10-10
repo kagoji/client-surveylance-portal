@@ -63,7 +63,7 @@
                                                                             <div class="singleBox bgGray br20 p20">
                                                                                 <h1 class="singleBoxTitle">{{isset($data['total_campaign_count'])? $data['total_campaign_count'] : 0}}</h1>
                                                                                 <!-- <h5 class="singleBoxSubTitle">Response Rate</h5> -->
-                                                                                <h5 class="singleBoxSubTitle">Total Campaign</h5>
+                                                                                <h5 class="singleBoxSubTitle"><a href="/campaign">Total Campaign</a></h5>
                                                                                 <div class="icon">
                                                                                     <img src="{{asset('assets/images/sustainability.png')}}" alt="icon" class="img-responsive">
                                                                                 </div>
