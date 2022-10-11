@@ -4,9 +4,10 @@
 <style>
     #linkBtn:hover{
         color: #0dcaf0;
-        background-color: black;
+        /*background-color: black;*/
     }
     #linkBtn:focus {
+        background-color:black;
         color:white;
     }
 </style>
