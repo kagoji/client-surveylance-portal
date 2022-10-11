@@ -1,7 +1,15 @@
 @extends('layouts.master')
 
 @section('content')
-
+<style>
+    #linkBtn:hover{
+        color: #0dcaf0;
+        background-color: black;
+    }
+    #linkBtn:focus {
+        color:white;
+    }
+</style>
 
 <div class="content-wrapper">
     <!-- Content Header (Page header) -->
@@ -105,7 +113,7 @@
                                             <td>{{date("d/m/Y", strtotime($campaign->campaign_start_date))}}</td>
                                             <td>{{date("d/m/Y", strtotime($campaign->campaign_end_date))}}</td>
                                             <td style="color:{{$campaign->campaign_status==1?'Green':'Red'}} ">{{$campaign->campaign_status==1?'Publish':'Unpublish'}}</td>
-                                            <td><button class="btn-purple btn-sm" onclick="copyUrl('{{$campaign_url}}')">Copy Link</button></td>
+                                            <td><button class="btn-purple btn-sm" id="linkBtn" onclick="copyUrl('{{$campaign_url}}')">Copy Link</button></td>
                                             <td>
                                                 <div class="card" style="margin-top: 10px" onclick="getQuestion({{$campaign->id}})">
                                                     <button class="btn-purple btn-sm"><i class="fa fa-eye"></i></button>

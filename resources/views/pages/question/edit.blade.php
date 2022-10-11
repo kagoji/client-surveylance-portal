@@ -829,13 +829,14 @@
 
 
                                                             <?php }else{?>
+
                                                                 <div class="row" id="op_btn1">
-                                                                    <div class="col-sm-4"></div>
-                                                                    <div class="col-md-2">
-                                                                        <button type="button" class="btn btn-success addnewOption" id="mydiv" data-myval="{{$btn_value}}">Add</button>
-                                                                    </div>
-                                                                    <div class="col-md-1">
-                                                                        <button type="button" class="btn btn-danger float-right removeButton" id="mydiv" data-myval="{{$btn_value}}">X</button>
+                                                                    <div class="col-md-4"></div>
+                                                                    <div class="optionBtnImage" id="optionBtnImage">
+                                                                        <div class="col-md-2 optionBtnImage d-flex" id="optionBtnImage">
+                                                                            <button type="button" class="btn btn-success addnewOption mr-2" id="mydiv" data-myval="{{$btn_value}}">Add</button>
+                                                                            <button type="button" class="btn btn-danger float-right removeButton" id="mydiv" data-myval="{{$btn_value}}">X</button>
+                                                                        </div>
                                                                     </div>
                                                                 </div>
                                                             <?php } ?>
