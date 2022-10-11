@@ -57,7 +57,7 @@
                                                 <input type="text" class="form-control"
                                                        name="question_{{ $demo_question->id }}[]"
                                                        value=""
-                                                       id="question_{{ $demo_question->id }}_{{ $i }}">
+                                                       id="question_{{ $demo_question->id }}">
 
                                             @endif
 

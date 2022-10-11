@@ -2,6 +2,7 @@
 
 @section('content')
 
+
 <div class="content-wrapper">
     <!-- Content Header (Page header) -->
     <section class="content-header">
@@ -87,13 +88,15 @@
                                             <th>START DATE</th>
                                             <th>END DATE</th>
                                             <th>STATUS</th>
-                                            <th style="width: 80px">Preview</th>
-                                            <th style="width: 160px">ACTION</th>
+                                            <th>SHARE LINK</th>
+                                            <th style="width: 80px">PREVIEW</th>
+                                            <th style="width: 160px">OPTION</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <?php $i = 1; ?>
                                         @forelse($campaigns as $key=>$campaign)
+                                            <?php $campaign_url = base64_encode('maz_'.$campaign->id) ; ?>
                                         <tr>
                                             <td>{{ $campaigns->firstItem() + $key }}</td>
                                             {{--<td>{{$campaign->campaign_name}}</td>--}}
@@ -102,6 +105,7 @@
                                             <td>{{date("d/m/Y", strtotime($campaign->campaign_start_date))}}</td>
                                             <td>{{date("d/m/Y", strtotime($campaign->campaign_end_date))}}</td>
                                             <td style="color:{{$campaign->campaign_status==1?'Green':'Red'}} ">{{$campaign->campaign_status==1?'Publish':'Unpublish'}}</td>
+                                            <td><button class="btn-purple btn-sm" onclick="copyUrl('{{$campaign_url}}')">Copy Link</button></td>
                                             <td>
                                                 <div class="card" style="margin-top: 10px" onclick="getQuestion({{$campaign->id}})">
                                                     <button class="btn-purple btn-sm"><i class="fa fa-eye"></i></button>
@@ -114,7 +118,12 @@
 
                                                     <div class="nav-item dropdown">
                                                         <a class="nav-link" data-toggle="dropdown" href="#">
-                                                            <button class="btn-sm btn-purple dropdown-toggle"><i class="fa fa-wrench"></i> Action<span class="caret"></span></button>
+                                                            <button class="btn-sm btn-purple dropdown-toggle">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-gear" viewBox="0 0 16 16">
+                                                                    <path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z"></path>
+                                                                    <path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z"></path>
+                                                                </svg>
+                                                                Action<span class="caret"></span></button>
 
                                                         </a>
                                                         <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
@@ -233,6 +242,12 @@
 
 @section('js')
 <script>
+    function copyUrl(url) {
+        // alert(url);
+        const fullUrl = 'https://surveylancer.com/question/'+url;
+        setTimeout(async()=>
+            await window.navigator.clipboard.writeText(fullUrl), 1000);
+    }
     function getQuestion(id) {
         // alert(id)
         $.ajax({

@@ -415,7 +415,7 @@
                          </div>
                     </div>
                     <div class="form-group formBox">
-                        <label class="col-form-label" for="inputSuccess"> Campaign Image<span style="color: red">*</span> </label>
+                        <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
                         <div class="row">
                             <div class="formInput col-md-8">
                                 <div class="campaign_image_Wrap">
@@ -434,12 +434,7 @@
                             </div>
                         </div>
                     </div>
-              </div>
-
-
-
-
-`;
+              </div>`;
 
 
             // var image_opt_div = '<div class="optionSectionImage" id="optionSectionImage">' +

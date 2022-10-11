@@ -28,7 +28,6 @@ class categoryController extends Controller
     }
 
     public function demoQuestionModal($id){
-//        echo $id;
         session()->forget('campaign_category');
         Session::push('campaign_category',$id);
         $demo_question_list = DB::table('demo_question_tbl')->where('question_category',$id)->get();
