@@ -186,6 +186,14 @@
                         </p>
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a href="/promotion" class="nav-link">
+                        <i class="nav-icon fas fa-shopping-cart"></i>
+                        <p>
+                            Promotion Plane
+                        </p>
+                    </a>
+                </li>
 
 
             </ul>

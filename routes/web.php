@@ -117,6 +117,9 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/demo-question-publish', 'demoQuestionController@publish')->name('demo-question-publish');
     Route::resource('/demo-question', 'demoQuestionController')->name('*','demo-question');
     Route::get('/demo-question-create-modal', 'demoQuestionController@demoQuestionCreate')->name('demo-question');
+
+    //Promotion Plane
+    Route::get('/promotion', 'promotionPlaneController@index')->name('promotion');
 });
 
 
