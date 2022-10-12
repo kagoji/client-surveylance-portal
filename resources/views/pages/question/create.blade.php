@@ -63,7 +63,7 @@
 
 
                                                     <div class="form-group formBox">
-                                                        <label class="col-form-label" for="inputSuccess"> Question Position1</label>
+                                                        <label class="col-form-label" for="inputSuccess"> Question Position</label>
                                                         <div class="formInput">
                                                             <input type="number" readonly value="{{$new_possition}}" name="question_position" class="form-control " id="campaign_total_cost" placeholder="Question Position">
                                                         </div>

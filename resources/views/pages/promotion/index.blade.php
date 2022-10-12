@@ -81,7 +81,7 @@
                 </div>
                 <div class="row createSurveyRow justify-content-center">
                     <div class="col-md-4 col-sm-6 col-xs-12 createSurveyCol">
-                        <a href="/campaign/create">
+                        <a href="/broadcast">
                             <div class="createSurveySingleItem" data-toggle="modal" data-target="#modal-primary">
                                 <div class="itemInner">
                                     <div class="itemIcon">
@@ -96,7 +96,7 @@
                         </a>
                     </div>
                     <div class="col-md-4 col-sm-6 col-xs-12 createSurveyCol">
-                        <a href="/template">
+                        <a href="/purchase-opinion">
                         {{--<a href="/demo-campaign-create">--}}
                         <div class="createSurveySingleItem">
                             <div class="itemInner">
