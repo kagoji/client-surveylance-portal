@@ -105,15 +105,15 @@
                                                                 <div class="formInput col-12">
                                                                     <div class="form-group row">
                                                                         <div class="form-check col-3">
-                                                                            <input name="package" class="form-check-input" value="1" id="nps" type="radio">
+                                                                            <input name="package" onclick="packageControl(this.value)" class="form-check-input" value="sms" id="nps" type="radio">
                                                                             <label for="nps" class="form-check-label">Sms</label>
                                                                         </div>
                                                                         <div class="form-check col-3">
-                                                                            <input id='ces' class="form-check-input" name="package" value="1" type="radio">
+                                                                            <input id='ces' onclick="packageControl(this.value)" class="form-check-input" name="package" value="email" type="radio">
                                                                             <label for="ces" class="form-check-label">Email</label>
                                                                         </div>
                                                                         <div class="form-check col-3">
-                                                                            <input id='csat' class="form-check-input" name="package" value="1" type="radio">
+                                                                            <input id='csat' onclick="packageControl(this.value)" class="form-check-input" name="package" value="both" type="radio">
                                                                             <label for='csat' class="form-check-label">Both</label>
                                                                         </div>
 
@@ -121,16 +121,16 @@
                                                                 </div>
                                                             </div>
 
-                                                            <div class="form-group formBox">
+                                                            <div class="form-group formBox" id="package_info">
                                                                 <label class="col-form-label" for="inputSuccess"> Package Type: </label>
                                                                 <div class="formInput col-12">
                                                                     <div class="form-group row">
                                                                         <div class="form-check col-3">
-                                                                            <input name="package_type" class="form-check-input" value="1" id="nps" type="radio">
+                                                                            <input name="package_type" onclick="packageTypeControl(this.value)" class="form-check-input" value="fixed" id="nps" type="radio">
                                                                             <label for="nps" class="form-check-label">Fixed</label>
                                                                         </div>
                                                                         <div class="form-check col-3">
-                                                                            <input id='ces' class="form-check-input" name="package_type" value="1" type="radio">
+                                                                            <input id='ces' class="form-check-input" onclick="packageTypeControl(this.value)" name="package_type" value="percentage" type="radio">
                                                                             <label for="ces" class="form-check-label">Percentage</label>
                                                                         </div>
                                                                     </div>
@@ -138,7 +138,7 @@
                                                             </div>
 
 
-                                                            <div class="form-group formBox">
+                                                            <div class="form-group formBox" id="fixed_info">
                                                                 <label class="col-form-label" for="inputSuccess"> Fixed Detail</label>
                                                                 <div class="row">
                                                                     <div class="col-md-6">
@@ -151,7 +151,7 @@
 
                                                             </div>
 
-                                                            <div class="form-group formBox">
+                                                            <div class="form-group formBox" id="percentage_info">
                                                                 <label class="col-form-label" for="inputSuccess"> Percentage Detail</label>
                                                                 <div class="row">
                                                                     <div class="col-md-6">
@@ -163,10 +163,6 @@
                                                                 </div>
 
                                                             </div>
-
-
-
-
                                                         </div>
                                                     </div>
                                                 </div>
@@ -302,6 +298,9 @@
     @parent
     <script>
         $(document).ready(function(){
+            $('#package_info').hide();
+            $('#fixed_info').hide();
+            $('#percentage_info').hide();
             $('#payment').hide();
             $('#target_information').hide();
 
@@ -324,6 +323,28 @@
                 }
             });
         });
+
+        function packageControl(val) {
+            if(val==="both"){
+                $('#package_info').show();
+            }else {
+                $('#package_info').hide();
+                $('#fixed_info').hide();
+                $('#percentage_info').hide();
+            }
+            // alert(val);
+        }
+
+        function packageTypeControl(val) {
+            if(val==="percentage"){
+                $('#fixed_info').hide();
+                $('#percentage_info').show();
+            }else if(val==="fixed") {
+                $('#fixed_info').show();
+                $('#percentage_info').hide();
+            }
+            // alert(val);
+        }
     </script>
     <script>
         var i = 0;

@@ -190,7 +190,7 @@
                     <a href="/promotion" class="nav-link">
                         <i class="nav-icon fas fa-shopping-cart"></i>
                         <p>
-                            Promotion Plane
+                            Promotion Plan
                         </p>
                     </a>
                 </li>
