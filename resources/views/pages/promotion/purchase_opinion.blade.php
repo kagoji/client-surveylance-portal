@@ -154,14 +154,14 @@
                                                             <div class="form-group formBox">
                                                                 <label class="col-form-label" for="inputSuccess"> Location</label>
                                                                 <div class="formInput">
-                                                                    <input type="number" name="location" class="form-control " id="campaign_total_cost" placeholder="Target User">
+                                                                    <input type="text" name="location" class="form-control " id="campaign_total_cost" placeholder="Target User">
                                                                 </div>
                                                             </div>
 
                                                             <div class="form-group formBox">
                                                                 <label class="col-form-label" for="inputSuccess"> Profession</label>
                                                                 <div class="formInput">
-                                                                    <input type="number" name="profession" class="form-control " id="campaign_total_cost" placeholder="Target User">
+                                                                    <input type="text" name="profession" class="form-control " id="campaign_total_cost" placeholder="Target User">
                                                                 </div>
                                                             </div>
 
