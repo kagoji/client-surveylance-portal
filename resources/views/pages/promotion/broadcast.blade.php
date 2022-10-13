@@ -240,9 +240,13 @@
 
                                                     <div class="col-md-12" style="padding: 10px">
                                                         <div class="card" style="padding: 10px">
-                                                            <div class="form-group formBox">
-                                                                <label class="col-form-label" for="inputSuccess"> Total Cost</label>
-                                                                <div class="formInput">
+                                                            <div class="form-group row">
+                                                                <label class="col-form-label col-md-4" for="inputSuccess"> Target User</label>
+                                                                <div class="formInput col-md-2">
+                                                                    <h4>27000</h4>
+                                                                </div>
+                                                                <label class="col-form-label col-md-4" for="inputSuccess"> Total Cost</label>
+                                                                <div class="formInput col-md-2">
                                                                     <h4>6500</h4>
                                                                 </div>
                                                             </div>
