@@ -2,6 +2,34 @@
 
 @section('css')
     <link rel="stylesheet" href="{{asset('assets/css/custom-modal.css')}}">
+    <link rel="stylesheet" href="{{asset('assets/multiselect/jquery.multiselect.css')}}">
+    {{--<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/css/bootstrap-multiselect.css" />--}}
+    <style>
+        #framework button {
+            width: inherit!important;
+        }
+
+        .campaign_zone_div .dropdown-menu.show {
+            display: block;
+            height: 250px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .campaign_zone_div .btn-group {
+            width: 100%;
+
+        }
+        .campaign_zone_div .btn-group button {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .ms-options-wrap > .ms-options > ul label {
+            padding: 0px 4px;
+        }
+
+    </style>
 @endsection
 
 @section('content')
@@ -153,15 +181,34 @@
 
                                                             <div class="form-group formBox">
                                                                 <label class="col-form-label" for="inputSuccess"> Location</label>
-                                                                <div class="formInput">
-                                                                    <input type="text" name="location" class="form-control " id="campaign_total_cost" placeholder="Target User">
+                                                                <div class="formInput campaign_zone_div">
+                                                                    {{--<input type="text" value="{{ old('campaign_zone') }}" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail">--}}
+                                                                    <select id="campaign_zone" name="campaign_zone[]" multiple class="custom-select" >
+                                                                        {{--<option value="all">All</option>--}}
+                                                                        @forelse($districts as $key=>$district)
+                                                                            <option value="{{$district->id}}">{{$district->district_name}}</option>
+                                                                        @empty
+                                                                            <option value="">Empty</option>
+                                                                        @endforelse
+                                                                    </select>
+
+                                                                    @error('campaign_zone')
+                                                                    <div class="alert alert-danger">{{ $message }}</div>
+                                                                    @enderror
                                                                 </div>
                                                             </div>
 
                                                             <div class="form-group formBox">
                                                                 <label class="col-form-label" for="inputSuccess"> Profession</label>
                                                                 <div class="formInput">
-                                                                    <input type="text" name="profession" class="form-control " id="campaign_total_cost" placeholder="Target User">
+                                                                    <select class="custom-select" name="age_group" id="answer_type">
+                                                                        <option value="">Select</option>
+                                                                        @forelse($professions as $key=>$profession)
+                                                                            <option value="{{$profession->participate_designation}}">{{$profession->participate_designation}}</option>
+                                                                        @empty
+                                                                            <option value="">Empty</option>
+                                                                        @endforelse
+                                                                    </select>
                                                                 </div>
                                                             </div>
 
@@ -215,6 +262,9 @@
                                         </form>
                                         <div class="col-md-12" style="display: flex;justify-content: space-between;">
                                             <div class="btn text-right">
+                                                <button id="promotion_btn_back" name="save_promotion" class="btn custom-btn float-right" value="package">Back</button>
+                                            </div>
+                                            <div class="btn text-right">
                                                 <button id="promotion_btn" name="save_promotion" class="btn custom-btn float-right" value="package">Save</button>
                                             </div>
                                         </div>
@@ -235,22 +285,34 @@
 @endsection
 @section('js')
     @parent
+    <script src="{{asset('assets/multiselect/jquery.multiselect.js')}}"></script>
 
     <script>
         $(document).ready(function(){
 
+            $('#package_info').hide();
+            $('#fixed_info').hide();
+            $('#percentage_info').hide();
             $('#payment').hide();
             $('#target_information').hide();
+            $('#promotion_btn_back').hide();
+
+
+            //for save button
 
             $('#promotion_btn').click(function() {
                 const buttonValue = document.getElementById("promotion_btn");
+                const buttonValueBack = document.getElementById("promotion_btn_back");
                 if(buttonValue.value === "package"){
                     buttonValue.value = "information";
+                    buttonValueBack.value = "information";
                     move(67);
                     $('#package_detail').hide();
                     $('#target_information').show();
+                    $('#promotion_btn_back').show();
                 }else if(buttonValue.value === "information"){
                     buttonValue.value= "invoice";
+                    buttonValueBack.value= "invoice";
                     move(100);
                     $('#target_information').hide();
                     $('#payment').show();
@@ -259,6 +321,42 @@
                 }else{
                     $('#package_detail').show();
                 }
+            });
+
+            // for back button
+
+            $('#promotion_btn_back').click(function() {
+                const buttonValue = document.getElementById("promotion_btn");
+                const buttonValueBack = document.getElementById("promotion_btn_back");
+                if(buttonValue.value === "package"){
+                    buttonValue.value = "information";
+                    $('#package_detail').hide();
+                    $('#target_information').show();
+                }else if(buttonValue.value === "information"){
+                    buttonValue.value= "package";
+                    buttonValueBack.value= "package";
+                    move(33);
+                    $('#package_detail').show();
+                    $('#target_information').hide();
+                    $('#payment').hide();
+                    $('#promotion_btn_back').hide();
+                }else if(buttonValue.value === "invoice"){
+                    buttonValue.value= "information";
+                    buttonValueBack.value= "information";
+                    $('#target_information').show();
+                    $('#payment').hide();
+                    $('#promotion_btn_back').show();
+                    move(67);
+                }else{
+                    $('#package_detail').show();
+                }
+            });
+
+            $('#campaign_zone').multiselect({
+                columns: 1,
+                placeholder: 'Select Zone',
+                search: true,
+                selectAll: true
             });
         });
     </script>

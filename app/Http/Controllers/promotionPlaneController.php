@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use DB;
 
 class promotionPlaneController extends Controller
 {
@@ -11,11 +12,15 @@ class promotionPlaneController extends Controller
     }
 
     public function broadcast(){
-        return view('pages.promotion.broadcast');
+        $districts = DB::table('districts')->get();
+        $professions = DB::table('participate_tbl')->select('participate_designation')->whereNotNull('participate_designation')->groupBy('participate_designation')->get();
+        return view('pages.promotion.broadcast',compact('districts','professions'));
     }
 
     public function purchaseOpinion(){
-        return view('pages.promotion.purchase_opinion');
+        $districts = DB::table('districts')->get();
+        $professions = DB::table('participate_tbl')->select('participate_designation')->whereNotNull('participate_designation')->groupBy('participate_designation')->get();
+        return view('pages.promotion.purchase_opinion',compact('districts','professions'));
     }
 
     public function storePurchaseOpinion(Request $request){
