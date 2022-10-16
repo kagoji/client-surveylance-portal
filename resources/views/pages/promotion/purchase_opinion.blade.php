@@ -9,18 +9,18 @@
             width: inherit!important;
         }
 
-        .campaign_zone_div .dropdown-menu.show {
+        .location_zone_div .dropdown-menu.show {
             display: block;
             height: 250px;
             overflow-y: auto;
             overflow-x: hidden;
         }
 
-        .campaign_zone_div .btn-group {
+        .location_zone_div .btn-group {
             width: 100%;
 
         }
-        .campaign_zone_div .btn-group button {
+        .location_zone_div .btn-group button {
             width: 100%;
             overflow: hidden;
         }
@@ -84,7 +84,7 @@
                                                         <div class="form-group formBox">
                                                             <div class="row">
                                                                 <div class="col-md-4">
-                                                                    <label class="col-form-label" for="inputSuccess"> Package Detail</label>
+                                                                    <label class="col-form-label" for="inputSuccess"> Target Detail</label>
                                                                     {{--<div class="formInput">
                                                                         <img style="width: 100%;margin-top: -6px;" src="{{ url('image/line.jpg') }}">
                                                                         <input readonly checked style="margin-left: 1px" id='csat' class="form-check-input" name="is_csat" value="1" type="radio">
@@ -125,6 +125,7 @@
                                                                 <label class="col-form-label" for="inputSuccess"> Target User</label>
                                                                 <div class="formInput">
                                                                     <input type="number" name="target_user" class="form-control " id="target_user" placeholder="Target User">
+                                                                    <span id="target_user_text" style="color: red"></span>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -139,10 +140,10 @@
                                                     <div class="col-md-12" style="padding: 10px">
                                                         <div class="card" style="padding: 10px">
 
-                                                            <div class="form-group formBox">
+                                                            <div class="form-group formBox" id="gender_info">
                                                                 <label class="col-form-label" for="inputSuccess"> Gender: </label>
                                                                 <div class="formInput col-12">
-                                                                    <div class="form-group row">
+                                                                    <div class="form-group row" id="gender">
                                                                         <div class="form-check col-3">
                                                                             <input name="gender" class="form-check-input" value="1" id="nps" type="radio">
                                                                             <label for="nps" class="form-check-label">Male</label>
@@ -153,17 +154,18 @@
                                                                         </div>
                                                                         <div class="form-check col-3">
                                                                             <input id='csat' class="form-check-input" name="gender" value="1" type="radio">
-                                                                            <label for='csat' class="form-check-label">Common</label>
+                                                                            <label for='csat' class="form-check-label">Both</label>
                                                                         </div>
 
                                                                     </div>
+                                                                    <span id="gender_info_text" style="color: red"></span>
                                                                 </div>
                                                             </div>
 
                                                             <div class="form-group formBox">
                                                                 <label class="col-form-label" for="inputSuccess"> Age Group:</label>
                                                                 <div class="formInput">
-                                                                    <select class="custom-select" name="age_group" id="answer_type">
+                                                                    <select class="custom-select" name="age_group" id="age_group" required>
                                                                         <option value="">Select</option>
                                                                         <option value="mcq">0-10</option>
                                                                         <option value="checkbox">11-20</option>
@@ -177,13 +179,14 @@
                                                                         <option value="slider">90-100</option>
                                                                     </select>
                                                                 </div>
+                                                                <span id="age_group_text" style="color: red"></span>
                                                             </div>
 
                                                             <div class="form-group formBox">
                                                                 <label class="col-form-label" for="inputSuccess"> Location</label>
-                                                                <div class="formInput campaign_zone_div">
-                                                                    {{--<input type="text" value="{{ old('campaign_zone') }}" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail">--}}
-                                                                    <select id="campaign_zone" name="campaign_zone[]" multiple class="custom-select" >
+                                                                <div class="formInput location_zone_div">
+                                                                    {{--<input type="text" value="{{ old('location_zone') }}" name="location_zone" class="form-control " id="location_zone" placeholder="Campaign Zone Detail">--}}
+                                                                    <select id="location_zone" name="location_zone[]" multiple class="custom-select" >
                                                                         {{--<option value="all">All</option>--}}
                                                                         @forelse($districts as $key=>$district)
                                                                             <option value="{{$district->id}}">{{$district->district_name}}</option>
@@ -192,16 +195,17 @@
                                                                         @endforelse
                                                                     </select>
 
-                                                                    @error('campaign_zone')
+                                                                    @error('location_zone')
                                                                     <div class="alert alert-danger">{{ $message }}</div>
                                                                     @enderror
                                                                 </div>
+                                                                <span id="location_zone_text" style="color: red"></span>
                                                             </div>
 
                                                             <div class="form-group formBox">
                                                                 <label class="col-form-label" for="inputSuccess"> Profession</label>
                                                                 <div class="formInput">
-                                                                    <select class="custom-select" name="age_group" id="answer_type">
+                                                                    <select class="custom-select" name="profession" id="profession">
                                                                         <option value="">Select</option>
                                                                         @forelse($professions as $key=>$profession)
                                                                             <option value="{{$profession->participate_designation}}">{{$profession->participate_designation}}</option>
@@ -210,6 +214,7 @@
                                                                         @endforelse
                                                                     </select>
                                                                 </div>
+                                                                <span id="profession_text" style="color: red"></span>
                                                             </div>
 
                                                         </div>
@@ -304,18 +309,81 @@
                 const buttonValue = document.getElementById("promotion_btn");
                 const buttonValueBack = document.getElementById("promotion_btn_back");
                 if(buttonValue.value === "package"){
-                    buttonValue.value = "information";
-                    buttonValueBack.value = "information";
-                    move(67);
-                    $('#package_detail').hide();
-                    $('#target_information').show();
-                    $('#promotion_btn_back').show();
+                    var target_user = $("#target_user").val();
+                    if (target_user === "") {
+                        $("#target_user").css({
+                            "border": "2px solid red"
+                        });
+                        $("#target_user_text").text('This Field Is Required');
+                    }else{
+                        buttonValue.value = "information";
+                        buttonValueBack.value = "information";
+                        move(67);
+                        $('#package_detail').hide();
+                        $('#target_information').show();
+                        $('#promotion_btn_back').show();
+                    }
+
                 }else if(buttonValue.value === "information"){
-                    buttonValue.value= "invoice";
-                    buttonValueBack.value= "invoice";
-                    move(100);
-                    $('#target_information').hide();
-                    $('#payment').show();
+                    var gender = $('input[name="gender"]:checked').val()??'null';
+                    var age_group = $('#age_group :selected').val();
+                    var location_zone = $('#location_zone :selected').val()??'null';
+                    var profession = $('#profession :selected').val();
+
+                    if (gender === "null") {
+                        $("#gender").css({
+                            "border": "2px solid red"
+                        });
+                        $("#gender_info_text").text('This Field Is Required');
+                    } else {
+                        $("#gender").css({
+                            "border": ""
+                        });
+                        $("#gender_info_text").text('');
+                    }if (age_group === "") {
+                        $("#age_group").css({
+                            "border": "2px solid red"
+                        });
+                        $("#age_group_text").text('This Field Is Required');
+                    } else {
+                        $("#age_group").css({
+                            "border": ""
+                        });
+                        $("#age_group_text").text('');
+                    }if (location_zone === "null") {
+                        $("#location_zone").css({
+                            "border": "2px solid red"
+                        });
+                        $("#location_zone_text").text('This Field Is Required');
+                    } else {
+                        $("#location_zone").css({
+                            "border": ""
+                        });
+                        $("#location_zone_text").text('');
+                    }if (profession === "") {
+                        $("#profession").css({
+                            "border": "2px solid red"
+                        });
+                        $("#profession_text").text('This Field Is Required');
+                    } else{
+                        $("#profession").css({
+                            "border": ""
+                        });
+                        $("#profession_text").text('');
+                    }
+
+
+                    if($('input[name="gender"]:checked').length != 0 && $('#age_group option:selected').val() && $('#location_zone option:selected').val() && $('#profession option:selected').val() ) {
+                        buttonValue.value= "invoice";
+                        buttonValueBack.value= "invoice";
+                        move(100);
+                        $('#target_information').hide();
+                        $('#payment').show();
+                    }else{
+                        move(67);
+                        $('#target_information').show();
+                        $('#payment').hide();
+                    }
                 }else if(buttonValue.value === "invoice"){
                     $("#promotion_data").submit();
                 }else{
@@ -340,6 +408,7 @@
                     $('#target_information').hide();
                     $('#payment').hide();
                     $('#promotion_btn_back').hide();
+
                 }else if(buttonValue.value === "invoice"){
                     buttonValue.value= "information";
                     buttonValueBack.value= "information";
@@ -352,7 +421,7 @@
                 }
             });
 
-            $('#campaign_zone').multiselect({
+            $('#location_zone').multiselect({
                 columns: 1,
                 placeholder: 'Select Zone',
                 search: true,

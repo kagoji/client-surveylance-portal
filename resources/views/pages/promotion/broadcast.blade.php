@@ -9,18 +9,18 @@
             width: inherit!important;
         }
 
-        .campaign_zone_div .dropdown-menu.show {
+        .location_zone_div .dropdown-menu.show {
             display: block;
             height: 250px;
             overflow-y: auto;
             overflow-x: hidden;
         }
 
-        .campaign_zone_div .btn-group {
+        .location_zone_div .btn-group {
             width: 100%;
 
         }
-        .campaign_zone_div .btn-group button {
+        .location_zone_div .btn-group button {
             width: 100%;
             overflow: hidden;
         }
@@ -54,7 +54,7 @@
                 <!-- Content Header (Page header) -->
                 <div class="row mb-2">
                     <div class="col-sm-12">
-                        <h1 class="default-colour">broadcast</h1>
+                        <h1 class="default-colour">Broadcast</h1>
                     </div>
                 {{-- <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
@@ -84,7 +84,7 @@
                                                         <div class="form-group formBox">
                                                             <div class="row">
                                                                 <div class="col-md-4">
-                                                                    <label class="col-form-label" for="inputSuccess"> Package Detail</label>
+                                                                    <label class="col-form-label" for="inputSuccess"> Target Detail</label>
                                                                     {{--<div class="formInput">
                                                                         <img style="width: 100%;margin-top: -6px;" src="{{ url('image/line.jpg') }}">
                                                                         <input readonly checked style="margin-left: 1px" id='csat' class="form-check-input" name="is_csat" value="1" type="radio">
@@ -116,7 +116,7 @@
                                                 </div>
                                                 <div class="col-md-12" id="package_detail">
                                                     <div class="col-md-12">
-                                                        <h3 style="text-align: center; margin-top: 10px">Package Detail </h3>
+                                                        <h3 style="text-align: center; margin-top: 10px">Target Detail </h3>
                                                     </div>
 
                                                     <div class="col-md-12" style="padding: 10px">
@@ -125,13 +125,14 @@
                                                                 <label class="col-form-label" for="inputSuccess"> Target User</label>
                                                                 <div class="formInput">
                                                                     <input type="number" name="target_user" class="form-control " id="target_user" placeholder="Target User">
+                                                                    <span id="target_user_text" style="color: red"></span>
                                                                 </div>
                                                             </div>
 
                                                             <div class="form-group formBox">
                                                                 <label class="col-form-label" for="inputSuccess"> Package: </label>
                                                                 <div class="formInput col-12">
-                                                                    <div class="form-group row">
+                                                                    <div class="form-group row" id="package">
                                                                         <div class="form-check col-3">
                                                                             <input name="package" onclick="packageControl(this.value)" class="form-check-input" value="sms" id="nps" type="radio">
                                                                             <label for="nps" class="form-check-label">Sms</label>
@@ -144,15 +145,15 @@
                                                                             <input id='csat' onclick="packageControl(this.value)" class="form-check-input" name="package" value="both" type="radio">
                                                                             <label for='csat' class="form-check-label">Both</label>
                                                                         </div>
-
                                                                     </div>
+                                                                    <span id="package_text" style="color: red"></span>
                                                                 </div>
                                                             </div>
 
                                                             <div class="form-group formBox" id="package_info">
                                                                 <label class="col-form-label" for="inputSuccess"> Package Type: </label>
                                                                 <div class="formInput col-12">
-                                                                    <div class="form-group row">
+                                                                    <div class="form-group row" id="package_type">
                                                                         <div class="form-check col-3">
                                                                             <input name="package_type" onclick="packageTypeControl(this.value)" class="form-check-input" value="fixed" id="nps" type="radio">
                                                                             <label for="nps" class="form-check-label">Fixed</label>
@@ -162,6 +163,7 @@
                                                                             <label for="ces" class="form-check-label">Percentage</label>
                                                                         </div>
                                                                     </div>
+                                                                    <span id="package_type_text" style="color: red"></span>
                                                                 </div>
                                                             </div>
 
@@ -170,24 +172,30 @@
                                                                 <label class="col-form-label" for="inputSuccess"> Fixed Detail</label>
                                                                 <div class="row">
                                                                     <div class="col-md-6">
-                                                                        <input type="number" name="fixed_sma" class="form-control " id="question_points" placeholder="SMS" required>
+                                                                        <input max="100" step="0.5" onchange="setEmailValue(this.value)" type="number" name="fixed_sms" class="form-control " id="fixed_sms" placeholder="SMS" required>
+                                                                        <span id="fixed_sms_text" style="color: red"></span>
                                                                     </div>
                                                                     <div class="col-md-6">
-                                                                        <input type="number" name="fixed_email" class="form-control " id="question_points" placeholder="EMAIL" required>
+                                                                        <input readonly type="number" name="fixed_email" class="form-control " id="fixed_email" placeholder="EMAIL" required>
+                                                                        <span id="fixed_email_text" style="color: red"></span>
                                                                     </div>
+
                                                                 </div>
 
                                                             </div>
 
                                                             <div class="form-group formBox" id="percentage_info">
-                                                                <label class="col-form-label" for="inputSuccess"> Percentage Detail</label>
+                                                                <label class="col-form-label" for="inputSuccess"> Percentage Detail (%)</label>
                                                                 <div class="row">
                                                                     <div class="col-md-6">
-                                                                        <input type="number" name="percentage_sms" class="form-control " id="question_points" placeholder="SMS" required>
+                                                                        <input onchange="setEmailValuePercent(this.value)" type="number" name="percentage_sms" class="form-control " id="percentage_sms" placeholder="SMS" required>
+                                                                        <span id="percentage_sms" style="color: red"></span>
                                                                     </div>
                                                                     <div class="col-md-6">
-                                                                        <input type="number" name="percentage_email" class="form-control " id="question_points" placeholder="EMAIL" required>
+                                                                        <input readonly type="number" name="percentage_email" class="form-control " id="percentage_email" placeholder="EMAIL" required>
+                                                                        <span id="percentage_email" style="color: red"></span>
                                                                     </div>
+
                                                                 </div>
 
                                                             </div>
@@ -203,10 +211,10 @@
                                                     <div class="col-md-12" style="padding: 10px">
                                                         <div class="card" style="padding: 10px">
 
-                                                            <div class="form-group formBox">
+                                                            <div class="form-group formBox" id="gender_info">
                                                                 <label class="col-form-label" for="inputSuccess"> Gender: </label>
                                                                 <div class="formInput col-12">
-                                                                    <div class="form-group row">
+                                                                    <div class="form-group row" id="gender">
                                                                         <div class="form-check col-3">
                                                                             <input name="gender" class="form-check-input" value="1" id="nps" type="radio">
                                                                             <label for="nps" class="form-check-label">Male</label>
@@ -217,10 +225,11 @@
                                                                         </div>
                                                                         <div class="form-check col-3">
                                                                             <input id='csat' class="form-check-input" name="gender" value="1" type="radio">
-                                                                            <label for='csat' class="form-check-label">Common</label>
+                                                                            <label for='csat' class="form-check-label">Both</label>
                                                                         </div>
 
                                                                     </div>
+                                                                    <span id="gender_info_text" style="color: red"></span>
                                                                 </div>
                                                             </div>
 
@@ -241,13 +250,14 @@
                                                                         <option value="slider">90-100</option>
                                                                     </select>
                                                                 </div>
+                                                                <span id="age_group_text" style="color: red"></span>
                                                             </div>
 
                                                             <div class="form-group formBox">
                                                                 <label class="col-form-label" for="inputSuccess"> Location</label>
-                                                                <div class="formInput campaign_zone_div">
-                                                                    {{--<input type="text" value="{{ old('campaign_zone') }}" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail">--}}
-                                                                    <select id="campaign_zone" name="campaign_zone[]" multiple class="custom-select" >
+                                                                <div class="formInput location_zone_div">
+                                                                    {{--<input type="text" value="{{ old('location_zone') }}" name="location_zone" class="form-control " id="location_zone" placeholder="Campaign Zone Detail">--}}
+                                                                    <select id="location_zone" name="location_zone[]" multiple class="custom-select" >
                                                                         {{--<option value="all">All</option>--}}
                                                                         @forelse($districts as $key=>$district)
                                                                             <option value="{{$district->id}}">{{$district->district_name}}</option>
@@ -256,16 +266,17 @@
                                                                         @endforelse
                                                                     </select>
 
-                                                                    @error('campaign_zone')
+                                                                    @error('location_zone')
                                                                     <div class="alert alert-danger">{{ $message }}</div>
                                                                     @enderror
                                                                 </div>
+                                                                <span id="location_zone_text" style="color: red"></span>
                                                             </div>
 
                                                             <div class="form-group formBox">
                                                                 <label class="col-form-label" for="inputSuccess"> Profession</label>
                                                                 <div class="formInput">
-                                                                    <select class="custom-select" name="age_group" id="answer_type">
+                                                                    <select class="custom-select" name="profession" id="profession">
                                                                         <option value="">Select</option>
                                                                         @forelse($professions as $key=>$profession)
                                                                             <option value="{{$profession->participate_designation}}">{{$profession->participate_designation}}</option>
@@ -274,6 +285,7 @@
                                                                         @endforelse
                                                                     </select>
                                                                 </div>
+                                                                <span id="profession_text" style="color: red"></span>
                                                             </div>
 
                                                         </div>
@@ -371,18 +383,198 @@
                 const buttonValue = document.getElementById("promotion_btn");
                 const buttonValueBack = document.getElementById("promotion_btn_back");
                 if(buttonValue.value === "package"){
-                    buttonValue.value = "information";
-                    buttonValueBack.value = "information";
-                    move(67);
-                    $('#package_detail').hide();
-                    $('#target_information').show();
-                    $('#promotion_btn_back').show();
+
+                    var target_user = $("#target_user").val();
+                    // var fixed_email = $('#campaign_category :selected').val();
+                    var fixed_sms = $("#fixed_sms").val();
+                    var fixed_email = $("#fixed_email").val();
+                    var percentage_sms = $("#percentage_sms").val();
+                    var percentage_email = $("#percentage_email").val();
+                    var package = $('input[name="package"]:checked').val()??'null';
+                    // var package = $(":radio[name=opciones]:checked").val();
+                    var package_type = $('input[name="package_type"]:checked').val()??'null';
+
+                    if (target_user === "") {
+                        $("#target_user").css({
+                            "border": "2px solid red"
+                        });
+                        $("#target_user_text").text('This Field Is Required');
+                    }else{
+                        $("#target_user_text").text('');
+                        $("#target_user").css({
+                            "border": ""
+                        });
+                    }
+                    if (package === "null") {
+                        $("#package").css({
+                            "border": "2px solid red"
+                        });
+                        $("#package_text").text('This Field Is Required');
+                    }else {
+                        $("#package_text").text('');
+                        $("#package").css({
+                            "border": ""
+                        });
+                    }
+                    if(package === "both"){
+                        if (package_type === "null") {
+                            $("#package_type").css({
+                                "border": "2px solid red"
+                            });
+                            $("#package_type_text").text('This Field Is Required');
+                        }else{
+                            $("#package_type_text").text('');
+                            $("#package_type").css({
+                                "border": ""
+                            });
+                        }
+                    }
+                    if(package_type != ""){
+
+                        if(package_type === "fixed"){
+                            if (fixed_sms === "") {
+                                $("#fixed_sms_").css({
+                                    "border": "2px solid red"
+                                });
+                                $("#fixed_sms_text").text('This Field Is Required');
+                            } else if (fixed_email === "") {
+                                $("#fixed_email").css({
+                                    "border": "2px solid red"
+                                });
+                                $("#fixed_email_text").text('This Field Is Required');
+                            }else{
+                                $("#fixed_sms_text").text('');
+                                $("#fixed_email_text").text('');
+                                $("#fixed_sms_").css({
+                                    "border": ""
+                                });
+                                $("#fixed_email").css({
+                                    "border": ""
+                                });
+                            }
+                        }if(package_type === "percentage"){
+                            if (percentage_sms === "") {
+                                $("#percentage_sms").css({
+                                    "border": "2px solid red"
+                                });
+                                $("#percentage_sms_text").text('This Field Is Required');
+                            } else if (percentage_email === "") {
+                                $("#percentage_email").css({
+                                    "border": "2px solid red"
+                                });
+                                $("#percentage_email_text").text('This Field Is Required');
+                            }else{
+                                $("#percentage_sms_text").text('');
+                                $("#percentage_email_text").text('');
+                                $("#percentage_sms").css({
+                                    "border": ""
+                                });
+                                $("#percentage_email").css({
+                                    "border": ""
+                                });
+                            }
+                        }
+                    }
+
+                    if (target_user!="" && package === "sms" || package === "email" ){
+                        buttonValue.value = "information";
+                        buttonValueBack.value = "information";
+                        move(67);
+                        $('#package_detail').hide();
+                        $('#target_information').show();
+                        $('#promotion_btn_back').show();
+                    } else if(target_user!="" && package === "both" && $('input[name="package_type"]:checked').length != 0){
+
+                        if (package_type==='percentage' && percentage_sms != "" && percentage_email != '') {
+                            buttonValue.value = "information";
+                            buttonValueBack.value = "information";
+                            move(67);
+                            $('#package_detail').hide();
+                            $('#target_information').show();
+                            $('#promotion_btn_back').show();
+                        } else if (package_type==='fixed' && fixed_sms != "" && fixed_email != '') {
+                            buttonValue.value = "information";
+                            buttonValueBack.value = "information";
+                            move(67);
+                            $('#package_detail').hide();
+                            $('#target_information').show();
+                            $('#promotion_btn_back').show();
+                        }else{
+                            move(33);
+                            $('#package_detail').show();
+                            $('#target_information').hide();
+                            $('#promotion_btn_back').hide();
+                        }
+                    }else{
+                        move(33);
+                        $('#package_detail').show();
+                        $('#target_information').hide();
+                        $('#promotion_btn_back').hide();
+                    }
                 }else if(buttonValue.value === "information"){
-                    buttonValue.value= "invoice";
-                    buttonValueBack.value= "invoice";
-                    move(100);
-                    $('#target_information').hide();
-                    $('#payment').show();
+
+                    var gender = $('input[name="gender"]:checked').val()??'null';
+                    var age_group = $('#age_group :selected').val();
+                    var location_zone = $('#location_zone :selected').val()??'null';
+                    var profession = $('#profession :selected').val();
+
+                    if (gender === "null") {
+                        $("#gender").css({
+                            "border": "2px solid red"
+                        });
+                        $("#gender_info_text").text('This Field Is Required');
+                    } else {
+                        $("#gender").css({
+                            "border": ""
+                        });
+                        $("#gender_info_text").text('');
+                    }if (age_group === "") {
+                        $("#age_group").css({
+                            "border": "2px solid red"
+                        });
+                        $("#age_group_text").text('This Field Is Required');
+                    } else {
+                        $("#age_group").css({
+                            "border": ""
+                        });
+                        $("#age_group_text").text('');
+                    }if (location_zone === "null") {
+                        $("#location_zone").css({
+                            "border": "2px solid red"
+                        });
+                        $("#location_zone_text").text('This Field Is Required');
+                    } else {
+                        $("#location_zone").css({
+                            "border": ""
+                        });
+                        $("#location_zone_text").text('');
+                    }if (profession === "") {
+                        $("#profession").css({
+                            "border": "2px solid red"
+                        });
+                        $("#profession_text").text('This Field Is Required');
+                    } else{
+                        $("#profession").css({
+                            "border": ""
+                        });
+                        $("#profession_text").text('');
+                    }
+
+
+                    if($('input[name="gender"]:checked').length != 0 && $('#age_group option:selected').val() && $('#location_zone option:selected').val() && $('#profession option:selected').val() ) {
+                        buttonValue.value= "invoice";
+                        buttonValueBack.value= "invoice";
+                        move(100);
+                        $('#target_information').hide();
+                        $('#payment').show();
+                    }else{
+                        move(67);
+                        $('#target_information').show();
+                        $('#payment').hide();
+                    }
+
+
+
                 }else if(buttonValue.value === "invoice"){
                     $("#promotion_data").submit();
                 }else{
@@ -419,7 +611,7 @@
                 }
             });
 
-            $('#campaign_zone').multiselect({
+            $('#location_zone').multiselect({
                 columns: 1,
                 placeholder: 'Select Zone',
                 search: true,
@@ -436,6 +628,42 @@
                 $('#percentage_info').hide();
             }
             // alert(val);
+        }
+
+        function setEmailValue(value) {
+            var target_user_number = $("#target_user").val();
+            $("#fixed_sms").attr({
+                "max" : target_user_number,        // substitute your own
+                "min" : 0          // values (or variables) here
+            });
+            var max = parseInt(target_user_number);
+            var sms_number = value;
+
+            if (parseInt(value) > max) {
+                $("#fixed_sms").val(max);
+                var sms_number = target_user_number;
+            }
+
+            var email_number = target_user_number - sms_number;
+            $("#fixed_email").val(email_number);
+        }
+
+        function setEmailValuePercent(value) {
+            alert(value);
+            $("#percentage_sms").attr({
+                "max" : 100,        // substitute your own
+                "min" : 0          // values (or variables) here
+            });
+            var max = parseInt(100);
+            var sms_number = value;
+
+            if (parseInt(value) > max) {
+                $("#percentage_sms").val(max);
+                var sms_number = max;
+            }
+
+            var email_number = max - sms_number;
+            $("#percentage_email").val(email_number);
         }
 
         function packageTypeControl(val) {
