@@ -241,21 +241,31 @@
                                                             <table id="dtHorizontalExample" class="table table-striped table-bordered table-sm" cellspacing="0" width="100%">
                                                                 <thead style="white-space: nowrap;">
                                                                 <tr>
-                                                                    <th style="width: 10px">TOTAL SMS</th>
-                                                                    <th>TOTAL EMAIL</th>
-                                                                    <th>SMS COST</th>
-                                                                    <th>EMAIL COST</th>
-                                                                    <th>TOTAL COST</th>
+                                                                    <th style="width: 100px">Type</th>
+                                                                    <th>Amount</th>
+                                                                    <th>Cost (TK)</th>
+                                                                    <th>Total Cost (TK)</th>
                                                                 </tr>
                                                                 </thead>
                                                                 <tbody>
-                                                                    <tr>
-                                                                        <td>20000</td>
-                                                                        <td>7000</td>
-                                                                        <td>5000</td>
-                                                                        <td>1500</td>
-                                                                        <td>6500</td>
-                                                                    </tr>
+                                                                <tr>
+                                                                    <td>SMS</td>
+                                                                    <td>20000</td>
+                                                                    <td>.25</td>
+                                                                    <td>5000</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>EMAIL</td>
+                                                                    <td>7000</td>
+                                                                    <td>.5</td>
+                                                                    <td>3500</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Total</td>
+                                                                    <td></td>
+                                                                    <td></td>
+                                                                    <td>8500</td>
+                                                                </tr>
                                                                 </tbody>
                                                             </table>
                                                         </div>
