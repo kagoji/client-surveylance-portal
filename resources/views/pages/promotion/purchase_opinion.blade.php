@@ -205,8 +205,8 @@
                                                             <div class="form-group formBox">
                                                                 <label class="col-form-label" for="inputSuccess"> Profession</label>
                                                                 <div class="formInput">
-                                                                    <select class="custom-select" name="profession" id="profession">
-                                                                        <option value="">Select</option>
+                                                                    {{--<select class="custom-select" name="profession" id="profession">--}}
+                                                                        <select id="profession" name="profession[]" multiple class="custom-select" >
                                                                         @forelse($professions as $key=>$profession)
                                                                             <option value="{{$profession->participate_designation}}">{{$profession->participate_designation}}</option>
                                                                         @empty
@@ -328,7 +328,7 @@
                     var gender = $('input[name="gender"]:checked').val()??'null';
                     var age_group = $('#age_group :selected').val();
                     var location_zone = $('#location_zone :selected').val()??'null';
-                    var profession = $('#profession :selected').val();
+                    var profession = $('#profession :selected').val()??'null';
 
                     if (gender === "null") {
                         $("#gender").css({
@@ -360,7 +360,7 @@
                             "border": ""
                         });
                         $("#location_zone_text").text('');
-                    }if (profession === "") {
+                    }if (profession === "null") {
                         $("#profession").css({
                             "border": "2px solid red"
                         });
@@ -424,6 +424,13 @@
             $('#location_zone').multiselect({
                 columns: 1,
                 placeholder: 'Select Zone',
+                search: true,
+                selectAll: true
+            });
+
+            $('#profession').multiselect({
+                columns: 1,
+                placeholder: 'Select Profession',
                 search: true,
                 selectAll: true
             });
