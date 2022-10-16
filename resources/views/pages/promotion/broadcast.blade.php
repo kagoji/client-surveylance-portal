@@ -667,7 +667,6 @@
         }
 
         function setEmailValuePercent(value) {
-            alert(value);
             $("#percentage_sms").attr({
                 "max" : 100,        // substitute your own
                 "min" : 0          // values (or variables) here
