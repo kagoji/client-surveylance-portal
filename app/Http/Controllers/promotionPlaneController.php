@@ -29,4 +29,8 @@ class promotionPlaneController extends Controller
 //        exit;
         return back();
     }
+
+    public function viewPromotion(){
+        return view('pages.promotion.all_promotion');
+    }
 }

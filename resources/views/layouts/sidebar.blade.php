@@ -186,13 +186,37 @@
                         </p>
                     </a>
                 </li>
-                <li class="nav-item">
+                {{--<li class="nav-item">
                     <a href="/promotion" class="nav-link">
                         <i class="nav-icon fas fa-shopping-cart"></i>
                         <p>
                             Promotion Plan
                         </p>
                     </a>
+                </li>--}}
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon fas fa-shopping-cart"></i>
+                        <p>
+                            Promotion
+                            <i class="right fas fa-angle-left"></i>
+                        </p>
+                    </a>
+                <ul class="nav nav-treeview">
+                    <li class="nav-item">
+                        <a href="/promotion-view" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>My Plan</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/promotion" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Plan Create</p>
+                        </a>
+                    </li>
+
+                </ul>
                 </li>
 
 

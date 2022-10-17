@@ -123,6 +123,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/broadcast', 'promotionPlaneController@broadcast')->name('broadcast');
     Route::get('/purchase-opinion', 'promotionPlaneController@purchaseOpinion')->name('purchase-opinion');
     Route::post('/purchase-opinion-store', 'promotionPlaneController@storePurchaseOpinion')->name('purchase-opinion-store');
+    Route::get('/promotion-view', 'promotionPlaneController@viewPromotion')->name('purchase-opinion');
 });
 
 

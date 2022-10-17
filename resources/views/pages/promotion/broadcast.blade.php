@@ -314,7 +314,7 @@
                                                                 <thead style="white-space: nowrap;">
                                                                 <tr>
                                                                     <th style="width: 100px">Type</th>
-                                                                    <th>Amount</th>
+                                                                    <th>Quantity </th>
                                                                     <th>Cost (TK)</th>
                                                                     <th>Total Cost (TK)</th>
                                                                 </tr>

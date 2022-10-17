@@ -235,37 +235,24 @@
                                                                 </div>
                                                                 <label class="col-form-label col-md-4" for="inputSuccess"> Total Cost</label>
                                                                 <div class="formInput col-md-2">
-                                                                    <h4>6500</h4>
+                                                                    <h4>5000</h4>
                                                                 </div>
                                                             </div>
                                                             <table id="dtHorizontalExample" class="table table-striped table-bordered table-sm" cellspacing="0" width="100%">
                                                                 <thead style="white-space: nowrap;">
                                                                 <tr>
-                                                                    <th style="width: 100px">Type</th>
-                                                                    <th>Amount</th>
+                                                                    <th>Quantity</th>
                                                                     <th>Cost (TK)</th>
                                                                     <th>Total Cost (TK)</th>
                                                                 </tr>
                                                                 </thead>
                                                                 <tbody>
                                                                 <tr>
-                                                                    <td>SMS</td>
                                                                     <td>20000</td>
                                                                     <td>.25</td>
                                                                     <td>5000</td>
                                                                 </tr>
-                                                                <tr>
-                                                                    <td>EMAIL</td>
-                                                                    <td>7000</td>
-                                                                    <td>.5</td>
-                                                                    <td>3500</td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td>Total</td>
-                                                                    <td></td>
-                                                                    <td></td>
-                                                                    <td>8500</td>
-                                                                </tr>
+
                                                                 </tbody>
                                                             </table>
                                                         </div>
