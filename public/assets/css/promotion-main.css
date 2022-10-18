@@ -1,0 +1,415 @@
+/*
+Theme Name: JCKruns
+Theme URI: N/A
+Author: Md. Foridul Islam
+Author URI: N/A
+Description: A custom wordpress theme for JCKruns.
+Version: 1.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Tags: Html5, Css3, PHP5, Custom post type, Blog, Wpml
+Text Domain: clipfresh
+*/
+
+@import url('assets/css/main.css');
+
+/*
+----------------
+ Common Css
+----------------
+*/
+*, *:focus,.btn,.btn:focus{
+    outline: 0!important;
+    text-decoration: none;
+}
+a, button, input{
+    outline: 0;
+    border: 0;
+}
+a, a:hover, a:focus, button:hover, button:focus{
+    text-decoration: none;
+    outline: 0;
+}
+
+body {
+    background: #ededed;
+    color: #000000;
+    font-size: 16px;
+    line-height: 1.2;
+    font-family: 'Oswald', sans-serif;
+}
+p{
+    line-height: 1.2;
+}
+.overlay-link{
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+}
+.block-1200{
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+    background: #fff;
+    box-shadow: 0px 3px 15px 0px rgb(0 0 0 / 10%);
+    border-style: solid;
+    border-width: 0px 0px 0px 0px;
+}
+.block-990{
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.reset-list,
+.ulc{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.first:first-child{
+    padding-left: 0;
+    margin-left: 0;
+}
+.last:last-child{
+    padding-right: 0;
+    margin-right: 0;
+}
+img{
+    max-width: 100%;
+    height: auto;
+}
+
+.container{
+    max-width: 1000px;
+    width: 100%;
+}
+
+/**
+All heading
+*/
+h1,h2,h3,h4,h5,h6{
+    line-height: 1;
+    font-family: 'Oswald', sans-serif;
+}
+h1{
+    font-size: 35px;
+}
+h2{
+    font-size: 30px;
+}
+h3{
+    font-size: 28px;
+}
+h4{
+    font-size: 24px;
+}
+h5{
+    font-size: 15px;
+}
+
+
+/*
+---------------
+ Page Css
+---------------
+*/
+.sl-invoice-sec-wrp{
+    padding-top: 80px;
+    padding-bottom:80px;
+}
+.header-inr {
+    padding: 50px 0 30px;
+}
+.logo a{
+    display: inline-block;
+    vertical-align: baseline;
+    text-decoration: none;
+    max-width: 350px;
+    width: 100%;
+}
+.invoice-sec-wrp {
+    background-color: #cc337d !important;
+    -webkit-print-color-adjust: exact;
+}
+.invoice-wrp h1 {
+    font-size: 55px;
+    line-height: 1;
+    color: #393b47;
+    text-transform: uppercase;
+    margin-bottom: 0;
+    background: #fff;
+    float: right;
+    padding-left: 40px;
+    padding-right: 30px;
+    height: 52px;
+    margin-top: -5px;
+    margin-right: 25px;
+}
+.invoice-date-sec-wrp {
+    padding-top: 30px;
+    padding-bottom: 20px;
+}
+.invoice-date-id h4,
+.invoice-date-dsc h4 {
+    margin-bottom: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #383a46;
+}
+.invoice-date-id p,
+.invoice-date-dsc p{
+    color:#6a7883;
+}
+.invoice-date-id h4{
+    float: left;
+    width: 50%;
+}
+.invoice-date-id p{
+    float: left;
+    width: 50%;
+}
+.quenty-price-tbl-sec-wrp{
+    padding-bottom: 30px;
+}
+.quenty-price-tbl .table {
+    width: 100%;
+    margin-bottom: 1rem;
+    background-color: transparent;
+    border: 2px solid#999faf;
+}
+.quenty-price-tbl .table thead th {
+    vertical-align: bottom;
+    border-bottom: 0;
+    padding: 20px 20px;
+    border-top: 0;
+    color: #fff;
+    font-weight: 400;
+}
+.quenty-price-tbl .table tbody tr{
+    background-color: #fff !important;
+    -webkit-print-color-adjust: exact;
+    font-size: 18px;
+}
+.quenty-price-tbl .table tbody tr:nth-child(even){
+    background-color: #f2f2f2 !important;
+    -webkit-print-color-adjust: exact;
+}
+.quenty-price-tbl .table thead tr{
+    background-color: #373b46 !important;
+    -webkit-print-color-adjust: exact;
+}
+.quenty-price-tbl .table td,
+.quenty-price-tbl .table th {
+    padding:20px 20px;
+    vertical-align: top;
+    border-top: 0;
+}
+
+.quenty-price-tbl .table td{
+    color: #383a46;
+    font-weight: 500;
+    font-size: 18px;
+}
+.quenty-price-dsc-lft h4{
+    color:#383a46;
+    margin-bottom: 10px;
+    font-weight: 500;
+    font-size: 20px;
+}
+.quenty-price-dsc-lft{
+    width: 60%;
+    float: left;
+    padding-right: 20px;
+}
+.quenty-price-dsc-lft p{
+    color:#383a46;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+.quenty-price-dsc-lft ul li{
+    padding-bottom: 5px;
+}
+.quenty-price-dsc-lft ul li span{
+    display: inline-block;
+    vertical-align: baseline;
+    font-size: 16px;
+    line-height: 1;
+    color:#383a46;
+    padding-right: 20px;
+    font-weight: 500;
+}
+.quenty-price-dsc-rgt{
+    width: 40%;
+    float: right;
+}
+.quenty-price-dsc-rgt ul{
+    max-width: 300px;
+    width: 100%;
+    float: right;
+    padding-right: 30px;
+}
+.quenty-price-dsc-rgt ul li{
+    padding-bottom:10px;
+}
+.quenty-price-dsc-rgt ul li strong {
+    width: 50%;
+    float: left;
+    font-size: 20px;
+    line-height: 1;
+    color: #383a46;
+    font-weight: 600;
+}
+.quenty-price-dsc-rgt ul li strong:last-child{
+    text-align: right;
+}
+.quenty-price-btn {
+    background: #cc337d !important;
+    -webkit-print-color-adjust: exact;
+    max-width: 460px;
+    width: 100%;
+    float: right;
+    margin-right: -50px;
+    padding: 15px 30px;
+    margin-top: 20px;
+}
+.quenty-price-btn strong {
+    width: 50%;
+    padding: 1px 30px;
+    font-size: 24px;
+    color: #383a46;
+}
+.quenty-price-btn strong:last-child{
+    text-align: right;
+}
+.footer-sec-wrp{
+    border-top: 5px solid#cc337d;
+}
+.footer-menu{
+    float: left;
+}
+.footer-menu ul{
+    margin: 0 -30px;
+}
+.footer-menu ul li {
+    float: left;
+    position: relative;
+    padding: 0 20px;
+    margin: 20px 0;
+}
+.footer-menu ul li a:after{
+    content:"";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 2px;
+    height: 100%;
+    background: #383a46;
+    -webkit-print-color-adjust: exact;
+
+}
+.footer-menu ul li:last-child a:after{
+    content: none;
+}
+.footer-menu ul li a{
+    display: inline-block;
+    vertical-align: baseline;
+    text-decoration: none;
+    font-size: 20px;
+    line-height: 1;
+    color: #383a46;
+    font-weight: 500;
+}
+.ftr-sing-wrp {
+    float: right;
+    max-width: 345px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+}
+.ftr-sing-wrp:after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 5px;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    left: 0;
+    right: 0;
+    top: -5px;
+}
+.ftr-sing-wrp span{
+    display: inline-block;
+    vertical-align: baseline;
+    text-decoration: none;
+    font-size: 20px;
+    line-height: 1;
+    color: #383a46;
+    font-weight: 500;
+    padding: 10px 20px 0;
+    position: relative;
+    border-top: 2px solid#383a46;
+    margin-top: -1px;
+    z-index: 1;
+}
+
+/*---print screen prifx----*/
+
+@media print {
+    .invoice-sec-wrp{
+        background-color: #cc337d !important;
+        -webkit-print-color-adjust: exact;
+    }
+}
+
+
+@media print {
+    .quenty-price-tbl .table thead tr{
+        background-color: #373b46 !important;
+        -webkit-print-color-adjust: exact;
+    }
+    .quenty-price-tbl .table thead th{
+        color: #383a46;
+        font-weight: 600;
+    }
+    .quenty-price-tbl .table td strong{
+        font-weight: 400;
+    }
+    .quenty-price-tbl .table td{
+        font-weight: 400;
+    }
+}
+@media print{
+    .quenty-price-tbl .table tbody tr {
+        background-color: #fff !important;
+        -webkit-print-color-adjust: exact;
+        font-size: 18px;
+    }
+}
+@media print{
+    .quenty-price-tbl .table tbody tr:nth-child(2n+2) {
+        background-color: #f2f2f2 !important;
+        -webkit-print-color-adjust: exact;
+    }
+}
+@media print{
+    .quenty-price-btn {
+        background: #cc337d !important;
+        -webkit-print-color-adjust: exact;
+    }
+}
+@media print{
+    #printBtn {
+        display: none;
+    }
+    #printBtnBack {
+        display: none;
+    }
+}
+
+

@@ -52,7 +52,7 @@
                                                 <td>{{8500}}</td>
                                                 <td>
                                                     <div class="card" style="margin-top: 10px;width: 50%;display: flex;justify-content: center" onclick="getQuestion({{1}})">
-                                                        <button class="btn-purple btn-sm"><i class="fa fa-eye"></i></button>
+                                                        <button class="btn-purple btn-sm"><a href="/promotion-print-view"><i class="fa fa-eye"></i></a></button>
                                                     </div>
                                                 </td>
                                                 <td style="color:{{1?'Green':'Red'}} ">{{'Unpublish'}}</td>
@@ -125,6 +125,27 @@
         <!-- /.content -->
     </div>
 
+    <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog modal-log" style="max-width: 720px" role="document">
+            <div class="modal-content" style="width: 100%">
+                <div class="modal-header modal-head">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body modal-mainbody">
+                    <div class="awesome-button-section">
+                        <div class="awesome-button" style="text-align: left" id="all_question">
+                            <span class="fa fa-check checked-icon"></span>
+                            <h2 class="awesome-heaading" id="all_question">Awesome</h2>
+                            <p class="booking-text">Your Question <br> Has been Publish Successfully</p>
+                            <button type="button" class="ok-button" id="myBtn">Next</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
 @endsection
 
 @section('js')
@@ -186,5 +207,22 @@
                 }
             })
         }
+
+
+        // function getQuestion(id) {
+        //     // alert(id)
+        //     $("#myModal").modal();
+        //     /*$.ajax({
+        //         url: '/view-question-modal/'+id,
+        //         type: "GET",
+        //         success: function(data) {
+        //             console.log(data);
+        //
+        //             // $("#all_question").html(data);
+        //             $('#all_question').html(data);
+        //             $("#myModal").modal();
+        //         }
+        //     });*/
+        // }
     </script>
 @endsection

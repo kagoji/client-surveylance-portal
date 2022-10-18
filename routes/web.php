@@ -124,6 +124,8 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/purchase-opinion', 'promotionPlaneController@purchaseOpinion')->name('purchase-opinion');
     Route::post('/purchase-opinion-store', 'promotionPlaneController@storePurchaseOpinion')->name('purchase-opinion-store');
     Route::get('/promotion-view', 'promotionPlaneController@viewPromotion')->name('purchase-opinion');
+    Route::get('/promotion-print-view', 'promotionPlaneController@viewPromotionPrint')->name('promotion-print-view');
+    Route::get('/generate-pdf', 'promotionPlaneController@generatePDF')->name('generate-pdf');
 });
 
 

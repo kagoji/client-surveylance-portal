@@ -30,6 +30,58 @@
         }
 
     </style>
+    <style>
+        #progressbar {
+            margin-bottom: 30px;
+            overflow: hidden;
+            /*CSS counters to number the steps*/
+            counter-reset: step;
+        }
+        #progressbar li {
+            list-style-type: none;
+            color: #57647e;
+            text-transform: uppercase;
+            font-size: 14px;
+            width: 33.33%;
+            float: left;
+            position: relative;
+            text-align: center
+        }
+        #progressbar li:before {
+            content: counter(step);
+            counter-increment: step;
+            width: 20px;
+            line-height: 20px;
+            display: block;
+            font-size: 10px;
+            color: #333;
+            background: #57647e;
+            border-radius: 3px;
+            margin: 0 auto 5px auto;
+        }
+        /*progressbar connectors*/
+        #progressbar li:after {
+            content: '';
+            width: 96%;
+            height: 2px;
+            background: #57647e;
+            position: absolute;
+            left: -50%;
+            top: 9px;
+            margin-left: 9px;
+            z-index: 99; /*put it behind the numbers*/
+        }
+        #progressbar li:first-child:after {
+            /*connector not needed before the first step*/
+            content: none;
+        }
+        /*marking active/completed steps green*/
+        /*The number of the step and the connector before it = green*/
+        #progressbar li.active:before,  #progressbar li.active:after{
+            background: #27AE60;
+            color: white;
+        }
+    </style>
 @endsection
 
 @section('content')
@@ -81,28 +133,28 @@
                                                     <div class="card" style="padding: 15px">
                                                         {!! csrf_field() !!}
 
-                                                        <div class="form-group formBox">
+                                                        {{--<div class="form-group formBox">
                                                             <div class="row">
                                                                 <div class="col-md-4">
                                                                     <label class="col-form-label" for="inputSuccess"> Target Detail</label>
-                                                                    {{--<div class="formInput">
+                                                                    --}}{{--<div class="formInput">
                                                                         <img style="width: 100%;margin-top: -6px;" src="{{ url('image/line.jpg') }}">
                                                                         <input readonly checked style="margin-left: 1px" id='csat' class="form-check-input" name="is_csat" value="1" type="radio">
-                                                                    </div>--}}
+                                                                    </div>--}}{{--
                                                                 </div>
                                                                 <div class="col-md-4">
                                                                     <label class="col-form-label" for="inputSuccess"> Target Information</label>
-                                                                    {{--<div class="formInput">
+                                                                    --}}{{--<div class="formInput">
                                                                         <img style="width: 100%;margin-top: -6px;" src="{{ url('image/line.jpg') }}">
                                                                         <input readonly style="margin-left: 1px" id='csat' class="form-check-input" name="is_csat" value="1" type="radio">
-                                                                    </div>--}}
+                                                                    </div>--}}{{--
                                                                 </div>
                                                                 <div class="col-md-4">
                                                                     <label class="col-form-label" for="inputSuccess"> Invoice</label>
-                                                                    {{--<div class="formInput">
+                                                                    --}}{{--<div class="formInput">
                                                                         <img style="width: 100%;margin-top: -6px;" src="{{ url('image/line.jpg') }}">
                                                                         <input readonly style="margin-left: 1px" id='csat' class="form-check-input" name="is_csat" value="1" type="radio">
-                                                                    </div>--}}
+                                                                    </div>--}}{{--
                                                                 </div>
                                                                 <div class="col-md-12">
                                                                     <div id="myProgress">
@@ -111,7 +163,17 @@
                                                                 </div>
                                                             </div>
 
-                                                        </div>
+                                                        </div>--}}
+                                                        {{--<div class="form-group formBox">--}}
+                                                            {{--<div class="row">--}}
+                                                                <ul id="progressbar">
+                                                                    <li class="active" id="acc_1">Target Detail</li>
+                                                                    <li id="acc_2">Target Information</li>
+                                                                    <li id="acc_3">Invoice</li>
+                                                                </ul>
+                                                            {{--</div>--}}
+
+                                                        {{--</div>--}}
                                                     </div>
                                                 </div>
                                                 <div class="col-md-12" id="package_detail">
@@ -239,7 +301,7 @@
                                                                 </div>
                                                             </div>
                                                             <table id="dtHorizontalExample" class="table table-striped table-bordered table-sm" cellspacing="0" width="100%">
-                                                                <thead style="white-space: nowrap;">
+                                                                <thead style="red-space: nowrap;">
                                                                 <tr>
                                                                     <th>Quantity</th>
                                                                     <th>Cost (TK)</th>
@@ -319,6 +381,7 @@
                         $('#package_detail').hide();
                         $('#target_information').show();
                         $('#promotion_btn_back').show();
+                        $("#acc_2").addClass("active");
                     }
 
                 }else if(buttonValue.value === "information"){
@@ -376,6 +439,8 @@
                         move(100);
                         $('#target_information').hide();
                         $('#payment').show();
+                        $("#acc_3").addClass("active");
+
                     }else{
                         move(67);
                         $('#target_information').show();
@@ -405,6 +470,7 @@
                     $('#target_information').hide();
                     $('#payment').hide();
                     $('#promotion_btn_back').hide();
+                    $("#acc_2").removeClass("active");
 
                 }else if(buttonValue.value === "invoice"){
                     buttonValue.value= "information";
@@ -413,6 +479,7 @@
                     $('#payment').hide();
                     $('#promotion_btn_back').show();
                     move(67);
+                    $("#acc_3").removeClass("active");
                 }else{
                     $('#package_detail').show();
                 }

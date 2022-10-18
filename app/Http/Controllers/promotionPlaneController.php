@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use DB;
+//use Barryvdh\DomPDF\PDF;
+use PDF;
 
 class promotionPlaneController extends Controller
 {
@@ -21,6 +23,30 @@ class promotionPlaneController extends Controller
         $districts = DB::table('districts')->get();
         $professions = DB::table('participate_tbl')->select('participate_designation')->whereNotNull('participate_designation')->groupBy('participate_designation')->get();
         return view('pages.promotion.purchase_opinion',compact('districts','professions'));
+    }
+
+    public function viewPromotionPrint(){
+//        $districts = DB::table('districts')->get();
+//        $professions = DB::table('participate_tbl')->select('participate_designation')->whereNotNull('participate_designation')->groupBy('participate_designation')->get();
+        return view('pages.promotion.print_promotion');
+    }
+
+    public function generatePDF()
+    {
+        $data = [
+            'title' => 'Welcome to ItSolutionStuff.com',
+            'date' => date('m/d/Y')
+        ];
+
+//        $pdf = PDF::loadView('pages.promotion.print_promotion', $data);
+//
+//        return $pdf->download('itsolutionstuff.pdf');
+//        $pdf_doc = PDF::loadView('pages.promotion.print_promotion', compact('data'));
+//        return $pdf_doc->download('test'.'.pdf');
+
+//        $pdf = App::make('dompdf.wrapper');
+        $pdf = PDF::loadView('pages.promotion.print_promotion', $data);
+        return $pdf->stream();
     }
 
     public function storePurchaseOpinion(Request $request){

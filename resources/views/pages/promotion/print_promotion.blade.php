@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Servey Lancer</title>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+
+  <link rel="stylesheet" href="{{asset('assets/css/bootstrap.min.css')}}">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="{{asset('assets/css/promotion-main.css')}}">
+  {{--<link rel="stylesheet" type="text/css" media="screen" href="{{asset('assets/css/promotion-main.blade.php')}}" />--}}
+
+</head>
+<header>
+
+</header>
+<body id="allPrint">
+<div class="sl-invoice-sec-wrp" >
+  <div class="block-1200">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="block-990 clearfix">
+            <div class="header-inr">
+              <div class="logo">
+                <a href="#"><img src="{{asset('assets/images/logo.png')}}"></a>
+                <button onclick="printPdf('allPrint')" id="printBtn" type="button" style="float: right">Print</button>
+                <button id="printBtnBack" type="button" style="float: right; margin-right: 5px"><a href="/promotion-view">Back</a></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="invoice-sec-wrp">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="block-990">
+              <div class="invoice-wrp clearfix">
+                <h1>Invoice</h1>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="invoice-date-sec-wrp">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="block-990">
+              <div class="container">
+                <div class="row">
+                  <div class="col-sm-8">
+                    <div class="invoice-date-dsc">
+                      <h4>Invoice To:</h4>
+                      <h4>Dwyane Clark</h4>
+                      <p>24 Dummy Street Area Location, <br> Lorem Ipsum, <br> 570xx59x</p>
+                    </div>
+                  </div>
+                  <div class="col-sm-4">
+                    <div class="clearfix">
+                      <div class="invoice-date-id clearfix" style="padding-top:40px;">
+                        <h4>Invoice#</h4>
+                        <p>52148</p>
+                      </div>
+                      <div class="invoice-date-id clearfix">
+                        <h4>Date </h4>
+                        <p>01/02/2020</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="quenty-price-tbl-sec-wrp">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="block-990">
+              <div class="quenty-price-tbl">
+                <table class="table table-striped">
+                  <thead>
+                  <tr>
+                    <th scope="col">SL</th>
+                    <th scope="col">Item Description</th>
+                    <th scope="col">price</th>
+                    <th scope="col">Qty</th>
+                    <th scope="col">Total</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                  <tr>
+                    <th scope="row">1</th>
+                    <td>Lorem Ipsum Dolor</td>
+                    <td><strong>$50.00</strong></td>
+                    <td>1</td>
+                    <td><strong>$50.00</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2</th>
+                    <td>Pellentesque id neque ligula</td>
+                    <td><strong>$20.00</strong></td>
+                    <td>3</td>
+                    <td><strong>$60.00</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">3</th>
+                    <td>Interdum et malesuada fames</td>
+                    <td><strong>$10.00</strong></td>
+                    <td>2</td>
+                    <td><strong>$20.00</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">4</th>
+                    <td>Vivamus volutpat faucibus</td>
+                    <td><strong>$90.00</strong></td>
+                    <td>1</td>
+                    <td><strong>$90.00</strong></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"></th>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="quenty-price-dsc-btm-wrp clearfix">
+                <div class="quenty-price-dsc-lft">
+                  <h4 style="margin-bottom:20px;">Thank You For Your Business</h4>
+                  <h4>Terms & conditions</h4>
+                  <p>Lorem Ipsum dolor sit amet, consectetur adipiscing <br> elit.Fusce digissim pretium consecteur.</p>
+                  <h4>Payment Info:</h4>
+                  <ul class="clearfix reset-list">
+                    <li>
+                      <span>Account #:</span>
+                      <span>1234 5678 9012</span>
+                    </li>
+                    <li>
+                      <span>A/C Name:</span>
+                      <span>Lorem Ipsum</span>
+                    </li>
+                    <li>
+                      <span>Bank Deetalis:</span>
+                      <span>Add your bank details</span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="quenty-price-dsc-rgt">
+                  <ul class="clearfix reset-list">
+                    <li class="clearfix">
+                      <strong>Sub Total:</strong>
+                      <strong>$220.00</strong>
+                    </li>
+                    <li class="clearfix">
+                      <strong>Tax:</strong>
+                      <strong>0.00%</strong>
+                    </li>
+
+                  </ul>
+                  <div class="quenty-price-btn">
+                    <strong>Total:</strong>
+                    <strong>220.00</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-sec-wrp">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="block-990">
+              <div class="footer-wrp clearfix">
+                <div class="footer-menu">
+                  <ul class="clearfix reset-list">
+                    <li><a href="#">Phone #</a></li>
+                    <li><a href="#">Address</a></li>
+                    <li><a href="#">Website</a></li>
+                  </ul>
+                </div>
+                <div class="ftr-sing-wrp">
+                  <span>Authorised Sing</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- sl-invoice-sec-wrp -->
+
+<script src="{{asset('assets/js/bootstrap.min.js')}}"></script>
+<script src="{{asset('assets/js/promotion-main.js')}}"></script>
+<script>
+  function printPdf(strid) {
+    // alert('ok');
+    window.print();
+    window.setTimeout(()=> console.log('timeout callback'), 500);
+  }
+</script>
+
+</body>
+</html>
