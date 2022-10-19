@@ -119,9 +119,9 @@
                     <div class="col-md-12">
                         <div class="card">
                             <div class="row">
-                                <div class="col-md-12">
+                                {{--<div class="col-md-12">
                                     <h3 style="text-align: center; margin-top: 10px">Journey</h3>
-                                </div>
+                                </div>--}}
                             </div>
                             <div class="row">
                                 <div class="col-md-12">
@@ -719,7 +719,7 @@
                 "max" : target_user_number,        // substitute your own
                 "min" : 0          // values (or variables) here
             });
-            var max = parseInt(target_user_number);
+            var max = target_user_number>0?parseInt(target_user_number):0;
             var sms_number = value;
 
             if (parseInt(value) > max) {
@@ -752,9 +752,13 @@
             if(val==="percentage"){
                 $('#fixed_info').hide();
                 $('#percentage_info').show();
+                $('#fixed_sms').val('');
+                $('#fixed_email').val('');
             }else if(val==="fixed") {
                 $('#fixed_info').show();
                 $('#percentage_info').hide();
+                $('#percentage_sms').val('');
+                $('#percentage_email').val('');
             }
             // alert(val);
         }

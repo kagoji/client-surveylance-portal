@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use DB;
-//use Barryvdh\DomPDF\PDF;
-use PDF;
+//use Barryvdh\DomPDF\Facade;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class promotionPlaneController extends Controller
 {
@@ -33,20 +33,27 @@ class promotionPlaneController extends Controller
 
     public function generatePDF()
     {
+        return view('pages.promotion.print_promotion_download');
         $data = [
             'title' => 'Welcome to ItSolutionStuff.com',
             'date' => date('m/d/Y')
         ];
 
-//        $pdf = PDF::loadView('pages.promotion.print_promotion', $data);
-//
-//        return $pdf->download('itsolutionstuff.pdf');
-//        $pdf_doc = PDF::loadView('pages.promotion.print_promotion', compact('data'));
-//        return $pdf_doc->download('test'.'.pdf');
+        $pdf_doc = PDF::loadView('pages.promotion.print_promotion_download', compact('data'));
+//        $pdf_doc->getDomPDF()->setHttpContext(
+//            stream_context_create([
+//                'ssl' => [
+//                    'allow_self_signed'=> TRUE,
+//                    'verify_peer' => FALSE,
+//                    'verify_peer_name' => FALSE,
+//                ]
+//            ])
+//        );
+        return $pdf_doc->download('test.pdf');
 
 //        $pdf = App::make('dompdf.wrapper');
-        $pdf = PDF::loadView('pages.promotion.print_promotion', $data);
-        return $pdf->stream();
+//        $pdf = PDF::loadView('pages.promotion.print_promotion', $data);
+//        return $pdf->stream();
     }
 
     public function storePurchaseOpinion(Request $request){

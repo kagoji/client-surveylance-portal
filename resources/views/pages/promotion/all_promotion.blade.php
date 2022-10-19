@@ -77,8 +77,8 @@
                                                             </a>
                                                             <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
 
-                                                                <a href="/question-edit/1" class="dropdown-item">
-                                                                    <i class="fa fa-edit"></i> Edit
+                                                                <a href="/generate-pdf" class="dropdown-item">
+                                                                    <i class="fa fa-edit"></i> Download
                                                                 </a>
 
                                                                 <div class="dropdown-divider"></div>
