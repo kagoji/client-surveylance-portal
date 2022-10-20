@@ -7,23 +7,32 @@ use DB;
 //use Barryvdh\DomPDF\Facade;
 use Barryvdh\DomPDF\Facade\Pdf;
 use App\Repositories\Interfaces\campaignRepositoryInterface;
+use App\Repositories\Interfaces\promotionRepositoryInterface;
+use App\Model\Promotion;
 
 class promotionPlaneController extends Controller
 {
+    public function __construct(campaignRepositoryInterface $campaignRepository,promotionRepositoryInterface $promotionRepository)
+    {
+        $this->campaign = $campaignRepository;
+        $this->promotion = $promotionRepository;
+    }
     public function index(){
         return view('pages.promotion.index');
     }
 
     public function broadcast(){
+        $campaigns = $this->campaign->getCampaignList();
         $districts = DB::table('districts')->get();
         $professions = DB::table('participate_tbl')->select('participate_designation')->whereNotNull('participate_designation')->groupBy('participate_designation')->get();
-        return view('pages.promotion.broadcast',compact('districts','professions'));
+        return view('pages.promotion.broadcast',compact('districts','professions','campaigns'));
     }
 
     public function purchaseOpinion(){
+        $campaigns = $this->campaign->getCampaignList();
         $districts = DB::table('districts')->get();
         $professions = DB::table('participate_tbl')->select('participate_designation')->whereNotNull('participate_designation')->groupBy('participate_designation')->get();
-        return view('pages.promotion.purchase_opinion',compact('districts','professions'));
+        return view('pages.promotion.purchase_opinion',compact('districts','professions','campaigns'));
     }
 
     public function viewPromotionPrint(){
@@ -61,6 +70,25 @@ class promotionPlaneController extends Controller
 //        echo '<pre>';
 //        print_r($request->all());
 //        exit;
+        $promotion = $this->promotion->savePromotion($request);
+
+        return redirect('/promotion-view')->with('success', 'Promotion Create Successfully!');
+
+
+
+
+
+        return back();
+    }
+    public function storePurchaseBroadcast(Request $request){
+        $promotion = $this->promotion->savePromotionBroadcast($request);
+
+        return redirect('/promotion-view')->with('success', 'Promotion Create Successfully!');
+
+
+
+
+
         return back();
     }
 

@@ -133,6 +133,8 @@
                                                     <div class="card" style="padding: 15px">
                                                         {!! csrf_field() !!}
 
+                                                        <input type="hidden" name="plan_type" value="purchase_opinion">
+
                                                         {{--<div class="form-group formBox">
                                                             <div class="row">
                                                                 <div class="col-md-4">
@@ -178,11 +180,25 @@
                                                 </div>
                                                 <div class="col-md-12" id="package_detail">
                                                     <div class="col-md-12">
-                                                        <h3 style="text-align: center; margin-top: 10px">Package Detail </h3>
+                                                        <h3 style="text-align: center; margin-top: 10px">Channel Detail </h3>
                                                     </div>
 
                                                     <div class="col-md-12" style="padding: 10px">
                                                         <div class="card" style="padding: 10px">
+                                                            <div class="form-group formBox">
+                                                                <label class="col-form-label" for="inputSuccess"> Campaign:</label>
+                                                                <div class="formInput">
+                                                                    <select class="custom-select" name="campaign" id="campaign" required>
+                                                                        <option value="">Select</option>
+                                                                        @forelse($campaigns as $key=>$campaign)
+                                                                            <option value="{{$campaign->id}}">{{$campaign->campaign_name}}</option>
+                                                                        @empty
+                                                                            <option value="">Empty</option>
+                                                                        @endforelse
+                                                                    </select>
+                                                                </div>
+                                                                <span id="campaign_text" style="color: red"></span>
+                                                            </div>
                                                             <div class="form-group formBox">
                                                                 <label class="col-form-label" for="inputSuccess"> Target User</label>
                                                                 <div class="formInput">
@@ -229,16 +245,14 @@
                                                                 <div class="formInput">
                                                                     <select class="custom-select" name="age_group" id="age_group" required>
                                                                         <option value="">Select</option>
-                                                                        <option value="mcq">0-10</option>
-                                                                        <option value="checkbox">11-20</option>
-                                                                        <option value="rating">21-30</option>
-                                                                        <option value="matrix">31-40</option>
-                                                                        <option value="dropdown">41-50</option>
-                                                                        <option value="image">51-60</option>
-                                                                        <option value="flash_image">61-70</option>
-                                                                        <option value="slider">71-80</option>
-                                                                        <option value="slider">81-90</option>
-                                                                        <option value="slider">90-100</option>
+                                                                        <option value="all">All</option>
+                                                                        <option value="11-20">11-20</option>
+                                                                        <option value="21-30">21-30</option>
+                                                                        <option value="31-40">31-40</option>
+                                                                        <option value="41-50">41-50</option>
+                                                                        <option value="51-60">51-60</option>
+                                                                        <option value="61-70">61-70</option>
+                                                                        <option value="71-80">71-80</option>
                                                                     </select>
                                                                 </div>
                                                                 <span id="age_group_text" style="color: red"></span>
@@ -369,6 +383,19 @@
                 const buttonValueBack = document.getElementById("promotion_btn_back");
                 if(buttonValue.value === "package"){
                     var target_user = $("#target_user").val();
+                    var campaign = $("#campaign").val();
+
+                    if (campaign === "") {
+                        $("#campaign").css({
+                            "border": "2px solid red"
+                        });
+                        $("#campaign_text").text('This Field Is Required');
+                    }else{
+                        $("#campaign_text").text('');
+                        $("#campaign").css({
+                            "border": ""
+                        });
+                    }
                     if (target_user === "") {
                         $("#target_user").css({
                             "border": "2px solid red"

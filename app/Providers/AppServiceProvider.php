@@ -9,6 +9,8 @@ use App\Repositories\questionRepository;
 use Illuminate\Support\ServiceProvider;
 use App\Repositories\Interfaces\userRepositoryInterface;
 use App\Repositories\userRepository;
+use App\Repositories\Interfaces\promotionRepositoryInterface;
+use App\Repositories\promotionRepository;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -22,6 +24,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(userRepositoryInterface::class, userRepository::class);
         $this->app->bind(campaignRepositoryInterface::class, campaignRepository::class);
         $this->app->bind(questionRepositoryInterface::class, questionRepository::class);
+        $this->app->bind(promotionRepositoryInterface::class, promotionRepository::class);
     }
 
     /**
