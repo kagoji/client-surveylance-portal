@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use DB;
 //use Barryvdh\DomPDF\Facade;
 use Barryvdh\DomPDF\Facade\Pdf;
+use App\Repositories\Interfaces\campaignRepositoryInterface;
 
 class promotionPlaneController extends Controller
 {
