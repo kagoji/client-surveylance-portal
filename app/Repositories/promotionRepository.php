@@ -14,6 +14,9 @@ use Auth;
 
 class promotionRepository implements promotionRepositoryInterface{
 
+    public function getAllPromotion(){
+        return Promotion::get();
+    }
 
     public function savePromotionOpinion($request){
         try {

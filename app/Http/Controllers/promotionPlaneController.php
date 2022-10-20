@@ -73,26 +73,14 @@ class promotionPlaneController extends Controller
         $promotion = $this->promotion->savePromotion($request);
 
         return redirect('/promotion-view')->with('success', 'Promotion Create Successfully!');
-
-
-
-
-
-        return back();
     }
     public function storePurchaseBroadcast(Request $request){
         $promotion = $this->promotion->savePromotionBroadcast($request);
-
         return redirect('/promotion-view')->with('success', 'Promotion Create Successfully!');
-
-
-
-
-
-        return back();
     }
 
     public function viewPromotion(){
-        return view('pages.promotion.all_promotion');
+        $allPromotions = $this->promotion->getAllPromotion();
+        return view('pages.promotion.all_promotion',compact('allPromotions'));
     }
 }

@@ -44,12 +44,12 @@
                                         </tr>
                                         </thead>
                                         <tbody>
-                                        {{--@forelse($questions as $key=>$question)--}}
+                                        @forelse($allPromotions as $key=>$allPromotion)
                                             <tr>
                                                 <td>{{ 1 }}</td>
-                                                <td><span style="color: #CE367F">{{'Broadcast' }}</span></td>
-                                                <td>{{27000}}</td>
-                                                <td>{{8500}}</td>
+                                                <td><span style="color: #CE367F">{{$allPromotion->plan_type }}</span></td>
+                                                <td>{{$allPromotion->plan_target_user}}</td>
+                                                <td>{{$allPromotion->plan_target_subtotal_cost}}</td>
                                                 <td>
                                                     <div class="card" style="margin-top: 10px;width: 50%;display: flex;justify-content: center" onclick="getQuestion({{1}})">
                                                         <button class="btn-purple btn-sm"><a href="/promotion-print-view"><i class="fa fa-eye"></i></a></button>
@@ -105,9 +105,9 @@
                                                     </form>
                                                 </td>
                                             </tr>
-                                        {{--@empty--}}
+                                        @empty
                                             {{--<tr><td colspan="12">No data found!</td></tr>--}}
-                                        {{--@endforelse--}}
+                                        @endforelse
 
                                         </tbody>
                                     </table>

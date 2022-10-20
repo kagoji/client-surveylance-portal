@@ -11,4 +11,5 @@ namespace App\Repositories\Interfaces;
 interface promotionRepositoryInterface{
     public function savePromotionOpinion($request);
     public function savePromotionBroadcast($request);
+    public function getAllPromotion();
 }
