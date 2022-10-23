@@ -307,11 +307,11 @@
                                                             <div class="form-group row">
                                                                 <label class="col-form-label col-md-4" for="inputSuccess"> Target User</label>
                                                                 <div class="formInput col-md-2">
-                                                                    <h4>27000</h4>
+                                                                    <h4 id="target_user_value">27000</h4>
                                                                 </div>
                                                                 <label class="col-form-label col-md-4" for="inputSuccess"> Total Cost</label>
                                                                 <div class="formInput col-md-2">
-                                                                    <h4>5000</h4>
+                                                                    <h4 id="total_cost_value">5000</h4>
                                                                 </div>
                                                             </div>
                                                             <table id="dtHorizontalExample" class="table table-striped table-bordered table-sm" cellspacing="0" width="100%">
@@ -324,9 +324,9 @@
                                                                 </thead>
                                                                 <tbody>
                                                                 <tr>
-                                                                    <td>20000</td>
-                                                                    <td>.25</td>
-                                                                    <td>5000</td>
+                                                                    <td id="tb_terget_user">20000</td>
+                                                                    <td>.5</td>
+                                                                    <td id="tb_total_cost">5000</td>
                                                                 </tr>
 
                                                                 </tbody>
@@ -463,6 +463,16 @@
                     if($('input[name="gender"]:checked').length != 0 && $('#age_group option:selected').val() && $('#location_zone option:selected').val() && $('#profession option:selected').val() ) {
                         buttonValue.value= "invoice";
                         buttonValueBack.value= "invoice";
+                        let target_user_value = $("#target_user").val();
+                        $("#target_user_value").html(target_user_value);
+                        let total_cost = Math.round(target_user_value*.2*.5);
+                        let valid_sms = Math.round(target_user_value*.2);
+                        $("#tb_terget_user").html(valid_sms);
+                        $("#total_cost_value").html(total_cost);
+                        $("#tb_total_cost").html(total_cost);
+                        alert(target_user_value);
+
+
                         move(100);
                         $('#target_information').hide();
                         $('#payment').show();

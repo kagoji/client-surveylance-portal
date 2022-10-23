@@ -37,6 +37,8 @@
                                             <th style="width: 10px">SERIAL</th>
                                             <th>PLANE NAME</th>
                                             <th>TARGET USER</th>
+                                            <th>SUB TOTAL COST</th>
+                                            <th>SERVICE COST</th>
                                             <th>TOTAL COST</th>
                                             <th>INVOICE</th>
                                             <th>STATUS</th>
@@ -50,9 +52,11 @@
                                                 <td><span style="color: #CE367F">{{$allPromotion->plan_type }}</span></td>
                                                 <td>{{$allPromotion->plan_target_user}}</td>
                                                 <td>{{$allPromotion->plan_target_subtotal_cost}}</td>
+                                                <td>{{$allPromotion->plan_target_service_cost}}</td>
+                                                <td>{{$allPromotion->plan_target_grand_total_cost}}</td>
                                                 <td>
                                                     <div class="card" style="margin-top: 10px;width: 50%;display: flex;justify-content: center" onclick="getQuestion({{1}})">
-                                                        <button class="btn-purple btn-sm"><a href="/promotion-print-view"><i class="fa fa-eye"></i></a></button>
+                                                        <button class="btn-purple btn-sm"><a href="/promotion-print-view/{{$allPromotion->id}}"><i class="fa fa-eye"></i></a></button>
                                                     </div>
                                                 </td>
                                                 <td style="color:{{1?'Green':'Red'}} ">{{'Unpublish'}}</td>
@@ -77,7 +81,7 @@
                                                             </a>
                                                             <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
 
-                                                                <a href="/generate-pdf" class="dropdown-item">
+                                                                <a href="/promotion-pdf-detail/{{$allPromotion->id}}" class="dropdown-item">
                                                                     <i class="fa fa-edit"></i> Download
                                                                 </a>
 

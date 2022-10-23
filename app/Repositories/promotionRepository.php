@@ -21,7 +21,10 @@ class promotionRepository implements promotionRepositoryInterface{
     public function savePromotionOpinion($request){
         try {
             $user = Auth::user();
-
+            $validSms = $this->opinionvalidSms($request->target_user)??0;
+            $smsCost = $this->getSmsCost($validSms);
+            $totalCost = $smsCost;
+            $serviceCharge = $this->getServiceCharge($totalCost);
 
             $promotion = new Promotion();
             $promotion->plan_client_user_id = $user->id;
@@ -32,16 +35,17 @@ class promotionRepository implements promotionRepositoryInterface{
             $promotion->plan_target_gender = $request->gender;
             $promotion->plan_target_aged_group = $request->age_group;
 
-//            $promotion->plan_channel = $request->company;
-//            $promotion->plan_target_sms = $request->company;
-//            $promotion->plan_target_email = $request->company;
+
+            $promotion->plan_channel = 'sms';
+            $promotion->plan_target_sms = $request->target_user;
+            $promotion->plan_target_email = 0;
             $promotion->plan_target_location = isset($request->location_zone)?implode(",", $request->location_zone):'';
             $promotion->plan_target_profession = isset($request->profession)?implode(",", $request->profession):'';
-//            $promotion->plan_target_sms_cost = $request->company;
-//            $promotion->plan_target_email_cost = $request->company;
-//            $promotion->plan_target_subtotal_cost = $request->company;
-//            $promotion->plan_target_service_cost = $request->company;
-//            $promotion->plan_target_grand_total_cost = $request->company;
+            $promotion->plan_target_sms_cost = $smsCost;
+            $promotion->plan_target_email_cost = 0;
+            $promotion->plan_target_subtotal_cost = $totalCost;
+            $promotion->plan_target_service_cost = $serviceCharge;
+            $promotion->plan_target_grand_total_cost = $totalCost+$serviceCharge;
 //            $promotion->plan_paymnet_channel = $request->company;
 //            $promotion->plan_paymnet_status = $request->company;
 //            $promotion->plan_status = $request->company;
@@ -64,15 +68,17 @@ class promotionRepository implements promotionRepositoryInterface{
                 $perEmail = $request->percentage_email;
                 $totalSms = round(($totalTargetUser*$perSms)/100,0,PHP_ROUND_HALF_UP);
                 $totalEmail = $totalTargetUser-$totalSms;
-                $smsCost = $totalSms*.5;
-                $emailCost = $totalEmail*.5;
+                $smsCost = $this->getSmsCost($totalSms);
+                $emailCost = $this->getEmailCost($totalEmail);
                 $totalCost = $smsCost+$emailCost;
+                $serviceCharge = $this->getServiceCharge($totalCost);
             }else{
                 $totalSms = $request->fixed_sms;
                 $totalEmail = $request->fixed_email;
                 $smsCost = $totalSms*.5;
                 $emailCost = $totalEmail*.5;
                 $totalCost = $smsCost+$emailCost;
+                $serviceCharge = $this->getServiceCharge($totalCost);
             }
 
 
@@ -93,8 +99,8 @@ class promotionRepository implements promotionRepositoryInterface{
             $promotion->plan_target_sms_cost = $smsCost;
             $promotion->plan_target_email_cost = $emailCost;
             $promotion->plan_target_subtotal_cost = $totalCost;
-            $promotion->plan_target_service_cost = 500;
-            $promotion->plan_target_grand_total_cost = $totalCost+500;
+            $promotion->plan_target_service_cost = $serviceCharge;
+            $promotion->plan_target_grand_total_cost = $totalCost+$serviceCharge;
 //            $promotion->plan_paymnet_channel = $request->company;
 //            $promotion->plan_paymnet_status = $request->company;
 //            $promotion->plan_status = $request->company;
@@ -104,6 +110,27 @@ class promotionRepository implements promotionRepositoryInterface{
         } catch (Exception $e) {
             echo 'Caught exception: ', $e->getMessage(), "\n";
         }
+    }
+
+
+    private function getServiceCharge($totalCost){
+        $charge = round(($totalCost*15)/100,0,PHP_ROUND_HALF_UP);
+        return $charge;
+    }
+
+    private function opinionvalidSms($tergetUser){
+        $cost = round(($tergetUser*20)/100,0,PHP_ROUND_HALF_UP);
+        return $cost;
+    }
+
+    private function getSmsCost($totalSms){
+        $totalCost = $totalSms*.5;
+        return $totalCost;
+    }
+
+    private function getEmailCost($totalSms){
+        $totalCost = $totalSms*.5;
+        return $totalCost;
     }
 
 

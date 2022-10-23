@@ -92,40 +92,30 @@
                   <tr>
                     <th scope="col">SL</th>
                     <th scope="col">Item Description</th>
-                    <th scope="col">price</th>
-                    <th scope="col">Qty</th>
+                    <th scope="col">Qty </th>
+                    <th scope="col">price (tk)</th>
                     <th scope="col">Total</th>
                   </tr>
                   </thead>
                   <tbody>
                   <tr>
                     <th scope="row">1</th>
-                    <td>Lorem Ipsum Dolor</td>
-                    <td><strong>$50.00</strong></td>
-                    <td>1</td>
-                    <td><strong>$50.00</strong></td>
+                    {{--<td>{{$promotion->plan_type=='broadcast'?'Broadcast':'Purchase Opinion'}}</td>--}}
+                    <td><strong>SMS</strong></td>
+                    <td><strong>{{$promotion->plan_target_sms}}</strong></td>
+                    <td>.5</td>
+                    <td><strong>{{$promotion->plan_target_sms_cost}}</strong></td>
                   </tr>
-                  <tr>
-                    <th scope="row">2</th>
-                    <td>Pellentesque id neque ligula</td>
-                    <td><strong>$20.00</strong></td>
-                    <td>3</td>
-                    <td><strong>$60.00</strong></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">3</th>
-                    <td>Interdum et malesuada fames</td>
-                    <td><strong>$10.00</strong></td>
-                    <td>2</td>
-                    <td><strong>$20.00</strong></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">4</th>
-                    <td>Vivamus volutpat faucibus</td>
-                    <td><strong>$90.00</strong></td>
-                    <td>1</td>
-                    <td><strong>$90.00</strong></td>
-                  </tr>
+                  @if($promotion->plan_type=='broadcast')
+                    <tr>
+                      <th scope="row">2</th>
+                      {{--<td>{{$promotion->plan_type=='broadcast'?'Broadcast':'Purchase Opinion'}}</td>--}}
+                      <td>EMAIL</td>
+                      <td><strong>{{$promotion->plan_target_email}}</strong></td>
+                      <td>.5</td>
+                      <td><strong>{{$promotion->plan_target_email_cost}}</strong></td>
+                    </tr>
+                  @endif
                   <tr>
                     <th scope="row"></th>
                     <td></td>
@@ -141,7 +131,7 @@
                   <h4 style="margin-bottom:20px;">Thank You For Your Business</h4>
                   <h4>Terms & conditions</h4>
                   <p>Lorem Ipsum dolor sit amet, consectetur adipiscing <br> elit.Fusce digissim pretium consecteur.</p>
-                  <h4>Payment Info:</h4>
+                  {{--<h4>Payment Info:</h4>
                   <ul class="clearfix reset-list">
                     <li>
                       <span>Account #:</span>
@@ -155,23 +145,23 @@
                       <span>Bank Deetalis:</span>
                       <span>Add your bank details</span>
                     </li>
-                  </ul>
+                  </ul>--}}
                 </div>
                 <div class="quenty-price-dsc-rgt">
                   <ul class="clearfix reset-list">
                     <li class="clearfix">
                       <strong>Sub Total:</strong>
-                      <strong>$220.00</strong>
+                      <strong>{{$promotion->plan_target_subtotal_cost}} TK</strong>
                     </li>
                     <li class="clearfix">
-                      <strong>Tax:</strong>
-                      <strong>0.00%</strong>
+                      <strong>Tax && Service:</strong>
+                      <strong>{{$promotion->plan_target_service_cost	}} TK</strong>
                     </li>
 
                   </ul>
                   <div class="quenty-price-btn">
                     <strong>Total:</strong>
-                    <strong>220.00</strong>
+                    <strong>{{$promotion->plan_target_grand_total_cost}} TK</strong>
                   </div>
                 </div>
               </div>
@@ -188,13 +178,10 @@
               <div class="footer-wrp clearfix">
                 <div class="footer-menu">
                   <ul class="clearfix reset-list">
-                    <li><a href="#">Phone #</a></li>
-                    <li><a href="#">Address</a></li>
-                    <li><a href="#">Website</a></li>
+                    <li><a href="#">Address 13/2 West, Panthapath, Dhaka 1207, Bangladesh</a></li>
+                    <li><a href="#">Website http://live-technologies.net</a></li>
+                    <li><a href="#">Phone # +88 02-9134990</a></li>
                   </ul>
-                </div>
-                <div class="ftr-sing-wrp">
-                  <span>Authorised Sing</span>
                 </div>
               </div>
             </div>
@@ -202,6 +189,7 @@
         </div>
       </div>
     </div>
+  </div>
   </div>
 </div><!-- sl-invoice-sec-wrp -->
 

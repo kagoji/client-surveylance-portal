@@ -277,11 +277,11 @@ h5{
     padding: 15px 30px;
     margin-top: 20px;
 }
-.quenty-price-btn strong {
+.quenty-price-btn strong{
     width: 50%;
     padding: 1px 30px;
     font-size: 24px;
-    color: #383a46;
+    color: #fff;
 }
 .quenty-price-btn strong:last-child{
     text-align: right;
@@ -289,30 +289,42 @@ h5{
 .footer-sec-wrp{
     border-top: 5px solid#cc337d;
 }
-.footer-menu{
+.footer-menu {
     float: left;
+    padding: 20px 0;
 }
 .footer-menu ul{
-    margin: 0 -30px;
+    margin: 0 -15px;
 }
 .footer-menu ul li {
     float: left;
     position: relative;
-    padding: 0 20px;
-    margin: 20px 0;
+    padding: 0 15px;
+    /*margin: 20px 0;*/
+    width: 50%;
 }
-.footer-menu ul li a:after{
-    content:"";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    right: 0;
-    width: 2px;
-    height: 100%;
-    background: #383a46;
-    -webkit-print-color-adjust: exact;
+.footer-menu ul li:nth-child(3),
+.footer-menu ul li:nth-child(2){
+    float: right;
+    text-align: right;
+}
 
-}
+/*.footer-menu ul li:first-child{
+	width: 50%;
+	float: left;
+}*/
+/*.footer-menu ul li a:after{
+	content:"";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	right: 0;
+	width: 2px;
+	height: 100%;
+	background: #383a46;
+	-webkit-print-color-adjust: exact;
+
+}*/
 .footer-menu ul li:last-child a:after{
     content: none;
 }
@@ -321,7 +333,7 @@ h5{
     vertical-align: baseline;
     text-decoration: none;
     font-size: 20px;
-    line-height: 1;
+    line-height: 1.3;
     color: #383a46;
     font-weight: 500;
 }
@@ -403,12 +415,117 @@ h5{
         -webkit-print-color-adjust: exact;
     }
 }
-@media print{
-    #printBtn {
-        display: none;
+
+/*--------Responsive Css ---------*/
+@media(max-width:1199px){
+    .quenty-price-btn {
+        margin-right: -45px;
     }
-    #printBtnBack {
-        display: none;
+    .invoice-wrp h1{
+        font-size: 52px;
+    }
+}
+
+@media(max-width:991px){
+    .quenty-price-btn {
+        margin-right: -15px;
+    }
+    .quenty-price-btn strong {
+        padding: 1px 25px;
+    }
+    .invoice-wrp h1{
+        font-size: 48px;
+        height: 46px;
+    }
+}
+
+@media(max-width:767px){
+    body{
+        font-size: 14px;
+    }
+    .invoice-wrp h1{
+        font-size: 44px;
+        height: 42px;
+        padding-left: 30px;
+        padding-right: 25px;
+    }
+    .header-inr {
+        padding: 40px 0 20px;
+    }
+    .logo a {
+        max-width: 300px;
+        width: 100%;
+    }
+    .invoice-date-id h4,
+    .invoice-date-dsc h4 {
+        font-size: 18px;
+    }
+    .quenty-price-tbl .table td {
+        font-size: 16px;
+    }
+    .quenty-price-btn {
+        padding: 10px 20px;
+    }
+    .quenty-price-btn strong {
+        padding: 1px 15px;
+        font-size: 22px;
+    }
+    .quenty-price-dsc-lft h4 {
+        font-size: 18px;
+    }
+    .quenty-price-dsc-rgt ul li strong {
+        font-size: 18px;
+    }
+    .quenty-price-tbl,
+    .quenty-price-tbl table{
+        width: 100%;
+        overflow-x: scroll;
+        overflow-y: hidden;
+        white-space: normal;
+    }
+    .quenty-price-dsc-lft ul li span {
+        font-size: 15px;
+    }
+
+
+}
+
+@media(max-width:575px){
+    .invoice-wrp h1{
+        font-size: 40px;
+    }
+    .logo a {
+        max-width: 250px;
+        width: 100%;
+    }
+    .invoice-date-id{
+        padding-top: 0 !important;
+    }
+    .invoice-date-dsc{
+        padding-bottom: 10px;
+    }
+    .quenty-price-tbl .table td {
+        font-size: 14px;
+        padding: 15px 10px;
+    }
+    .quenty-price-dsc-lft ul li span {
+        font-size: 14px;
+    }
+    .quenty-price-dsc-lft {
+        width: 100%;
+        float: left;
+        padding-right: 0;
+        padding-top: 30px;
+    }
+    .quenty-price-dsc-rgt {
+        width: 100%;
+        max-width: 340px;
+    }
+}
+
+@media(max-width:479px){
+    .invoice-wrp h1{
+        font-size: 40px;
     }
 }
 

@@ -123,8 +123,8 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/broadcast', 'promotionPlaneController@broadcast')->name('broadcast');
     Route::get('/purchase-opinion', 'promotionPlaneController@purchaseOpinion')->name('purchase-opinion');
     Route::get('/promotion-view', 'promotionPlaneController@viewPromotion')->name('purchase-opinion');
-    Route::get('/promotion-print-view', 'promotionPlaneController@viewPromotionPrint')->name('promotion-print-view');
-    Route::get('/generate-pdf', 'promotionPlaneController@generatePDF')->name('generate-pdf');
+    Route::get('/promotion-print-view/{id}', 'promotionPlaneController@viewPromotionPrint')->name('promotion-print-view');
+    Route::get('/promotion-pdf-detail/{id}', 'promotionPlaneController@generatePDF')->name('generate-pdf');
     Route::post('/purchase-opinion-store', 'promotionPlaneController@storePurchaseOpinion')->name('purchase-opinion-store');
     Route::post('/purchase-broadcast-store', 'promotionPlaneController@storePurchaseBroadcast')->name('purchase-broadcast-store');
 });

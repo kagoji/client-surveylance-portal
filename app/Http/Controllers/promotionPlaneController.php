@@ -9,6 +9,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use App\Repositories\Interfaces\campaignRepositoryInterface;
 use App\Repositories\Interfaces\promotionRepositoryInterface;
 use App\Model\Promotion;
+use Illuminate\Support\Facades\Auth;
 
 class promotionPlaneController extends Controller
 {
@@ -35,19 +36,25 @@ class promotionPlaneController extends Controller
         return view('pages.promotion.purchase_opinion',compact('districts','professions','campaigns'));
     }
 
-    public function viewPromotionPrint(){
+    public function viewPromotionPrint($id){
 //        $districts = DB::table('districts')->get();
 //        $professions = DB::table('participate_tbl')->select('participate_designation')->whereNotNull('participate_designation')->groupBy('participate_designation')->get();
-        return view('pages.promotion.print_promotion');
+        $user = Auth::user();
+        $promotion = Promotion::where('id',$id)->first();
+        return view('pages.promotion.print_promotion',compact('user','promotion'));
     }
 
-    public function generatePDF()
+    public function generatePDF($id)
     {
-        return view('pages.promotion.print_promotion_download');
+        $user = Auth::user();
+        $promotion = Promotion::where('id',$id)->first();
+        return view('pages.promotion.print_promotion_download',compact('user','promotion'));
         $data = [
             'title' => 'Welcome to ItSolutionStuff.com',
             'date' => date('m/d/Y')
         ];
+
+
 
         $pdf_doc = PDF::loadView('pages.promotion.print_promotion_download', compact('data'));
 //        $pdf_doc->getDomPDF()->setHttpContext(
@@ -59,7 +66,7 @@ class promotionPlaneController extends Controller
 //                ]
 //            ])
 //        );
-        return $pdf_doc->download('test.pdf');
+        return $pdf_doc->download('test.pdf',compact('user','promotion'));
 
 //        $pdf = App::make('dompdf.wrapper');
 //        $pdf = PDF::loadView('pages.promotion.print_promotion', $data);
