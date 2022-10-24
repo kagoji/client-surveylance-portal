@@ -398,7 +398,7 @@
                                                                 <tr>
                                                                     <td>EMAIL</td>
                                                                     <td id="tb_terget_user_email">000</td>
-                                                                    <td>.5</td>
+                                                                    <td>.05</td>
                                                                     <td id="tb_terget_cost_email">000</td>
                                                                 </tr>
                                                                 <tr>
@@ -774,7 +774,7 @@
             }
 
             function getEmailCost(totalEmail){
-                let totalEmailCost = Math.round(totalEmail*.5);
+                let totalEmailCost = Math.round(totalEmail*.05);
                 return totalEmailCost;
             }
 

@@ -58,8 +58,8 @@
                   <div class="col-sm-8">
                     <div class="invoice-date-dsc">
                       <h4>Invoice To:</h4>
-                      <h4>Dwyane Clark</h4>
-                      <p>24 Dummy Street Area Location, <br> Lorem Ipsum, <br> 570xx59x</p>
+                      <h4>{{$user->name}}</h4>
+                      {{--<p>{{$user->district}},  {{$user->district}}</p>--}}
                     </div>
                   </div>
                   <div class="col-sm-4">
@@ -69,8 +69,8 @@
                         <p>52148</p>
                       </div>
                       <div class="invoice-date-id clearfix">
-                        <h4>Date </h4>
-                        <p>01/02/2020</p>
+                        <h4>Date: </h4>
+                        <p>{{$promotion->created_at}}</p>
                       </div>
                     </div>
                   </div>

@@ -151,7 +151,7 @@ class promotionRepository implements promotionRepositoryInterface{
     }
 
     private function getEmailCost($totalSms){
-        $totalCost = $totalSms*.5;
+        $totalCost = $totalSms*.05;
         return $totalCost;
     }
 

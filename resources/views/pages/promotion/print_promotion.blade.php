@@ -59,7 +59,7 @@
                     <div class="invoice-date-dsc">
                       <h4>Invoice To:</h4>
                       <h4>{{$user->name}}</h4>
-                      <p>24 Dummy Street Area Location, <br> Lorem Ipsum, <br> 570xx59x</p>
+                      {{--<p>{{$user->district}},  {{$user->district}}</p>--}}
                     </div>
                   </div>
                   <div class="col-sm-4">
