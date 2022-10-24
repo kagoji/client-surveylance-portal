@@ -77,7 +77,7 @@ class promotionPlaneController extends Controller
 //        echo '<pre>';
 //        print_r($request->all());
 //        exit;
-        $promotion = $this->promotion->savePromotion($request);
+        $promotion = $this->promotion->savePromotionOpinion($request);
 
         return redirect('/promotion-view')->with('success', 'Promotion Create Successfully!');
     }

@@ -470,9 +470,6 @@
                         $("#tb_terget_user").html(valid_sms);
                         $("#total_cost_value").html(total_cost);
                         $("#tb_total_cost").html(total_cost);
-                        alert(target_user_value);
-
-
                         move(100);
                         $('#target_information').hide();
                         $('#payment').show();
