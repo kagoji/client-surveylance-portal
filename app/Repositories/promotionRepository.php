@@ -62,24 +62,46 @@ class promotionRepository implements promotionRepositoryInterface{
         try {
             $user = Auth::user();
 
-            if ($request->package_type=='percentage'){
-                $totalTargetUser = $request->target_user;
-                $perSms = $request->percentage_sms;
-                $perEmail = $request->percentage_email;
-                $totalSms = round(($totalTargetUser*$perSms)/100,0,PHP_ROUND_HALF_UP);
-                $totalEmail = $totalTargetUser-$totalSms;
+            if ($request->package=='sms'){
+                $totalSms = $request->target_user;
+                $totalEmail = 0;
                 $smsCost = $this->getSmsCost($totalSms);
                 $emailCost = $this->getEmailCost($totalEmail);
                 $totalCost = $smsCost+$emailCost;
                 $serviceCharge = $this->getServiceCharge($totalCost);
-            }else{
-                $totalSms = $request->fixed_sms;
-                $totalEmail = $request->fixed_email;
-                $smsCost = $totalSms*.5;
-                $emailCost = $totalEmail*.5;
+            }
+
+            if ($request->package=='email'){
+                $totalSms = 0;
+                $totalEmail = $request->target_user;
+                $smsCost = $this->getSmsCost($totalSms);
+                $emailCost = $this->getEmailCost($totalEmail);
                 $totalCost = $smsCost+$emailCost;
                 $serviceCharge = $this->getServiceCharge($totalCost);
             }
+
+            if ($request->package=='both'){
+                if ($request->package_type=='percentage'){
+                    $totalTargetUser = $request->target_user;
+                    $perSms = $request->percentage_sms;
+                    $perEmail = $request->percentage_email;
+                    $totalSms = round(($totalTargetUser*$perSms)/100,0,PHP_ROUND_HALF_UP);
+                    $totalEmail = $totalTargetUser-$totalSms;
+                    $smsCost = $this->getSmsCost($totalSms);
+                    $emailCost = $this->getEmailCost($totalEmail);
+                    $totalCost = $smsCost+$emailCost;
+                    $serviceCharge = $this->getServiceCharge($totalCost);
+                }else{
+                    $totalSms = $request->fixed_sms;
+                    $totalEmail = $request->fixed_email;
+                    $smsCost = $this->getSmsCost($totalSms);
+                    $emailCost = $this->getEmailCost($totalEmail);
+                    $totalCost = $smsCost+$emailCost;
+                    $serviceCharge = $this->getServiceCharge($totalCost);
+                }
+            }
+
+
 
 
             $promotion = new Promotion();
