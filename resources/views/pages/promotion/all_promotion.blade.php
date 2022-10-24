@@ -87,15 +87,15 @@
 
                                                                 <div class="dropdown-divider"></div>
 
-                                                                {{--@if($question->question_published_status == 0)
-                                                                    <a class="dropdown-item" style="cursor: pointer" onclick="return publishbox('{{$question->id}}?active=0','Do you want to publish the item!')"  title="Click for Publish">
+                                                                @if($allPromotion->plan_status == 0)
+                                                                    <a class="dropdown-item" style="cursor: pointer" onclick="return publishbox('{{$allPromotion->id}}?active=0','Do you want to publish the item!')"  title="Click for Publish">
                                                                         <i class="fa fa-unlock"></i> Published
                                                                     </a>
-                                                                @else--}}
-                                                                    <a class="dropdown-item" style="cursor: pointer" onclick="return publishbox('{{1}}?active=1','Do you want to unpublish the item!')" title="Click for Unpublish">
+                                                                @else
+                                                                    <a class="dropdown-item" style="cursor: pointer" onclick="return publishbox('{{$allPromotion->id}}?active=1','Do you want to unpublish the item!')" title="Click for Unpublish">
                                                                         <i class="fa fa-lock"></i> Unpublished
                                                                     </a>
-                                                                {{--@endif--}}
+                                                                @endif
 
                                                                 <div class="dropdown-divider"></div>
 
@@ -110,7 +110,7 @@
                                                 </td>
                                             </tr>
                                         @empty
-                                            {{--<tr><td colspan="12">No data found!</td></tr>--}}
+                                            <tr><td colspan="12">No data found!</td></tr>
                                         @endforelse
 
                                         </tbody>
@@ -204,7 +204,7 @@
                     //     text: 'Candidates are successfully shortlisted!',
                     //     icon: 'success'
                     // }).then(function () {
-                    window.location = "/question/"+url;
+                    // window.location = "/question/"+url;
                     // });
                 } else {
 

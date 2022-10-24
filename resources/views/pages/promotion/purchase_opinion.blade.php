@@ -3,8 +3,21 @@
 @section('css')
     <link rel="stylesheet" href="{{asset('assets/css/custom-modal.css')}}">
     <link rel="stylesheet" href="{{asset('assets/multiselect/jquery.multiselect.css')}}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/css/select2.min.css" rel="stylesheet" />
     {{--<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/css/bootstrap-multiselect.css" />--}}
     <style>
+
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            color: #444;
+            line-height: 18px;
+        }
+
+        .select2-search--dropdown .select2-search__field {
+            height: 30px;
+            border-radius: 6.5px
+        }
+
         #framework button {
             width: inherit!important;
         }
@@ -364,8 +377,15 @@
 @section('js')
     @parent
     <script src="{{asset('assets/multiselect/jquery.multiselect.js')}}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/js/select2.min.js"></script>
 
     <script>
+
+        $('#campaign').select2({
+            placeholder: 'Select Campaign'
+        });
+
+
         $(document).ready(function(){
 
             $('#package_info').hide();

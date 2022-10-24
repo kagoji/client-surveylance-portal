@@ -56,9 +56,11 @@
               <div class="container">
                 <div class="row">
                   <div class="col-sm-8">
-                    <div class="invoice-date-dsc">
+                    <div class="invoice-date-dsc col-sm-8">
                       <h4>Invoice To:</h4>
-                      <h4>{{$user->name}}</h4>
+                      <h5>{{$user->name}}</h5>
+                      <h5>{{$user->email??'No-Email'}}</h5>
+                      <h5>{{$user->user_mobile??'No-Mobile'}}</h5>
                       {{--<p>{{$user->district}},  {{$user->district}}</p>--}}
                     </div>
                   </div>
