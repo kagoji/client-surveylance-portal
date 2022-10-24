@@ -665,7 +665,6 @@
                         $("#target_user_value").html(target_user_value);
                         var package = $('input[name="package"]:checked').val()
                         var package_type = $('input[name="package_type"]:checked').val();
-                        alert(package_type);
 
                         if (package=='sms'){
                             $("#tb_terget_user_sms").html(0);
