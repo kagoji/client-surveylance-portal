@@ -49,7 +49,7 @@
                                         @forelse($allPromotions as $key=>$allPromotion)
                                             <tr>
                                                 <td>{{ 1 }}</td>
-                                                <td><span style="color: #CE367F">{{$allPromotion->plan_type }}</span></td>
+                                                <td><span style="color: #CE367F">{{$allPromotion->plan_type == 'broadcast'? 'Broadcast':'Purchase Opinion' }}</span></td>
                                                 <td>{{$allPromotion->plan_target_user}}</td>
                                                 <td>{{$allPromotion->plan_target_subtotal_cost}}</td>
                                                 <td>{{$allPromotion->plan_target_service_cost}}</td>
