@@ -317,9 +317,7 @@
                                                             <div class="form-group formBox">
                                                                 <label class="col-form-label" for="inputSuccess"> Age Group:</label>
                                                                 <div class="formInput">
-                                                                    <select class="custom-select" name="age_group" id="age_group" required>
-                                                                        <option value="">Select</option>
-                                                                        <option value="all">All</option>
+                                                                    <select multiple class="custom-select" name="age_group[]" id="age_group" required>
                                                                         <option value="11-20">11-20</option>
                                                                         <option value="21-30">21-30</option>
                                                                         <option value="31-40">31-40</option>
@@ -395,6 +393,8 @@
                                                                     <th style="width: 100px">Type</th>
                                                                     <th>Quantity </th>
                                                                     <th>Cost (TK)</th>
+                                                                    <th>Sub Total Cost (TK)</th>
+                                                                    <th>Service Cost (TK)</th>
                                                                     <th>Total Cost (TK)</th>
                                                                 </tr>
                                                                 </thead>
@@ -404,15 +404,21 @@
                                                                     <td id="tb_terget_user_sms">000</td>
                                                                     <td>.5</td>
                                                                     <td id="tb_terget_cost_sms">000</td>
+                                                                    <td id="tb_service_cost_sms">000</td>
+                                                                    <td id="tb_total_cost_sms">000</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>EMAIL</td>
                                                                     <td id="tb_terget_user_email">000</td>
                                                                     <td>.05</td>
                                                                     <td id="tb_terget_cost_email">000</td>
+                                                                    <td id="tb_service_cost_email">000</td>
+                                                                    <td id="tb_total_cost_email">000</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>Total</td>
+                                                                    <td></td>
+                                                                    <td></td>
                                                                     <td></td>
                                                                     <td></td>
                                                                     <td id="tb_user_total_cost">000</td>
@@ -688,17 +694,31 @@
                             $("#tb_terget_cost_email").html(0);
                             $("#tb_user_total_cost").html(0);
                             $("#user_total_cost").html(0);
+                            $("#tb_service_cost_email").html(0);
+                            $("#tb_total_cost_email").html(0);
+                            $("#tb_service_cost_sms").html(0);
+                            $("#tb_total_cost_sms").html(0);
                             let valid_sms = target_user_value;
                             let valid_email = 0;
                             let sms_cost = getSmsCost(valid_sms);
+                            let service_cost_sms = getServiceCost(sms_cost);
+                            let total_cost_sms = Math.round(sms_cost+service_cost_sms);
                             let email_cost = 0;
+                            let service_cost_email = getServiceCost(email_cost);
+                            let total_cost_email = Math.round(email_cost+service_cost_email);
                             let total_cost =  Math.round(sms_cost+email_cost);
+                            let service_cost = getServiceCost(total_cost);
+                            let grand_total_cost =  Math.round(total_cost+service_cost);
                             $("#tb_terget_user_sms").html(valid_sms);
                             $("#tb_terget_user_email").html(valid_email);
                             $("#tb_terget_cost_sms").html(sms_cost);
                             $("#tb_terget_cost_email").html(email_cost);
-                            $("#tb_user_total_cost").html(total_cost);
-                            $("#user_total_cost").html(total_cost);
+                            $("#tb_user_total_cost").html(grand_total_cost);
+                            $("#user_total_cost").html(grand_total_cost);
+                            $("#tb_service_cost_sms").html(service_cost_sms);
+                            $("#tb_total_cost_sms").html(total_cost_sms);
+                            $("#tb_service_cost_email").html(service_cost_email);
+                            $("#tb_total_cost_email").html(total_cost_email);
                         }
 
                         if (package=='email'){
@@ -708,17 +728,31 @@
                             $("#tb_terget_cost_email").html(0);
                             $("#tb_user_total_cost").html(0);
                             $("#user_total_cost").html(0);
+                            $("#tb_service_cost_email").html(0);
+                            $("#tb_total_cost_email").html(0);
+                            $("#tb_service_cost_sms").html(0);
+                            $("#tb_total_cost_sms").html(0);
                             let valid_sms = 0;
                             let valid_email = target_user_value;
                             let sms_cost = 0;
+                            let service_cost_sms = getServiceCost(sms_cost);
+                            let total_cost_sms = Math.round(sms_cost+service_cost_sms);
                             let email_cost = getEmailCost(valid_email);
+                            let service_cost_email = getServiceCost(email_cost);
+                            let total_cost_email = Math.round(email_cost+service_cost_email);
                             let total_cost =  Math.round(sms_cost+email_cost);
+                            let service_cost = getServiceCost(total_cost);
+                            let grand_total_cost =  Math.round(total_cost+service_cost);
                             $("#tb_terget_user_sms").html(valid_sms);
                             $("#tb_terget_user_email").html(valid_email);
                             $("#tb_terget_cost_sms").html(sms_cost);
                             $("#tb_terget_cost_email").html(email_cost);
-                            $("#tb_user_total_cost").html(total_cost);
-                            $("#user_total_cost").html(total_cost);
+                            $("#tb_user_total_cost").html(grand_total_cost);
+                            $("#user_total_cost").html(grand_total_cost);
+                            $("#tb_service_cost_email").html(service_cost_email);
+                            $("#tb_total_cost_email").html(total_cost_email);
+                            $("#tb_service_cost_sms").html(service_cost_sms);
+                            $("#tb_total_cost_sms").html(total_cost_sms);
                         }
 
                         if (package=='both'){
@@ -729,19 +763,33 @@
                                 $("#tb_terget_cost_email").html(0);
                                 $("#tb_user_total_cost").html(0);
                                 $("#user_total_cost").html(0);
+                                $("#tb_service_cost_email").html(0);
+                                $("#tb_total_cost_email").html(0);
+                                $("#tb_service_cost_sms").html(0);
+                                $("#tb_total_cost_sms").html(0);
                                 var percentage_sms = $("#percentage_sms").val();
                                 var percentage_email = $("#percentage_email").val();
                                 let valid_sms = Math.round((target_user_value*percentage_sms)/100);
                                 let valid_email = Math.round(target_user_value-valid_sms);
                                 let sms_cost = getSmsCost(valid_sms);
+                                let service_cost_sms = getServiceCost(sms_cost);
+                                let total_cost_sms = Math.round(sms_cost+service_cost_sms);
                                 let email_cost = getEmailCost(valid_email);
+                                let service_cost_email = getServiceCost(email_cost);
+                                let total_cost_email = Math.round(email_cost+service_cost_email);
                                 let total_cost =  Math.round(sms_cost+email_cost);
+                                let service_cost = getServiceCost(total_cost);
+                                let grand_total_cost =  Math.round(total_cost+service_cost);
                                 $("#tb_terget_user_sms").html(valid_sms);
                                 $("#tb_terget_user_email").html(valid_email);
                                 $("#tb_terget_cost_sms").html(sms_cost);
                                 $("#tb_terget_cost_email").html(email_cost);
-                                $("#tb_user_total_cost").html(total_cost);
-                                $("#user_total_cost").html(total_cost);
+                                $("#tb_user_total_cost").html(grand_total_cost);
+                                $("#user_total_cost").html(grand_total_cost);
+                                $("#tb_service_cost_email").html(service_cost_email);
+                                $("#tb_total_cost_email").html(total_cost_email);
+                                $("#tb_service_cost_sms").html(service_cost_sms);
+                                $("#tb_total_cost_sms").html(total_cost_sms);
 
                             }else{
                                 $("#tb_terget_user_sms").html(0);
@@ -750,17 +798,31 @@
                                 $("#tb_terget_cost_email").html(0);
                                 $("#tb_user_total_cost").html(0);
                                 $("#user_total_cost").html(0);
+                                $("#tb_service_cost_email").html(0);
+                                $("#tb_total_cost_email").html(0);
+                                $("#tb_service_cost_sms").html(0);
+                                $("#tb_total_cost_sms").html(0);
                                 var fixed_sms = $("#fixed_sms").val();
                                 var fixed_email = $("#fixed_email").val();
                                 let sms_cost = getSmsCost(fixed_sms);
+                                let service_cost_sms = getServiceCost(sms_cost);
+                                let total_cost_sms = Math.round(sms_cost+service_cost_sms);
                                 let email_cost = getEmailCost(fixed_email);
+                                let service_cost_email = getServiceCost(email_cost);
+                                let total_cost_email = Math.round(email_cost+service_cost_email);
                                 let total_cost =  Math.round(sms_cost+email_cost);
+                                let service_cost = getServiceCost(total_cost);
+                                let grand_total_cost =  Math.round(total_cost+service_cost);
                                 $("#tb_terget_user_sms").html(fixed_sms);
                                 $("#tb_terget_user_email").html(fixed_email);
                                 $("#tb_terget_cost_sms").html(sms_cost);
                                 $("#tb_terget_cost_email").html(email_cost);
-                                $("#tb_user_total_cost").html(total_cost);
-                                $("#user_total_cost").html(total_cost);
+                                $("#tb_user_total_cost").html(grand_total_cost);
+                                $("#user_total_cost").html(grand_total_cost);
+                                $("#tb_service_cost_email").html(service_cost_email);
+                                $("#tb_total_cost_email").html(total_cost_email);
+                                $("#tb_service_cost_sms").html(service_cost_sms);
+                                $("#tb_total_cost_sms").html(total_cost_sms);
                             }
                         }
                         move(100);
@@ -791,6 +853,11 @@
             function getEmailCost(totalEmail){
                 let totalEmailCost = Math.round(totalEmail*.05);
                 return totalEmailCost;
+            }
+
+            function getServiceCost(totalCost){
+                let totalServiceCost = Math.round((totalCost*15)/100);
+                return totalServiceCost;
             }
 
             // for back button
@@ -834,6 +901,13 @@
             $('#profession').multiselect({
                 columns: 1,
                 placeholder: 'Select Profession',
+                search: true,
+                selectAll: true
+            });
+
+            $('#age_group').multiselect({
+                columns: 1,
+                placeholder: 'Select Age',
                 search: true,
                 selectAll: true
             });

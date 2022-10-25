@@ -256,9 +256,7 @@
                                                             <div class="form-group formBox">
                                                                 <label class="col-form-label" for="inputSuccess"> Age Group:</label>
                                                                 <div class="formInput">
-                                                                    <select class="custom-select" name="age_group" id="age_group" required>
-                                                                        <option value="">Select</option>
-                                                                        <option value="all">All</option>
+                                                                    <select multiple class="custom-select" name="age_group[]" id="age_group" required>
                                                                         <option value="11-20">11-20</option>
                                                                         <option value="21-30">21-30</option>
                                                                         <option value="31-40">31-40</option>
@@ -332,14 +330,18 @@
                                                                 <tr>
                                                                     <th>Quantity</th>
                                                                     <th>Cost (TK)</th>
+                                                                    <th>Sub Total Cost (TK)</th>
+                                                                    <th>Service Cost (TK)</th>
                                                                     <th>Total Cost (TK)</th>
                                                                 </tr>
                                                                 </thead>
                                                                 <tbody>
                                                                 <tr>
-                                                                    <td id="tb_terget_user">20000</td>
+                                                                    <td id="tb_terget_user">000</td>
                                                                     <td>.5</td>
-                                                                    <td id="tb_total_cost">5000</td>
+                                                                    <td id="tb_total_cost">000</td>
+                                                                    <td id="tb_service_cost">000</td>
+                                                                    <td id="tb_grand_total_cost">000</td>
                                                                 </tr>
 
                                                                 </tbody>
@@ -485,11 +487,15 @@
                         buttonValueBack.value= "invoice";
                         let target_user_value = $("#target_user").val();
                         $("#target_user_value").html(target_user_value);
-                        let total_cost = Math.round(target_user_value*.2*.5);
-                        let valid_sms = Math.round(target_user_value*.2);
+                        let valid_sms = getValidSms(target_user_value);
+                        let total_cost = getSmsCost(valid_sms);
+                        let service_cost = getServiceCost(total_cost);
+                        let grand_total_cost =  Math.round(total_cost+service_cost);
                         $("#tb_terget_user").html(valid_sms);
-                        $("#total_cost_value").html(total_cost);
+                        $("#total_cost_value").html(grand_total_cost);
                         $("#tb_total_cost").html(total_cost);
+                        $("#tb_service_cost").html(service_cost);
+                        $("#tb_grand_total_cost").html(grand_total_cost);
                         move(100);
                         $('#target_information').hide();
                         $('#payment').show();
@@ -506,6 +512,21 @@
                     $('#package_detail').show();
                 }
             });
+
+            function getValidSms(totalUser){
+                let totalsms = Math.round(totalUser*.2);
+                return totalsms;
+            }
+
+            function getSmsCost(totalSms){
+                let totalsmsCost = Math.round(totalSms*.5);
+                return totalsmsCost;
+            }
+
+            function getServiceCost(totalCost){
+                let totalServiceCost = Math.round((totalCost*15)/100);
+                return totalServiceCost;
+            }
 
             // for back button
 
@@ -549,6 +570,13 @@
             $('#profession').multiselect({
                 columns: 1,
                 placeholder: 'Select Profession',
+                search: true,
+                selectAll: true
+            });
+
+            $('#age_group').multiselect({
+                columns: 1,
+                placeholder: 'Select Age',
                 search: true,
                 selectAll: true
             });
