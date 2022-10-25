@@ -114,7 +114,7 @@
                     {{--<td>{{$promotion->plan_type=='broadcast'?'Broadcast':'Purchase Opinion'}}</td>--}}
                     <td>EMAIL</td>
                     <td><strong>{{$promotion->plan_target_email}}</strong></td>
-                    <td>.5</td>
+                    <td>.05</td>
                     <td><strong>{{$promotion->plan_target_email_cost}}</strong></td>
                   </tr>
                   @endif
