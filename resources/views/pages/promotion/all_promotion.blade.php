@@ -1,6 +1,10 @@
 @extends('layouts.master')
+@section('css')
+    {{--<link rel="stylesheet" href="{{asset('assets/css/custom-modal.css')}}">--}}
+@endsection
 
 @section('content')
+
 
     <div class="content-wrapper">
         <!-- Content Header (Page header) -->
@@ -58,7 +62,7 @@
                                                 {{--<td>{{$allPromotion->plan_target_service_cost??0}}</td>--}}
                                                 <td>{{$allPromotion->plan_target_grand_total_cost??0}}</td>
                                                 <td style="color:{{1?'Green':'Red'}} ">{{$allPromotion->	plan_status}}</td>
-                                                <td style="color:{{1?'Green':'Red'}} "><?php if($allPromotion->plan_paymnet_status=='due'){?><button class="btn-purple btn-sm"><a href="#">Make Payment</a></button><?php } else{ echo 'PAID'; }?></td>
+                                                <td style="color:{{1?'Green':'Red'}} "><?php if($allPromotion->plan_paymnet_status=='due'){?><button class="btn-purple btn-sm" onclick="makePayment(1)"><a href="#">Make Payment</a></button><?php } else{ echo 'PAID'; }?></td>
                                                 <td>
                                                     <div class="card" style="margin-top: 10px;width: 50%;display: flex;justify-content: center">
                                                         <button class="btn-purple btn-sm"><a href="/promotion-print-view/{{$allPromotion->id}}"><i class="fa fa-eye"></i></a></button>
@@ -135,18 +139,18 @@
     </div>
 
     <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-        <div class="modal-dialog modal-log" style="max-width: 720px" role="document">
-            <div class="modal-content" style="width: 100%">
+        <div class="modal-dialog modal-log" role="document">
+            <div class="modal-content">
                 <div class="modal-header modal-head">
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 </div>
                 <div class="modal-body modal-mainbody">
                     <div class="awesome-button-section">
                         <div class="awesome-button" style="text-align: left" id="all_question">
-                            <span class="fa fa-check checked-icon"></span>
+                            {{--<span class="fa fa-check checked-icon"></span>--}}
                             <h2 class="awesome-heaading" id="all_question">Awesome</h2>
-                            <p class="booking-text">Your Question <br> Has been Publish Successfully</p>
-                            <button type="button" class="ok-button" id="myBtn">Next</button>
+                            <p class="booking-text">Payable amount:   10000</p>
+                            {{--<button type="button" class="ok-button" id="myBtn">Next</button>--}}
                         </div>
                     </div>
                 </div>
@@ -159,6 +163,22 @@
 
 @section('js')
     <script>
+
+        function makePayment(id) {
+            // alert(id)
+            $("#myModal").modal();
+            /*$.ajax({
+                url: '/view-question-modal/'+id,
+                type: "GET",
+                success: function(data) {
+                    console.log(data);
+
+                    // $("#all_question").html(data);
+                    $('#all_question').html(data);
+                    $("#myModal").modal();
+                }
+            });*/
+        }
         $(document).ready(function () {
             $('#dtHorizontalExample').DataTable({
                 "scrollX": true
