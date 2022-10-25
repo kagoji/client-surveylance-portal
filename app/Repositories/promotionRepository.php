@@ -111,7 +111,7 @@ class promotionRepository implements promotionRepositoryInterface{
             $promotion->plan_type = $request->plan_type;
             $promotion->plan_target_user = $request->target_user;
             $promotion->plan_target_gender = $request->gender;
-            $promotion->plan_target_aged_group = $request->age_group;
+            $promotion->plan_target_aged_group = isset($request->age_group)?implode(",", $request->age_group):'';
 
             $promotion->plan_channel = $request->package;
             $promotion->plan_target_sms = $totalSms;

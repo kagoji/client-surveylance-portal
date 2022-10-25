@@ -35,13 +35,15 @@
                                         <thead style="white-space: nowrap;">
                                         <tr>
                                             <th style="width: 10px">SERIAL</th>
+                                            <th>CAMPAIGN NAME</th>
                                             <th>PLANE NAME</th>
                                             <th>TARGET USER</th>
+                                            {{--<th>SUB TOTAL COST</th>--}}
+                                            {{--<th>SERVICE COST</th>--}}
                                             <th>SUB TOTAL COST</th>
-                                            <th>SERVICE COST</th>
-                                            <th>TOTAL COST</th>
+                                            <th>PLAN STATUS</th>
+                                            <th>PAYMENT STATUS</th>
                                             <th>INVOICE</th>
-                                            <th>STATUS</th>
                                             <th style="width: 160px">OPTION</th>
                                         </tr>
                                         </thead>
@@ -49,17 +51,19 @@
                                         @forelse($allPromotions as $key=>$allPromotion)
                                             <tr>
                                                 <td>{{ $key+1 }}</td>
-                                                <td><span style="color: #CE367F">{{$allPromotion->plan_type == 'broadcast'? 'Broadcast':'Purchase Opinion' }}</span></td>
-                                                <td>{{$allPromotion->plan_target_user}}</td>
-                                                <td>{{$allPromotion->plan_target_subtotal_cost}}</td>
-                                                <td>{{$allPromotion->plan_target_service_cost}}</td>
-                                                <td>{{$allPromotion->plan_target_grand_total_cost}}</td>
+                                                <td><span style="color: #CE367F"><a href="/promotion-print-view/{{$allPromotion->id}}">{{$allPromotion->plan_campaign_name??'' }}</a></span></td>
+                                                <td>{{$allPromotion->plan_type == 'broadcast'? 'Broadcast':'Purchase Opinion' }}</td>
+                                                <td>{{$allPromotion->plan_target_user??0}}</td>
+                                                {{--<td>{{$allPromotion->plan_target_subtotal_cost??0}}</td>--}}
+                                                {{--<td>{{$allPromotion->plan_target_service_cost??0}}</td>--}}
+                                                <td>{{$allPromotion->plan_target_grand_total_cost??0}}</td>
+                                                <td style="color:{{1?'Green':'Red'}} ">{{$allPromotion->	plan_status}}</td>
+                                                <td style="color:{{1?'Green':'Red'}} "><?php if($allPromotion->plan_paymnet_status=='due'){?><button class="btn-purple btn-sm"><a href="/promotion-print-view/">Make Payment</a></button><?php } else{ echo 'PAID'; }?></td>
                                                 <td>
-                                                    <div class="card" style="margin-top: 10px;width: 50%;display: flex;justify-content: center" onclick="getQuestion({{1}})">
+                                                    <div class="card" style="margin-top: 10px;width: 50%;display: flex;justify-content: center">
                                                         <button class="btn-purple btn-sm"><a href="/promotion-print-view/{{$allPromotion->id}}"><i class="fa fa-eye"></i></a></button>
                                                     </div>
                                                 </td>
-                                                <td style="color:{{1?'Green':'Red'}} ">{{'Unpublish'}}</td>
 
                                                 <td>
                                                     <form action="/question1/1" id="delete_form_{{1}}" method="POST">
@@ -87,7 +91,7 @@
 
                                                                 <div class="dropdown-divider"></div>
 
-                                                                @if($allPromotion->plan_status == 0)
+                                                                {{--@if($allPromotion->plan_status == 0)
                                                                     <a class="dropdown-item" style="cursor: pointer" onclick="return publishbox('{{$allPromotion->id}}?active=0','Do you want to publish the item!')"  title="Click for Publish">
                                                                         <i class="fa fa-unlock"></i> Published
                                                                     </a>
@@ -95,13 +99,14 @@
                                                                     <a class="dropdown-item" style="cursor: pointer" onclick="return publishbox('{{$allPromotion->id}}?active=1','Do you want to unpublish the item!')" title="Click for Unpublish">
                                                                         <i class="fa fa-lock"></i> Unpublished
                                                                     </a>
-                                                                @endif
+                                                                @endif--}}
 
                                                                 <div class="dropdown-divider"></div>
-
+                                                                <?php if ($allPromotion->plan_paymnet_status=='due'){ ?>
                                                                 <a class="dropdown-item submit" onclick="deleteBox({{1}})" type="submit">
                                                                     <i class="fa fa-trash"></i> Delete
                                                                 </a>
+                                                                <?php } ?>
                                                             </div>
                                                         </div>
 
