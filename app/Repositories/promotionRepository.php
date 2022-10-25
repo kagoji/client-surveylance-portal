@@ -15,7 +15,8 @@ use Auth;
 class promotionRepository implements promotionRepositoryInterface{
 
     public function getAllPromotion(){
-        return Promotion::get();
+        $user = Auth::user();
+        return Promotion::where('plan_client_user_id',$user->id)->get();
     }
 
     public function savePromotionOpinion($request){

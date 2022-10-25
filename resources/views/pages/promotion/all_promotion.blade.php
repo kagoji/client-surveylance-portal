@@ -58,7 +58,7 @@
                                                 {{--<td>{{$allPromotion->plan_target_service_cost??0}}</td>--}}
                                                 <td>{{$allPromotion->plan_target_grand_total_cost??0}}</td>
                                                 <td style="color:{{1?'Green':'Red'}} ">{{$allPromotion->	plan_status}}</td>
-                                                <td style="color:{{1?'Green':'Red'}} "><?php if($allPromotion->plan_paymnet_status=='due'){?><button class="btn-purple btn-sm"><a href="/promotion-print-view/">Make Payment</a></button><?php } else{ echo 'PAID'; }?></td>
+                                                <td style="color:{{1?'Green':'Red'}} "><?php if($allPromotion->plan_paymnet_status=='due'){?><button class="btn-purple btn-sm"><a href="#">Make Payment</a></button><?php } else{ echo 'PAID'; }?></td>
                                                 <td>
                                                     <div class="card" style="margin-top: 10px;width: 50%;display: flex;justify-content: center">
                                                         <button class="btn-purple btn-sm"><a href="/promotion-print-view/{{$allPromotion->id}}"><i class="fa fa-eye"></i></a></button>
