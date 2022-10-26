@@ -177,7 +177,7 @@
         var BarDatas = '<?php echo json_encode($barchart['data']);?>';
         const AllBarData = JSON.parse(BarDatas);
         AllBarData.splice(0, 0, ["Element", "Total Count", { role: "style" } ]);
-        // console.log(AllBarData);
+        console.log(AllBarData);
         google.charts.load("current", {packages:['corechart']});
         google.charts.setOnLoadCallback(drawChart);
         function drawChart() {

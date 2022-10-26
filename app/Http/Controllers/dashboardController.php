@@ -75,11 +75,13 @@ class dashboardController extends Controller
         $barchart['label'] = array();
         $barchart['data'] = [];
         $color_array = ['#b87333','silver','gold','blue','green','#e5e4e2'];
-
+        if (count($barchartDatas)>0){
         foreach ($barchartDatas as $barchartData){
             $data_combind = [$barchartData->campaign_name,$barchartData->total,$color_array[rand(0,5)]];
             array_push($barchart['label'], $barchartData->campaign_name);
             array_push($barchart['data'], $data_combind);
+        }}else{
+            $barchart['data'] = [['No Data',0,'red']];
         }
 
             return view('pages.dashboard.dashboard',compact('data','paichart','barchart'));
