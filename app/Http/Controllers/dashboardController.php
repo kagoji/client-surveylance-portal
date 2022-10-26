@@ -17,13 +17,6 @@ class dashboardController extends Controller
     public function index(){
 //        $user = Auth::user();
 //        $campaign = \App\Campaign::where('campaign_requester_id',$user->id)->first();
-//        return redirect('/question/campaign/participate/countdown?search_campaign_id='.$campaign->id);
-
-
-
-
-
-
 //        try{
             $user = Auth::user();
 
@@ -57,11 +50,13 @@ class dashboardController extends Controller
 //              $paichart = array();
 
                 $paichart['label'] = array();
-                $paichart['data'] = array();
+//                $paichart['data'] = [["Task","Hours per Day"],["Work",11],["Eat",2],["Commute",2],["Watch TV",2],["Sleep",7]];
+                $paichart['data'] = [["Campaign","Total Count"]];
 
                 foreach ($paichartDatas as $paichartData){
+                    $data_combind = [$paichartData->campaign_name,$paichartData->total];
                     array_push($paichart['label'], $paichartData->campaign_name);
-                    array_push($paichart['data'], $paichartData->total);
+                    array_push($paichart['data'], $data_combind);
                 }
 
                 // Bar Chart
@@ -78,19 +73,14 @@ class dashboardController extends Controller
 //              $barchart = array();
 
         $barchart['label'] = array();
-        $barchart['data'] = array();
+        $barchart['data'] = [];
+        $color_array = ['#b87333','silver','gold','blue','green','#e5e4e2'];
 
         foreach ($barchartDatas as $barchartData){
+            $data_combind = [$barchartData->campaign_name,$barchartData->total,$color_array[rand(0,5)]];
             array_push($barchart['label'], $barchartData->campaign_name);
-            array_push($barchart['data'], $barchartData->total);
+            array_push($barchart['data'], $data_combind);
         }
-
-
-
-//                echo '<pre>';
-//                print_r($barchartDatas);
-//                exit;
-
 
             return view('pages.dashboard.dashboard',compact('data','paichart','barchart'));
 
