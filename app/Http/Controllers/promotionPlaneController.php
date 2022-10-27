@@ -23,14 +23,16 @@ class promotionPlaneController extends Controller
     }
 
     public function broadcast(){
-        $campaigns = $this->campaign->getCampaignList();
+        $campaigns = $this->campaign->getCampaignDropdownList();
+//        echo '<pre>';
+//        print_r($campaigns);exit;
         $districts = DB::table('districts')->get();
         $professions = DB::table('participate_tbl')->select('participate_designation')->whereNotNull('participate_designation')->groupBy('participate_designation')->get();
         return view('pages.promotion.broadcast',compact('districts','professions','campaigns'));
     }
 
     public function purchaseOpinion(){
-        $campaigns = $this->campaign->getCampaignList();
+        $campaigns = $this->campaign->getCampaignDropdownList();
         $districts = DB::table('districts')->get();
         $professions = DB::table('participate_tbl')->select('participate_designation')->whereNotNull('participate_designation')->groupBy('participate_designation')->get();
         return view('pages.promotion.purchase_opinion',compact('districts','professions','campaigns'));

@@ -76,7 +76,7 @@ class demoQuestionController extends Controller
         try{
             $success = $this->question->saveQuestion($request);
             $campaign_detail = Campaign::where('id',$request->question_campaign_id)->first();
-            return redirect('demo-question-list');
+            return redirect('demo-question-list')->with('success', 'Question Create Successfully!');
         }catch (\Exception $e) {
             dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -174,6 +174,9 @@ class demoQuestionController extends Controller
 
     public function discourage(){
         $campaign_id = Session::get('last_campaign_id');
+        if (is_array($campaign_id)==false){
+            return back()->with('error_msg', 'Question all ready Published or Discourage!');
+        }
         $this->question->deleteQuestionByCampaign($campaign_id[0]);
 //        $question = Question::where('question_campaign_id' ,$campaign_id);
 //        $question->delete();
@@ -185,6 +188,10 @@ class demoQuestionController extends Controller
 
     public function publish(){
         $campaign_id = Session::get('last_campaign_id');
+        if (is_array($campaign_id)==false){
+            return back()->with('error_msg', 'Question all ready Published or Discourage!');
+        }
+//        return $campaign_id;
         $this->question->publishQuestionByCampaign($campaign_id);
 //        $question = Question::where('question_campaign_id' ,$campaign_id)
 //            ->update(['question_published_status' => 1,'question_status'=>1]);

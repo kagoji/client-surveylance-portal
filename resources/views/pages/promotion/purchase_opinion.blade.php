@@ -331,8 +331,6 @@
                                                                     <th>Quantity</th>
                                                                     <th>Cost (TK)</th>
                                                                     <th>Sub Total Cost (TK)</th>
-                                                                    <th>Service Cost (TK)</th>
-                                                                    <th>Total Cost (TK)</th>
                                                                 </tr>
                                                                 </thead>
                                                                 <tbody>
@@ -340,7 +338,20 @@
                                                                     <td id="tb_terget_user">000</td>
                                                                     <td>.5</td>
                                                                     <td id="tb_total_cost">000</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td></td>
+                                                                    <td></td>
+                                                                    <td></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Service Cost</td>
+                                                                    <td></td>
                                                                     <td id="tb_service_cost">000</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Total</td>
+                                                                    <td></td>
                                                                     <td id="tb_grand_total_cost">000</td>
                                                                 </tr>
 

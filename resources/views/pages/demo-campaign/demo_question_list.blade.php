@@ -14,6 +14,10 @@
 @endsection
 @section('content')
 
+    <?php
+    $campaign_id = Session::get('last_campaign_id');
+    ?>
+
     <div class="content-wrapper">
         <!-- Content Header (Page header) -->
         <section class="content-header">
@@ -75,6 +79,8 @@
 
         <div class="signUpWrap createSurveyWrap">
             <div class="container">
+                @include('layouts.msg')
+
                 <div class="createSurveyTop">
                     <h4 class="text-center">Question List</h4>
                     <h2 class="text-center">You May create update or delete question</h2>
@@ -134,6 +140,7 @@
                     @endforelse
 
                 </div>
+                @if($campaign_id!=null)
                 <div class="col-md-3 col-sm-3 col-xs-12">
                     {{--<a href="/demo-question/create">--}}
                         <div class="card" onclick="getQuestion(23)">
@@ -157,6 +164,7 @@
                         </a>
                     </div>
                 </div>
+                    @endif
             </div>
 
         </div>
@@ -220,7 +228,7 @@
             })
         };
 
-        function getQuestion() {
+        function getQuestion(id) {
             // alert(id)
             $.ajax({
                 url: '/demo-question-create-modal/',
