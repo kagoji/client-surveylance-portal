@@ -99,8 +99,13 @@ class demoCampaignController extends Controller
     }
 
     public function demo_question(){
-        $campaign_id = Session::get('last_campaign_id');
-        $demo_question_list = Question::where('question_campaign_id',$campaign_id[0])->get();
+        if (session()->has('last_campaign_id')){
+            $campaign_id = Session::get('last_campaign_id');
+            $demo_question_list = Question::where('question_campaign_id',$campaign_id[0])->get();
+        }else{
+            $demo_question_list = array();
+        }
+
         return view('pages/demo-campaign/demo_question_list',compact('demo_question_list'));
     }
 
