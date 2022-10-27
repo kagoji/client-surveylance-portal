@@ -414,6 +414,14 @@ h5{
         background: #cc337d !important;
         -webkit-print-color-adjust: exact;
     }
+
+    #printBtn{
+        display: none;
+    }
+
+    #printBtnBack{
+        display: none;
+    }
 }
 
 /*--------Responsive Css ---------*/
