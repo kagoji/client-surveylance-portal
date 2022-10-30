@@ -140,7 +140,7 @@
 
     <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
         <div class="modal-dialog modal-log" role="document">
-            <div class="modal-content">
+            <div class="modal-content" style="margin-top: 261px;">
                 <div class="modal-header modal-head">
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 </div>
@@ -148,8 +148,8 @@
                     <div class="awesome-button-section">
                         <div class="awesome-button" style="text-align: left" id="all_question">
                             {{--<span class="fa fa-check checked-icon"></span>--}}
-                            <h2 class="awesome-heaading" id="all_question">Awesome</h2>
-                            <p class="booking-text">Payable amount:   10000</p>
+                            <h2 class="awesome-heaading" id="all_question">Congrate</h2>
+                            <p class="booking-text">You have to pay:   10000 Tk</p>
                             {{--<button type="button" class="ok-button" id="myBtn">Next</button>--}}
                         </div>
                     </div>
