@@ -68,7 +68,15 @@
                     <div class="clearfix">
                       <div class="invoice-date-id clearfix" style="padding-top:40px;">
                         <h4>Invoice#</h4>
-                        <p>52148</p>
+                        <?php
+                            $num = $promotion->id;
+                            $numlength = mb_strlen($num);
+                            $ac_numlength = 8-$numlength;
+                            $str="";
+                            for($i=1;$i<=$ac_numlength;$i++){
+                                $str .= "0";
+                            };?>
+                          <p>{{$str.$num}}</p>
                       </div>
                       <div class="invoice-date-id clearfix">
                         <h4>Date </h4>
