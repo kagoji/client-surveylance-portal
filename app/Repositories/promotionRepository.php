@@ -11,6 +11,7 @@ use App\Model\userModel;
 use App\Model\Promotion;
 use App\Repositories\Interfaces\promotionRepositoryInterface;
 use Auth;
+use DB;
 
 class promotionRepository implements promotionRepositoryInterface{
 
@@ -21,6 +22,7 @@ class promotionRepository implements promotionRepositoryInterface{
 
     public function savePromotionOpinion($request){
         try {
+            $districts = DB::table('districts')->get();
             $user = Auth::user();
             $validSms = $this->opinionvalidSms($request->target_user)??0;
             $smsCost = $this->getSmsCost($validSms);
@@ -40,7 +42,7 @@ class promotionRepository implements promotionRepositoryInterface{
             $promotion->plan_channel = 'sms';
             $promotion->plan_target_sms = $request->target_user;
             $promotion->plan_target_email = 0;
-            $promotion->plan_target_location = isset($request->location_zone)?implode(",", $request->location_zone):'';
+            $promotion->plan_target_location = isset($request->location_zone)?(count($districts)==count($request->location_zone)?'All':implode(",", $request->location_zone)):'';
             $promotion->plan_target_profession = isset($request->profession)?implode(",", $request->profession):'';
             $promotion->plan_target_sms_cost = $smsCost;
             $promotion->plan_target_email_cost = 0;
@@ -61,6 +63,7 @@ class promotionRepository implements promotionRepositoryInterface{
 
     public function savePromotionBroadcast($request){
         try {
+            $districts = DB::table('districts')->get();
             $user = Auth::user();
 
             if ($request->package=='sms'){
@@ -117,7 +120,7 @@ class promotionRepository implements promotionRepositoryInterface{
             $promotion->plan_channel = $request->package;
             $promotion->plan_target_sms = $totalSms;
             $promotion->plan_target_email = $totalEmail;
-            $promotion->plan_target_location = isset($request->location_zone)?implode(",", $request->location_zone):'';
+            $promotion->plan_target_location = isset($request->location_zone)?(count($districts)==count($request->location_zone)?'All':implode(",", $request->location_zone)):'';
             $promotion->plan_target_profession = isset($request->profession)?implode(",", $request->profession):'';
             $promotion->plan_target_sms_cost = $smsCost;
             $promotion->plan_target_email_cost = $emailCost;

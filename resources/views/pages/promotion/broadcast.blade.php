@@ -416,13 +416,19 @@
                                                                     <td></td>
                                                                 </tr>
                                                                 <tr>
+                                                                    <td>Sub Total</td>
+                                                                    <td></td>
+                                                                    <td></td>
+                                                                    <td id="tb_user_sub_total_cost">000</td>
+                                                                </tr>
+                                                                <tr>
                                                                     <td>Service Cost</td>
                                                                     <td></td>
                                                                     <td></td>
                                                                     <td id="tb_user_service_cost">000</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td>Total</td>
+                                                                    <td>Grand Total</td>
                                                                     <td></td>
                                                                     <td></td>
                                                                     <td id="tb_user_total_cost">000</td>
@@ -701,6 +707,7 @@
                             $("#tb_user_total_cost").html(0);
                             $("#user_total_cost").html(0);
                             $("#tb_user_service_cost").html(0);
+                            $("#tb_user_sub_total_cost").html(0);
                             let valid_sms = target_user_value;
                             let valid_email = 0;
                             let sms_cost = getSmsCost(valid_sms);
@@ -714,6 +721,7 @@
                             $("#tb_terget_cost_email").html(email_cost);
                             $("#tb_user_service_cost").html(service_cost);
                             $("#tb_user_total_cost").html(grand_total_cost);
+                            $("#tb_user_sub_total_cost").html(total_cost);
                             $("#user_total_cost").html(grand_total_cost);
                         }
 
@@ -727,6 +735,7 @@
                             $("#tb_user_total_cost").html(0);
                             $("#user_total_cost").html(0);
                             $("#tb_user_service_cost").html(0);
+                            $("#tb_user_sub_total_cost").html(0);
                             let valid_sms = 0;
                             let valid_email = target_user_value;
                             let sms_cost = 0;
@@ -740,12 +749,11 @@
                             $("#tb_terget_cost_email").html(email_cost);
                             $("#tb_user_service_cost").html(service_cost);
                             $("#tb_user_total_cost").html(grand_total_cost);
+                            $("#tb_user_sub_total_cost").html(total_cost);
                             $("#user_total_cost").html(grand_total_cost);
                         }
 
                         if (package=='both'){
-                            $('#tbl_sms').show();
-                            $('#tbl_mail').show();
                             if (package_type=='percentage') {
                                 $("#tb_terget_user_sms").html(0);
                                 $("#tb_terget_user_email").html(0);
@@ -754,8 +762,21 @@
                                 $("#tb_user_total_cost").html(0);
                                 $("#user_total_cost").html(0);
                                 $("#tb_user_service_cost").html(0);
+                                $("#tb_user_sub_total_cost").html(0);
                                 var percentage_sms = $("#percentage_sms").val();
                                 var percentage_email = $("#percentage_email").val();
+
+                                if(percentage_sms == 0 && percentage_email != 0){
+                                    $('#tbl_sms').hide();
+                                    $('#tbl_mail').show();
+                                }else if(percentage_sms != 0 && percentage_email == 0){
+                                    $('#tbl_sms').show();
+                                    $('#tbl_mail').hide();
+                                }else{
+                                    $('#tbl_sms').show();
+                                    $('#tbl_mail').show();
+                                }
+
                                 let valid_sms = Math.round((target_user_value*percentage_sms)/100);
                                 let valid_email = Math.round(target_user_value-valid_sms);
                                 let sms_cost = getSmsCost(valid_sms);
@@ -769,6 +790,7 @@
                                 $("#tb_terget_cost_email").html(email_cost);
                                 $("#tb_user_service_cost").html(service_cost);
                                 $("#tb_user_total_cost").html(grand_total_cost);
+                                $("#tb_user_sub_total_cost").html(total_cost);
                                 $("#user_total_cost").html(grand_total_cost);
 
                             }else{
@@ -779,8 +801,21 @@
                                 $("#tb_user_total_cost").html(0);
                                 $("#user_total_cost").html(0);
                                 $("#tb_user_service_cost").html(0);
+                                $("#tb_user_sub_total_cost").html(0);
                                 var fixed_sms = $("#fixed_sms").val();
                                 var fixed_email = $("#fixed_email").val();
+
+                                if(fixed_sms == 0 && fixed_email != 0){
+                                    $('#tbl_sms').hide();
+                                    $('#tbl_mail').show();
+                                }else if(fixed_sms != 0 && fixed_email == 0){
+                                    $('#tbl_sms').show();
+                                    $('#tbl_mail').hide();
+                                }else{
+                                    $('#tbl_sms').show();
+                                    $('#tbl_mail').show();
+                                }
+
                                 let sms_cost = getSmsCost(fixed_sms);
                                 let email_cost = getEmailCost(fixed_email);
                                 let total_cost =  Math.round(sms_cost+email_cost);
@@ -792,6 +827,7 @@
                                 $("#tb_terget_cost_email").html(email_cost);
                                 $("#tb_user_service_cost").html(service_cost);
                                 $("#tb_user_total_cost").html(grand_total_cost);
+                                $("#tb_user_sub_total_cost").html(total_cost);
                                 $("#user_total_cost").html(grand_total_cost);
                             }
                         }

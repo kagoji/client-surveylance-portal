@@ -100,6 +100,7 @@
                   </tr>
                   </thead>
                   <tbody>
+                  @if($promotion->plan_target_sms>0)
                   <tr>
                     <th scope="row">1</th>
                     {{--<td>{{$promotion->plan_type=='broadcast'?'Broadcast':'Purchase Opinion'}}</td>--}}
@@ -108,7 +109,8 @@
                     <td>.5</td>
                     <td><strong>{{$promotion->plan_target_sms_cost}}</strong></td>
                   </tr>
-                  @if($promotion->plan_type=='broadcast')
+                  @endif
+                  @if($promotion->plan_type=='broadcast' && $promotion->plan_target_email>0)
                     <tr>
                       <th scope="row">2</th>
                       {{--<td>{{$promotion->plan_type=='broadcast'?'Broadcast':'Purchase Opinion'}}</td>--}}
@@ -156,7 +158,7 @@
                       <strong>{{$promotion->plan_target_subtotal_cost}} TK</strong>
                     </li>
                     <li class="clearfix">
-                      <strong>Tax && Service:</strong>
+                      <strong>VAT & SD:</strong>
                       <strong>{{$promotion->plan_target_service_cost	}} TK</strong>
                     </li>
 

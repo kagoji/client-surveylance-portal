@@ -345,12 +345,17 @@
                                                                     <td></td>
                                                                 </tr>
                                                                 <tr>
+                                                                    <td>Sub Total</td>
+                                                                    <td></td>
+                                                                    <td id="tb_user_sub_total_cost">000</td>
+                                                                </tr>
+                                                                <tr>
                                                                     <td>Service Cost</td>
                                                                     <td></td>
                                                                     <td id="tb_service_cost">000</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td>Total</td>
+                                                                    <td>Grand Total</td>
                                                                     <td></td>
                                                                     <td id="tb_grand_total_cost">000</td>
                                                                 </tr>
@@ -505,6 +510,7 @@
                         $("#tb_terget_user").html(valid_sms);
                         $("#total_cost_value").html(grand_total_cost);
                         $("#tb_total_cost").html(total_cost);
+                        $("#tb_user_sub_total_cost").html(total_cost);
                         $("#tb_service_cost").html(service_cost);
                         $("#tb_grand_total_cost").html(grand_total_cost);
                         move(100);

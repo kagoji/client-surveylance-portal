@@ -44,7 +44,7 @@
                                             <th>TARGET USER</th>
                                             {{--<th>SUB TOTAL COST</th>--}}
                                             {{--<th>SERVICE COST</th>--}}
-                                            <th>SUB TOTAL COST</th>
+                                            <th>GROSS TOTAL COST</th>
                                             <th>PLAN STATUS</th>
                                             <th>PAYMENT STATUS</th>
                                             <th>INVOICE</th>
