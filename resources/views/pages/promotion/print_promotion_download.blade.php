@@ -80,7 +80,7 @@
                       </div>
                       <div class="invoice-date-id clearfix">
                         <h4>Date: </h4>
-                        <p>{{date_format($promotion->created_at,"F j, Y, g:i a")}}</p>
+                        <p>{{date_format($promotion->created_at,"M j, Y, g:i a")}}</p>
                       </div>
                     </div>
                   </div>
