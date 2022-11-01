@@ -183,10 +183,10 @@
                                         </div>
                                         <div class="col-md-4 col-sm-6 col-12">
                                             <div class="form-group formBox">
-                                                <label class=" col-form-label" for="inputSuccess"> Campaign Zone Detail </label>
+                                                <label class=" col-form-label" for="inputSuccess"> Campaign Zone Detail <span style="color: red">*</span></label>
                                                 <div class="formInput campaign_zone_div">
                                                     {{--<input type="text" value="{{ old('campaign_zone') }}" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail">--}}
-                                                    <select id="campaign_zone" name="campaign_zone[]" multiple class="form-control" >
+                                                    <select id="campaign_zone" name="campaign_zone[]" required multiple class="form-control" >
                                                         {{--<option value="all">All</option>--}}
                                                         @forelse($districts as $key=>$district)
                                                         <option value="{{$district->id}}">{{$district->district_name}}</option>

@@ -201,15 +201,17 @@
 
                                         <div class="form-group row">
                                             <div class="col-md-6">
-                                                <label class=" col-md-6 col-form-label" for="inputSuccess"> Campaign Zone Detail </label>
+                                                <label class=" col-md-6 col-form-label" for="inputSuccess"> Campaign Zone Detail <span style="color: red">*</span></label>
                                                 <div class="formInput campaign_zone_div">
                                                     {{--<input type="text" value="{{ old('campaign_zone',$campaign->campaign_zone) }}" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail">--}}
 
-                                                <?php $height = explode(",", $campaign->campaign_zone); ?>
+                                                <?php $zone_array = explode(",", $campaign->campaign_zone);
+                                                    array_unshift($zone_array, "0");
+                                                ?>
 
-                                                    <select id="campaign_zone" name="campaign_zone[]" multiple class="form-control" >
+                                                    <select id="campaign_zone" name="campaign_zone[]" required multiple class="form-control" >
                                                         @forelse($districts as $key=>$district)
-                                                            <?php $selected = (array_search($district->id,$height) ? 'selected="selected"' : ''); ?>
+                                                            <?php $selected = (array_search($district->id,$zone_array) ? 'selected="selected"' : ''); ?>
                                                             <option value="{{$district->id}}" {{$selected}}>{{$district->district_name}}</option>
                                                         @empty
                                                             <option value="">Empty</option>
@@ -247,7 +249,7 @@
 
                                         <div class="form-group row">
                                             <div class="col-md-6">
-                                                <label class="col-md-6 col-form-label" for="inputSuccess"> Campaign Image(Max:600*600) </label>
+                                                <label class="col-md-6 col-form-label" for="inputSuccess"> Campaign Image(Min:440×280) </label>
                                                 <div class="col-md-6">
                                                     <input type="file" name="campaign_image" class="form-control" id="campaign_image" placeholder="Campaign Image" accept="image/png, image/gif, image/jpeg">
                                                     @error('campaign_image')
