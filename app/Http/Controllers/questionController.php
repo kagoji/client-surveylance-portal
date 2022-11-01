@@ -293,7 +293,8 @@ class questionController extends Controller
             }
 
             $success = $this->question->updateQuestionDetail($request,$request->question_id);
-            return redirect('/question')->with('success', 'Question Update Successfully!');
+//            return redirect('/question')->with('success', 'Question Update Successfully!');
+            return redirect('campaign-question-list/campaign/'.$request->question_campaign_id)->with('success', 'Question Update Successfully!');
         }catch (\Exception $e) {
             dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
