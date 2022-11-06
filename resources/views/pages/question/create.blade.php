@@ -234,7 +234,7 @@
 
 
                                 {{--</div>--}}
-                                @if($last_question!=null)
+                                @if($last_question!=null || $new_possition>1)
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="card">
