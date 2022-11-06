@@ -97,6 +97,12 @@ class questionController extends Controller
 //            echo '<pre>';
 //            print_r($request->all());
 //            exit;
+            $check_dublicate = DB::table('question_tbl')->where('question_title', 'LIKE', "%$request->question_title%")->where('question_campaign_id',$request->question_campaign_id)->get();
+            if(count($check_dublicate)>0){
+                return back()->with('error_msg', 'Duplicate Question Create!');
+            }
+
+
             $success = $this->question->saveQuestion($request);
             $session = $this->question->questionSession($success);
 

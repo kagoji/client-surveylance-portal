@@ -16,6 +16,21 @@ use DB;
 
 class questionRepository
 {
+
+    /*public function questionValidation($request){
+//        return $request->all();
+        $validator = Validator::make($request->all(), [
+            'question_title' => 'required',
+        ],
+            [
+                'campaign_title.required' => "Campaign Title is Required",
+                'campaign_category.required' => "Campaign Category is Required",
+            ]
+        );
+
+        return $validator;
+
+    }*/
     public function saveQuestion($request)
     {
         // TODO: Implement saveCampaign() method.
