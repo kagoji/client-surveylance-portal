@@ -31,6 +31,10 @@ class categoryController extends Controller
         session()->forget('campaign_category');
         Session::push('campaign_category',$id);
         $demo_question_list = DB::table('demo_question_tbl')->where('question_category',$id)->get();
+
+//        echo '<pre>';
+//        print_r($demo_question_list);
+//        exit;
         return view('pages/demo-question/demo_question_list_modal',compact('demo_question_list'));
 
 

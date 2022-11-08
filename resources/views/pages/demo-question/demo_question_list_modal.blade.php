@@ -115,9 +115,104 @@
 
                                             @endif
 
-                                            @if($demo_question->answer_type=='ratwing')
+                                            @if($demo_question->answer_type=='slider')
+
+                                                {{--<div class="question-row clearfix overlay" tabindex="-1">--}}
+                                                    {{--<div id="campaign_{{ 2 }}_{{ 10 }}"--}}
+                                                         {{--data-question-type="single_choice_vertical_two_col"--}}
+                                                         {{--data-rq-question-type="single_choice_vertical_two_col"--}}
+                                                         {{--class="question-container">--}}
+                                                        {{--<div data-qnumber="{{ 10000 }}"--}}
+                                                             {{--data-qdispnumber="{{ 10000 }}"--}}
+                                                             {{--data-question-id="617913915"--}}
+                                                             {{--class=" question-single-choice-radio qn question vertical_two_col">--}}
+                                                            {{--<h3 class="screenreader-only">Question Title</h3>--}}
+                                                            {{--<fieldset class=" question-fieldset" data-radio-button-group="">--}}
+                                                                {{--<p class="quenstionCountdown">{{ 10000 }}
+                                                                    / {{ 100 }}</p>
+                                                                <legend class="question-legend">
+                                                                    <h4 class="question-title-container">
+                                                                        <span class="required-asterisk notranslate">*</span><span
+                                                                                class="question-number notranslate">{{ 10000 }}
+                                                                        <span
+                                                                                class="question-dot">.</span></span><span
+                                                                                class="user-generated notranslate">&nbsp;{{ $demo_question->question_title }}</span>
+                                                                    </h4>
+                                                                </legend>--}}
+                                                                <div class="question-body clearfix notranslate ">
+                                                                    <div class="answer-option-colanswer-option-col-2">
+                                                                        <div class="rangeSelect">
+                                                                            @php
+                                                                                #MaxRangeCalculate
+                                                                                $max_range = 0;
+                                                                            @endphp
+                                                                            @for ($i = 1; $i <= 11; $i++)
+                                                                                @php
+                                                                                    $options = 'question_option_' . $i;
+                                                                                @endphp
+                                                                                @if (isset($demo_question->$options) &&
+                                                                                !empty($demo_question->$options)) @php
+                                                                                    $max_range++;
+                                                                                @endphp @endif
+                                                                            @endfor
+
+                                                                            <div class="slideContainer">
+                                                                                <div class="rangeInner">
+                                                                                    <h6 class="range d-flex justify-content-between">
+                                                                                        <span>1</span>
+                                                                                        <span>{{ $max_range }}</span>
+                                                                                    </h6>
+                                                                                    <input type="range" min="1"
+                                                                                           max="{{ $max_range }}"
+                                                                                           value="{{ $max_range > 1 ? ceil($max_range / 2) : $max_range }}"
+                                                                                           class="slider"
+                                                                                           id="myRange_{{ 10000 }}">
+
+                                                                                    {{--<input name="question_{{ $demo_question->id }}[]"--}}
+                                                                                           {{--value=""--}}
+                                                                                           {{--id="question_range_{{ 10000 }}"--}}
+                                                                                           {{--value=""--}}
+                                                                                           {{--type="hidden"--}}
+                                                                                           {{--class="checkbox-button-input ">--}}
+
+                                                                                </div>
+                                                                                {{--<p class="rangeValue"><span--}}
+                                                                                            {{--id="demo_{{ 10000 }}"></span>--}}
+                                                                                {{--</p>--}}
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                {{--</div>--}}
+                                                            {{--</fieldset>--}}
+                                                        {{--</div>--}}
+                                                    {{--</div>--}}
+                                                    {{--<button id="campaign_{{ 1 }}_{{ 10000 }}_range_ok"--}}
+                                                            {{--class="new-button ok-button user-generated notranslate hide">--}}
+                                                        {{--OK--}}
+                                                    {{--</button>--}}
+                                                </div>
 
                                             @endif
+
+                                            {{--<script>--}}
+                                                {{--$(document).ready(function () {--}}
+                                                    {{--$("#campaign_{{ 2 }}_{{ 1000 }} input[type=range]").on(--}}
+                                                        {{--"change",--}}
+                                                        {{--function () {--}}
+                                                            {{--var option = $("#myRange_{{ 1000 }}").val();--}}
+                                                            {{--$("#question_range_{{ 1000 }}").val(option + '_' + option);--}}
+                                                            {{--$("#campaign_{{ 2 }}_{{ 1000 }}_range_ok")--}}
+                                                                {{--.removeClass('hide');--}}
+                                                        {{--});--}}
+                                                {{--});--}}
+                                                {{--var slider = document.getElementById("myRange_{{ 1000 }}");--}}
+                                                {{--var output = document.getElementById("demo_{{ 1000 }}");--}}
+                                                {{--output.innerHTML = slider.value;--}}
+
+                                                {{--slider.oninput = function () {--}}
+                                                    {{--output.innerHTML = this.value;--}}
+                                                {{--}--}}
+                                            {{--</script>--}}
 
                                         </div>
 
