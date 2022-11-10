@@ -2018,6 +2018,9 @@ class QuestionAnswerController extends Controller
     public function getQuestionReport(){
         $user = Auth::user();
         $campaign = \App\Campaign::where('campaign_requester_id',$user->id)->first();
+        if(!$campaign){
+            return back()->with('error_msg', 'No Campaign Yet');
+        }
         return redirect('/question/campaign/participate/countdown?search_campaign_id='.$campaign->id);
     }
     public function getAllQuestionContentCountdown()
