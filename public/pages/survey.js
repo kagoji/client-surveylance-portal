@@ -36,11 +36,20 @@ $(document).ready(function() {
                 if (this.width < 400 || this.height < 280) {
                     swal("File size Must Be Minimum 400/280");
                     $(campaign_image).val(''); //for clearing with Jquery
-                    document.getElementById('blah').src="{{asset('/assets/images/no_image.png')}}";
+                    // document.getElementById('blah').src="{{asset('/assets/images/no_image.png')}}";
+                    $("#blah").attr("src","/assets/images/no_image.png");
+                    $(".campaign_image_label").css({
+                        "border": "1px solid #ced4da"
+                    });
+                    $('#survey_info_submit').removeAttr("type").attr("type", "button");
                 } else {
                     const [file] = campaign_image.files
                     if (file) {
-                        blah.src = URL.createObjectURL(file)
+                        blah.src = URL.createObjectURL(file);
+                        $('#survey_info_submit').removeAttr("type").attr("type", "submit");
+                        $(".campaign_image_label").css({
+                            "border": "1px solid #ced4da"
+                        });
                     }
                 }
             };
@@ -144,7 +153,7 @@ $(document).ready(function() {
 
 
 
-
+        // add alert attribute
         if (campaign_title === "") {
             $("#campaign_title").css({
                 "border": "2px solid red"
@@ -237,32 +246,49 @@ $(document).ready(function() {
         // $("#modalComplete").css({"display":"block"});
     });
 
+    $('button#survey_info_submit').on('click', function() {
+        var campaign_image = $("#campaign_image").val();
+        $("#campaign_image_status").text('');
+        $(".campaign_image_label").css({
+            "border": "1px solid #ced4da"
+        });
+        if (campaign_image === "") {
+            $(".campaign_image_label").css({
+                "border": "2px solid red"
+            });
+            $("#campaign_image_status").text('This Field Is Required');
+        }
+        // alert(campaign_image);
+        console.log(campaign_image);
+    });
+
     $('button#contact_continue').on('click', function() {
         $('#contactInfo').modal('hide');
-        $("#modalComplete").css({
-            "display": "block"
-        });
+        // $("#modalComplete").css({
+        //     "display": "block"
+        // });
     });
 
     $("#campaign_data").submit(function(e) {
-        e.preventDefault(); // avoid to execute the actual submit of the form.
-        var form = $(this);
-        var actionUrl = form.attr('action');
-        var formData = new FormData(this);
+            e.preventDefault(); // avoid to execute the actual submit of the form.
+            var form = $(this);
+            var actionUrl = form.attr('action');
+            var formData = new FormData(this);
 
-        $.ajax({
-            type: "POST",
-            url: actionUrl,
-            data: formData, // serializes the form's elements.
-            success: function(data) {
-                console.log(data); // show response from the php script.
-                $('#modalDescription').modal('hide');
-                $('#modalSuccess').modal('show');
-            },
-            cache: false,
-            contentType: false,
-            processData: false
-        });
+            $.ajax({
+                type: "POST",
+                // url: actionUrl,
+                url: 'campaign-store',
+                data: formData, // serializes the form's elements.
+                success: function (data) {
+                    console.log(data); // show response from the php script.
+                    $('#modalDescription').modal('hide');
+                    $('#modalSuccess').modal('show');
+                },
+                cache: false,
+                contentType: false,
+                processData: false
+            });
 
     });
 

@@ -167,7 +167,7 @@
                 {{--</a>--}}
             </div>
             <div class="col-md-4 col-sm-4 col-xs-12 createSurveyCol">
-                <div class="createSurveySingleItem"data-toggle="modal" data-target="#contactInfo">
+                <div class="createSurveySingleItem" data-toggle="modal" data-target="#contactInfo">
                     <div class="itemInner">
                         <div class="itemIcon">
                             <img src="{{asset('assets/img/signup/icon_3.svg')}}" alt="icon">
@@ -207,6 +207,7 @@
 <script src="{{asset('assets/multiselect/jquery.multiselect.js')}}"></script>
 {{--<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/js/bootstrap-multiselect.js"></script>--}}
 <script src="{{asset('pages/survey.js')}}"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
 
 
 

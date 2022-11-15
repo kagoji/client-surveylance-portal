@@ -99,7 +99,7 @@
     {{--</div>--}}
 
 
-    <div class="modal fade" id="questionModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal fade" id="questionModaldemo" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
         <div class="modal-dialog modal-log" role="document">
             <div class="modal-content" style="width: 151%">
                 <div class="modal-header modal-head">
@@ -107,7 +107,7 @@
                 </div>
                 <div class="modal-body modal-mainbody">
                     <div class="awesome-button-section">
-                        <div class="awesome-button" style="text-align: left" id="all_question">
+                        <div class="awesome-button" style="text-align: left" id="all_questiondemo">
                             <span class="fa fa-check checked-icon"></span>
                             {{--<h2 class="awesome-heaading" id="all_question">Awesome</h2>--}}
                             {{--<p class="booking-text">Your Question <br> Has been Publish Successfully</p>--}}
@@ -155,15 +155,19 @@
         };
         function getQuestion(id) {
             // alert(id)
+            // $("#templateModal").modal('hide');
             $.ajax({
                 url: '/demo-survey-question-modal/'+id,
                 type: "GET",
                 success: function(data) {
-                    console.log(data);
+                    // console.log(data);
 
                     // $("#all_question").html(data);
+
                     $('#all_question').html(data);
-                    $("#questionModal").modal();
+                    // $("#questionModaldemo").modal('show');
+
+
                 }
             });
         }

@@ -217,8 +217,9 @@
                                 <label class="col-form-label" for="inputSuccess"> Campaign Image (Min:440×280)<span style="color: red">*</span> </label>
                                 <div class="row">
                                     <div class="formInput col-md-8">
-                                        <div class=" campaign_image_Wrap">
-                                            <input type="file" name="campaign_image" class="form-control" id="campaign_image" accept="image/png, image/gif, image/jpeg" placeholder="Campaign Title" required>
+                                        <div class="campaign_image_Wrap">
+                                            <input type="file" name="campaign_image" class="form-control" id="campaign_image" accept="image/png, image/gif, image/jpeg" placeholder="Campaign Title">
+                                            <span id="campaign_image_status" style="color: red"></span>
                                             <label for="campaign_image" class="campaign_image_label">
                                                 <span>Upload Image</span>
                                             </label>
@@ -291,7 +292,7 @@
                 </div>
                 <div class="modal-footer justify-content-between">
                     <button type="button" id="survey_info_back" class="btn custom-btn" data-dismiss="modal">Back</button>
-                    <button type="submit" class="btn custom-btn">Create</button>
+                    <button type="button" id="survey_info_submit" class="btn custom-btn">Create</button>
                 </div>
             </form>
         </div>
@@ -375,8 +376,8 @@
 </div>
 
 <div class="modal fade" id="templateModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-    <div class="modal-dialog modal-log" role="document">
-        <div class="modal-content" style="width: 151%">
+    <div class="modal-dialog modal-log" role="document" style="display: flex; justify-content: center;">
+        <div class="modal-content" style="width: 181%">
             <div class="modal-header modal-head">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
             </div>
@@ -384,9 +385,9 @@
                 <div class="awesome-button-section">
                     <div class="awesome-button" style="text-align: left" id="all_question">
                         <span class="fa fa-check checked-icon"></span>
-                        {{--<h2 class="awesome-heaading" id="all_question">Awesome</h2>--}}
-                        {{--<p class="booking-text">Your Question <br> Has been Publish Successfully</p>--}}
-                        {{--<button type="button" class="ok-button" id="myBtn">Next</button>--}}
+                        <h2 class="awesome-heaading" id="all_question">Awesome</h2>
+                        <p class="booking-text">Your Question <br> Has been Publish Successfully</p>
+                        <button type="button" class="ok-button" id="myBtn">Next</button>
                     </div>
                 </div>
             </div>
@@ -394,3 +395,6 @@
         </div>
     </div>
 </div>
+
+
+

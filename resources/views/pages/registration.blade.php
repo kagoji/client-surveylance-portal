@@ -91,7 +91,7 @@
                                                             <div class="icon">
                                                                 <div class="fa fa-phone"></div>
                                                             </div>
-                                                            <input type="tel" onkeypress="return onlyNumberKey(event)" name="user_mobile" class="form-control" autocomplete="off" id="user_mobile" value="{{ old('user_mobile') }}" placeholder="Mobile Number" required>
+                                                            <input type="number" onkeypress="return onlyNumberKey(event)" name="user_mobile" class="form-control" autocomplete="off" id="user_mobile" value="{{ old('user_mobile') }}" placeholder="Mobile Number" required>
 
                                                             @error('user_mobile')
                                                             <div class="alert alert-danger">{{ $message }}</div>
@@ -213,7 +213,6 @@
     // toggle password
 
     function myFunction(togle,id) {
-        alert('dfdsf');
         var toggle = "#"+togle;
         var input_id = "#"+id;
         const togglePassword1 = document.querySelector(toggle);

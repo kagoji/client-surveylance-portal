@@ -114,7 +114,11 @@
                                             <td>{{date("d/m/Y", strtotime($campaign->campaign_start_date))}}</td>
                                             <td>{{date("d/m/Y", strtotime($campaign->campaign_end_date))}}</td>
                                             <td style="color:{{$campaign->campaign_status==1?'Green':'Red'}} ">{{$campaign->campaign_status==1?'Publish':'Unpublish'}}</td>
+                                            @if($campaign->campaign_status==1)
                                             <td><button class="btn-purple btn-sm" id="linkBtn" onclick="copyUrl('{{$campaign_url}}')">Copy Link</button></td>
+                                            @else
+                                                <td>No Link</td>
+                                            @endif
                                             <td>
                                                 <div class="card" style="margin-top: 10px" onclick="getQuestion({{$campaign->id}})">
                                                     <button class="btn-purple btn-sm"><i class="fa fa-eye"></i></button>

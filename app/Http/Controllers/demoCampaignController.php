@@ -119,6 +119,7 @@ class demoCampaignController extends Controller
 
     public function demoQuestionModal($id){
         $demo_question_list = DB::table('demo_question_tbl')->where('question_category',$id)->get();
+        return view('pages/survey/demo_question_list_modal',compact('demo_question_list'));
         if(count($demo_question_list)>0) {
             $data = '<div class="signUpWrap createSurveyWrap">
                 <div class="container">
