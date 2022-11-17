@@ -213,11 +213,11 @@
                                                                 <div class="row">
 
                                                                     <div class="col-md-2">
-                                                                        <input type="submit" class="btn custom-btn" value="Search">
+                                                                        <input style="width: 100%" type="submit" class="btn custom-btn" value="Search">
                                                                     </div>
 
                                                                     <div class="col-md-2 ml-2">
-                                                                        <a href="{{url('corelation/report?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}"><input type="button" class="btn custom-btn" value="Reset"></a>
+                                                                        <a  href="{{url('corelation/report?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}"><input style="width: 100%" type="button" class="btn custom-btn" value="Reset"></a>
                                                                     </div>
                                                                 </div>
                                                             </form>
@@ -225,20 +225,23 @@
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-4 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
-                                                    <div class="row pc-40 float-right" >
-{{--                                                        <a style="margin-right: 1px" href="{{url('campaign/excel/'.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : '').'&'.(isset($_GET['search_question_id']) ? $_GET['search_question_id'] : '').'&'.(isset($_GET['search_answer']) ? $_GET['search_answer'] : '').'&'.(isset($_GET['independent_question']) ? $_GET['independent_question'] : ''))}}"><button class="btn-export"><i class="fa fa-file-excel"></i>   Export This Report To Excel</button></a>--}}
-                                                        <a style="margin-right: 1px" href="{{url('corelation/report/excel?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : '').'&search_question_id='.(isset($_GET['search_question_id']) ? $_GET['search_question_id'] : '').'&search_answer='.(isset($_GET['search_answer']) ? $_GET['search_answer'] : '').'&independent_question='.(isset($_GET['independent_question']) ? $_GET['independent_question'] : ''))}}"><button class="btn-export"><i class="fa fa-file-excel"></i>   Export This Report To Excel</button></a>
-                                                    </div>
+
                                                     <div class="panel-body campainTab">
+
                                                         <div class="form-group">
-                                                            <label class='mbHide'>
-                                                                <strong> &nbsp; </strong>
-                                                            </label>
+
                                                             <ul class="nav nav-tabs">
                                                                 {{--<li role="presentation"><a href="{{url('question/campaign/participate/countdown')}}">General</a></li>--}}
                                                                 <li role="presentation"><a href="{{url('question/campaign/participate/countdown?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}"><span data-toggle="tooltip" title="Overall report of the survey.">General</span></a></li>
                                                                 <li role="presentation" class="active"><a href="{{url('nps/report')}}">Analytical</a></li>
                                                             </ul>
+                                                            <label class='mbHide'>
+                                                                <strong> &nbsp; </strong>
+                                                            </label>
+                                                            <div class="row pc-35 float-right" >
+                                                                {{--                                                        <a style="margin-right: 1px" href="{{url('campaign/excel/'.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : '').'&'.(isset($_GET['search_question_id']) ? $_GET['search_question_id'] : '').'&'.(isset($_GET['search_answer']) ? $_GET['search_answer'] : '').'&'.(isset($_GET['independent_question']) ? $_GET['independent_question'] : ''))}}"><button class="btn-export"><i class="fa fa-file-excel"></i>   Export This Report To Excel</button></a>--}}
+                                                                <a style="margin-right: 1px; margin-top: 5px;" href="{{url('corelation/report/excel?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : '').'&search_question_id='.(isset($_GET['search_question_id']) ? $_GET['search_question_id'] : '').'&search_answer='.(isset($_GET['search_answer']) ? $_GET['search_answer'] : '').'&independent_question='.(isset($_GET['independent_question']) ? $_GET['independent_question'] : ''))}}"><button class="btn-export"><i class="fa fa-file-excel"></i>   Export This Report To Excel</button></a>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>

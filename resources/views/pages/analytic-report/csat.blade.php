@@ -138,7 +138,7 @@
                                                                     <strong> &nbsp; </strong>
                                                                 </label>
                                                         <ul class="nav nav-tabs">
-                                                            <li role="presentation"><a href="{{url('question/campaign/participate/countdown')}}"><span data-toggle="tooltip" title="Overall report of the survey.">General</span></a></li>
+                                                            <li role="presentation"><a href="{{url('question/campaign/participate/countdown'.(isset($_GET['search_campaign_id']) ? '?search_campaign_id='.$_GET['search_campaign_id'] : ''))}}"><span data-toggle="tooltip" title="Overall report of the survey.">General</span></a></li>
                                                             <li role="presentation" class="active"><a href="{{url('nps/report')}}"><span data-toggle="tooltip" title="Several analytical reports.">Analytical</span></a></li>
                                                         </ul>
                                                     </div>
