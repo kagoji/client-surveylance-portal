@@ -101,7 +101,7 @@
                                                             <form method="get" action="{{url('/corelation/report')}}">
                                                                 <div class="row">
                                                                     <div class="col-md-12">
-                                                                        
+
                                                                             <label for="search_from">
                                                                                 <strong>Search by Campaign : </strong>
                                                                             </label>
@@ -137,6 +137,7 @@
                                                             </label>
                                                             <ul class="nav nav-tabs">
                                                                 <li role="presentation"><a href="{{url('question/campaign/participate/countdown')}}"><span data-toggle="tooltip" title="Overall report of the survey.">General</span></a></li>
+{{--                                                                <li role="presentation"><a href="{{url('question/campaign/participate/countdown?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}"><span data-toggle="tooltip" title="Overall report of the survey.">General</span></a></li>--}}
                                                                 <li role="presentation" class="active"><a href="{{url('nps/report')}}"><span data-toggle="tooltip" title="Several analytical reports.">Analytical</span></a></li>
                                                             </ul>
                                                         </div>
@@ -209,12 +210,16 @@
                                                                         </div>
                                                                     </div>
 
-                                                                    <div class="col-md-2">
+                                                                    <div class="col-md-3 row">
                                                                         <label  class='mbHide'>
                                                                             <strong> &nbsp; </strong>
                                                                         </label>
-                                                                        <div class="form-group">
+                                                                        <div class="col-md-5">
                                                                             <input type="submit" class="btn custom-btn" value="Search">
+                                                                        </div>
+
+                                                                        <div class="col-md-5 ml-2">
+                                                                            <a href="{{url('corelation/report?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}"><input type="button" class="btn custom-btn" value="Reset"></a>
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -229,7 +234,8 @@
                                                                 <strong> &nbsp; </strong>
                                                             </label>
                                                             <ul class="nav nav-tabs">
-                                                                <li role="presentation"><a href="{{url('question/campaign/participate/countdown')}}">General</a></li>
+                                                                {{--<li role="presentation"><a href="{{url('question/campaign/participate/countdown')}}">General</a></li>--}}
+                                                                <li role="presentation"><a href="{{url('question/campaign/participate/countdown?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}"><span data-toggle="tooltip" title="Overall report of the survey.">General</span></a></li>
                                                                 <li role="presentation" class="active"><a href="{{url('nps/report')}}">Analytical</a></li>
                                                             </ul>
                                                         </div>
@@ -256,6 +262,20 @@
                                         function drawStuff() {
                                             var data = new google.visualization.arrayToDataTable([
                                                 ['Opening Move', 'Users'],
+                                                [" ", 0],
+                                                ["<?php echo isset($question_summery['question_option_11']) ? $question_summery['question_option_11'] : 0; ?>", <?php echo isset($question_summery['question_answer_option_11']) ? $question_summery['question_answer_option_11'] : 0; ?>],
+                                                [" ", 0],
+                                                ["<?php echo isset($question_summery['question_option_10']) ? $question_summery['question_option_10'] : 0; ?>", <?php echo isset($question_summery['question_answer_option_10']) ? $question_summery['question_answer_option_10'] : 0; ?>],
+                                                [" ", 0],
+                                                ["<?php echo isset($question_summery['question_option_9']) ? $question_summery['question_option_9'] : 0; ?>", <?php echo isset($question_summery['question_answer_option_9']) ? $question_summery['question_answer_option_9'] : 0; ?>],
+                                                [" ", 0],
+                                                ["<?php echo isset($question_summery['question_option_8']) ? $question_summery['question_option_8'] : 0; ?>", <?php echo isset($question_summery['question_answer_option_8']) ? $question_summery['question_answer_option_8'] : 0; ?>],
+                                                [" ", 0],
+                                                ["<?php echo isset($question_summery['question_option_7']) ? $question_summery['question_option_7'] : 0; ?>", <?php echo isset($question_summery['question_answer_option_7']) ? $question_summery['question_answer_option_7'] : 0; ?>],
+                                                [" ", 0],
+                                                ["<?php echo isset($question_summery['question_option_6']) ? $question_summery['question_option_6'] : 0; ?>", <?php echo isset($question_summery['question_answer_option_6']) ? $question_summery['question_answer_option_6'] : 0; ?>],
+                                                [" ", 0],
+                                                ["<?php echo isset($question_summery['question_option_5']) ? $question_summery['question_option_5'] : 0; ?>", <?php echo isset($question_summery['question_answer_option_5']) ? $question_summery['question_answer_option_5'] : 0; ?>],
                                                 [" ", 0],
                                                 ["<?php echo isset($question_summery['question_option_4']) ? $question_summery['question_option_4'] : 0; ?>", <?php echo isset($question_summery['question_answer_option_4']) ? $question_summery['question_answer_option_4'] : 0; ?>],
                                                 [" ", 0],
@@ -293,7 +313,7 @@
                                         };
                                     </script>
 
-                                    <div class="npsWrap">
+                                    <div class="npsWrap mt-5">
                                         <div class="container">
                                             <div class="row m-35 pc-40">
                                                 <div class="col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
@@ -307,13 +327,13 @@
                                             <div class="row m-35 pc-40">
                                             </div>
                                             <div class="row">
-                                                
+
                                             <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                                             <h3 class="qTitle text-center">
-                                                        Corelation
+                                                        Corelation <?php echo$question_summery['question_option_11']; ?>
                                                     </h3>
                                                 <div class="npsSingleBox borderGray br20 p20">
-                                                    
+
                                                     <div class="npsBarChartWrap">
                                                         <div id="top_x_div" style="width: 70%; height: 28px;"></div>
                                                     </div>
@@ -389,6 +409,21 @@
 													<td>
 														<div class="ansPercen">
 															<p style="width: {{isset($question_summery['option_4_percent'])? $question_summery['option_4_percent'] : '0'}}%;">&nbsp;</p> {{isset($question_summery['option_4_percent'])? $question_summery['option_4_percent'] : '0'}}%
+														</div>
+													</td>
+												</tr>
+
+											@endif
+
+                                            @if(isset($question_summery['question_option_5']) && !empty($question_summery['question_option_5']))
+
+                                                <tr>
+                                                    <td class="hidden-xs">5</td>
+                                                    <td><a href="{{url('/corelation/user/details/'.$_GET['search_campaign_id'].'/'.$_GET['search_question_id'].'/'.$_GET['search_answer'].'/'.$_GET['independent_question'].'/'.$question_summery['question_option_5'])}}" target="_blank">{{isset($question_summery['question_option_5'])? $question_summery['question_option_5'] : ''}}</a></td>
+													<td>{{isset($question_summery['question_answer_option_5'])? $question_summery['question_answer_option_5'] : ''}}</td>
+													<td>
+														<div class="ansPercen">
+															<p style="width: {{isset($question_summery['option_5_percent'])? $question_summery['option_5_percent'] : '0'}}%;">&nbsp;</p> {{isset($question_summery['option_5_percent'])? $question_summery['option_5_percent'] : '0'}}%
 														</div>
 													</td>
 												</tr>
@@ -523,6 +558,168 @@
                                                                         </tr>
 
                                                                     @endif
+
+                                                                    @if(isset($question_summery['question_option_5']) && !empty($question_summery['question_option_5']))
+
+                                                                        <tr>
+                                                                            <td class="hidden-xs">5</td>
+                                                                            <td>
+                                                                                @if(isset($question_summery['question_answer_option_5']) && ($question_summery['question_answer_option_5'] != 0))
+                                                                                    <a href="{{url('/corelation/user/details/'.$_GET['search_campaign_id'].'/'.$_GET['search_question_id'].'/'.$_GET['search_answer'].'/'.$_GET['independent_question'].'/'.$question_summery['question_option_5'])}}" target="_blank">
+                                                                                        {{isset($question_summery['question_option_5'])? $question_summery['question_option_5'] : ''}}
+                                                                                    </a>
+                                                                                @else
+                                                                                    {{isset($question_summery['question_option_5'])? $question_summery['question_option_5'] : ''}}
+                                                                                @endif
+                                                                            </td>
+                                                                            <td>{{isset($question_summery['question_answer_option_5'])? $question_summery['question_answer_option_5'] : ''}}</td>
+                                                                            <td>
+                                                                                <div class="ansPercen">
+                                                                                    <p style="width: {{isset($question_summery['option_4_percent'])? $question_summery['option_4_percent'] : '0'}}%;">&nbsp;</p> {{isset($question_summery['option_5_percent'])? $question_summery['option_5_percent'] : '0'}}%
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+
+                                                                    @endif
+
+                                                                    @if(isset($question_summery['question_option_6']) && !empty($question_summery['question_option_6']))
+
+                                                                        <tr>
+                                                                            <td class="hidden-xs">6</td>
+                                                                            <td>
+                                                                                @if(isset($question_summery['question_answer_option_6']) && ($question_summery['question_answer_option_6'] != 0))
+                                                                                    <a href="{{url('/corelation/user/details/'.$_GET['search_campaign_id'].'/'.$_GET['search_question_id'].'/'.$_GET['search_answer'].'/'.$_GET['independent_question'].'/'.$question_summery['question_option_6'])}}" target="_blank">
+                                                                                        {{isset($question_summery['question_option_6'])? $question_summery['question_option_6'] : ''}}
+                                                                                    </a>
+                                                                                @else
+                                                                                    {{isset($question_summery['question_option_6'])? $question_summery['question_option_6'] : ''}}
+                                                                                @endif
+                                                                            </td>
+                                                                            <td>{{isset($question_summery['question_answer_option_6'])? $question_summery['question_answer_option_6'] : ''}}</td>
+                                                                            <td>
+                                                                                <div class="ansPercen">
+                                                                                    <p style="width: {{isset($question_summery['option_4_percent'])? $question_summery['option_4_percent'] : '0'}}%;">&nbsp;</p> {{isset($question_summery['option_6_percent'])? $question_summery['option_6_percent'] : '0'}}%
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+
+                                                                    @endif
+
+                                                                    @if(isset($question_summery['question_option_7']) && !empty($question_summery['question_option_7']))
+
+                                                                        <tr>
+                                                                            <td class="hidden-xs">7</td>
+                                                                            <td>
+                                                                                @if(isset($question_summery['question_answer_option_7']) && ($question_summery['question_answer_option_7'] != 0))
+                                                                                    <a href="{{url('/corelation/user/details/'.$_GET['search_campaign_id'].'/'.$_GET['search_question_id'].'/'.$_GET['search_answer'].'/'.$_GET['independent_question'].'/'.$question_summery['question_option_7'])}}" target="_blank">
+                                                                                        {{isset($question_summery['question_option_7'])? $question_summery['question_option_7'] : ''}}
+                                                                                    </a>
+                                                                                @else
+                                                                                    {{isset($question_summery['question_option_7'])? $question_summery['question_option_7'] : ''}}
+                                                                                @endif
+                                                                            </td>
+                                                                            <td>{{isset($question_summery['question_answer_option_7'])? $question_summery['question_answer_option_7'] : ''}}</td>
+                                                                            <td>
+                                                                                <div class="ansPercen">
+                                                                                    <p style="width: {{isset($question_summery['option_4_percent'])? $question_summery['option_4_percent'] : '0'}}%;">&nbsp;</p> {{isset($question_summery['option_7_percent'])? $question_summery['option_7_percent'] : '0'}}%
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+
+                                                                    @endif
+
+                                                                    @if(isset($question_summery['question_option_8']) && !empty($question_summery['question_option_8']))
+
+                                                                        <tr>
+                                                                            <td class="hidden-xs">8</td>
+                                                                            <td>
+                                                                                @if(isset($question_summery['question_answer_option_8']) && ($question_summery['question_answer_option_8'] != 0))
+                                                                                    <a href="{{url('/corelation/user/details/'.$_GET['search_campaign_id'].'/'.$_GET['search_question_id'].'/'.$_GET['search_answer'].'/'.$_GET['independent_question'].'/'.$question_summery['question_option_8'])}}" target="_blank">
+                                                                                        {{isset($question_summery['question_option_8'])? $question_summery['question_option_8'] : ''}}
+                                                                                    </a>
+                                                                                @else
+                                                                                    {{isset($question_summery['question_option_8'])? $question_summery['question_option_8'] : ''}}
+                                                                                @endif
+                                                                            </td>
+                                                                            <td>{{isset($question_summery['question_answer_option_8'])? $question_summery['question_answer_option_8'] : ''}}</td>
+                                                                            <td>
+                                                                                <div class="ansPercen">
+                                                                                    <p style="width: {{isset($question_summery['option_4_percent'])? $question_summery['option_4_percent'] : '0'}}%;">&nbsp;</p> {{isset($question_summery['option_8_percent'])? $question_summery['option_8_percent'] : '0'}}%
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+
+                                                                    @endif
+
+                                                                    @if(isset($question_summery['question_option_9']) && !empty($question_summery['question_option_9']))
+
+                                                                        <tr>
+                                                                            <td class="hidden-xs">9</td>
+                                                                            <td>
+                                                                                @if(isset($question_summery['question_answer_option_9']) && ($question_summery['question_answer_option_9'] != 0))
+                                                                                    <a href="{{url('/corelation/user/details/'.$_GET['search_campaign_id'].'/'.$_GET['search_question_id'].'/'.$_GET['search_answer'].'/'.$_GET['independent_question'].'/'.$question_summery['question_option_9'])}}" target="_blank">
+                                                                                        {{isset($question_summery['question_option_9'])? $question_summery['question_option_9'] : ''}}
+                                                                                    </a>
+                                                                                @else
+                                                                                    {{isset($question_summery['question_option_9'])? $question_summery['question_option_9'] : ''}}
+                                                                                @endif
+                                                                            </td>
+                                                                            <td>{{isset($question_summery['question_answer_option_9'])? $question_summery['question_answer_option_9'] : ''}}</td>
+                                                                            <td>
+                                                                                <div class="ansPercen">
+                                                                                    <p style="width: {{isset($question_summery['option_4_percent'])? $question_summery['option_4_percent'] : '0'}}%;">&nbsp;</p> {{isset($question_summery['option_9_percent'])? $question_summery['option_9_percent'] : '0'}}%
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+
+                                                                    @endif
+
+                                                                    @if(isset($question_summery['question_option_10']) && !empty($question_summery['question_option_10']))
+
+                                                                        <tr>
+                                                                            <td class="hidden-xs">10</td>
+                                                                            <td>
+                                                                                @if(isset($question_summery['question_answer_option_10']) && ($question_summery['question_answer_option_10'] != 0))
+                                                                                    <a href="{{url('/corelation/user/details/'.$_GET['search_campaign_id'].'/'.$_GET['search_question_id'].'/'.$_GET['search_answer'].'/'.$_GET['independent_question'].'/'.$question_summery['question_option_10'])}}" target="_blank">
+                                                                                        {{isset($question_summery['question_option_10'])? $question_summery['question_option_10'] : ''}}
+                                                                                    </a>
+                                                                                @else
+                                                                                    {{isset($question_summery['question_option_10'])? $question_summery['question_option_10'] : ''}}
+                                                                                @endif
+                                                                            </td>
+                                                                            <td>{{isset($question_summery['question_answer_option_10'])? $question_summery['question_answer_option_10'] : ''}}</td>
+                                                                            <td>
+                                                                                <div class="ansPercen">
+                                                                                    <p style="width: {{isset($question_summery['option_4_percent'])? $question_summery['option_4_percent'] : '0'}}%;">&nbsp;</p> {{isset($question_summery['option_10_percent'])? $question_summery['option_10_percent'] : '0'}}%
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+
+                                                                    @endif
+
+                                                                    @if(isset($question_summery['question_option_11']) && !empty($question_summery['question_option_11']))
+
+                                                                        <tr>
+                                                                            <td class="hidden-xs">11</td>
+                                                                            <td>
+                                                                                @if(isset($question_summery['question_answer_option_11']) && ($question_summery['question_answer_option_11'] != 0))
+                                                                                    <a href="{{url('/corelation/user/details/'.$_GET['search_campaign_id'].'/'.$_GET['search_question_id'].'/'.$_GET['search_answer'].'/'.$_GET['independent_question'].'/'.$question_summery['question_option_11'])}}" target="_blank">
+                                                                                        {{isset($question_summery['question_option_11'])? $question_summery['question_option_11'] : ''}}
+                                                                                    </a>
+                                                                                @else
+                                                                                    {{isset($question_summery['question_option_11'])? $question_summery['question_option_11'] : ''}}
+                                                                                @endif
+                                                                            </td>
+                                                                            <td>{{isset($question_summery['question_answer_option_11'])? $question_summery['question_answer_option_11'] : ''}}</td>
+                                                                            <td>
+                                                                                <div class="ansPercen">
+                                                                                    <p style="width: {{isset($question_summery['option_4_percent'])? $question_summery['option_4_percent'] : '0'}}%;">&nbsp;</p> {{isset($question_summery['option_11_percent'])? $question_summery['option_11_percent'] : '0'}}%
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+
+                                                                    @endif
+
 
                                                                     </tbody>
                                                                 </table>

@@ -729,30 +729,30 @@ class AnalyticReportController extends Controller
                         $question_answer_option_4 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_4','!=', '')->whereIn('question_answer_tbl.answer_participate_mobile', $answer_user_info)->count();
                         $question_option_4 = isset($compare_question_info->question_option_4)? $compare_question_info->question_option_4 : "Option 4";
 
-                        $question_answer_option_5 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_5','!=', '')->count();
-                        $question_option_5 = isset($question_info->question_option_5)? $question_info->question_option_5 : "Option 5";
+                        $question_answer_option_5 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_5','!=', '')->whereIn('question_answer_tbl.answer_participate_mobile', $answer_user_info)->count();
+                        $question_option_5 = isset($compare_question_info->question_option_5)? $compare_question_info->question_option_5 : "Option 5";
 
 
-                        $question_answer_option_6 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_6','!=', '')->count();
-                        $question_option_6 = isset($question_info->question_option_6)? $question_info->question_option_6 : "Option 6";
+                        $question_answer_option_6 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_6','!=', '')->whereIn('question_answer_tbl.answer_participate_mobile', $answer_user_info)->count();
+                        $question_option_6 = isset($compare_question_info->question_option_6)? $compare_question_info->question_option_6 : "Option 6";
 
 
-                        $question_answer_option_7 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_7','!=', '')->count();
-                        $question_option_7 = isset($question_info->question_option_7)? $question_info->question_option_7 : "Option 7";
+                        $question_answer_option_7 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_7','!=', '')->whereIn('question_answer_tbl.answer_participate_mobile', $answer_user_info)->count();
+                        $question_option_7 = isset($compare_question_info->question_option_7)? $compare_question_info->question_option_7 : "Option 7";
 
 
-                        $question_answer_option_8 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_8','!=', '')->count();
-                        $question_option_8 = isset($question_info->question_option_8)? $question_info->question_option_8 : "Option 8";
+                        $question_answer_option_8 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_8','!=', '')->whereIn('question_answer_tbl.answer_participate_mobile', $answer_user_info)->count();
+                        $question_option_8 = isset($compare_question_info->question_option_8)? $compare_question_info->question_option_8 : "Option 8";
 
 
-                        $question_answer_option_9 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_9','!=', '')->count();
-                        $question_option_9 = isset($question_info->question_option_9)? $question_info->question_option_9 : "Option 9";
+                        $question_answer_option_9 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_9','!=', '')->whereIn('question_answer_tbl.answer_participate_mobile', $answer_user_info)->count();
+                        $question_option_9 = isset($compare_question_info->question_option_9)? $compare_question_info->question_option_9 : "Option 9";
 
-                        $question_answer_option_10 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_10','!=', '')->count();
-                        $question_option_10 = isset($question_info->question_option_10)? $question_info->question_option_10 : "Option 10";
+                        $question_answer_option_10 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_10','!=', '')->whereIn('question_answer_tbl.answer_participate_mobile', $answer_user_info)->count();
+                        $question_option_10 = isset($compare_question_info->question_option_10)? $compare_question_info->question_option_10 : "Option 10";
                     
-                        $question_answer_option_11 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_11','!=', '')->count();
-                        $question_option_11 = isset($question_info->question_option_11)? $question_info->question_option_11 : "Option 11";
+                        $question_answer_option_11 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_11','!=', '')->whereIn('question_answer_tbl.answer_participate_mobile', $answer_user_info)->count();
+                        $question_option_11 = isset($compare_question_info->question_option_11)? $compare_question_info->question_option_11 : "Option 11";
                     
                         $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->whereIn('question_answer_tbl.answer_participate_mobile', $answer_user_info)->count();
                         $question_option_new = isset($compare_question_info->question_option_new)? $compare_question_info->question_option_new : "Optional";

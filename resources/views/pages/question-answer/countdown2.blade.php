@@ -1,4 +1,5 @@
 @extends('layouts.master')
+<link rel="stylesheet" href="{{asset('assets/css/custom-modal.css')}}">
 <style>
     .main-content .container {
         border-left: none;
@@ -9,6 +10,9 @@
             max-width: none !important;
             width: auto !important;
         }
+    .perticipate-link {
+        color: #0a53be;
+    }
 </style>
 @section('content')
     <link rel="stylesheet" href="{{ asset('assets/css/chartCustom.css') }}" type="text/css" />
@@ -117,7 +121,8 @@
                                                             @if(!empty($_GET['search_campaign_id']))
                                                                 <ul class="nav nav-tabs reoprt-btn">
                                                                     <li role="presentation" class="active">
-                                                                        <a href="{{url('question/campaign/participate/countdown')}}">
+                                                                        {{--<a href="{{url('question/campaign/participate/countdown')}}">--}}
+                                                                        <a href="{{url('question/campaign/participate/countdown?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}">
                                                                             <span data-toggle="tooltip" title="Overall report of the survey.">General</span>
                                                                         </a>
                                                                     </li>
@@ -187,19 +192,19 @@
                                                                         </div>
                                                                         <div class="SurveyorCountBox">
                                                                             <h3 class="SurveyorTitle text-center">{{isset($total_field_participate)? $total_field_participate : ''}}</h3>
-                                                                            <p class="SurveyorType text-center">Througn Field Surveyor</p>
+                                                                            <p class="SurveyorType text-center">Through Field Surveyor</p>
                                                                         </div>
                                                                         <div class="SurveyorCountBox">
                                                                             <h3 class="SurveyorTitle text-center">{{isset($total_anonymous_participate)? $total_anonymous_participate : ''}}</h3>
                                                                             <p class="SurveyorType text-center">Anonymous</p>
                                                                         </div>
-                                                                        <div class="SurveyorCountBox">
+                                                                        {{--<div class="SurveyorCountBox">
                                                                             <h3 class="SurveyorTitle text-center">{{isset($total_hidden_participate)? $total_hidden_participate : ''}}</h3>
                                                                             <p class="SurveyorType text-center">Hidden Surveyor</p>
-                                                                        </div>
+                                                                        </div>--}}
                                                                         <div class="SurveyorCountBox">
                                                                             <h3 class="SurveyorTitle text-center">{{isset($total_valid_participate)? $total_valid_participate : ''}}</h3>
-                                                                            <p class="SurveyorType text-center">Valid Surveyor</p>
+                                                                            <p class="SurveyorType text-center">Registered Surveyor</p>
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -363,7 +368,8 @@
 
                                                                                                                     <tr>
                                                                                                                         <td class="hidden-xs">1</td>
-                                                                                                                        <td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/1')}}" target="_blank">{{isset($list['question_option_1'])? $list['question_option_1'] : ''}}</a></td>
+{{--                                                                                                                        <td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/1')}}" target="_blank">{{isset($list['question_option_1'])? $list['question_option_1'] : ''}}</a></td>--}}
+                                                                                                                        <td><a class="perticipate-link" onclick="getPerticipateQuestion({{$list['answer_question_id']}},1)">{{isset($list['question_option_1'])? $list['question_option_1'] : ''}}</a></td>
                                                                                                                         <td>{{isset($list['question_answer_option_1'])? $list['question_answer_option_1'] : ''}}</td>
                                                                                                                         <td>
                                                                                                                             <div class="ansPercen">
@@ -377,7 +383,8 @@
 
                                                                                                                     <tr>
                                                                                                                         <td class="hidden-xs">2</td>
-                                                                                                                        <td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/2')}}" target="_blank">{{isset($list['question_option_2'])? $list['question_option_2'] : ''}}</a></td>
+{{--                                                                                                                        <td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/2')}}" target="_blank">{{isset($list['question_option_2'])? $list['question_option_2'] : ''}}</a></td>--}}
+                                                                                                                        <td><a class="perticipate-link" onclick="getPerticipateQuestion({{$list['answer_question_id']}},2)">{{isset($list['question_option_2'])? $list['question_option_2'] : ''}}</a></td>
                                                                                                                         <td>{{isset($list['question_answer_option_2'])? $list['question_answer_option_2'] : ''}}</td>
                                                                                                                         <td>
                                                                                                                             <div class="ansPercen">
@@ -391,7 +398,7 @@
 
                                                                                                                     <tr>
                                                                                                                         <td class="hidden-xs">3</td>
-                                                                                                                        <td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/3')}}" target="_blank">{{isset($list['question_option_3'])? $list['question_option_3'] : ''}}</a></td>
+                                                                                                                        <td><a class="perticipate-link" onclick="getPerticipateQuestion({{$list['answer_question_id']}},3)">{{isset($list['question_option_3'])? $list['question_option_3'] : ''}}</a></td>
                                                                                                                         <td>{{isset($list['question_answer_option_3'])? $list['question_answer_option_3'] : ''}}</td>
                                                                                                                         <td>
                                                                                                                             <div class="ansPercen">
@@ -405,7 +412,7 @@
 
                                                                                                                     <tr>
                                                                                                                         <td class="hidden-xs">4</td>
-                                                                                                                        <td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/4')}}" target="_blank">{{isset($list['question_option_4'])? $list['question_option_4'] : ''}}</a></td>
+                                                                                                                        <td><a class="perticipate-link" onclick="getPerticipateQuestion({{$list['answer_question_id']}},4)">{{isset($list['question_option_4'])? $list['question_option_4'] : ''}}</a></td>
                                                                                                                         <td>{{isset($list['question_answer_option_4'])? $list['question_answer_option_4'] : ''}}</td>
                                                                                                                         <td>
                                                                                                                             <div class="ansPercen">
@@ -420,7 +427,7 @@
 
                                                                                                                     <tr>
                                                                                                                         <td class="hidden-xs">5</td>
-                                                                                                                        <td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/5')}}" target="_blank">{{isset($list['question_option_5'])? $list['question_option_5'] : ''}}</a></td>
+                                                                                                                        <td><a class="perticipate-link" onclick="getPerticipateQuestion({{$list['answer_question_id']}},5)">{{isset($list['question_option_5'])? $list['question_option_5'] : ''}}</a></td>
                                                                                                                         <td>{{isset($list['question_answer_option_5'])? $list['question_answer_option_5'] : ''}}</td>
                                                                                                                         <td>
                                                                                                                             <div class="ansPercen">
@@ -436,7 +443,7 @@
 
                                                                                                                     <tr>
                                                                                                                         <td class="hidden-xs">6</td>
-                                                                                                                        <td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/6')}}" target="_blank">{{isset($list['question_option_6'])? $list['question_option_6'] : ''}}</a></td>
+                                                                                                                        <td><a class="perticipate-link" onclick="getPerticipateQuestion({{$list['answer_question_id']}},6)">{{isset($list['question_option_6'])? $list['question_option_6'] : ''}}</a></td>
                                                                                                                         <td>{{isset($list['question_answer_option_6'])? $list['question_answer_option_6'] : ''}}</td>
                                                                                                                         <td>
                                                                                                                             <div class="ansPercen">
@@ -451,7 +458,7 @@
 
                                                                                                                     <tr>
                                                                                                                         <td class="hidden-xs">7</td>
-                                                                                                                        <td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/7')}}" target="_blank">{{isset($list['question_option_7'])? $list['question_option_7'] : ''}}</a></td>
+                                                                                                                        <td><a class="perticipate-link" onclick="getPerticipateQuestion({{$list['answer_question_id']}},7)">{{isset($list['question_option_7'])? $list['question_option_7'] : ''}}</a></td>
                                                                                                                         <td>{{isset($list['question_answer_option_7'])? $list['question_answer_option_7'] : ''}}</td>
                                                                                                                         <td>
                                                                                                                             <div class="ansPercen">
@@ -466,7 +473,7 @@
 
                                                                                                                     <tr>
                                                                                                                         <td class="hidden-xs">8</td>
-                                                                                                                        <td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/8')}}" target="_blank">{{isset($list['question_option_8'])? $list['question_option_8'] : ''}}</a></td>
+                                                                                                                        <td><a class="perticipate-link" onclick="getPerticipateQuestion({{$list['answer_question_id']}},8)">{{isset($list['question_option_8'])? $list['question_option_8'] : ''}}</a></td>
                                                                                                                         <td>{{isset($list['question_answer_option_8'])? $list['question_answer_option_8'] : ''}}</td>
                                                                                                                         <td>
                                                                                                                             <div class="ansPercen">
@@ -481,7 +488,7 @@
 
                                                                                                                     <tr>
                                                                                                                         <td class="hidden-xs">9</td>
-                                                                                                                        <td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/9')}}" target="_blank">{{isset($list['question_option_9'])? $list['question_option_9'] : ''}}</a></td>
+                                                                                                                        <td><a class="perticipate-link" onclick="getPerticipateQuestion({{$list['answer_question_id']}},9)">{{isset($list['question_option_9'])? $list['question_option_9'] : ''}}</a></td>
                                                                                                                         <td>{{isset($list['question_answer_option_9'])? $list['question_answer_option_9'] : ''}}</td>
                                                                                                                         <td>
                                                                                                                             <div class="ansPercen">
@@ -496,7 +503,7 @@
 
                                                                                                                     <tr>
                                                                                                                         <td class="hidden-xs">10</td>
-                                                                                                                        <td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/10')}}" target="_blank">{{isset($list['question_option_10'])? $list['question_option_10'] : ''}}</a></td>
+                                                                                                                        <td><a class="perticipate-link" onclick="getPerticipateQuestion({{$list['answer_question_id']}},10)">{{isset($list['question_option_10'])? $list['question_option_10'] : ''}}</a></td>
                                                                                                                         <td>{{isset($list['question_answer_option_10'])? $list['question_answer_option_10'] : ''}}</td>
                                                                                                                         <td>
                                                                                                                             <div class="ansPercen">
@@ -511,7 +518,7 @@
 
                                                                                                                     <tr>
                                                                                                                         <td class="hidden-xs">11</td>
-                                                                                                                        <td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/11')}}" target="_blank">{{isset($list['question_option_11'])? $list['question_option_11'] : ''}}</a></td>
+                                                                                                                        <td><a class="perticipate-link" onclick="getPerticipateQuestion({{$list['answer_question_id']}},11)">{{isset($list['question_option_11'])? $list['question_option_11'] : ''}}</a></td>
                                                                                                                         <td>{{isset($list['question_answer_option_11'])? $list['question_answer_option_11'] : ''}}</td>
                                                                                                                         <td>
                                                                                                                             <div class="ansPercen">
@@ -1204,9 +1211,48 @@
         <!-- /.content -->
     </div>
 
+
+
+    // question Modal
+
+    <div class="modal fade" id="perticipateModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog modal-log" role="document" style="display: flex; justify-content: center;">
+            <div class="modal-content" style="width: 181%">
+                <div class="modal-header modal-head">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body modal-mainbody">
+                    <div class="awesome-button-section">
+                        <div class="awesome-button" style="text-align: left" id="allPerticipateQuestion">
+                            <span class="fa fa-check checked-icon"></span>
+                            <h2 class="awesome-heaading" id="all_question">Awesome</h2>
+                            <p class="booking-text">Your Question <br> Has been Publish Successfully</p>
+                            <button type="button" class="ok-button" id="myBtn">Next</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
 @endsection
 
 @section('js')
+
+    <script>
+        function getPerticipateQuestion(id,num) {
+            $.ajax({
+                url: '/all/admin/campaign/participate/question-'+id+'/'+num,
+                type: "GET",
+                success: function(data) {
+                    console.log(data);
+                    $('#allPerticipateQuestion').html(data);
+                    $("#perticipateModal").modal();
+                }
+            });
+        }
+    </script>
     <script>
 
         $(function() {

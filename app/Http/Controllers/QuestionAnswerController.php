@@ -776,7 +776,8 @@ class QuestionAnswerController extends Controller
 
         $data['page_title'] = $this->page_title;
         $data['page_desc'] = $this->page_desc;
-        return view('pages.question-answer.category-wise-countdown',$data);
+        return view('pages.question-answer.category-wise-countdown-modal',$data);
+//        return view('pages.question-answer.category-wise-countdown',$data);
     }
 
 

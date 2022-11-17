@@ -88,19 +88,19 @@
                                                                         </div>
                                                                         <div class="SurveyorCountBox">
                                                                             <h3 class="SurveyorTitle text-center">{{isset($data['total_field_participate'])? $data['total_field_participate'] : ''}}</h3>
-                                                                            <p class="SurveyorType text-center">Througn Field Surveyor</p>
+                                                                            <p class="SurveyorType text-center">Through Field Surveyor</p>
                                                                         </div>
                                                                         <div class="SurveyorCountBox">
                                                                             <h3 class="SurveyorTitle text-center">{{isset($data['total_anonymous_participate'])? $data['total_anonymous_participate'] : ''}}</h3>
                                                                             <p class="SurveyorType text-center">Anonymous</p>
                                                                         </div>
-                                                                        <div class="SurveyorCountBox">
+                                                                        {{--<div class="SurveyorCountBox">
                                                                             <h3 class="SurveyorTitle text-center">{{isset($data['total_hidden_participate'])? $data['total_hidden_participate'] : ''}}</h3>
                                                                             <p class="SurveyorType text-center">Hidden Surveyor</p>
-                                                                        </div>
+                                                                        </div>--}}
                                                                         <div class="SurveyorCountBox">
                                                                             <h3 class="SurveyorTitle text-center">{{isset($data['total_valid_participate'])? $data['total_valid_participate'] : ''}}</h3>
-                                                                            <p class="SurveyorType text-center">Valid Surveyor</p>
+                                                                            <p class="SurveyorType text-center">Registered Surveyor</p>
                                                                         </div>
                                                                     </div>
                                                                 </div>
