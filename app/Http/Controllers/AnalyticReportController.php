@@ -8,6 +8,8 @@ use Exception;
 use File;
 use Db;
 use Auth;
+use App\Exports\CorrelationExportReport;
+use Maatwebsite\Excel\Facades\Excel;
 
 class AnalyticReportController extends Controller
 {
@@ -825,6 +827,311 @@ class AnalyticReportController extends Controller
         }
     }
 
+
+    /********************************************
+    ## Export list of all Corelation Report
+     *********************************************/
+    public function CorelationReportExcel()
+    {
+        try{
+            $user = Auth::user();
+            if(!empty($_GET['search_campaign_id'])){
+                $question_answer_option = '';
+                $data['all_question_info']= \DB::table('question_tbl')
+                    ->where('question_campaign_id', $_GET['search_campaign_id'])
+                    ->whereNotIn('answer_type',array('audio','text'))
+                    ->get();
+
+                if(!empty($_GET['search_campaign_id']) && !empty($_GET['search_question_id']) && !empty($_GET['independent_question'])){
+
+                    $select_campaign_info =  \App\Campaign::where('id',$_GET['search_campaign_id'])->first();
+
+                    $compare_question_info= \DB::table('question_tbl')
+                        ->where('id', $_GET['independent_question'])
+                        ->first();
+
+                    $question_info= \DB::table('question_tbl')
+                        ->where('id', $_GET['search_question_id'])
+                        ->first();
+
+                    if(!empty($question_info)){
+
+                        $question_summery =array();
+
+                        $main_question_id = $question_info->id;
+                        $answer_question_id = $compare_question_info->id;
+                        $question_answer_option = isset($_GET['search_answer'])? $_GET['search_answer'] : '';
+                        $data['question_info'] = $question_info;
+                        $data['compare_question_info'] = $compare_question_info;
+                        $data['campaign_info'] = $select_campaign_info;
+
+                        $answer_user_info= \App\QuestionAnswer::where('answer_question_id',$main_question_id)
+                            ->where('answer_participate_mobile', '!=', '')
+                            ->where(function($query) use($question_info, $question_answer_option){
+                                if(isset($question_info->question_option_1) && ($question_info->question_option_1 == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_1', $question_answer_option);
+                                    });
+                                }
+                                if(isset($question_info->question_option_2) && (($question_info->question_option_2) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_2', $question_answer_option);
+                                    });
+                                }
+
+                                if(isset($question_info->question_option_3) && (($question_info->question_option_3) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_3', $question_answer_option);
+                                    });
+                                }
+
+                                if(isset($question_info->question_option_4) && (($question_info->question_option_4) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_4', $question_answer_option);
+                                    });
+                                }
+
+                                if(isset($question_info->question_option_5) && (($question_info->question_option_5) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_5', $question_answer_option);
+                                    });
+                                }
+
+                                if(isset($question_info->question_option_6) && (($question_info->question_option_6) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_6', $question_answer_option);
+                                    });
+                                }
+
+
+                                if(isset($question_info->question_option_7) && (($question_info->question_option_7) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_7', $question_answer_option);
+                                    });
+                                }
+
+
+                                if(isset($question_info->question_option_8) && (($question_info->question_option_8) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_8', $question_answer_option);
+                                    });
+                                }
+
+
+                                if(isset($question_info->question_option_9) && (($question_info->question_option_9) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_9', $question_answer_option);
+                                    });
+                                }
+
+
+                                if(isset($question_info->question_option_10) && (($question_info->question_option_10) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_10', $question_answer_option);
+                                    });
+                                }
+
+                                if(isset($question_info->question_option_11) && (($question_info->question_option_11) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_11', $question_answer_option);
+                                    });
+                                }
+                            })
+                            ->select('question_answer_tbl.answer_participate_mobile')
+                            ->orderby('question_answer_tbl.id','desc')
+                            ->get()
+                            ->toArray();
+
+
+                        $total_content= \DB::table('question_answer_tbl')
+                            ->where('answer_question_id',$main_question_id)
+                            ->where('answer_participate_mobile', '!=', '')
+                            ->where(function($query) use($question_info, $question_answer_option){
+                                if(isset($question_info->question_option_1) && ($question_info->question_option_1 == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_1', $question_answer_option);
+                                    });
+                                }
+                                if(isset($question_info->question_option_2) && (($question_info->question_option_2) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_2', $question_answer_option);
+                                    });
+                                }
+
+                                if(isset($question_info->question_option_3) && (($question_info->question_option_3) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_3', $question_answer_option);
+                                    });
+                                }
+
+                                if(isset($question_info->question_option_4) && (($question_info->question_option_4) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_4', $question_answer_option);
+                                    });
+                                }
+
+                                if(isset($question_info->question_option_5) && (($question_info->question_option_5) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_5', $question_answer_option);
+                                    });
+                                }
+
+                                if(isset($question_info->question_option_6) && (($question_info->question_option_6) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_6', $question_answer_option);
+                                    });
+                                }
+
+
+                                if(isset($question_info->question_option_7) && (($question_info->question_option_7) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_7', $question_answer_option);
+                                    });
+                                }
+
+
+                                if(isset($question_info->question_option_8) && (($question_info->question_option_8) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_8', $question_answer_option);
+                                    });
+                                }
+
+
+                                if(isset($question_info->question_option_9) && (($question_info->question_option_9) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_9', $question_answer_option);
+                                    });
+                                }
+
+
+                                if(isset($question_info->question_option_10) && (($question_info->question_option_10) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_10', $question_answer_option);
+                                    });
+                                }
+
+                                if(isset($question_info->question_option_11) && (($question_info->question_option_11) == $question_answer_option)){
+                                    $query->where(function ($q) use($question_answer_option){
+                                        $q->where('question_answer_option_11', $question_answer_option);
+                                    });
+                                }
+                            })
+                            ->count();
+                        $data['total_content'] = $total_content;
+                        $total_check_content = ($total_content != 0 )? $total_content : 1;
+                        $data['total_check_content'] = ($total_content != 0 )? $total_content : 1;
+
+
+                        $question_answer_option_1 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_1','!=', '')->whereIn('question_answer_tbl.answer_participate_mobile', $answer_user_info)->count();
+                        $question_option_1 = isset($compare_question_info->question_option_1)? $compare_question_info->question_option_1 : "Option 1";
+
+                        $question_answer_option_2 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_2','!=', '')->whereIn('question_answer_tbl.answer_participate_mobile', $answer_user_info)->count();
+                        $question_option_2 = isset($compare_question_info->question_option_2)? $compare_question_info->question_option_2 : "Option 2";
+
+
+                        $question_answer_option_3 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_3','!=', '')->whereIn('question_answer_tbl.answer_participate_mobile', $answer_user_info)->count();
+                        $question_option_3 = isset($compare_question_info->question_option_3)? $compare_question_info->question_option_3 : "Option 3";
+
+                        $question_answer_option_4 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_4','!=', '')->whereIn('question_answer_tbl.answer_participate_mobile', $answer_user_info)->count();
+                        $question_option_4 = isset($compare_question_info->question_option_4)? $compare_question_info->question_option_4 : "Option 4";
+
+                        $question_answer_option_5 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_5','!=', '')->whereIn('question_answer_tbl.answer_participate_mobile', $answer_user_info)->count();
+                        $question_option_5 = isset($compare_question_info->question_option_5)? $compare_question_info->question_option_5 : "Option 5";
+
+
+                        $question_answer_option_6 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_6','!=', '')->whereIn('question_answer_tbl.answer_participate_mobile', $answer_user_info)->count();
+                        $question_option_6 = isset($compare_question_info->question_option_6)? $compare_question_info->question_option_6 : "Option 6";
+
+
+                        $question_answer_option_7 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_7','!=', '')->whereIn('question_answer_tbl.answer_participate_mobile', $answer_user_info)->count();
+                        $question_option_7 = isset($compare_question_info->question_option_7)? $compare_question_info->question_option_7 : "Option 7";
+
+
+                        $question_answer_option_8 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_8','!=', '')->whereIn('question_answer_tbl.answer_participate_mobile', $answer_user_info)->count();
+                        $question_option_8 = isset($compare_question_info->question_option_8)? $compare_question_info->question_option_8 : "Option 8";
+
+
+                        $question_answer_option_9 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_9','!=', '')->whereIn('question_answer_tbl.answer_participate_mobile', $answer_user_info)->count();
+                        $question_option_9 = isset($compare_question_info->question_option_9)? $compare_question_info->question_option_9 : "Option 9";
+
+                        $question_answer_option_10 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_10','!=', '')->whereIn('question_answer_tbl.answer_participate_mobile', $answer_user_info)->count();
+                        $question_option_10 = isset($compare_question_info->question_option_10)? $compare_question_info->question_option_10 : "Option 10";
+
+                        $question_answer_option_11 = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_option_11','!=', '')->whereIn('question_answer_tbl.answer_participate_mobile', $answer_user_info)->count();
+                        $question_option_11 = isset($compare_question_info->question_option_11)? $compare_question_info->question_option_11 : "Option 11";
+
+                        $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->whereIn('question_answer_tbl.answer_participate_mobile', $answer_user_info)->count();
+                        $question_option_new = isset($compare_question_info->question_option_new)? $compare_question_info->question_option_new : "Optional";
+
+                        $data['answer_question_id'] = $answer_question_id;
+
+                        $question_summery =[
+                            'answer_question_id' =>$answer_question_id,
+                            'question_title' =>$question_info->question_title,
+                            'question_option_1' =>$question_option_1,
+                            'question_option_2' =>$question_option_2,
+                            'question_option_3' =>$question_option_3,
+                            'question_option_4' =>$question_option_4,
+                            'question_option_5' =>$question_option_5,
+                            'question_option_6' =>$question_option_6,
+                            'question_option_7' =>$question_option_7,
+                            'question_option_8' =>$question_option_8,
+                            'question_option_9' =>$question_option_9,
+                            'question_option_10' =>$question_option_10,
+                            'question_option_11' =>$question_option_11,
+                            'question_option_new' =>$question_option_new,
+                            'total_check_content'=>$total_check_content,
+                            'question_answer_option_1'=>$question_answer_option_1,
+                            'question_answer_option_2'=>$question_answer_option_2,
+                            'question_answer_option_3'=>$question_answer_option_3,
+                            'question_answer_option_4'=>$question_answer_option_4,
+                            'question_answer_option_5'=>$question_answer_option_5,
+                            'question_answer_option_6'=>$question_answer_option_6,
+                            'question_answer_option_7'=>$question_answer_option_7,
+                            'question_answer_option_8'=>$question_answer_option_8,
+                            'question_answer_option_9'=>$question_answer_option_9,
+                            'question_answer_option_10'=>$question_answer_option_10,
+                            'question_answer_option_11'=>$question_answer_option_11,
+                            'question_answer_text_value'=>$question_answer_text_value,
+                            'option_1_percent'=>round((($question_answer_option_1 / $total_check_content)*100), 2),
+                            'option_2_percent'=>round((($question_answer_option_2 / $total_check_content)*100), 2),
+                            'option_3_percent'=>round((($question_answer_option_3 / $total_check_content)*100), 2),
+                            'option_4_percent'=>round((($question_answer_option_4 / $total_check_content)*100), 2),
+                            'option_5_percent'=>round((($question_answer_option_5 / $total_check_content)*100), 2),
+                            'option_6_percent'=>round((($question_answer_option_6 / $total_check_content)*100), 2),
+                            'option_7_percent'=>round((($question_answer_option_7 / $total_check_content)*100), 2),
+                            'option_8_percent'=>round((($question_answer_option_8 / $total_check_content)*100), 2),
+                            'option_9_percent'=>round((($question_answer_option_9 / $total_check_content)*100), 2),
+                            'option_10_percent'=>round((($question_answer_option_10 / $total_check_content)*100), 2),
+                            'option_11_percent'=>round((($question_answer_option_11 / $total_check_content)*100), 2),
+                            'optional_percent'=>round((($question_answer_text_value / $total_check_content)*100), 2),
+                        ];
+
+
+                        $data['question_summery'] = $question_summery;
+                        $data['list'] = $question_summery;
+
+                    }else{
+                        return redirect()->back()->with('errormessage','Invalid Question Info.');
+                    }
+
+                }
+
+            }
+
+            $data['all_campaign'] =  \App\Campaign::where('campaign_requester_id',$user->id)->orderby('id','desc')->get();
+            $data['page_title'] = $this->page_title;
+            $data['page_desc'] = $this->page_desc;
+
+            return Excel::download(new CorrelationExportReport($data), 'Correlation-Report.xlsx');
+//            return view('pages.analytic-report.corelation',$data);
+
+        }catch (\Exception $e){
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return redirect()->back()->with('errormessage','Something wrong happend');
+        }
+    }
 
     /********************************************
     ##  AjaxGetAnswer
