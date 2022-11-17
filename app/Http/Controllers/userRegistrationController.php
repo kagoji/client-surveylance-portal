@@ -401,12 +401,12 @@ class userRegistrationController extends Controller
     public function updatePasswordSubmit(Request $request){
         try{
             $validation = Validator::make($request->all(), [
-                'password' => 'min:6|regex:/[0-9]/|required_with:confirm_password|same:confirm_password',
+                'password' => 'min:8|regex:/^.*(?=.{3,})(?=.*[a-zA-Z])(?=.*[0-9])(?=.*[\d\X])(?=.*[!$#%@&()]).*$/|required_with:confirm_password|same:confirm_password',
                 'confirm_password' => 'required',
             ],
                 [
                     'password.required' => "Password is Required",
-                    'password.regex' => "Password should contain at least a number",
+                    'password.regex' => "Password should contain at least a number,a capital and small latter and a special character",
                     'password.same' => "Password and confirm password not match",
                     'confirm_password.required' => "Confirm Password is Required",
                 ]

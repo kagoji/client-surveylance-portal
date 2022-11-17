@@ -73,7 +73,7 @@
                                                                         <div class="col-md-6 col-sm-12 col-xs-12">
                                                                             <div class="singleBox bgGray br20 p20">
                                                                                 <h1 class="singleBoxTitle">{{isset($data['total_participate'])? $data['total_participate'] : ''}}</h1>
-                                                                                <h5 class="singleBoxSubTitle">Number of Participant</h5>
+                                                                                <h5 class="singleBoxSubTitle">Number of Participants</h5>
                                                                                 <div class="icon">
                                                                                     <img src="{{asset('assets/images/Paticipatation.png')}}" alt="icon" class="img-responsive">
                                                                                 </div>

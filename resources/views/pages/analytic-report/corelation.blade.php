@@ -309,7 +309,7 @@
                                                     }
                                                 },
                                                 bar: {
-                                                    groupWidth: "30%"
+                                                    groupWidth: "95%"
                                                 }
                                             };
 

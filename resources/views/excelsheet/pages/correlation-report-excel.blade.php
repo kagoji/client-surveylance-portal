@@ -319,7 +319,7 @@
                     border-left: .5pt solid windowtext;
                     background: #FFEB9C;
                     border-right: .5pt solid black;
-                ">Report Detail</th>
+                ">Corelation Answer Report</th>
         </tr>
         <tr>
             <th class="hidden-xs">Sl</th>

@@ -835,7 +835,8 @@ class AnalyticReportController extends Controller
     {
         try{
             $user = Auth::user();
-            if(!empty($_GET['search_campaign_id'])){
+//            return $_GET['search_campaign_id'];
+            if(!empty($_GET['search_campaign_id']) && !empty($_GET['search_question_id']) ){
                 $question_answer_option = '';
                 $data['all_question_info']= \DB::table('question_tbl')
                     ->where('question_campaign_id', $_GET['search_campaign_id'])
@@ -1117,6 +1118,8 @@ class AnalyticReportController extends Controller
 
                 }
 
+            }else{
+                return redirect()->back()->with('errormessage','Please select Question fast And Generate report.');
             }
 
             $data['all_campaign'] =  \App\Campaign::where('campaign_requester_id',$user->id)->orderby('id','desc')->get();
