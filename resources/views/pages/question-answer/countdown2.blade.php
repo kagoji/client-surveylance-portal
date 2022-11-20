@@ -12,6 +12,7 @@
         }
     .perticipate-link {
         color: #0a53be;
+        cursor: pointer;
     }
 </style>
 @section('content')
@@ -289,7 +290,7 @@
                                                     <div class="chartMainBody">
                                                         <div class="container">
                                                             <div class="row" style="display: block">
-                                                                <div class="col-xs-12 p-70">
+                                                                <div class="col-xs-12 p-70 prd-l-r-15">
                                                                     <div class="tab-content">
                                                                         <div role="tabpanel" class="tab-pane active" id="Pie">
                                                                             <div class="row mc-40">
@@ -667,7 +668,8 @@
 
                                                                                                                     <tr>
                                                                                                                         <td class="hidden-xs">1</td>
-                                                                                                                        <td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/1')}}" target="_blank">{{isset($list['question_option_1'])? $list['question_option_1'] : ''}}</a></td>
+                                                                                                                        {{--<td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/1')}}" target="_blank">{{isset($list['question_option_1'])? $list['question_option_1'] : ''}}</a></td>--}}
+                                                                                                                        <td><a class="perticipate-link" onclick="getPerticipateQuestion({{$list['answer_question_id']}},1)">{{isset($list['question_option_1'])? $list['question_option_1'] : ''}}</a></td>
                                                                                                                         <td>{{isset($list['question_answer_option_1'])? $list['question_answer_option_1'] : ''}}</td>
                                                                                                                         <td>
                                                                                                                             <div class="ansPercen">
@@ -933,7 +935,8 @@
 
                                                                                                                     <tr>
                                                                                                                         <td class="hidden-xs">1</td>
-                                                                                                                        <td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/1')}}" target="_blank">{{isset($list['question_option_1'])? $list['question_option_1'] : ''}}</a></td>
+{{--                                                                                                                        <td><a href="{{url('/all/admin/campaign/participate/question-'.$list['answer_question_id'].'/1')}}" target="_blank">{{isset($list['question_option_1'])? $list['question_option_1'] : ''}}</a></td>--}}
+                                                                                                                        <td><a class="perticipate-link" onclick="getPerticipateQuestion({{$list['answer_question_id']}},1)">{{isset($list['question_option_1'])? $list['question_option_1'] : ''}}</a></td>
                                                                                                                         <td>{{isset($list['question_answer_option_1'])? $list['question_answer_option_1'] : ''}}</td>
                                                                                                                         <td>
                                                                                                                             <div class="ansPercen">
