@@ -69,7 +69,7 @@
     /* background: #d5efc8; */
     /*min-height: 130px;*/
     margin-bottom: 30px;
-    height: 140px;
+    min-height: 140px;
 }
 
 
@@ -671,11 +671,47 @@
     .FollowUpWrap .FollowUpTable tr.cesScore td h5::before {
         left: 26px;
     }
-    .singleBoxSubTitle{
+    .singleBoxSubTitle {
         max-width: 100%;
+        /*padding-right: 80px;*/
+        /*font-size: 17px;*/
     }
+    .singleBoxSubTitle br{
+        display: none;
+    }
+
 }
 
+@media(max-width: 1499px){
+    /*.pichart-img rect,*/
+    /*.pichart-img svg,*/
+    /*.pichart-img div,*/
+    /*.pichart-img{*/
+        /*width:100% !important;*/
+    /*}*/
+
+}
+
+@media(max-width: 1299px){
+    .nav-tabs-new li{
+        width: 50%;
+    }
+    .form-group-label strong{
+        font-size: 15px !important;
+    }
+}
+@media(max-width: 767px){
+    .prd-xs-10{
+        padding-top: 20px;
+    }
+    .prd-xs-btm-10{
+        padding-bottom: 10px;
+    }
+    .ml-xs-0{
+        margin-left: 0 !important;
+    }
+
+}
 @media (max-width: 1024px) {
     .FollowUpWrap .FollowUpTable tr.cesScore td h5::before {
         left: 45px;
@@ -689,6 +725,33 @@
         font-size: 12px;
     }
 }
+
+@media(max-width: 991px){
+    .nav-tabs-new{
+        margin-bottom: 15px;
+        display: block;
+        float: right;
+    }
+    .nav-tabs-new li{
+        float: left;
+    }
+}
+
+@media(max-width: 575px){
+    .icon {
+        right: 10px;
+        width: 55px;
+        height: 55px;
+    }
+    .singleBoxSubTitle {
+        max-width: 100%;
+        padding-right: 50px;
+        font-size: 16px;
+    }
+}
+
+
+
 /* Ipad */
 
 

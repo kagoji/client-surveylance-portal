@@ -428,6 +428,21 @@
     /*box-shadow: none !important;*/
 }
 
+
+/*
+-------------------
+ New Css
+-------------------
+*/
+@media(max-width: 1299px){
+    .nav-tabs-new li{
+        width: 50%;
+    }
+    .form-group label.form-group-label strong{
+        font-size: 14px !important;
+    }
+}
+
 /* Chrome, Safari, Edge, Opera */
 #mob-input {
     -webkit-appearance: none;

@@ -120,7 +120,7 @@
                                                                         </div>
                                                                     </div>
                                                                     <div class="col-md-2">
-                                                                        <div class="form-group">
+                                                                        <div class="form-group" style="padding-bottom: 10px">
                                                                             <input type="submit" class="btn custom-btn" value="Search">
                                                                         </div>
                                                                     </div>
@@ -161,7 +161,7 @@
                                                                     <div class="col-md-4">
                                                                         <div class="form-group has-feedback ">
                                                                             <input type="hidden" name="search_campaign_id" value="{{$_GET['search_campaign_id']}}">
-                                                                            <label for="search_from">
+                                                                            <label class="form-group-label" for="search_from">
                                                                                 <strong>Search by Question : </strong>
                                                                             </label>
                                                                             <select class="form-control search-select current_question" name="search_question_id">
@@ -178,7 +178,7 @@
 
                                                                     <div class="col-md-4">
                                                                         <div class="form-group has-feedback ">
-                                                                            <label for="search_from">
+                                                                            <label class="form-group-label" for="search_from">
                                                                                 <strong>Search by Answer : </strong>
                                                                             </label>
                                                                             <select class="form-control search-select select_answer" name="search_answer" required="">
@@ -197,7 +197,7 @@
 
                                                                     <div class="col-md-4">
                                                                         <div class="form-group has-feedback ">
-                                                                            <label for="search_from">
+                                                                            <label class="form-group-label" for="search_from">
                                                                                 <strong>Independent by Question : </strong>
                                                                             </label>
                                                                             <select class="form-control search-select" name="independent_question">
@@ -212,11 +212,11 @@
                                                                 </div>
                                                                 <div class="row">
 
-                                                                    <div class="col-md-2">
+                                                                    <div class="col-md-2 prd-xs-btm-10">
                                                                         <input style="width: 100%" type="submit" class="btn custom-btn" value="Search">
                                                                     </div>
 
-                                                                    <div class="col-md-2 ml-2">
+                                                                    <div class="col-md-2 ml-2 ml-xs-0">
                                                                         <a  href="{{url('corelation/report?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}"><input style="width: 100%" type="button" class="btn custom-btn" value="Reset"></a>
                                                                     </div>
                                                                 </div>
@@ -226,15 +226,17 @@
                                                 </div>
                                                 <div class="col-lg-4 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
 
-                                                    <div class="panel-body campainTab">
+                                                    <div class="panel-body campainTab prd-xs-10">
 
                                                         <div class="form-group">
 
-                                                            <ul class="nav nav-tabs">
-                                                                {{--<li role="presentation"><a href="{{url('question/campaign/participate/countdown')}}">General</a></li>--}}
-                                                                <li role="presentation"><a href="{{url('question/campaign/participate/countdown?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}"><span data-toggle="tooltip" title="Overall report of the survey.">General</span></a></li>
-                                                                <li role="presentation" class="active"><a href="{{url('nps/report')}}">Analytical</a></li>
-                                                            </ul>
+                                                            <div class="nav-tabs-new-list clearfix">
+                                                                <ul class="nav nav-tabs nav-tabs-new">
+                                                                    {{--<li role="presentation"><a href="{{url('question/campaign/participate/countdown')}}">General</a></li>--}}
+                                                                    <li role="presentation"><a href="{{url('question/campaign/participate/countdown?search_campaign_id='.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}"><span data-toggle="tooltip" title="Overall report of the survey.">General</span></a></li>
+                                                                    <li role="presentation" class="active"><a href="{{url('nps/report')}}">Analytical</a></li>
+                                                                </ul>
+                                                            </div>
                                                             <label class='mbHide'>
                                                                 <strong> &nbsp; </strong>
                                                             </label>

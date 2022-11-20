@@ -135,8 +135,8 @@
                 </div>
             </div>
             <div class="modal fade modal-bk-hide" id="modalSuccess" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-                <div class="modal-dialog modal-log" role="document">
-                    <div class="modal-content" style="padding: 4px 17px 6px 16px;width: 460px;">
+                <div class="modal-dialog modal-log" role="document" style="display: table; margin: 0 auto;">
+                    <div class="modal-content" style="padding: 4px 17px 6px 16px;">
                         <div class="modal-header modal-head">
                             <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                         </div>

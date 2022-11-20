@@ -113,7 +113,7 @@
                                                                     <div class="singleBox bgGray br20 p20">
                                                                         <div>
                                                                             {{--<canvas id="pichart"></canvas>--}}
-                                                                            <div id="pichart" style="width: 450px; height: 300px;"></div>
+                                                                            <div class="pichart-img" id="pichart" style="width:450px; height: 300px;"></div>
                                                                         </div>
                                                                     </div>
                                                                 </div>
