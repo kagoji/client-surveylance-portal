@@ -219,7 +219,7 @@
                                                 <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                                                     <div class="npsSingleBox borderGray br20 p20">
                                                         <h3 class="qTitle text-center">
-                                                            Average NPS score per customer toucvpoint
+                                                            Average NPS score per customer touch point
                                                         </h3>
                                                         <div class="npsSpeedMeterWrap">
                                                             <div id='myChart'></div>

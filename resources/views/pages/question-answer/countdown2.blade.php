@@ -360,7 +360,7 @@
                                                                                                                     <th class="hidden-xs">Sl</th>
                                                                                                                     <th>Option</th>
                                                                                                                     <th>Answered</th>
-                                                                                                                    <th>Answer Percantage</th>
+                                                                                                                    <th>Answer Percentage</th>
                                                                                                                 </tr>
                                                                                                                 </thead>
                                                                                                                 <tbody>
@@ -659,7 +659,7 @@
                                                                                                                     <th class="hidden-xs">Sl</th>
                                                                                                                     <th>Option</th>
                                                                                                                     <th>Answered</th>
-                                                                                                                    <th>Answer Percantage</th>
+                                                                                                                    <th>Answer Percentage</th>
                                                                                                                 </tr>
                                                                                                                 </thead>
                                                                                                                 <tbody>
@@ -926,7 +926,7 @@
                                                                                                                     <th class="hidden-xs">Sl</th>
                                                                                                                     <th>Option</th>
                                                                                                                     <th>Answered</th>
-                                                                                                                    <th>Answer Percantage</th>
+                                                                                                                    <th>Answer Percentage</th>
                                                                                                                 </tr>
                                                                                                                 </thead>
                                                                                                                 <tbody>
@@ -1216,7 +1216,7 @@
 
 
 
-    // question Modal
+     {{--question Modal--}}
 
     <div class="modal fade" id="perticipateModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
         <div class="modal-dialog modal-log" role="document" style="display: flex; justify-content: center;">

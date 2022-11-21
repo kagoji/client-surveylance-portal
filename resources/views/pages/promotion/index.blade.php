@@ -89,7 +89,7 @@
                                     </div>
                                     <div class="itemInfo">
                                         <h5>Broadcast</h5>
-                                        <p>Sms Email Both that based on your interest.</p>
+                                        <p>Both SMS and Email depending on your interest.</p>
                                     </div>
                                 </div>
                             </div>
@@ -105,7 +105,7 @@
                                 </div>
                                 <div class="itemInfo">
                                     <h5>Purchase Opinion </h5>
-                                    <p>Build your package from as your opinion.</p>
+                                    <p>Create your package form the way you want.</p>
                                 </div>
                             </div>
                         </div>

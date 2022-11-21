@@ -19,7 +19,7 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="default-colour">Corelation Report</h1>
+                        <h1 class="default-colour">Correlation Report</h1>
                     </div>
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
@@ -357,7 +357,7 @@
 												<th class="hidden-xs">Sl</th>
 												<th>Option</th>
 												<th>Answered ({{isset($question_summery['total_check_content'])? $question_summery['total_check_content'] : ''}})</th>
-												<th>Answer Percantage</th>
+												<th>Answer Percentage</th>
 											</tr>
 										</thead>
 										<tbody>
@@ -469,7 +469,7 @@
                                                                         <th>Answered
                                                                         <!-- ({{isset($question_summery['total_check_content'])? $question_summery['total_check_content'] : ''}}) -->
                                                                         </th>
-                                                                        <th>Answer Percantage</th>
+                                                                        <th>Answer Percentage</th>
                                                                     </tr>
                                                                     </thead>
                                                                     <tbody>
