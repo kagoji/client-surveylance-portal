@@ -70,7 +70,7 @@
                                                 </td>
 
                                                 <td>
-                                                    <form action="/question1/1" id="delete_form_{{1}}" method="POST">
+                                                    <form action="/promotion-delete/{{$allPromotion->id}}" id="delete_form_{{$allPromotion->id}}" method="POST">
                                                         @csrf
                                                         @method('delete')
 
@@ -107,7 +107,7 @@
 
                                                                 <div class="dropdown-divider"></div>
                                                                 <?php if ($allPromotion->plan_paymnet_status=='due'){ ?>
-                                                                <a class="dropdown-item submit" onclick="deleteBox({{1}})" type="submit">
+                                                                <a class="dropdown-item submit" onclick="deleteBox({{$allPromotion->id}})" type="submit">
                                                                     <i class="fa fa-trash"></i> Delete
                                                                 </a>
                                                                 <?php } ?>

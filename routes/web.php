@@ -128,6 +128,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/promotion-pdf-detail/{id}', 'promotionPlaneController@generatePDF')->name('generate-pdf');
     Route::post('/purchase-opinion-store', 'promotionPlaneController@storePurchaseOpinion')->name('purchase-opinion-store');
     Route::post('/purchase-broadcast-store', 'promotionPlaneController@storePurchaseBroadcast')->name('purchase-broadcast-store');
+    Route::delete('/promotion-delete/{id}', 'promotionPlaneController@promotionDelete')->name('promotion-delete');
 });
 
 

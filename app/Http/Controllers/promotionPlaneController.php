@@ -95,4 +95,19 @@ class promotionPlaneController extends Controller
         $allPromotions = $this->promotion->getAllPromotion();
         return view('pages.promotion.all_promotion',compact('allPromotions'));
     }
+
+    public function promotionDelete($id){
+        echo $id;
+        try{
+            $question = Promotion::find($id);
+            $question->delete();
+            \App\Model\Campaign::SurveyPortalCacheClear();
+            return back()->with('success', 'Promotion Was Deleted Successfully!');
+        }catch (\Exception $e) {
+            dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Something wrong!!!'];
+        }
+    }
 }
