@@ -283,7 +283,7 @@ class QuestionAnswerController extends Controller
         $user = Auth::user();
 
         $campaign = Campaign::where('id',$question_info->question_campaign_id)->first();
-        if($user->id != $campaign->campaign_requester_id){
+        if(isset($campaign) && $user->id != $campaign->campaign_requester_id){
             return back()->with('error_msg', 'Invalid Question Option!');
         }
 
@@ -2031,7 +2031,7 @@ class QuestionAnswerController extends Controller
             if(isset($_GET['search_campaign_id'])){
             $campaign_id = $_GET['search_campaign_id'];
             $campaign = \App\Campaign::where('id',$campaign_id)->first();
-            if($user->id != $campaign->campaign_requester_id){
+            if(isset($campaign) && $user->id != $campaign->campaign_requester_id){
                 return back()->with('errormessage', 'Invalid Campaign!');
             }}
 
