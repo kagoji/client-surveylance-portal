@@ -175,7 +175,7 @@
                                                             <tr>
                                                                 <th class="hidden-xs">Sl</th>
                                                                 <th>Option</th>
-                                                                <th>Answer Percantage</th>
+                                                                <th>Answer Percentage</th>
                                                             </tr>
                                                             </thead>
                                                             <tbody>
@@ -247,7 +247,7 @@
                                                             <tr>
                                                                 <th class="hidden-xs">Sl</th>
                                                                 <th>Option</th>
-                                                                <th>Answer Percantage</th>
+                                                                <th>Answer Percentage</th>
                                                             </tr>
                                                             </thead>
                                                             <tbody>
@@ -316,7 +316,7 @@
                                                             <tr>
                                                                 <th class="hidden-xs">Sl</th>
                                                                 <th>Option</th>
-                                                                <th>Answer Percantage</th>
+                                                                <th>Answer Percentage</th>
                                                             </tr>
                                                             </thead>
                                                             <tbody>
