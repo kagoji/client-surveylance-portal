@@ -870,10 +870,10 @@ class QuestionAnswerController extends Controller
                 $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
 
 
-                $total_content= \DB::table('question_answer_tbl')
-                    ->where('answer_question_id',$answer_question_id)->count();
-                /*$total_content_check = ($total_content != 0 )? $total_content : 1;*/
-                $total_content_check = ($question_answer_option_1+$question_answer_option_2+$question_answer_option_3+$question_answer_option_4+$question_answer_option_5+$question_answer_option_6+$question_answer_option_7+$question_answer_option_8+$question_answer_option_9+$question_answer_option_10+$question_answer_option_11);
+                /*$total_content= \DB::table('question_answer_tbl')
+                    ->where('answer_question_id',$answer_question_id)->count();*/
+                $total_content = ($question_answer_option_1+$question_answer_option_2+$question_answer_option_3+$question_answer_option_4+$question_answer_option_5+$question_answer_option_6+$question_answer_option_7+$question_answer_option_8+$question_answer_option_9+$question_answer_option_10+$question_answer_option_11);
+                $total_content_check = ($total_content != 0 )? $total_content : 1;
 
                 $option_1_percent = round((($question_answer_option_1 / $total_content_check)*100), 2);
                 $option_2_percent = round((($question_answer_option_2 / $total_content_check)*100), 2);
@@ -2222,8 +2222,8 @@ class QuestionAnswerController extends Controller
                             $total_content= \DB::table('question_answer_tbl')
                                 ->where('answer_question_id',$answer_question_id)->count();
                             $data['total_content'] = $total_content;
-//                            $total_content_check = ($total_content != 0 )? $total_content : 1;
-                            $total_content_check = ($question_answer_option_1+$question_answer_option_2+$question_answer_option_3+$question_answer_option_4+$question_answer_option_5+$question_answer_option_6+$question_answer_option_7+$question_answer_option_8+$question_answer_option_9+$question_answer_option_10+$question_answer_option_11);
+                            $total_content = ($question_answer_option_1+$question_answer_option_2+$question_answer_option_3+$question_answer_option_4+$question_answer_option_5+$question_answer_option_6+$question_answer_option_7+$question_answer_option_8+$question_answer_option_9+$question_answer_option_10+$question_answer_option_11);
+                            $total_content_check = ($total_content != 0 )? $total_content : 1;
                             $data['total_content_check'] = ($total_content != 0 )? $total_content : 1;
 
                             $data['answer_question_id'] = $answer_question_id;
