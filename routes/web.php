@@ -95,6 +95,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/question/campaign/participate/countdown',array('as'=>'Campaign Survey Countdown' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getAllQuestionContentCountdown'));
     Route::get('/corelation/report',array('as'=>'Corelation Report' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@CorelationReport'));
     Route::get('/corelation/report/excel',array('as'=>'Corelation Excel Report' , 'desc'=>'export excel', 'uses' =>'AnalyticReportController@CorelationReportExcel'));
+    Route::get('/corelation/user/details/{campaign_id}/{question_id}/{option}/{independent_question}/{independent_option}',array('as'=>'Corelation Wise Participate' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@CorelationUserDetails'));
     Route::get('/ajax/get/answer/by/question-{question_id}',array('as'=>'Answer List' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@AjaxGetAnswer'));
     Route::get('/ajax/get/question/by/campaign-{campaign_id}',array('as'=>'Question List' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@AjaxGetQuestion'));
     Route::get('/nps/report',array('as'=>'NPS Report' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@NpsReport'));

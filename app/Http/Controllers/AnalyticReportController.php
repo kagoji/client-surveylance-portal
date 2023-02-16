@@ -1154,7 +1154,7 @@ class AnalyticReportController extends Controller
      *********************************************/
     public function CorelationUserDetails($campaign_id, $question_id, $option, $independent_question, $independent_option)
     {
-        try{
+//        try{
 
             if(!empty($campaign_id)){
 
@@ -1264,7 +1264,7 @@ class AnalyticReportController extends Controller
                         $answer_user_info= \App\QuestionAnswer::where('answer_question_id',$independent_question)
                             ->where('answer_participate_mobile', '!=', '')
                             ->whereIn('question_answer_tbl.answer_participate_mobile', $main_user_info)
-                            ->where(function($query) use($question_info, $independent_option){
+                            ->where(function($query) use($question_info, $independent_option, $question_answer_option){
                                 if(isset($question_info->question_option_1) && ($question_info->question_option_1 == $independent_option)){
                                     $query->where(function ($q) use($independent_option){
                                         $q->where('question_answer_option_1', $independent_option);
@@ -1352,11 +1352,11 @@ class AnalyticReportController extends Controller
             $data['page_desc'] = $this->page_desc;
             return view('pages.analytic-report.corelation-user-details',$data);
  
-        }catch (\Exception $e){
+        /*}catch (\Exception $e){
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return redirect()->back()->with('errormessage','Something wrong happend');
-        }
+        }*/
     }
 
 
