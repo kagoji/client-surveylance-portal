@@ -69,12 +69,12 @@
                                                             </div>
                                                         </div>
 
-                                                        <div class="form-group row">
+                                                        {{--<div class="form-group row">
                                                             <label class="col-form-label col-sm-4" for="inputSuccess"> Question Image </label>
                                                             <div class="col-sm-8">
                                                                 <input type="file" accept="image/*"  name="question_image" class="form-control " id="question_image" accept="image/png, image/gif, image/jpeg">
                                                             </div>
-                                                        </div>
+                                                        </div>--}}
 
                                                         {{--<div class="form-group row">
                                                             <label class="col-sm-8 col-form-label" for="inputSuccess"> Surveyor can skip this question </label>
@@ -155,7 +155,7 @@
                                                                     <option value="mcq" {{ $question_detail->answer_type == 'mcq' && $question_detail->question_type == 'single' ? 'selected' : '' }}>Question with single answer</option>
                                                                     <option value="checkbox" {{ $question_detail->answer_type == 'mcq' && $question_detail->question_type == 'multi' ? 'selected' : '' }}>Question With multiple answer</option>
                                                                     <option value="rating" {{ $question_detail->answer_type == 'rating' ? 'selected' : '' }}>Classification according to grade between 1 to 10</option>
-                                                                    <option value="matrix" {{ $question_detail->answer_type == 'matrix' ? 'selected' : '' }}>Matrix</option>
+{{--                                                                    <option value="matrix" {{ $question_detail->answer_type == 'matrix' ? 'selected' : '' }}>Matrix</option>--}}
                                                                     <option value="dropdown" {{ $question_detail->answer_type == 'dropdown' ? 'selected' : '' }}>List Option With Drop-down</option>
                                                                     <option value="image" {{ $question_detail->answer_type == 'image' ? 'selected' : '' }}>Quuestion Option With Image</option>
                                                                     {{--<option value="flash_image" {{ $question_detail->answer_type == 'flash_image' ? 'selected' : '' }}>Flash Image</option>--}}
@@ -165,7 +165,7 @@
                                                                 </select>
                                                             </div>
                                                         </div>
-                                                        <div class="form-group row">
+                                                        {{--<div class="form-group row">
                                                             <label class="col-form-label col-sm-4" for="inputSuccess"> Question Type{{$question_detail->question_type}}<span style="color: red">*</span> </label>
                                                             <div class="col-sm-8" id="question_type_div">
                                                                 <select class="custom-select" name="question_type" id="question_type" required>
@@ -176,7 +176,7 @@
                                                                     <option value="single" {{ $question_detail->question_type == 'single' ? 'selected' : '' }}>Single</option>
                                                                 </select>
                                                             </div>
-                                                        </div>
+                                                        </div>--}}
 
                                                         <?php
                                                         $btn_value = 1; ?>

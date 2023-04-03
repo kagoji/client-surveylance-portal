@@ -58,12 +58,12 @@
                                                     </div>
 
 
-                                                    <div class="form-group formBox">
+                                                    {{--<div class="form-group formBox">
                                                         <label class="col-form-label" for="inputSuccess"> Question Image</label>
                                                         <div class="formInput">
                                                             <input type="file" name="question_image" class="form-control " id="question_image" accept="image/png, image/gif, image/jpeg">
                                                         </div>
-                                                    </div>
+                                                    </div>--}}
 
                                                     {{--<div class="form-group row">
                                                             <label class="col-sm-8 col-form-label" for="inputSuccess"> Surveyor can skip this question </label>
@@ -148,7 +148,7 @@
                                                                 <option value="mcq">Question with single answer</option>
                                                                 <option value="checkbox">Question With multiple answer</option>
                                                                 <option value="rating">Classification according to grade between 1 to 10</option>
-                                                                <option value="matrix">Matrix</option>
+                                                                {{--<option value="matrix">Matrix</option>--}}
                                                                 <option value="dropdown">List Option With Drop-down</option>
                                                                 <option value="image">Question Option With Image</option>
                                                                 {{--<option value="flash_image">Flash Image</option>--}}
@@ -157,7 +157,7 @@
                                                         </div>
                                                     </div>
 
-                                                    <div class="form-group formBox">
+                                                    {{--<div class="form-group formBox">
                                                         <label class="col-form-label" for="inputSuccess"> Question Type </label>
                                                         <div class="formInput" id="question_type_div">
                                                             <select readonly class="custom-select" name="question_type" id="question_type" required>
@@ -166,7 +166,7 @@
                                                                 <option value="single">Single</option>
                                                             </select>
                                                         </div>
-                                                    </div>
+                                                    </div>--}}
 
                                                     <div id="op_div">
                                                         <div class="optionSection" id="optionSection">

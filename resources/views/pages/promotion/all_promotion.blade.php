@@ -40,12 +40,12 @@
                                         <tr>
                                             <th style="width: 10px">SERIAL</th>
                                             <th>CAMPAIGN NAME</th>
-                                            <th>PLANE NAME</th>
+                                            <th>PLAN NAME</th>
                                             <th>TARGET USER</th>
                                             {{--<th>SUB TOTAL COST</th>--}}
                                             {{--<th>SERVICE COST</th>--}}
                                             <th>GROSS TOTAL COST</th>
-                                            <th>PLANE STATUS</th>
+                                            <th>PLAN STATUS</th>
                                             <th>PAYMENT STATUS</th>
                                             <th>INVOICE</th>
                                             <th style="width: 160px">OPTION</th>
