@@ -41,7 +41,7 @@
                                                             </div>
                                                             <input type="text" name="fast_name" class="form-control" placeholder="Fast Name" value="{{ old('fast_name') }}" required>
                                                             @error('fast_name')
-                                                            <p class="alert alert-danger">{{ $message }}</p>
+                                                            <p class="alert alert-danger error-text">{{ $message }}</p>
                                                             @enderror
                                                         </div>
                                                     </div>
