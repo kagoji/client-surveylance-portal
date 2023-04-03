@@ -258,7 +258,7 @@
                                                 </div>
                                                 <div class="col-md-6">
                                                     <div class="image" >
-                                                        <img src="{{asset($campaign->campaign_image)}}" height="80px" id="campaign_image_view" width="80px" class="img-circle elevation-2" alt="User Image" >
+                                                        <img src="{{asset($campaign->campaign_image)}}" height="80px" id="blah"  width="80px" class="img-circle elevation-2" alt="User Image" >
 
                                                     </div>
                                                 </div>

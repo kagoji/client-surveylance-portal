@@ -151,13 +151,17 @@
                                                             <div class="col-sm-8">
                                                                 <select class="custom-select" name="answer_type" id="answer_type" required>
                                                                     <option value="">Select</option>
-                                                                    <option value="mcq" {{ $question_detail->answer_type == 'mcq' ? 'selected' : '' }}>MCQ</option>
-                                                                    <option value="rating" {{ $question_detail->answer_type == 'rating' ? 'selected' : '' }}>Rating</option>
+
+                                                                    <option value="mcq" {{ $question_detail->answer_type == 'mcq' && $question_detail->question_type == 'single' ? 'selected' : '' }}>Question with single answer</option>
+                                                                    <option value="checkbox" {{ $question_detail->answer_type == 'mcq' && $question_detail->question_type == 'multi' ? 'selected' : '' }}>Question With multiple answer</option>
+                                                                    <option value="rating" {{ $question_detail->answer_type == 'rating' ? 'selected' : '' }}>Classification according to grade between 1 to 10</option>
                                                                     <option value="matrix" {{ $question_detail->answer_type == 'matrix' ? 'selected' : '' }}>Matrix</option>
-                                                                    <option value="dropdown" {{ $question_detail->answer_type == 'dropdown' ? 'selected' : '' }}>Dropdown</option>
-                                                                    <option value="image" {{ $question_detail->answer_type == 'image' ? 'selected' : '' }}>Image</option>
-                                                                    <option value="flash_image" {{ $question_detail->answer_type == 'flash_image' ? 'selected' : '' }}>Flash Image</option>
-                                                                    <option value="slider" {{ $question_detail->answer_type == 'slider' ? 'selected' : '' }}>Slider</option>
+                                                                    <option value="dropdown" {{ $question_detail->answer_type == 'dropdown' ? 'selected' : '' }}>List Option With Drop-down</option>
+                                                                    <option value="image" {{ $question_detail->answer_type == 'image' ? 'selected' : '' }}>Quuestion Option With Image</option>
+                                                                    {{--<option value="flash_image" {{ $question_detail->answer_type == 'flash_image' ? 'selected' : '' }}>Flash Image</option>--}}
+                                                                    <option value="slider" {{ $question_detail->answer_type == 'slider' ? 'selected' : '' }}>Range Between 1 to 10</option>
+
+
                                                                 </select>
                                                             </div>
                                                         </div>

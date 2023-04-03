@@ -133,7 +133,7 @@
                                             <div class="form-group formBox">
                                                 <label class="col-form-label" for="inputSuccess"> Campaign Total Cost <span style="color: red">*</span></label>
                                                 <div class="formInput">
-                                                    <input type="number" min="0" max="999999" value="{{ old('campaign_total_cost') }}" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign total cost in BDT" required>
+                                                    <input type="number" min="1" max="999999" value="{{ old('campaign_total_cost') }}" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign total cost in BDT" required>
                                                     @error('campaign_total_cost')
                                                     <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
@@ -186,7 +186,7 @@
                                                 <label class=" col-form-label" for="inputSuccess"> Campaign Zone Detail <span style="color: red">*</span></label>
                                                 <div class="formInput campaign_zone_div">
                                                     {{--<input type="text" value="{{ old('campaign_zone') }}" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail">--}}
-                                                    <select id="campaign_zone" name="campaign_zone[]" required multiple class="form-control" >
+                                                    <select id="campaign_zone" name="campaign_zone[]" required="true" multiple class="form-control" >
                                                         {{--<option value="all">All</option>--}}
                                                         @forelse($districts as $key=>$district)
                                                         <option value="{{$district->id}}">{{$district->district_name}}</option>
@@ -194,6 +194,8 @@
                                                             <option value="">Empty</option>
                                                         @endforelse
                                                     </select>
+
+                                                    <span style="margin-top: 2px" id="location_zone_text"></span>
 
                                                     @error('campaign_zone')
                                                     <div class="alert alert-danger">{{ $message }}</div>
@@ -250,6 +252,7 @@
                                                         <div id="campaign_image_err" class="alert alert-danger">{{ $message }}</div>
                                                         @enderror
                                                     </div>
+                                                    <span style="margin-top: 2px" id="location_image_text"></span>
                                                 </div>
                                                 <div class="col-sm-4 formInput">
                                                     <div class="form-group formBox">
@@ -388,7 +391,7 @@
         if (fileSize > 2) {
             swal("File size exceeds 2 MiB");
             $(campaign_image).val(''); //for clearing with Jquery
-            document.getElementById('blah').src="{{asset('/assets/images/no_image.png')}}";
+            document.getElementById('blah').src="'/assets/images/no_image.png'";
         } else {
             const [file] = campaign_image.files
             if (file) {
@@ -452,6 +455,50 @@
         //     $("#YourMultiSelectId").multiselect("deselectAll", true);
         //     $("#YourMultiSelectId").multiselect('updateButtonText');
         // });
+    });
+
+
+    $('#survey_info').click(function() {
+        var location_zone = $('#campaign_zone :selected').val()??'null';
+        var location_image = $('#campaign_image').val()??'null';
+
+        var locationImageLength = location_image.length;
+
+        if (location_zone === "null") {
+            $("#campaign_zone").focus();
+            $("#location_zone_text").css({
+                // "border": "2px solid red";
+                "color": "red"
+            });
+            $("#location_zone_text").text('This Field Is Required');
+        } else {
+            $("#location_zone_text").css({
+                "border": "2px solid white"
+            });
+            $("#location_zone_text").text('');
+        }
+
+        if (locationImageLength == 0) {
+            alert('no image');
+            $("#campaign_image").focus();
+            $("#location_image_text").css({
+                // "border": "2px solid red";
+                "color": "red"
+            });
+            $("#location_image_text").text('This Field Is Required');
+        } else {
+            alert('image');
+            $("#location_image_text").css({
+                "border": "2px solid white"
+            });
+            $("#location_image_text").text('');
+        }
+    });
+
+    $('#campaign_data').validate({
+        rules: {
+            "location_zone[]": "required"
+        }
     });
 
 

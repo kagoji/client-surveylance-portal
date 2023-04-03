@@ -107,14 +107,14 @@ class questionController extends Controller
             $session = $this->question->questionSession($success);
 
             if($request->save_question=='save_publish'){
-                session()->forget('last_question');
-                session()->forget('question_array');
+//                session()->forget('last_question');
+//                session()->forget('question_array');
                 return $this->publishQuestion($request->question_campaign_id);
 //                return redirect('/publish-question');
             }elseIf($request->save_question=='save_complete'){
                 session()->forget('last_question');
                 session()->forget('question_array');
-                return redirect('/campaign-question-list/campaign/'.$request->question_campaign_id);
+                return redirect('/campaign-question-list/campaign/'.$request->question_campaign_id)->with('success', 'Question Save Successfully!');
             }else{
                 $campaign_detail = Campaign::where('id',$request->question_campaign_id)->first();
                 return redirect('/question/create/?campaign_category='.$request->question_campaign_id);

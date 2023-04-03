@@ -215,7 +215,7 @@
                                                             <div class="form-group formBox">
                                                                 <label class="col-form-label" for="inputSuccess"> Target User</label>
                                                                 <div class="formInput">
-                                                                    <input type="number" name="target_user" class="form-control " id="target_user" placeholder="Target User">
+                                                                    <input type="number" name="target_user" min="1" class="form-control " id="target_user" placeholder="Target User">
                                                                     <span id="target_user_text" style="color: red"></span>
                                                                 </div>
                                                             </div>
@@ -439,6 +439,11 @@
                             "border": "2px solid red"
                         });
                         $("#target_user_text").text('This Field Is Required');
+                    } else if(target_user <= 0){
+                        $("#target_user").css({
+                            "border": "2px solid red"
+                        });
+                        $("#target_user_text").text('Target user must be grater than 0');
                     }else{
                         buttonValue.value = "information";
                         buttonValueBack.value = "information";
@@ -451,7 +456,7 @@
 
                 }else if(buttonValue.value === "information"){
                     var gender = $('input[name="gender"]:checked').val()??'null';
-                    var age_group = $('#age_group :selected').val();
+                    var age_group = $('#age_group :selected').val()??'null';
                     var location_zone = $('#location_zone :selected').val()??'null';
                     var profession = $('#profession :selected').val()??'null';
 
@@ -465,7 +470,7 @@
                             "border": ""
                         });
                         $("#gender_info_text").text('');
-                    }if (age_group === "") {
+                    }if (age_group === "null") {
                         $("#age_group").css({
                             "border": "2px solid red"
                         });
