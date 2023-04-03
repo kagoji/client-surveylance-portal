@@ -479,7 +479,6 @@
         }
 
         if (locationImageLength == 0) {
-            alert('no image');
             $("#campaign_image").focus();
             $("#location_image_text").css({
                 // "border": "2px solid red";
@@ -487,7 +486,6 @@
             });
             $("#location_image_text").text('This Field Is Required');
         } else {
-            alert('image');
             $("#location_image_text").css({
                 "border": "2px solid white"
             });
