@@ -209,7 +209,8 @@ class userRegistrationController extends Controller
             if($check_otp == true){
                 $register_user = $this->user->userSave($data);
                 $register_client = $this->user->clientSave($data);
-                $credentials = array('email'=>$data[0]['email'],'password'=>$data[0]['password'],'user_role'=>'client');
+//                $credentials = array('email'=>$data[0]['email'],'password'=>$data[0]['password'],'user_role'=>'client');
+                $credentials = array('user_mobile'=>$data[0]['user_mobile'],'password'=>$data[0]['password'],'user_role'=>'client');
 //            $credentials = $request->only('email', 'password');
                 if (Auth::attempt($credentials)) {
                     return view('pages.welcome_user');

@@ -423,6 +423,8 @@
                     var target_user = $("#target_user").val();
                     var campaign = $("#campaign").val();
 
+                    alert(campaign);
+
                     if (campaign === "") {
                         $("#campaign").css({
                             "border": "2px solid red"
@@ -445,6 +447,12 @@
                         });
                         $("#target_user_text").text('Target user must be grater than 0');
                     }else{
+                        $("#target_user_text").text('');
+                        $("#target_user").css({
+                            "border": ""
+                        });
+                    }
+                    if(campaign != "" && target_user > 0){
                         buttonValue.value = "information";
                         buttonValueBack.value = "information";
                         move(67);

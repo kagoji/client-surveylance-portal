@@ -205,7 +205,7 @@
                                                             <div class="form-group formBox">
                                                                 <label class="col-form-label" for="inputSuccess"> Target User</label>
                                                                 <div class="formInput">
-                                                                    <input type="number" min="1" name="target_user" class="form-control " id="target_user" placeholder="Target User">
+                                                                    <input type="number" min="1" name="target_user" class="form-control " id="target_user" required placeholder="Target User">
                                                                     <span id="target_user_text" style="color: red"></span>
                                                                 </div>
                                                             </div>
@@ -606,8 +606,7 @@
                         }
                     }
 
-                    if (target_user != "" && target_user > 0 && package === "sms" || package === "email" ){
-                        // alert('sdsdsd1');
+                    if (campaign != "" && target_user != "" && target_user > 0 && (package === "sms" || package === "email") ){
                         // alert(target_user);
                         buttonValue.value = "information";
                         buttonValueBack.value = "information";
@@ -616,8 +615,7 @@
                         $('#target_information').show();
                         $('#promotion_btn_back').show();
                         $("#acc_2").addClass("active");
-                    } else if(target_user!="" && target_user >0 && package === "both" && $('input[name="package_type"]:checked').length != 0){
-                        // alert('sdsdsd2');
+                    } else if(campaign != "" && target_user!="" && target_user >0 && package === "both" && $('input[name="package_type"]:checked').length != 0){
                         if (package_type==='percentage' && percentage_sms != "" && percentage_email != '') {
                             buttonValue.value = "information";
                             buttonValueBack.value = "information";
@@ -627,7 +625,6 @@
                             $('#promotion_btn_back').show();
                             $("#acc_2").addClass("active");
                         } else if (package_type==='fixed' && fixed_sms != "" && fixed_email != '') {
-                            // alert('sdsdsd3');
                             buttonValue.value = "information";
                             buttonValueBack.value = "information";
                             move(67);
@@ -636,7 +633,6 @@
                             $('#promotion_btn_back').show();
                             $("#acc_2").addClass("active");
                         }else{
-                            // alert('sdsdsd4');
                             move(33);
                             $('#package_detail').show();
                             $('#target_information').hide();
@@ -644,7 +640,6 @@
                             $("#acc_2").removeClass("active");
                         }
                     }else{
-                        // alert('sdsdsd5');
                         move(33);
                         $('#package_detail').show();
                         $('#target_information').hide();
