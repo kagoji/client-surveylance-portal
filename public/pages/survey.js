@@ -229,19 +229,14 @@ $(document).ready(function() {
                 "border": "2px solid red"
             });
             $("#campaign_physical_prize_status").text('This Field Is Required');
-        } else if (campaign_physical_prize == 0) {
-            $("#campaign_physical_prize").css({
-                "border": "2px solid red"
-            });
-            $("#campaign_physical_prize_status").text('Total cost Must Be Greater Than 0');
-        }else if (campaign_zone === "null") {
+        } else if (campaign_zone === "null") {
             $("#campaign_zone").css({
                 "border": "2px solid red"
             });
             $("#campaign_zone_status").text('This Field Is Required');
         }else {
             $('#survey-modal').modal('hide');
-            $('#modalDescription').modal('show');
+            // $('#modalDescription').modal('show');
         }
 
 
@@ -259,8 +254,7 @@ $(document).ready(function() {
         $("#campaign_total_num_of_zone2").val(campaign_total_num_of_zone);
 
 
-        if (campaign_title !== "" && campaign_start_date !== "" && campaign_end_date !== "" && campaign_category !== "" && campaign_num_of_days !== "" && campaign_for !== "" && target_user_type !== "" && campaign_target_user >0 && campaign_target_user !== "" && campaign_total_cost !== "" && campaign_physical_prize !== "" && campaign_physical_prize >0 && campaign_zone === "null") {
-            alert('sdsd');
+        if (campaign_title !== "" && campaign_start_date !== "" && campaign_end_date !== "" && campaign_category !== "" && campaign_num_of_days !== "" && campaign_for !== "" && target_user_type !== "" && campaign_target_user >0 && campaign_target_user !== "" && campaign_total_cost !== "" && campaign_physical_prize !== "" && campaign_zone !== "null") {
 
             $('#modalDescription').modal('show');
         }
