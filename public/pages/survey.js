@@ -107,7 +107,8 @@ $(document).ready(function() {
         var target_user_type = $('#target_user_type :selected').val();
         var campaign_target_user = $("#campaign_target_user").val();
         var campaign_physical_prize = $("#campaign_physical_prize").val();
-        var campaign_zone = $("#campaign_zone").val();
+        // var campaign_zone = $("#campaign_zone").val();
+        var campaign_zone = $('#campaign_zone :selected').val()??'null';
 
 
 
@@ -133,6 +134,10 @@ $(document).ready(function() {
         $(".campaign_for").css({
             "border": "1px solid #ced4da"
         });
+        $("#campaign_total_cost_status").text('');
+        $(".campaign_total_cost").css({
+            "border": "1px solid #ced4da"
+        });
         $("#campaign_for_status").text('');
         $(".target_user_type").css({
             "border": "1px solid #ced4da"
@@ -149,7 +154,17 @@ $(document).ready(function() {
         $("#campaign_total_cost").css({
             "border": "1px solid #ced4da"
         });
-        $("#campaign_total_cost_status").text('');
+
+        $("#campaign_physical_prize_status").text('');
+        $("#campaign_physical_prize").css({
+            "border": "1px solid #ced4da"
+        });
+
+        $("#campaign_zone_status").text('');
+        $("#campaign_zone").css({
+            "border": "1px solid #ced4da"
+        });
+
 
 
 
@@ -174,6 +189,16 @@ $(document).ready(function() {
                 "border": "2px solid red"
             });
             $("#campaign_end_date_status").text('This Field Is Required');
+        } else if (campaign_total_cost === "") {
+            $("#campaign_total_cost").css({
+                "border": "2px solid red"
+            });
+            $("#campaign_total_cost_status").text('This Field Is Required');
+        } else if (campaign_total_cost == 0) {
+            $("#campaign_total_cost").css({
+                "border": "2px solid red"
+            });
+            $("#campaign_total_cost_status").text('Total cost Must Be Greater Than 0');
         } else if (campaign_num_of_days === "") {
             $("#campaign_num_of_days").css({
                 "border": "2px solid red"
@@ -194,13 +219,29 @@ $(document).ready(function() {
                 "border": "2px solid red"
             });
             $("#campaign_target_user_status").text('This Field Is Required');
-        } else if (campaign_total_cost === "") {
-            $("#campaign_total_cost").css({
+        }  else if (campaign_target_user == 0) {
+            $("#campaign_target_user").css({
                 "border": "2px solid red"
             });
-            $("#campaign_total_cost_status").text('This Field Is Required');
-        } else {
+            $("#campaign_target_user_status").text('Target User Must Be Greater Than 0');
+        }else if (campaign_physical_prize === "") {
+            $("#campaign_physical_prize").css({
+                "border": "2px solid red"
+            });
+            $("#campaign_physical_prize_status").text('This Field Is Required');
+        } else if (campaign_physical_prize == 0) {
+            $("#campaign_physical_prize").css({
+                "border": "2px solid red"
+            });
+            $("#campaign_physical_prize_status").text('Total cost Must Be Greater Than 0');
+        }else if (campaign_zone === "null") {
+            $("#campaign_zone").css({
+                "border": "2px solid red"
+            });
+            $("#campaign_zone_status").text('This Field Is Required');
+        }else {
             $('#survey-modal').modal('hide');
+            $('#modalDescription').modal('show');
         }
 
 
@@ -218,7 +259,9 @@ $(document).ready(function() {
         $("#campaign_total_num_of_zone2").val(campaign_total_num_of_zone);
 
 
-        if (campaign_title !== "" && campaign_start_date !== "" && campaign_end_date !== "" && campaign_category !== "" && campaign_num_of_days !== "" && campaign_for !== "" && target_user_type !== "" && campaign_target_user !== "" && campaign_total_cost !== "") {
+        if (campaign_title !== "" && campaign_start_date !== "" && campaign_end_date !== "" && campaign_category !== "" && campaign_num_of_days !== "" && campaign_for !== "" && target_user_type !== "" && campaign_target_user >0 && campaign_target_user !== "" && campaign_total_cost !== "" && campaign_physical_prize !== "" && campaign_physical_prize >0 && campaign_zone === "null") {
+            alert('sdsd');
+
             $('#modalDescription').modal('show');
         }
     });

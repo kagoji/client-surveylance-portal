@@ -423,7 +423,6 @@
                     var target_user = $("#target_user").val();
                     var campaign = $("#campaign").val();
 
-                    alert(campaign);
 
                     if (campaign === "") {
                         $("#campaign").css({

@@ -71,7 +71,7 @@
                             <div class="form-group formBox">
                                 <label class="col-form-label" for="inputSuccess"> Campaign Total Cost <span style="color: red">*</span></label>
                                 <div class="formInput">
-                                    <input type="number" min="0" value="" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign total cost in BDT" required>
+                                    <input type="number" min="1" value="" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign total cost in BDT" required>
                                     <span id="campaign_total_cost_status" style="color: red"></span>
                                 </div>
                             </div>
@@ -118,6 +118,7 @@
                                 <label class="col-form-label" for="inputSuccess"> Campaign Physical Price </label>
                                 <div class="formInput">
                                     <input type="text" value="" name="campaign_physical_prize" class="form-control " id="campaign_physical_prize" placeholder="Cap/Mug/T-Shirt etc...." required>
+                                    <span id="campaign_physical_prize_status" style="color: red"></span>
                                 </div>
                             </div>
                         </div>
@@ -126,13 +127,14 @@
                                 <label class=" col-form-label" for="inputSuccess"> Campaign Zone Detail </label>
                                 <div class="formInput campaign_zone_div">
                                     <input type="hidden" value="" name="campaign_zone" class="form-control " id="campaign_zone12" placeholder="Campaign Zone Detail" required>
-                                    <select id="campaign_zone" name="campaign_zone2[]" multiple class="form-control" required>
+                                    <select id="campaign_zone" name="campaign_zone2[]" multiple class="form-control campaign_zone" required>
                                         @forelse($districts as $key=>$district)
                                             <option value="{{$district->id}}">{{$district->district_name}}</option>
                                         @empty
                                             <option value="">Empty</option>
                                         @endforelse
                                     </select>
+                                    <span id="campaign_zone_status" style="color: red"></span>
                                 </div>
                             </div>
                             {{--<div class="formInput campaign_zone_div">
