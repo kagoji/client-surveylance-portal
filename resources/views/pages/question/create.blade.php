@@ -420,7 +420,7 @@
                         <div class="row">
                             <div class="formInput col-md-8">
                                 <div class="campaign_image_Wrap">
-                                    <input type="file" accept="image/*" value="" name="question_option_1_image" class="form-control" onchange="show_image(1)" id="question_option_image_1" placeholder="Question Option 1" required>
+                                    <input type="file" accept="image/*" style="display: none;" value="" name="question_option_1_image" class="form-control" onchange="show_image(1)" id="question_option_image_1" placeholder="Question Option 1" required>
                                     <label for="question_option_image_1" class="campaign_image_label">
                                         <span>Upload Image</span>
                                     </label>

@@ -12,7 +12,7 @@ class categoryController extends Controller
     public function index(){
 //        $categories = Category::paginate(15);
         $categories = DB::select(DB::raw("SELECT category_tbl.*,(SELECT COUNT(*) FROM demo_question_tbl
-                      WHERE demo_question_tbl.question_category = category_tbl.id) AS TOTAL FROM category_tbl"));
+                      WHERE demo_question_tbl.question_category = category_tbl.id and demo_question_tbl.question_status = 1) AS TOTAL FROM category_tbl"));
 
 //        return $categories;
 
@@ -30,7 +30,7 @@ class categoryController extends Controller
     public function demoQuestionModal($id){
         session()->forget('campaign_category');
         Session::push('campaign_category',$id);
-        $demo_question_list = DB::table('demo_question_tbl')->where('question_category',$id)->get();
+        $demo_question_list = DB::table('demo_question_tbl')->where('question_category',$id)->where('question_status',1)->get();
 
 //        echo '<pre>';
 //        print_r($demo_question_list);
