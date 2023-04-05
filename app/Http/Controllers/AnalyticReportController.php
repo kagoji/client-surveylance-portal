@@ -183,7 +183,7 @@ class AnalyticReportController extends Controller
 
             }
 
-            $data['all_campaign'] =  \App\Campaign::where('campaign_requester_id',$user->id)->orderby('id','desc')->get();
+            $data['all_campaign'] =  \App\Campaign::where('campaign_requester_id',$user->id)->orderBy('campaign_name','ASC')->get();
             $data['page_title'] = $this->page_title;
             $data['page_desc'] = $this->page_desc;
             return view('pages.analytic-report.nps',$data);
@@ -358,7 +358,7 @@ class AnalyticReportController extends Controller
 
             }
 
-            $data['all_campaign'] =  \App\Campaign::where('campaign_requester_id',$user->id)->orderby('id','desc')->get();
+            $data['all_campaign'] =  \App\Campaign::where('campaign_requester_id',$user->id)->orderBy('campaign_name','ASC')->get();
             $data['page_title'] = $this->page_title;
             $data['page_desc'] = $this->page_desc;
             return view('pages.analytic-report.ces',$data);
@@ -510,7 +510,7 @@ class AnalyticReportController extends Controller
 
             }
 
-            $data['all_campaign'] =  \App\Campaign::where('campaign_requester_id',$user->id)->orderby('id','desc')->get();
+            $data['all_campaign'] =  \App\Campaign::where('campaign_requester_id',$user->id)->orderBy('campaign_name','ASC')->get();
             $data['page_title'] = $this->page_title;
             $data['page_desc'] = $this->page_desc;
             return view('pages.analytic-report.csat',$data);

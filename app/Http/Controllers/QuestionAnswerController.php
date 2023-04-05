@@ -150,7 +150,7 @@ class QuestionAnswerController extends Controller
 
             }
 
-            $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->get();
+            $data['all_campaign'] =  \App\Campaign::orderBy('campaign_name','ASC')->get();
 
             $data['page_title'] = $this->page_title;
             $data['page_desc'] = $this->page_desc;
@@ -1026,7 +1026,7 @@ class QuestionAnswerController extends Controller
     public function getAllCampaign()
     {
 
-        $all_content= \App\Campaign::where('campaign_status',1)->orderBy('id','DESC')->get();
+        $all_content= \App\Campaign::where('campaign_status',1)->orderBy('campaign_name','ASC')->get();
 
         $data['all_content'] = $all_content;
         $data['page_title'] = $this->page_title;
@@ -2291,7 +2291,7 @@ class QuestionAnswerController extends Controller
 
 
 
-            $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->where('campaign_requester_id',$user->id)->get();
+            $data['all_campaign'] =  \App\Campaign::orderBy('campaign_name','ASC')->where('campaign_requester_id',$user->id)->get();
             $data['page_title'] = $this->page_title;
             $data['page_desc'] = $this->page_desc;
             return view('pages.question-answer.countdown2',$data);
@@ -2347,7 +2347,7 @@ class QuestionAnswerController extends Controller
 
             }
 
-            $data['all_campaign'] =  \App\Campaign::orderby('id','desc')->get();
+            $data['all_campaign'] =  \App\Campaign::orderBy('campaign_name','ASC')->get();
             $data['page_title'] = $this->page_title;
             $data['page_desc'] = $this->page_desc;
             return view('pages.analytic-report.text-answer-report',$data);

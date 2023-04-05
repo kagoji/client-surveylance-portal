@@ -41,14 +41,14 @@
                                                         $campaign_id = isset($_GET['campaign_id'])?$_GET['campaign_id']:'' ;
                                                         ?>
 
-                                                        <select class="custom-select" name="question_published_status" id="question_published_status">
-                                                            <option value="">Select All Status</option>
+                                                        <select class="form-control search-select" name="question_published_status" id="question_published_status">
+                                                            <option value="">Select All Status </option>
                                                             <option value="{{ old('question_published_status','1') }}" {{ $status == '1' ? 'selected' : '' }}>Published</option>
                                                             <option value="{{ old('question_published_status','0') }}" {{ $status == '0' ? 'selected' : '' }}>Unpublished</option>
                                                         </select>
                                                     </div>
                                                     <div class="col-md-4">
-                                                        <select class="custom-select" name="campaign_id" id="campaign_id">
+                                                        <select class="custom-select search-select" name="campaign_id" id="campaign_id">
                                                             <option value="">Select All Campaign</option>
                                                             @foreach($campaigns as $campaign)
                                                                 <option value="{{ old('campaign_id',$campaign->id) }}" {{ $campaign_id == $campaign->id ? 'selected' : '' }}>{{$campaign->campaign_title}}</option>

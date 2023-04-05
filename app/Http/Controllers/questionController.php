@@ -29,7 +29,7 @@ class questionController extends Controller
     {
         try{
             $user = Auth::user();
-            $campaigns = Campaign::where('campaign_requester_id',$user->id)->get();
+            $campaigns = Campaign::where('campaign_requester_id',$user->id)->orderBy('campaign_name','ASC')->get();
             $campaign_array = array();
             foreach ($campaigns as $campaign){
                 array_push($campaign_array,$campaign->id);
@@ -260,7 +260,7 @@ class questionController extends Controller
     {
         try{
             $user = Auth::user();
-            $campaigns = Campaign::where('campaign_requester_id',$user->id)->get();
+            $campaigns = Campaign::where('campaign_requester_id',$user->id)->orderBy('campaign_name','ASC')->get();
             return view('pages.question.campaign', compact('campaigns'));
         }catch (\Exception $e) {
             dd($e->getMessage());
@@ -330,7 +330,7 @@ class questionController extends Controller
 
 //        return $request->all();
             $user = Auth::user();
-            $campaigns = Campaign::where('campaign_requester_id',$user->id)->get();
+            $campaigns = Campaign::where('campaign_requester_id',$user->id)->orderBy('campaign_name','ASC')->get();
 
             $questions = $this->question->getSelectedQuestionList($request);
 
@@ -353,7 +353,7 @@ class questionController extends Controller
             }
 
             $user = Auth::user();
-            $campaigns = Campaign::where('campaign_requester_id',$user->id)->get();
+            $campaigns = Campaign::where('campaign_requester_id',$user->id)->orderBy('campaign_name','ASC')->get();
             $questions = $this->question->getCampaignQuestionList($id);
             $campaign_id = $id;
 
