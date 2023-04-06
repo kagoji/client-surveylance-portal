@@ -137,7 +137,7 @@
                                             <div class="form-group formBox">
                                                 <label class="col-form-label" for="inputSuccess"> Campaign Total Cost <span style="color: red">*</span></label>
                                                 <div class="formInput">
-                                                    <input type="number" min="0" max="999999" value="{{ old('campaign_total_cost') }}" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign total cost in BDT" required>
+                                                    <input type="number" min="1" max="999999" value="{{ old('campaign_total_cost') }}" name="campaign_total_cost" class="form-control " id="campaign_total_cost" placeholder="Campaign total cost in BDT" required>
                                                     @error('campaign_total_cost')
                                                     <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
@@ -197,6 +197,7 @@
                                                             <option value="">Empty</option>
                                                         @endforelse
                                                     </select>
+                                                    <span style="margin-top: 2px" id="location_zone_text"></span>
 
                                                     @error('campaign_zone')
                                                     <div class="alert alert-danger">{{ $message }}</div>
@@ -253,6 +254,7 @@
                                                         <div id="campaign_image_err" class="alert alert-danger">{{ $message }}</div>
                                                         @enderror
                                                     </div>
+                                                    <span style="margin-top: 2px" id="location_image_text"></span>
                                                 </div>
                                                 <div class="col-sm-4 formInput">
                                                     <div class="form-group formBox">
@@ -445,6 +447,41 @@
             search: true,
             selectAll: true
         });
+    });
+
+    $('#survey_info').click(function() {
+        var location_zone = $('#campaign_zone :selected').val()??'null';
+        var location_image = $('#campaign_image').val()??'null';
+
+        var locationImageLength = location_image.length;
+
+        if (location_zone === "null") {
+            $("#campaign_zone").focus();
+            $("#location_zone_text").css({
+                // "border": "2px solid red";
+                "color": "red"
+            });
+            $("#location_zone_text").text('This Field Is Required');
+        } else {
+            $("#location_zone_text").css({
+                "border": "2px solid white"
+            });
+            $("#location_zone_text").text('');
+        }
+
+        if (locationImageLength == 0) {
+            $("#campaign_image").focus();
+            $("#location_image_text").css({
+                // "border": "2px solid red";
+                "color": "red"
+            });
+            $("#location_image_text").text('This Field Is Required');
+        } else {
+            $("#location_image_text").css({
+                "border": "2px solid white"
+            });
+            $("#location_image_text").text('');
+        }
     });
 </script>
 

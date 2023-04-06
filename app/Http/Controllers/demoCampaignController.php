@@ -57,7 +57,7 @@ class demoCampaignController extends Controller
 
             $campaign_category_id = Session::get('last_campaign_category');
             $campaign_name = Session::get('last_campaign_title');
-            $demo_question_list_store = DB::table('demo_question_tbl')->where('question_category',$request->campaign_category)->get();
+            $demo_question_list_store = DB::table('demo_question_tbl')->where('question_category',$request->campaign_category)->where('question_status',1)->get();
             if(count($demo_question_list_store)==0){
                 return redirect('/campaign')->with('error_msg', 'No question found for such type of category!');
             }else{
