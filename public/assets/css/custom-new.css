@@ -123,7 +123,7 @@
     background: #f8eede;
     padding: 60px 80px;
     border-radius: 14px;
-    min-height: 700px;
+    min-height: 765px;
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
@@ -477,7 +477,7 @@
     }
 
     .signUpWrap .signupContent .signupFormContent {
-        min-height: 400px;
+        min-height: 566px;
     }
 
     .createSurveyWrap .createSurveySingleItem {
