@@ -24,7 +24,7 @@
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             {{--<li class="breadcrumb-item"><a href="/home">Home</a></li>
-                            <li class="breadcrumb-item active">Corelation Report</li>--}}
+                            <li class="breadcrumb-item active">Correlation Report</li>--}}
                         </ol>
                     </div>
                 </div>
@@ -337,7 +337,7 @@
 
                                             <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                                             <h3 class="qTitle text-center">
-                                                        Corelation <?php echo$question_summery['question_option_11']; ?>
+                                                        Correlation <?php echo$question_summery['question_option_11']; ?>
                                                     </h3>
                                                 <div class="npsSingleBox borderGray br20 p20">
 
@@ -455,7 +455,7 @@
 
                                                             <div class="panel-head">
                                                                 <h3 class="qTitle text-center">
-                                                                    Corelation Answer List
+                                                                    Correlation Answer List
                                                                 </h3>
                                                             </div>
 

@@ -153,7 +153,8 @@ class questionRepository
             $file->move(public_path($path), $fileName);
         }
 //        return $new_file;
-        return $file_name = isset($new_file)?$new_file:'';
+        $currentURL = Request::root();
+        return $file_name = isset($new_file)?$currentURL.'/'.$new_file:'';
     }
 
     public function getQuestionPosition($campaign_id){

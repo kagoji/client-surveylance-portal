@@ -49,7 +49,7 @@ class campaignController extends Controller
     {
         try{
             $categorys = Category::where('category_status',1)->get();
-            $districts = DB::table('districts')->get();
+            $districts = DB::table('districts')->orderBy('district_name')->get();
             return view('pages/campaign/create',compact('categorys','districts'));
         }catch (\Exception $e) {
             dd($e->getMessage());
@@ -118,7 +118,7 @@ class campaignController extends Controller
             $user = Auth::user();
             $categorys = Category::where('category_status',1)->get();
             $campaign = Campaign::where('id',$id)->first();
-            $districts = DB::table('districts')->get();
+            $districts = DB::table('districts')->orderBy('district_name')->get();
             if($user->id != $campaign->campaign_requester_id){
                 return back()->with('error_msg', 'Invalid Campaign!');
             }

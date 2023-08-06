@@ -195,7 +195,8 @@
                                                                                id="question_{{ $demo_question->id }}_{{ $i }}">
                                                                         <label for="question_{{ $demo_question->id }}_{{ $i }}">
                                                                             <img
-                                                                                    src="{{$currentURL}}/{{ $demo_question->$options_image }}"
+                                                                                    {{--src="{{$currentURL}}/{{ $demo_question->$options_image }}"--}}
+                                                                                    src="{{ $demo_question->$options_image }}"
                                                                                     alt="{{ $demo_question->$options }}"
                                                                                     class="img-fluid">
                                                                         </label>
@@ -219,7 +220,7 @@
                                                                     @endphp
 
                                                                     @if (!empty($demo_question->question_image))
-                                                                        <img src="{{$currentURL}}/{{ $demo_question->question_image }}"
+                                                                        <img src="{{ $demo_question->question_image }}"
                                                                              alt="{{ $demo_question->question_title }}"
                                                                              class="img-fluid">
                                                                     @else

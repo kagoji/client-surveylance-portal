@@ -18,7 +18,7 @@
             <div class="container-fluid">
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1 class="default-colour">Corelation Question Participate List</h1>
+                        <h1 class="default-colour">Correlation Question Participate List</h1>
                     </div>
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
@@ -50,7 +50,7 @@
             <div class="panel panel-default btn-squared">
                 {{--<div class="panel-heading">
                     <i class="fa fa-external-link-square"></i>
-                    Corelation Question Participate List
+                    Correlation Question Participate List
                     <div class="panel-tools">
                         <a class="btn btn-xs btn-link panel-collapse collapses" href="#">
                         </a>

@@ -19,7 +19,7 @@ class surveyController extends Controller
     public function survey(){
         try{
             $categorys = Category::where('category_status',1)->get();
-            $districts = DB::table('districts')->get();
+            $districts = DB::table('districts')->orderBy('district_name')->get();
             return view('pages.survey.survey_view', compact('categorys','districts'));
         }catch (\Exception $e) {
             dd($e->getMessage());

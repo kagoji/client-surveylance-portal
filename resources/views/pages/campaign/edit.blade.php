@@ -217,7 +217,7 @@
                                                             <option value="">Empty</option>
                                                         @endforelse
                                                     </select>
-                                                    <span style="margin-top: 2px" id="location_zone_text">dsdsdsd</span>
+                                                    <span style="margin-top: 2px" id="location_zone_text"></span>
                                                     @error('campaign_zone')
                                                     <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
