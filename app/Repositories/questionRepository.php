@@ -37,9 +37,6 @@ class questionRepository
     {
         // TODO: Implement saveCampaign() method.
         try {
-
-
-
             $user = Auth::user();
             $question_srl = $this->getQuestionPosition($request->question_campaign_id);
             $ques_position = count($question_srl)>0?$question_srl[0]:$request->question_position;
