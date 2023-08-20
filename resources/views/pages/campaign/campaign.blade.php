@@ -10,6 +10,26 @@
         background-color:black;
         color:white;
     }
+
+    .imgSelectQuestion {
+        display: inline !important;
+    }
+
+    .imgSelectQuestion .imgSelectItem {
+        float: left;
+        width: 20%;
+    }
+
+    @media(max-width: 575px) {
+
+
+        .imgSelectQuestion .imgSelectItem {
+            float: left;
+            width: 33.3333%;
+        }
+
+
+    }
 </style>
 
 <div class="content-wrapper">
