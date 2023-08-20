@@ -38,6 +38,9 @@ class questionRepository
         // TODO: Implement saveCampaign() method.
         try {
 
+
+//            echo 'ggg';exit;
+
             $user = Auth::user();
             $question_srl = $this->getQuestionPosition($request->question_campaign_id);
             $ques_position = count($question_srl)>0?$question_srl[0]:$request->question_position;
@@ -54,6 +57,8 @@ class questionRepository
 
             if($request->hasFile('question_option_1_image')) {
                 $question_option_1_image = $this->imageUpload($request,'question_option_1_image');
+
+                echo $question_option_1_image;exit;
             }
             if($request->hasFile('question_option_2_image')) {
                 $question_option_2_image = $this->imageUpload($request,'question_option_2_image');
@@ -154,9 +159,9 @@ class questionRepository
 //        $fileName = time().'.'.$request->dis_file->getClientOriginalName();
             $file->move(public_path($path), $fileName);
         }
-//        return $new_file;
-        $currentURL = Request::root();
-        return $file_name = isset($new_file)?$currentURL.'/'.$new_file:'';
+        return isset($new_file)?$new_file:'';
+//        $currentURL = Request::root();
+//        return $file_name = isset($new_file)?$currentURL.'/'.$new_file:'';
     }
 
     public function getQuestionPosition($campaign_id){
