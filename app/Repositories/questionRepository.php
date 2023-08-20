@@ -39,7 +39,6 @@ class questionRepository
         try {
 
 
-//            echo 'ggg';exit;
 
             $user = Auth::user();
             $question_srl = $this->getQuestionPosition($request->question_campaign_id);
@@ -57,8 +56,6 @@ class questionRepository
 
             if($request->hasFile('question_option_1_image')) {
                 $question_option_1_image = $this->imageUpload($request,'question_option_1_image');
-
-                echo $question_option_1_image;exit;
             }
             if($request->hasFile('question_option_2_image')) {
                 $question_option_2_image = $this->imageUpload($request,'question_option_2_image');
