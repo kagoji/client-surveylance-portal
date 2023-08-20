@@ -539,7 +539,6 @@ class AnalyticReportController extends Controller
                                 ->get();
 
                 if(!empty($_GET['search_campaign_id']) && !empty($_GET['search_question_id']) && !empty($_GET['independent_question'])){
-
                     $select_campaign_info =  \App\Campaign::where('id',$_GET['search_campaign_id'])->first();
 
                     $compare_question_info= \DB::table('question_tbl')
@@ -549,6 +548,9 @@ class AnalyticReportController extends Controller
                     $question_info= \DB::table('question_tbl')
                                     ->where('id', $_GET['search_question_id'])
                                     ->first();
+
+
+//                    print_r($question_info). 'ddd';exit;
 
                     if(!empty($question_info)){
 
@@ -637,7 +639,6 @@ class AnalyticReportController extends Controller
                             ->orderby('question_answer_tbl.id','desc')
                             ->get()
                             ->toArray();
-
 
                         $total_content= \DB::table('question_answer_tbl')
                             ->where('answer_question_id',$main_question_id)
@@ -814,6 +815,7 @@ class AnalyticReportController extends Controller
                 }
 
             }
+
 
             $data['all_campaign'] =  \App\Campaign::where('campaign_requester_id',$user->id)->orderby('id','desc')->get();
             $data['page_title'] = $this->page_title;

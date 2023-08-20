@@ -10,7 +10,7 @@
                 <div class="card-header" >
                     <h3 style="text-align: center">OTP Verification: {{$success}}</h3>
                     @if(session('error')!='error')
-                    --}}{{--<div class="otp-color">Opt Expired After <span class="countdown"></span> Minutes</div>--}}{{--
+                    <div class="otp-color">Opt Expired After <span class="countdown"></span> Minutes</div>
                     <div>OTP Expires After 5 Minutes</div>
                     @endif
                 </div>
@@ -80,7 +80,7 @@
                                                         </div>
                                                     </div>
                                                     <div class="alreadyHaveAnAccount text-center"> <a href="/forget-password">Back Page</a></div>
-                                                    <div class="alreadyHaveAnAccount text-center">OTP not sent? <a href="/resent-otp">click here</a></div>
+                                                    <div class="alreadyHaveAnAccount text-center">OTP not sent? <span style="color: #bf4488; font-weight: 600" id="countdown" class="countdown"></span><span class="re-send" id="re-send" hidden><a href="/resent-otp">click here</a></span></div>
                                                 </div>
                                             </form>
                                         </div>
@@ -94,6 +94,8 @@
         </div>
     </div>
 
+
+
     <script src="{{asset('plugins/jquery/jquery.min.js')}}" ></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.j"></script>
 
@@ -102,7 +104,9 @@
 @section('js')
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script>
-        var timer2 = "5:00";
+
+        var timer1 = "0:00";
+        var timer2 = "1:01";
         var interval = setInterval(function() {
 
 
@@ -120,10 +124,44 @@
             timer2 = minutes + ':' + seconds;
         }, 1000);
 
-        /*setInterval(function() {
-            $('.countdown').html('ffffff');
-        }, 1000);*/
+        setInterval(function() {
+            if(timer2 == timer1) {
+                // alert('ok');
+                $('#countdown').hide();
+                $('#re-send').show();
+            }
+            $('.countdown').html(timer2);
+        }, 1000);
 
     </script>
+
+    {{--<script>
+
+        function pretty_time_string(num) {
+            return ( num < 10 ? "0" : "" ) + num;
+        }
+
+        var start = new Date;
+
+        setInterval(function() {
+            var total_seconds = (new Date - start) / 1000;
+
+            var hours = Math.floor(total_seconds / 3600);
+            total_seconds = total_seconds % 3600;
+
+            var minutes = Math.floor(total_seconds / 60);
+            total_seconds = total_seconds % 60;
+
+            var seconds = Math.floor(total_seconds);
+
+            hours = pretty_time_string(hours);
+            minutes = pretty_time_string(minutes);
+            seconds = pretty_time_string(seconds);
+
+            var currentTimeString = hours + ":" + minutes + ":" + seconds;
+
+            $('.timer').text(currentTimeString);
+        }, 1000);
+    </script>--}}
 
 @endsection

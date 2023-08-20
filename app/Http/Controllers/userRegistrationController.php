@@ -12,6 +12,7 @@ use DB;
 use Validator;
 use Illuminate\Support\Facades\Hash;
 use App\Model\userModel;
+use Illuminate\Support\Facades\Crypt;
 
 
 
@@ -313,12 +314,14 @@ class userRegistrationController extends Controller
     }
 
     public function userOtp($mobile){
-        $success = $mobile;
+        $dnMobile = Crypt::decryptString($mobile);
+        $success = $dnMobile;
         return view('pages.user.otp_varify',compact('success'));
     }
 
     public function passwordOtp(Request $request){
         try{
+
             $validator = Validator::make($request->all(), [
                 'user_mobile' => $request->user_mobile != ''?'required|regex:/(01)[0-9]/|max:11|min:11':'nullable',
                 'email' => $request->email != ''?'email:rfc,dns':'nullable',
@@ -351,7 +354,7 @@ class userRegistrationController extends Controller
             session()->forget('forget_mobile');
             Session::push('forget_mobile',$mobile_number);
 
-
+            $enMobile = Crypt::encryptString($request->user_mobile);
             $today = date('Y-m-d');
             $client_otp_info = \DB::table('otp_tbl')->where('msisdn', $mobile_number)->where('send_date', $today)->count();
             if ($client_otp_info <= 10) {
@@ -361,9 +364,12 @@ class userRegistrationController extends Controller
 
                 $otp_send = OTP::SendSMS($mobile_number, $message);
 
-                return redirect("/user-otp/$mobile_number")->with('success', 'OTP send to your mobile '.$mobile_number);
+
+
+//                echo Crypt::decryptString($enMobile);exit;
+                return redirect("/user-otp/$enMobile")->with('success', 'OTP send to your mobile '.$mobile_number);
             }else {
-                return redirect("/user-otp/$mobile_number")->with('errormessage', "Today limit is over, try tomorrow.");
+                return redirect("/user-otp/$enMobile")->with('errormessage', "Today limit is over, try tomorrow.");
             }
 
 

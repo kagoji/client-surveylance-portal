@@ -12,6 +12,8 @@ use App\Model\Question;
 use App\Model\Campaign;
 use Illuminate\Support\Facades\Session;
 use DB;
+//use App\Repositories\Request;
+use Request;
 
 
 class questionRepository
