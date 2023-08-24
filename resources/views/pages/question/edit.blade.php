@@ -238,7 +238,7 @@
                                                                     <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
                                                                     <div class="row">
                                                                         <div class="formInput col-md-8">
-                                                                            <div class="campaign_image_Wrap">
+                                                                            <div class="input-fld-img-upload">
                                                                                 <input type="file" accept="image/*" value="" name="question_option_1_image" onchange="show_image(1)" class="form-control" id="question_option_image_1" placeholder="Question Image 1" {{isset($question_detail->question_option_1_image)?'':'required'}}>
                                                                                 <label for="question_option_image_1" class="campaign_image_label">
                                                                                     <span>Upload Image</span>
@@ -283,7 +283,7 @@
                                                                             <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
                                                                             <div class="row">
                                                                                 <div class="formInput col-md-8">
-                                                                                    <div class="campaign_image_Wrap">
+                                                                                    <div class="input-fld-img-upload">
                                                                                         <input type="file" accept="image/*" value="" name="question_option_2_image" onchange="show_image(2)" class="form-control" id="question_option_image_2" placeholder="Question Image 1" >
                                                                                         <label for="question_option_image_2" class="campaign_image_label">
                                                                                             <span>Upload Image</span>
@@ -315,7 +315,7 @@
                                                                             <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
                                                                             <div class="row">
                                                                                 <div class="formInput col-md-8">
-                                                                                    <div class="campaign_image_Wrap">
+                                                                                    <div class="input-fld-img-upload">
                                                                                         <input type="file" accept="image/*" value="" name="question_option_3_image" onchange="show_image(3)" class="form-control" id="question_option_image_3" placeholder="Question Image 1" >
                                                                                         <label for="question_option_image_3" class="campaign_image_label">
                                                                                             <span>Upload Image</span>
@@ -347,7 +347,7 @@
                                                                             <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
                                                                             <div class="row">
                                                                                 <div class="formInput col-md-8">
-                                                                                    <div class="campaign_image_Wrap">
+                                                                                    <div class="input-fld-img-upload">
                                                                                         <input type="file" accept="image/*" value="" name="question_option_4_image" onchange="show_image(4)" class="form-control" id="question_option_image_4" placeholder="Question Image 4" >
                                                                                         <label for="question_option_image_4" class="campaign_image_label">
                                                                                             <span>Upload Image</span>
@@ -394,7 +394,7 @@
                                                                             <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
                                                                             <div class="row">
                                                                                 <div class="formInput col-md-8">
-                                                                                    <div class="campaign_image_Wrap">
+                                                                                    <div class="input-fld-img-upload">
                                                                                         <input type="file" accept="image/*" value="" name="question_option_5_image" class="form-control" onchange="show_image(5)" id="question_option_image_5" placeholder="Question Image 5" >
                                                                                         <label for="question_option_image_5" class="campaign_image_label">
                                                                                             <span>Upload Image</span>
@@ -440,7 +440,7 @@
                                                                             <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
                                                                             <div class="row">
                                                                                 <div class="formInput col-md-8">
-                                                                                    <div class="campaign_image_Wrap">
+                                                                                    <div class="input-fld-img-upload">
                                                                                         <input type="file" accept="image/*" value="" name="question_option_6_image" class="form-control" onchange="show_image(6)" id="question_option_image_6" placeholder="Question Image 6" >
                                                                                         <label for="question_option_image_6" class="campaign_image_label">
                                                                                             <span>Upload Image</span>
@@ -486,7 +486,7 @@
                                                                             <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
                                                                             <div class="row">
                                                                                 <div class="formInput col-md-8">
-                                                                                    <div class="campaign_image_Wrap">
+                                                                                    <div class="input-fld-img-upload">
                                                                                         <input type="file" accept="image/*" value="" name="question_option_7_image" class="form-control" onchange="show_image(7)" id="question_option_image_7" placeholder="Question Image 1" >
                                                                                         <label for="question_option_image_7" class="campaign_image_label">
                                                                                             <span>Upload Image</span>
@@ -532,7 +532,7 @@
                                                                             <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
                                                                             <div class="row">
                                                                                 <div class="formInput col-md-8">
-                                                                                    <div class="campaign_image_Wrap">
+                                                                                    <div class="input-fld-img-upload">
                                                                                         <input type="file" accept="image/*" value="" name="question_option_8_image" class="form-control" onchange="show_image(8)" id="question_option_image_8" placeholder="Question Image 8" >
                                                                                         <label for="question_option_image_8" class="campaign_image_label">
                                                                                             <span>Upload Image</span>
@@ -579,7 +579,7 @@
                                                                             <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
                                                                             <div class="row">
                                                                                 <div class="formInput col-md-8">
-                                                                                    <div class="campaign_image_Wrap">
+                                                                                    <div class="input-fld-img-upload">
                                                                                         <input type="file" accept="image/*" value="" name="question_option_9_image" class="form-control" onchange="show_image(9)" id="question_option_image_9" placeholder="Question Image 9">
                                                                                         <label for="question_option_image_9" class="campaign_image_label">
                                                                                             <span>Upload Image</span>
@@ -624,7 +624,7 @@
                                                                             <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
                                                                             <div class="row">
                                                                                 <div class="formInput col-md-8">
-                                                                                    <div class="campaign_image_Wrap">
+                                                                                    <div class="input-fld-img-upload">
                                                                                         <input type="file" accept="image/*" value="" name="question_option_10_image" class="form-control" onchange="show_image(10)" id="question_option_image_10" placeholder="Question Image 10">
                                                                                         <label for="question_option_image_10" class="campaign_image_label">
                                                                                             <span>Upload Image</span>
@@ -672,7 +672,7 @@
                                                                             <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
                                                                             <div class="row">
                                                                                 <div class="formInput col-md-8">
-                                                                                    <div class="campaign_image_Wrap">
+                                                                                    <div class="input-fld-img-upload">
                                                                                         <input type="file" accept="image/*" value="" name="question_option_11_image" class="form-control" onchange="show_image(11)" id="question_option_image_11" placeholder="Question Image 11">
                                                                                         <label for="question_option_image_11" class="campaign_image_label">
                                                                                             <span>Upload Image</span>
@@ -1026,7 +1026,7 @@
                         <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
                         <div class="row">
                             <div class="formInput col-md-8">
-                                <div class="campaign_image_Wrap">
+                                <div class="input-fld-img-upload">
                                     <input type="file" accept="image/*" value="" name="question_option_1_image" class="form-control" onchange="show_image(1)" id="question_option_image_1" placeholder="Question Option 1" required>
                                     <label for="question_option_image_1" class="campaign_image_label">
                                         <span>Upload Image</span>
@@ -1245,7 +1245,7 @@
                         <label class="col-form-label" for="inputSuccess"> Campaign Image<span style="color: red">*</span> </label>
                         <div class="row">
                             <div class="formInput col-md-8">
-                                <div class="campaign_image_Wrap">
+                                <div class="input-fld-img-upload">
                                     <input type="file" accept="image/*" value="" name="question_option_${a}_image" class="form-control" onchange="show_image(${a})" id="question_option_image_${a}" placeholder="Question Option ${a}" required>
                                     <label for="question_option_image_${a}" class="campaign_image_label">
                                         <span>Upload Image</span>

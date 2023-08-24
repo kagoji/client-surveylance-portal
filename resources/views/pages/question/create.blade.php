@@ -387,6 +387,19 @@
 @section('js')
 @parent
 <script>
+
+    function validateForm() {
+
+        alert('dfdfdf');
+
+        // let x = document.forms["question_data"]["question_option_1_image"].value;
+        // if (x == "") {
+        //     alert("Name must be filled out");
+        //     return false;
+        // }
+    }
+
+
     $('#answer_type').change(function() {
         var value = $(this).val();
         if (value == 'rating' || value == 'dropdown' || value == 'slider') {
@@ -419,8 +432,8 @@
                         <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
                         <div class="row">
                             <div class="formInput col-md-8">
-                                <div class="campaign_image_Wrap">
-                                    <input type="file" accept="image/*" style="display: none;" value="" name="question_option_1_image" class="form-control" onchange="show_image(1)" id="question_option_image_1" placeholder="Question Option 1" required>
+                                <div class="input-fld-img-upload">
+                                    <input type="file" accept="image/*" value="" name="question_option_1_image" class="form-control" onchange="show_image(1)" id="question_option_image_1" placeholder="Question Option 1" required>
                                     <label for="question_option_image_1" class="campaign_image_label">
                                         <span>Upload Image</span>
                                     </label>
@@ -641,13 +654,14 @@
                         <label class="col-form-label" for="inputSuccess"> Campaign Image<span style="color: red">*</span> </label>
                         <div class="row">
                             <div class="formInput col-md-8">
-                                <div class="campaign_image_Wrap">
+                                <div class="input-fld-img-upload">
                                     <input type="file" accept="image/*" value="" name="question_option_${a}_image" class="form-control" onchange="show_image(${a})" id="question_option_image_${a}" placeholder="Question Option ${a}" required>
                                     <label for="question_option_image_${a}" class="campaign_image_label">
                                         <span>Upload Image</span>
                                     </label>
                                 </div>
                             </div>
+
                             <div class="col-sm-4 formInput">
                                 <div class="form-group formBox">
                                     <div class="image elevation-2">
@@ -703,6 +717,44 @@
 
 
     });
+</script>
+<script>
+    /*$(function () {
+        $('#question_data').validate({
+
+
+            rules: {
+                question_option_1_image: {
+                    required: true
+                },
+                // slider_image: {
+                //     required: true
+                // },
+                // slider_web_image: {
+                //     required: true
+                // },
+            },
+
+
+
+            /!*highlight: function (element) {
+                $(element).closest('.form-group').removeClass('has-success').addClass('has-error');
+            },
+            unhighlight: function (element) {
+                $(element).closest('.form-group').removeClass('has-error').addClass('has-success');
+            },
+            errorElement: 'span',
+            errorClass: 'help-block',
+            errorPlacement: function (error, element) {
+                if (element.parent('.input-group').length) {
+                    error.insertAfter(element.parent());
+                } else {
+                    error.insertAfter(element);
+                    element.attr("placeholder",error.text());
+                }
+            }*!/
+        });
+    })*/
 </script>
 <script>
     $('.publish_qus').click(function(event) {

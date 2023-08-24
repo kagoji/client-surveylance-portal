@@ -195,7 +195,7 @@
                                                                                value="{{ $demo_question->$options }}_{{ $i }}"
                                                                                id="question_{{ $demo_question->id }}_{{ $i }}">
                                                                         <label for="question_{{ $demo_question->id }}_{{ $i }}">
-                                                                            <img
+                                                                            <img style="height: 80px"
                                                                                     {{--src="{{$currentURL}}/{{ $demo_question->$options_image }}"--}}
                                                                                     src="{{ $demo_question->$options_image }}"
                                                                                     alt="{{ $demo_question->$options }}"

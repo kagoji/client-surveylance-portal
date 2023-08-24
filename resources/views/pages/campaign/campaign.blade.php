@@ -17,7 +17,7 @@
 
     .imgSelectQuestion .imgSelectItem {
         float: left;
-        width: 20%;
+        /*width: 20%;*/
     }
 
     @media(max-width: 575px) {

@@ -926,11 +926,11 @@
                 '<div class="form-group row">'+
                 '<label class="col-sm-4 col-form-label" for="inputSuccess"> Option '+a+'</label>'+
                 '<div class="col-sm-4">'+
-                '<input type="text" value="" name="question_option_'+a+'" class="form-control" id="question_option_'+a+'" placeholder="Question Option '+a+'"></div></div>'+
+                '<input type="text" value="" name="question_option_'+a+'" class="form-control" id="question_option_'+a+'" placeholder="Question Option '+a+'" required></div></div>'+
                 '<div class="form-group row">'+
                 '<label class="col-sm-4 col-form-label" for="inputSuccess"> Image</label>'+
                 '<div class="col-sm-4">'+
-                '<input type="file" accept="image/*"  value="" name="question_option_'+a+'_image" class="form-control question_image_'+a+'" onchange="show_image('+a+')" id="question_option_image_'+a+'" placeholder="Question Image">'+
+                '<input required type="file" accept="image/*"  value="" name="question_option_'+a+'_image" class="form-control question_image_'+a+'" onchange="show_image('+a+')" id="question_option_image_'+a+'" placeholder="Question Image">'+
                 '</div>'+
                 '<div class="col-sm-4">'+
                 '<div class="image">'+
