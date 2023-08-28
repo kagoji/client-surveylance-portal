@@ -227,6 +227,11 @@ class campaignController extends Controller
 //        echo $id;
 
         $demo_question_list = DB::table('question_tbl')->where('question_campaign_id',$id)->get();
+
+
+//        echo '<pre>';
+//        print_r($demo_question_list);exit;
+
         return view('pages/campaign/question_list_modal',compact('demo_question_list'));
 
 

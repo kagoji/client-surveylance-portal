@@ -13,11 +13,22 @@
                             <div class="col-md-12 col-sm-12 col-xs-12 createSurveyCol">
                                 <div class="createSurveySingleItem mb-2">
 
+
+
+
+                                    {{--@for($i = 0; $i<=2; $i++)
+                                        <?php echo $options = 'question_option_' . $i; ?>
+                                    @endfor--}}
+
+
+
+
                                     <div class="itemInner">
                                         <div class="itemInfo">
                                             <h5><b>{{$key+1}}.</b> {{$demo_question->question_title }}</h5>
                                             @if($demo_question->answer_type=='mcq' && $demo_question->question_type=='single')
-                                                @for ($i = 11; $i >= 1; $i--)
+                                                {{--@for ($i = 11; $i >= 1; $i--)--}}
+                                                    @for ($i = 1; $i <= 11; $i++)
                                                     @php
                                                         $options = 'question_option_' . $i;
                                                     @endphp
@@ -35,7 +46,7 @@
 
                                             @if($demo_question->answer_type=='mcq' && $demo_question->question_type=='multi')
                                                 {{--@for ($i = 11; $i >= 1; $i--)--}}
-                                                @for ($i = 1; $i == 11; $i++)
+                                                @for ($i = 1; $i <= 11; $i++)
                                                     @php
                                                         $options = 'question_option_' . $i;
                                                     @endphp
@@ -57,9 +68,8 @@
                                             @if($demo_question->answer_type=='dropdown')
                                                 <select class="form-control" id="cars" name="cars">
                                                     <option value="">Select One</option>
-                                                    @for ($i = 1; $i == 11; $i++)
-
-                                                        {{--@for ($i = 11; $i >= 1; $i--)--}}
+                                                    {{--@for ($i = 11; $i >= 1; $i--)--}}
+                                                    @for ($i = 1; $i <= 11; $i++)
                                                         @php
                                                             $options = 'question_option_' . $i;
                                                         @endphp
