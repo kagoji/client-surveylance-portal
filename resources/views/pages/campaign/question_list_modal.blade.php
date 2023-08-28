@@ -35,7 +35,7 @@
 
                                             @if($demo_question->answer_type=='mcq' && $demo_question->question_type=='multi')
                                                 {{--@for ($i = 11; $i >= 1; $i--)--}}
-                                                @for ($i = 1; $i <= 11; $i++)
+                                                @for ($i = 1; $i == 11; $i++)
                                                     @php
                                                         $options = 'question_option_' . $i;
                                                     @endphp
@@ -57,7 +57,9 @@
                                             @if($demo_question->answer_type=='dropdown')
                                                 <select class="form-control" id="cars" name="cars">
                                                     <option value="">Select One</option>
-                                                    @for ($i = 1; $i <= 11; $i--)
+                                                    @for ($i = 1; $i == 11; $i++)
+
+                                                        {{--@for ($i = 11; $i >= 1; $i--)--}}
                                                         @php
                                                             $options = 'question_option_' . $i;
                                                         @endphp
