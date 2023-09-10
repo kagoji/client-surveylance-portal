@@ -154,9 +154,9 @@
                                                 <label class="col-form-label col-md-6" for="inputSuccess"> Campaign For <span style="color: red">*</span></label>
                                                 <div class="col-md-12">
                                                     <select class="custom-select" name="campaign_for" id="campaign_for" required>
-                                                        <option value="{{ old('campaign_for',1) }}" {{ $campaign->campaign_for == 1 ? 'selected' : '' }}>Both</option>
-                                                        <option value="{{ old('campaign_for',2) }}"{{ $campaign->campaign_for == 2 ? 'selected' : '' }}>Surveyor</option>
-                                                        <option value="{{ old('campaign_for',3) }}"{{ $campaign->campaign_for == 3 ? 'selected' : '' }}>Individual</option>
+                                                        <option value="{{ old('campaign_for','both') }}" {{ $campaign->campaign_for == 'both' ? 'selected' : '' }}>Both</option>
+                                                        <option value="{{ old('campaign_for','surveyer') }}"{{ $campaign->campaign_for == 'surveyer' ? 'selected' : '' }}>Surveyor</option>
+                                                        <option value="{{ old('campaign_for','individual') }}"{{ $campaign->campaign_for == 'individual' ? 'selected' : '' }}>Individual</option>
                                                     </select>
                                                     @error('campaign_image')
                                                     <div class="alert alert-danger">{{ $message }}</div>

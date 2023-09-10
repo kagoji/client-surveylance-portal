@@ -145,9 +145,9 @@
                                                 <label class="col-form-label" for="inputSuccess"> Campaign For <span style="color: red">*</span></label>
                                                 <div class="formInput">
                                                     <select class="custom-select" name="campaign_for" id="campaign_for" required>
-                                                        <option value="1">Both</option>
-                                                        <option value="2">Surveyor</option>
-                                                        <option value="3">Individual</option>
+                                                        <option value="both">Both</option>
+                                                        <option value="surveyer">Surveyor</option>
+                                                        <option value="individual">Individual</option>
                                                     </select>
                                                     @error('campaign_for')
                                                     <div class="alert alert-danger">{{ $message }}</div>

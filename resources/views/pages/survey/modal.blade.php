@@ -82,9 +82,9 @@
                                 <div class="formInput">
                                     <select class="custom-select campaign_for form-control" name="campaign_for" id="campaign_for">
                                         <option value="">Select</option>
-                                        <option value="1">Both</option>
-                                        <option value="2">Surveyor</option>
-                                        <option value="3">Individual</option>
+                                        <option value="both">Both</option>
+                                        <option value="surveyer">Surveyor</option>
+                                        <option value="individual">Individual</option>
                                     </select>
                                     <span id="campaign_for_status" style="color: red"></span>
                                 </div>
