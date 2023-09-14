@@ -14,6 +14,7 @@ use App\Model\Campaign;
 use Auth;
 use Intervention\Image\Facades\Image;
 use Validator;
+use DB;
 
 class campaignRepository implements campaignRepositoryInterface
 {
@@ -78,6 +79,9 @@ class campaignRepository implements campaignRepositoryInterface
 //                $file->move(public_path($path), $fileName);
             }
             $file_name = isset($file_path)?$file_path:'';
+
+//            $district = isset($request->campaign_zone)?DB::table('districts')->whereIn('id',$request->campaign_zone)->pluck('district_name')->toArray():'';
+
 
             $campaign = new Campaign();
             $campaign->campaign_title = $request->campaign_title;
@@ -146,6 +150,7 @@ class campaignRepository implements campaignRepositoryInterface
                 $img->resize(440, 280)->save($destinationPath.'/'.$fileName);
             }
             $file_name = isset($file_path)?$file_path:'';
+//            $district = isset($request->campaign_zone)?DB::table('districts')->whereIn('id',$request->campaign_zone)->pluck('district_name')->toArray():'';
 //            Post::find(3);
             $campaign = Campaign::find($request->campaign_id);
             $campaign->campaign_title = $request->campaign_title;
@@ -167,7 +172,7 @@ class campaignRepository implements campaignRepositoryInterface
             $campaign->campaign_target_user = $request->campaign_target_user;
             $campaign->campaign_physical_prize = $request->campaign_physical_prize;
 //            $campaign->campaign_zone = $request->campaign_zone;
-            $campaign->campaign_zone = isset($request->campaign_zone)?implode(",", $request->campaign_zone):'';
+            $campaign->campaign_zone = $campaign->campaign_zone = isset($request->campaign_zone)?implode(",", $request->campaign_zone):'';
             $campaign->campaign_total_num_of_zone = isset($request->campaign_zone)?count($request->campaign_zone):0;
             $campaign->is_conditional_question = isset($request->is_conditional_question)?$request->is_conditional_question:0;
             $campaign->is_paid_campaign = isset($request->is_paid_campaign)?$request->is_paid_campaign:0;

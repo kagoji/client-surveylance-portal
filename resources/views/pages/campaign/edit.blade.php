@@ -211,8 +211,8 @@
 
                                                     <select id="campaign_zone" name="campaign_zone[]" required multiple class="form-control" >
                                                         @forelse($districts as $key=>$district)
-                                                            <?php $selected = (array_search($district->id,$zone_array) ? 'selected="selected"' : ''); ?>
-                                                            <option value="{{$district->id}}" {{$selected}}>{{$district->district_name}}</option>
+                                                            <?php $selected = (array_search($district->district_name,$zone_array) ? 'selected="selected"' : ''); ?>
+                                                            <option value="{{$district->district_name}}" {{$selected}}>{{$district->district_name}}</option>
                                                         @empty
                                                             <option value="">Empty</option>
                                                         @endforelse

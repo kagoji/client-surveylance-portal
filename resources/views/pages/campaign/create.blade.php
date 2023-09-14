@@ -186,10 +186,11 @@
                                                 <label class=" col-form-label" for="inputSuccess"> Campaign Zone Detail <span style="color: red">*</span></label>
                                                 <div class="formInput campaign_zone_div">
                                                     {{--<input type="text" value="{{ old('campaign_zone') }}" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail">--}}
-                                                    <select id="campaign_zone" name="campaign_zone[]" required="true" multiple class="form-control" >
+                                                    <select id="campaign_zone" name="campaign_zone[]" on="getSubDistrictPostCode(this.value)" required="true" multiple class="form-control" >
                                                         {{--<option value="all">All</option>--}}
                                                         @forelse($districts as $key=>$district)
-                                                        <option value="{{$district->id}}">{{$district->district_name}}</option>
+                                                        {{--<option value="{{$district->id}}">{{$district->district_name}}</option>--}}
+                                                        <option value="{{$district->district_name}}">{{$district->district_name}}</option>
                                                         @empty
                                                             <option value="">Empty</option>
                                                         @endforelse
@@ -334,6 +335,7 @@
 
 <script src="{{asset('plugins/select2/js/select2.full.min.js')}}"></script>
 <script src="{{asset('plugins/daterangepicker/daterangepicker.js')}}"></script>
+<script src="http://ajax.aspnetcdn.com/ajax/jquery.validate/1.11.1/jquery.validate.min.js"></script>
 
  {{--multiselect--}}
 <script src="{{asset('assets/multiselect/jquery.multiselect.js')}}"></script>
@@ -443,12 +445,15 @@
         //     buttonHeight:'40px'
         // });
 
-        $('#campaign_zone').multiselect({
-            columns: 1,
-            placeholder: 'Select Zone',
-            search: true,
-            selectAll: true
-        });
+            $('#campaign_zone').multiselect({
+                columns: 1,
+                placeholder: 'Select Zone',
+                search: true,
+                selectAll: true
+            });
+
+
+
 
         // $("#campaign_zone").click(function () {
         //
@@ -456,6 +461,20 @@
         //     $("#YourMultiSelectId").multiselect('updateButtonText');
         // });
     });
+
+
+
+
+
+
+
+    // $(function() {
+        $('#campaign_data').validate({
+            rules: {
+                "location_zone[]": "required"
+            }
+        });
+    // });
 
 
     $('#survey_info').click(function() {
@@ -493,11 +512,17 @@
         }
     });
 
-    $('#campaign_data').validate({
-        rules: {
-            "location_zone[]": "required"
-        }
-    });
+
+
+    // console.log("select2 load");
+    /*$('#campaign_zone').select2().on('change', function(){
+        console.log("select2 change");
+        console.log("Selected value is: "+$("#campaign_zone").val());
+        alert("Selected value is: "+$("#campaign_zone").val());
+    });*/
+
+
+
 
 
 </script>

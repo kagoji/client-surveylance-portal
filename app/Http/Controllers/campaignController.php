@@ -68,8 +68,12 @@ class campaignController extends Controller
     public function store(Request $request)
     {
         try{
+//            $district = DB::table('districts')->whereIn('id',$request->campaign_zone)->pluck('district_name')->toArray();
+
 //            echo '<pre>';
-//            print_r(implode(",", $request->campaign_zone));
+////            print_r($district);
+//            print_r($request->campaign_zone);
+////            print_r(implode(",", $district));
 //            exit;
             $validation = $this->campaign->campaignValidation($request);
             if($validation->fails()){

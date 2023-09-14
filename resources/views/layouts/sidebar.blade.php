@@ -160,14 +160,38 @@
                     </ul>
                 </li>
                 <li class="nav-item">
-                    {{--<a href="/question-create" class="nav-link">--}}
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon fas fa-map"></i>
+                        <p>
+                            Question
+                            <i class="right fas fa-angle-left"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="/question" class="nav-link">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Question List</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/question" class="nav-link">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Conditional Question List</p>
+                            </a>
+                        </li>
+
+                    </ul>
+                </li>
+                {{--<li class="nav-item">
+                    --}}{{--<a href="/question-create" class="nav-link">--}}{{--
                     <a href="/question" class="nav-link">
                         <i class="nav-icon fas fa-newspaper"></i>
                         <p>
                             Question
                         </p>
                     </a>
-                </li>
+                </li>--}}
                 <li class="nav-item">
                     {{--<a href="/question/campaign/participate/countdown" class="nav-link">--}}
                     <a href="/question-report" class="nav-link">
