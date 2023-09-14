@@ -129,7 +129,7 @@
                                     <input type="hidden" value="" name="campaign_zone" class="form-control " id="campaign_zone12" placeholder="Campaign Zone Detail" required>
                                     <select id="campaign_zone" name="campaign_zone2[]" multiple class="form-control campaign_zone" required>
                                         @forelse($districts as $key=>$district)
-                                            <option value="{{$district->id}}">{{$district->district_name}}</option>
+                                            <option value="{{$district->district_name}}">{{$district->district_name}}</option>
                                         @empty
                                             <option value="">Empty</option>
                                         @endforelse
