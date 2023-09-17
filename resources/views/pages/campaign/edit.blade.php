@@ -236,7 +236,7 @@
                                                             ?>
 
                                                             <select name="campaign_postcode[]" id="campaign_postcode"  class="form-control" multiple>
-                                                                <option value="">Select Police Station</option>
+                                                                
                                                                 @forelse($postcodes as $key=>$postcode)
                                                                     <?php $selected = (array_search($postcode->postCode,$postcode_array) ? 'selected="selected"' : ''); ?>
                                                                     <option value="{{$postcode->postCode}}" {{$selected}}>{{ucfirst($postcode->postOffice)}}({{$postcode->postCode}})</option>

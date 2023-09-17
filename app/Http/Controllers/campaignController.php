@@ -264,7 +264,7 @@ class campaignController extends Controller
                 <label class=" col-form-label" for="inputSuccess"> Police Station </label>
                 <div class="formInput">
                     <select name="campaign_postcode[]" id="campaign_postcode"  class="form-control" multiple>
-                        <option value="">Select Police Station</option>
+                        
 
                         <?php 
                             if(count($items)>0){

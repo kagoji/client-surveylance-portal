@@ -216,12 +216,7 @@
                                                 <label class="col-form-label" for="inputSuccess"> Police Station </label>
                                                 <div class="formInput ">
                                                     <select name="campaign_postcode[]" id="campaign_postcode"  class="form-control" multiple>
-                                                        <option value="">Select Police Station</option>
-                                                        <!-- @if(!empty($all_upzilas))
-                                                            @foreach($all_upzilas as $key =>$list)
-                                                                <option {{ (isset($p_address) && $p_address == $list->postCode)?'selected' :''}} value="{{$list->postCode}}">{{ucfirst($list->postOffice)}}({{$list->postCode}})</option>
-                                                            @endforeach
-                                                        @endif -->
+                                                       
 
                                                     </select>
                                                 </div>
