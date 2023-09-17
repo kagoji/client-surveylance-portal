@@ -29,6 +29,7 @@ class Campaign extends Model
         'campaign_prize_amount',
         'campaign_physical_prize',
         'campaign_zone',
+        'campaign_postcode',
         'campaign_total_num_of_zone',
         'campaign_image',
         'campaign_description',

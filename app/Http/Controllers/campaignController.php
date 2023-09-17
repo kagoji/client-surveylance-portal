@@ -2,15 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use App\Repositories\questionRepository;
-use Illuminate\Http\Request;
-use App\Model\Campaign;
-use App\Repositories\Interfaces\campaignRepositoryInterface;
-use App\Model\Category;
-use App\Model\Question;
-use Session;
-use Auth;
 use DB;
+use Auth;
+use Session;
+use App\Model\Campaign;
+use App\Model\Category;
+use App\Model\Postcode;
+use App\Model\Question;
+use Illuminate\Http\Request;
+use App\Repositories\questionRepository;
+use App\Repositories\Interfaces\campaignRepositoryInterface;
 
 class campaignController extends Controller
 {
@@ -33,7 +34,7 @@ class campaignController extends Controller
             $campaigns = $this->campaign->getCampaignList();
             return view('pages/campaign/campaign',compact('campaigns'));
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -52,7 +53,7 @@ class campaignController extends Controller
             $districts = DB::table('districts')->orderBy('district_name')->get();
             return view('pages/campaign/create',compact('categorys','districts'));
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -84,10 +85,10 @@ class campaignController extends Controller
 //            return redirect('/campaign')->with('success', 'Campaign Create Successfully!');
 //        return back()->with('success', 'Campaign Create Successfully!');
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
-            return ['status' => false, 'message' => 'Something wrong!!!'];
+            return redirect('/campaign/create')->with('error_msg', $e->getMessage());
         }
     }
 
@@ -103,7 +104,7 @@ class campaignController extends Controller
             $success = $this->campaign->activeCampaign($id,$request);
             return back()->with('success', 'Campaign Status Update Successfully!');
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -128,7 +129,7 @@ class campaignController extends Controller
             }
             return view('pages/campaign/edit',compact('categorys','campaign','districts'));
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -153,7 +154,7 @@ class campaignController extends Controller
             return redirect('/campaign')->with('success', 'Campaign Updated Successfully!');
             return back()->with('success', 'Campaign Updated Successfully!');
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -181,7 +182,7 @@ class campaignController extends Controller
             \App\Model\Campaign::SurveyPortalCacheClear();
             return back()->with('success', 'Campaign Was Deleted Successfully!');
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -208,7 +209,7 @@ class campaignController extends Controller
             }
             return $success;
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -220,7 +221,7 @@ class campaignController extends Controller
             $campaigns = $this->campaign->getSelectedCampaignList($request);
             return view('pages/campaign/campaign',compact('campaigns'));
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -239,5 +240,48 @@ class campaignController extends Controller
         return view('pages/campaign/question_list_modal',compact('demo_question_list'));
 
 
+    }
+
+    public function getZipCodeByDistrict(Request $request)
+    {
+
+        try {
+            
+
+            $district_list = [];
+
+            if ($request->district) {
+                $district_list = explode(',', $request->district);
+            }
+
+            $items = Postcode::whereIn('district_name', $district_list)->get();
+
+            ?>
+
+            <div class="form-group formBox">
+                <label class=" col-form-label" for="inputSuccess"> Police Station </label>
+                <div class="formInput">
+                    <select name="campaign_postcode[]" id="campaign_postcode"  class="form-control" multiple>
+                        <option value="">Select Police Station</option>
+
+                        <?php 
+                            if(count($items)>0){
+                            foreach ($items as $item) { ?>
+                                <option value="<?php echo $item->postCode; ?>"><?php echo ucfirst($item->postOffice).'('.$item->postCode.')'; ?></option>
+                        <?php }
+                            } ?>
+
+                    </select>
+                </div>
+                <span class="col-form-label" style="color: red;">Press Ctrl for multiple select</span>
+            </div>
+
+            <?php
+
+            
+        } catch (\Exception $e) {
+
+            return $e->getMessage();
+        }
     }
 }

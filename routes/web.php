@@ -77,6 +77,9 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/view-question-modal/{id}', 'campaignController@demoQuestionModal')->name('view-question-modal');
 
     Route::get('/campaign/excel/{campaign_id}',array('as'=>'Campaign Excel' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@CampaignExcelReport'));
+    ##Postcode for Campaign
+    Route::get('/get-zip-code-by-district/{district}','campaignController@getZipCodeByDistrict');
+
 
     //question
     Route::resource('/question', 'questionController')->name('*','question');

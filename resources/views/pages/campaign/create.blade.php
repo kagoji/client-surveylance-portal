@@ -28,6 +28,12 @@
             padding: 0px 4px;
         }
 
+ 
+        #campaign_postcode {
+            display: block;
+        }
+
+
     </style>
 @endsection
 @section('content')
@@ -186,7 +192,7 @@
                                                 <label class=" col-form-label" for="inputSuccess"> Campaign Zone Detail <span style="color: red">*</span></label>
                                                 <div class="formInput campaign_zone_div">
                                                     {{--<input type="text" value="{{ old('campaign_zone') }}" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail">--}}
-                                                    <select id="campaign_zone" name="campaign_zone[]" on="getSubDistrictPostCode(this.value)" required="true" multiple class="form-control" >
+                                                    <select id="campaign_zone" name="campaign_zone[]" onchange="getSubDistrictCodeForProfile()" required="true" multiple class="form-control" >
                                                         {{--<option value="all">All</option>--}}
                                                         @forelse($districts as $key=>$district)
                                                         {{--<option value="{{$district->id}}">{{$district->district_name}}</option>--}}
@@ -204,6 +210,25 @@
                                                 </div>
                                             </div>
                                         </div>
+
+                                        <div class="col-md-5 col-sm-6 col-12" id="campaign_postcode_div">
+                                            <div class="form-group formBox">
+                                                <label class="col-form-label" for="inputSuccess"> Police Station </label>
+                                                <div class="formInput ">
+                                                    <select name="campaign_postcode[]" id="campaign_postcode"  class="form-control" multiple>
+                                                        <option value="">Select Police Station</option>
+                                                        <!-- @if(!empty($all_upzilas))
+                                                            @foreach($all_upzilas as $key =>$list)
+                                                                <option {{ (isset($p_address) && $p_address == $list->postCode)?'selected' :''}} value="{{$list->postCode}}">{{ucfirst($list->postOffice)}}({{$list->postCode}})</option>
+                                                            @endforeach
+                                                        @endif -->
+
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
                                         <div class="col-md-4 col-sm-6 col-12">
                                             <div class="form-group formBox">
                                                 <label class="col-form-label" for="inputSuccess"> Campaign Physical Price </label>
@@ -452,6 +477,7 @@
                 selectAll: true
             });
 
+            
 
 
 
@@ -521,9 +547,31 @@
         alert("Selected value is: "+$("#campaign_zone").val());
     });*/
 
+    function getSubDistrictCodeForProfile() {
 
 
+        var options = document.getElementById('campaign_zone').selectedOptions;
+        var postCode = Array.from(options).map(({ value }) => value);
+        console.log(postCode.toLocaleString());
 
+        var site_url = '{{url('/')}}';
+        console.log(site_url);
+
+        if(postCode.toLocaleString()){
+            $.ajax({
+                url: site_url+'/get-zip-code-by-district/'+postCode.toLocaleString(),
+                type: "GET",
+                success: function(response) {
+                    //console.log(response);
+                    if(response){
+                        document.getElementById('campaign_postcode_div').innerHTML = response;
+                    }
+                },
+
+            });
+        }
+        
+    }
 
 </script>
 
