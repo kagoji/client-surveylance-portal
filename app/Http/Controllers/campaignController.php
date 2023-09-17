@@ -80,6 +80,7 @@ class campaignController extends Controller
             if($validation->fails()){
                 return back()->withErrors($validation)->withInput();
             }
+            //dd($request->all());
             $success = $this->campaign->saveCampaign($request);
             return redirect('/question/create?campaign_category='.$success->id)->with('success', 'Campaign Create Successfully!');
 //            return redirect('/campaign')->with('success', 'Campaign Create Successfully!');
@@ -127,7 +128,8 @@ class campaignController extends Controller
             if($user->id != $campaign->campaign_requester_id){
                 return back()->with('error_msg', 'Invalid Campaign!');
             }
-            return view('pages/campaign/edit',compact('categorys','campaign','districts'));
+            $postcodes = Postcode::all();
+            return view('pages/campaign/edit',compact('categorys','campaign','districts','postcodes'));
         }catch (\Exception $e) {
             //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -273,7 +275,6 @@ class campaignController extends Controller
 
                     </select>
                 </div>
-                <span class="col-form-label" style="color: red;">Press Ctrl for multiple select</span>
             </div>
 
             <?php

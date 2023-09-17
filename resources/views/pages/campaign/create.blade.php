@@ -477,6 +477,13 @@
                 selectAll: true
             });
 
+            $('#campaign_postcode').multiselect({
+                columns: 1,
+                placeholder: 'Select Police station',
+                search: true,
+                selectAll: true
+            });
+
             
 
 
@@ -565,6 +572,12 @@
                     //console.log(response);
                     if(response){
                         document.getElementById('campaign_postcode_div').innerHTML = response;
+                        $('#campaign_postcode').multiselect({
+                            columns: 1,
+                            placeholder: 'Select Police station',
+                            search: true,
+                            selectAll: true
+                        });
                     }
                 },
 
