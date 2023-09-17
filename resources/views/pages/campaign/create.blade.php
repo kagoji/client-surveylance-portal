@@ -472,6 +472,7 @@
                 selectAll: true
             });
 
+
             $('#campaign_postcode').multiselect({
                 columns: 1,
                 placeholder: 'Select Police station',
