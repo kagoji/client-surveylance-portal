@@ -209,7 +209,7 @@
                                                     array_unshift($zone_array, "0");
                                                 ?>
 
-                                                    <select id="campaign_zone" name="campaign_zone[]" required multiple class="form-control" >
+                                                    <select id="campaign_zone" onchange="getSubDistrictCodeForProfile()" name="campaign_zone[]" required multiple class="form-control" >
                                                         @forelse($districts as $key=>$district)
                                                             <?php $selected = (array_search($district->district_name,$zone_array) ? 'selected="selected"' : ''); ?>
                                                             <option value="{{$district->district_name}}" {{$selected}}>{{$district->district_name}}</option>
@@ -223,15 +223,32 @@
                                                     @enderror
                                                 </div>
                                             </div>
-                                            {{--<div class="col-md-6">
-                                                <label class=" col-md-6 col-form-label" for="inputSuccess"> Campaign Number Of Zone </label>
-                                                <div class="col-md-12">
-                                                    <input type="number" min="0" value="{{ old('campaign_total_num_of_zone',$campaign->campaign_total_num_of_zone) }}" name="campaign_total_num_of_zone" class="form-control " id="campaign_total_num_of_zone" placeholder="Campaign Number Of Zone">
-                                                    @error('campaign_image')
-                                                    <div class="alert alert-danger">{{ $message }}</div>
-                                                    @enderror
+                                           
+
+                                                <div class="col-md-6" id="campaign_postcode_div">
+                                                    <div class="form-group formBox">
+                                                        <label class="col-form-label" for="inputSuccess"> Police Station </label>
+                                                        <div class="formInput ">
+
+                                                            <?php $postcode_array = explode(",", $campaign->campaign_postcode);
+                                                                    array_unshift($postcode_array, "0");
+                                                                    
+                                                            ?>
+
+                                                            <select name="campaign_postcode[]" id="campaign_postcode"  class="form-control" multiple>
+                                                                <option value="">Select Police Station</option>
+                                                                @forelse($postcodes as $key=>$postcode)
+                                                                    <?php $selected = (array_search($postcode->postCode,$postcode_array) ? 'selected="selected"' : ''); ?>
+                                                                    <option value="{{$postcode->postCode}}" {{$selected}}>{{ucfirst($postcode->postOffice)}}({{$postcode->postCode}})</option>
+                                                                @empty
+                                                                    <option value="">Empty</option>
+                                                                @endforelse
+        
+                                                            </select>
+                                                        </div>
+                                                    </div>
                                                 </div>
-                                            </div>--}}
+                                            
                                         </div>
 
                                         <div class="form-group row">
@@ -439,6 +456,13 @@
                 search: true,
                 selectAll: true
             });
+
+            $('#campaign_postcode').multiselect({
+                columns: 1,
+                placeholder: 'Select Police station',
+                search: true,
+                selectAll: true
+            });
         });
 
 
@@ -476,6 +500,38 @@
                 $("#location_image_text").text('');
             }
         });
+
+        function getSubDistrictCodeForProfile() {
+
+
+            var options = document.getElementById('campaign_zone').selectedOptions;
+            var postCode = Array.from(options).map(({ value }) => value);
+            console.log(postCode.toLocaleString());
+
+            var site_url = '{{url('/')}}';
+            console.log(site_url);
+
+            if(postCode.toLocaleString()){
+                $.ajax({
+                    url: site_url+'/get-zip-code-by-district/'+postCode.toLocaleString(),
+                    type: "GET",
+                    success: function(response) {
+                        //console.log(response);
+                        if(response){
+                            document.getElementById('campaign_postcode_div').innerHTML = response;
+                            $('#campaign_postcode').multiselect({
+                                columns: 1,
+                                placeholder: 'Select Police station',
+                                search: true,
+                                selectAll: true
+                            });
+                        }
+                    },
+
+                });
+            }
+
+        }
 
     </script>
 
