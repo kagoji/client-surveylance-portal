@@ -2,7 +2,8 @@
 @section('css')
     <link rel="stylesheet" href="{{asset('plugins/daterangepicker/daterangepicker.css')}}">
     {{--<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/css/bootstrap-multiselect.css" />--}}
-    <link rel="stylesheet" href="{{asset('assets/multiselect/jquery.multiselect.css')}}">
+    <link rel="stylesheet" href="{{asset('assets/multiselect-dropdown/css/bootstrap-3.3.2.min.css')}}">
+    <link rel="stylesheet" href="{{asset('assets/multiselect-dropdown/css/bootstrap-multiselect.css')}}">
     <style>
         #framework button {
             width: inherit!important;
@@ -22,10 +23,52 @@
         .campaign_zone_div .btn-group button {
             width: 100%;
             overflow: hidden;
+            text-align: left;
         }
+
+        .campaign_postcode_div .dropdown-menu.show {
+            display: block;
+            height: 250px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .campaign_postcode_div .btn-group {
+            width: 100%;
+
+        }
+        .campaign_postcode_div .btn-group button {
+            width: 100%;
+            overflow: hidden;
+            text-align: left;
+        }
+        .multiselect-search{
+            width: 95% !important;
+        }
+        .input-group-btn,
+        .input-group-addon{
+            display: none;
+        }
+
         .ms-options-wrap > .ms-options > ul label {
             padding: 0px 4px;
         }
+        .campaign_zone_div .dropdown-toggle::after,
+        .campaign_postcode_div .dropdown-toggle::after{
+            content: none;
+        }
+
+        #campaign_postcode {
+            display: block;
+        }
+
+        /*select{
+            width: 30em;
+            position: relative;
+        }*/
+
+
+
 
     </style>
 @endsection
@@ -228,7 +271,7 @@
                                                 <div class="col-md-6" id="campaign_postcode_div">
                                                     <div class="form-group formBox">
                                                         <label class="col-form-label" for="inputSuccess"> Police Station </label>
-                                                        <div class="formInput ">
+                                                        <div class="formInput campaign_postcode_div">
 
                                                             <?php $postcode_array = explode(",", $campaign->campaign_postcode);
                                                                     array_unshift($postcode_array, "0");
@@ -345,8 +388,12 @@
     {{--<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" />--}}
     {{--<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>--}}
     {{--<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/js/bootstrap-multiselect.js"></script>--}}
-    {{--multiselect--}}
-    <script src="{{asset('assets/multiselect/jquery.multiselect.js')}}"></script>
+
+
+    {{-- multiselect js--}}
+    {{--<script src="{{asset('assets/multiselect-dropdown/js/jquery-2.1.3.min.js')}}"></script>--}}
+    <script src="{{asset('assets/multiselect-dropdown/js/bootstrap-3.3.2.min.js')}}"></script>
+    <script src="{{asset('assets/multiselect-dropdown/js/bootstrap-multiselect.js')}}"></script>
     {{--<script src="{{asset('plugins/bootstrap4-duallistbox/jquery.bootstrap-duallistbox.min.js')}}"></script>
     <script src="{{asset('plugins/inputmask/jquery.inputmask.min.js')}}"></script>
     <script src="{{asset('plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.min.js')}}"></script>
@@ -450,19 +497,7 @@
                 $("#campaign_num_of_days").val(result);
             });
 
-            $('#campaign_zone').multiselect({
-                columns: 1,
-                placeholder: 'Select Zone',
-                search: true,
-                selectAll: true
-            });
 
-            $('#campaign_postcode').multiselect({
-                columns: 1,
-                placeholder: 'Select Police station',
-                search: true,
-                selectAll: true
-            });
         });
 
 
@@ -503,28 +538,34 @@
 
         function getSubDistrictCodeForProfile() {
 
-
+            // $("#campaign_zone").multiselect("disable");
             var options = document.getElementById('campaign_zone').selectedOptions;
             var postCode = Array.from(options).map(({ value }) => value);
             console.log(postCode.toLocaleString());
 
+
             var site_url = '{{url('/')}}';
             console.log(site_url);
+
+
 
             if(postCode.toLocaleString()){
                 $.ajax({
                     url: site_url+'/get-zip-code-by-district/'+postCode.toLocaleString(),
                     type: "GET",
                     success: function(response) {
-                        //console.log(response);
+                        // console.log(response);
+
+
                         if(response){
                             document.getElementById('campaign_postcode_div').innerHTML = response;
                             $('#campaign_postcode').multiselect({
-                                columns: 1,
-                                placeholder: 'Select Police station',
-                                search: true,
-                                selectAll: true
+                                enableFiltering: true,
+                                includeSelectAllOption: true,
+                                selectAllJustVisible: false
                             });
+
+
                         }
                     },
 
@@ -533,6 +574,23 @@
 
         }
 
+    </script>
+
+    <script type="text/javascript">
+        $(document).ready(function() {
+
+            $('#campaign_zone').multiselect({
+                enableFiltering: true,
+                includeSelectAllOption: true,
+                selectAllJustVisible: false
+            });
+
+            $('#campaign_postcode').multiselect({
+                enableFiltering: true,
+                includeSelectAllOption: true,
+                selectAllJustVisible: false
+            });
+        });
     </script>
 
 

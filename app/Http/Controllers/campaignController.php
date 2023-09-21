@@ -244,11 +244,11 @@ class campaignController extends Controller
 
     }
 
-    public function getZipCodeByDistrict(Request $request)
+    public function getZipCodeByDistrictbk(Request $request)
     {
 
         try {
-            
+
 
             $district_list = [];
 
@@ -261,25 +261,74 @@ class campaignController extends Controller
             ?>
 
             <div class="form-group formBox">
-                <label class=" col-form-label" for="inputSuccess"> Police Station </label>
+                <label class=" col-form-label" for="campaign_postcode"> Police Station </label>
                 <div class="formInput">
-                    <select name="campaign_postcode[]" id="campaign_postcode"  class="form-control" multiple>
-                        
+                    <!--<select name="campaign_postcode[]" id="campaign_postcode"  class="form-control" multiple>
 
-                        <?php 
+
+                        <?php /*
                             if(count($items)>0){
+                            foreach ($items as $item) { */?>
+                                <option value="<?php /*echo $item->postCode; */?>"><?php /*echo ucfirst($item->postOffice).'('.$item->postCode.')'; */?></option>
+                        <?php /*}
+                            } */?>
+
+                    </select>-->
+                    <select name="campaign_postcode[]" class="form-control " id="campaign_postcode" multiple multiselect-search='true' multiselect-select-all='true' multiselect-max-items='1'>
+                        <?php
+                        if(count($items)>0){
                             foreach ($items as $item) { ?>
                                 <option value="<?php echo $item->postCode; ?>"><?php echo ucfirst($item->postOffice).'('.$item->postCode.')'; ?></option>
-                        <?php }
-                            } ?>
-
+                            <?php }
+                        } ?>
                     </select>
                 </div>
             </div>
 
             <?php
 
-            
+
+        } catch (\Exception $e) {
+
+            return $e->getMessage();
+        }
+    }
+
+    public function getZipCodeByDistrict(Request $request)
+    {
+
+        try {
+
+
+            $district_list = [];
+
+            if ($request->district) {
+                $district_list = explode(',', $request->district);
+            }
+
+            $items = Postcode::whereIn('district_name', $district_list)->get();
+//            $option_array = array();
+
+
+         /*   */?><!--
+
+             <?php
+/*                        if(count($items)>0){
+                            foreach ($items as $item) { */?>
+                                <?php /*$ops = '<option value="'.$item->postCode.'">'.ucfirst($item->postOffice).'('.$item->postCode.')</option>';
+                                array_push($option_array,$ops);*/?>
+                            <?php /*}
+
+                        } */?>
+
+            --><?php
+/*
+            return $items;*/
+
+
+            return view('pages/campaign/post_office',compact('items'));
+
+
         } catch (\Exception $e) {
 
             return $e->getMessage();
