@@ -1,10 +1,16 @@
 @extends('layouts_login.master')
 @section('css')
 <link rel="stylesheet" href="{{asset('plugins/daterangepicker/daterangepicker.css')}}">
-<link rel="stylesheet" href="{{asset('assets/multiselect/jquery.multiselect.css')}}">
+{{--<link rel="stylesheet" href="{{asset('assets/multiselect/jquery.multiselect.css')}}">--}}
 <link rel="stylesheet" href="{{asset('assets/css/custom-modal.css')}}">
 <link rel="stylesheet" href="{{asset('assets/css/custom.css')}}">
 <link rel="stylesheet" href="{{asset('assets/css/style.css')}}">
+
+
+
+
+{{--<link rel="stylesheet" href="{{asset('assets/multiselect-dropdown/css/bootstrap-3.3.2.min.css')}}">--}}
+<link rel="stylesheet" href="{{asset('assets/multiselect-dropdown/css/bootstrap-multiselect.css')}}">
 
 {{--<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/css/bootstrap-multiselect.css" />--}}
 @endsection
@@ -33,6 +39,82 @@
         width: 100%;
         overflow: hidden;
     }*/
+
+   #framework button {
+        width: inherit!important;
+    }
+
+    .campaign_zone_div .dropdown-menu.show {
+        display: block !important;
+        height: 250px !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .campaign_zone_div .btn-group {
+        width: 100% !important;
+
+    }
+    .campaign_zone_div .btn-group button {
+        width: 100% !important;
+        overflow: hidden !important;
+        text-align: left !important;
+    }
+
+    .campaign_postcode_div .dropdown-menu.show {
+        display: block !important;
+        height: 250px !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .campaign_postcode_div .btn-group {
+        width: 100% !important;
+
+    }
+    .campaign_postcode_div .btn-group button {
+        width: 100% !important;
+        overflow: hidden !important;
+        text-align: left !important;
+    }
+    .multiselect-search{
+        width: 95% !important;
+    }
+    .input-group-btn,
+    .input-group-addon{
+        display: none !important;
+    }
+
+    .ms-options-wrap > .ms-options > ul label {
+        padding: 0px 4px;
+    }
+    .campaign_zone_div .dropdown-toggle::after,
+    .campaign_postcode_div .dropdown-toggle::after{
+        content: none !important;
+    }
+
+    #campaign_postcode {
+        display: block !important;
+    }
+
+    /*select{
+        width: 30em;
+        position: relative;
+    }*/
+
+    /*---New Css----*/
+    .input-group-addon{
+        display: none;
+    }
+    .multiselect-container .input-group{
+        width: 100% !important;
+    }
+    .multiselect-container{
+        right: 0;
+    }
+
+
+
 
 </style>
 @section('content')
@@ -204,10 +286,15 @@
 <script src="{{asset('dist/js/adminlte.min.js')}}"></script>
 <script src="{{asset('dist/js/demo.js')}}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-3-typeahead/4.0.2/bootstrap3-typeahead.min.js"></script>
-<script src="{{asset('assets/multiselect/jquery.multiselect.js')}}"></script>
+{{--<script src="{{asset('assets/multiselect/jquery.multiselect.js')}}"></script>--}}
 {{--<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/js/bootstrap-multiselect.js"></script>--}}
 <script src="{{asset('pages/survey.js')}}"></script>
     <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+
+
+    {{--<script src="{{asset('assets/multiselect-dropdown/js/bootstrap-3.3.2.min.js')}}"></script>--}}
+    <script src="{{asset('assets/multiselect-dropdown/js/bootstrap-multiselect.js')}}"></script>
 
 
 
@@ -232,5 +319,62 @@
 
 
 </script>
+
+    <script type="text/javascript">
+
+        function getSubDistrictCodeForProfile() {
+
+            // $("#campaign_zone").multiselect("disable");
+            var options = document.getElementById('campaign_zone').selectedOptions;
+            var postCode = Array.from(options).map(({ value }) => value);
+            console.log(postCode.toLocaleString());
+
+
+            var site_url = '{{url('/')}}';
+            console.log(site_url);
+
+
+
+            if(postCode.toLocaleString()){
+                $.ajax({
+                    url: site_url+'/get-zip-code-by-district/'+postCode.toLocaleString(),
+                    type: "GET",
+                    success: function(response) {
+                        // console.log(response);
+
+
+                        if(response){
+                            document.getElementById('campaign_postcode_div').innerHTML = response;
+                            $('#campaign_postcode').multiselect({
+                                enableFiltering: true,
+                                includeSelectAllOption: true,
+                                selectAllJustVisible: false
+                            });
+
+
+                        }
+                    },
+
+                });
+            }
+
+        }
+
+
+        $(document).ready(function() {
+
+            $('#campaign_zone').multiselect({
+                enableFiltering: true,
+                includeSelectAllOption: true,
+                selectAllJustVisible: false
+            });
+
+            $('#campaign_postcode').multiselect({
+                enableFiltering: true,
+                includeSelectAllOption: true,
+                selectAllJustVisible: false
+            });
+        });
+    </script>
 
 @endsection

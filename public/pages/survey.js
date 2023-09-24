@@ -108,7 +108,10 @@ $(document).ready(function() {
         var campaign_target_user = $("#campaign_target_user").val();
         var campaign_physical_prize = $("#campaign_physical_prize").val();
         // var campaign_zone = $("#campaign_zone").val();
-        var campaign_zone = $('#campaign_zone :selected').val()??'null';
+        // var campaign_zone = $('#campaign_zone :selected').val()??'null';
+        var campaign_zone = $('#campaign_zone option:selected').toArray().map(item => item.value).join()??'null';
+        var campaign_postcode = $('#campaign_postcode option:selected').toArray().map(item => item.value).join()??'null';
+        // var campaign_postcode = $('#campaign_postcode :selected').val()??'null';
 
 
 
@@ -251,6 +254,7 @@ $(document).ready(function() {
         $("#campaign_target_user2").val(campaign_target_user);
         $("#campaign_physical_prize2").val(campaign_physical_prize);
         $("#campaign_zone2").val(campaign_zone);
+        $("#campaign_postcode2").val(campaign_postcode);
         $("#campaign_total_num_of_zone2").val(campaign_total_num_of_zone);
 
 
@@ -343,11 +347,25 @@ $(document).ready(function() {
 });
 
 function triggetmultiselect(){
-    $('#campaign_zone').multiselect({
+    /*$('#campaign_zone').multiselect({
         columns: 1,
         placeholder: 'Select Zone',
         search: true,
         selectAll: true
+    });*/
+    $(document).ready(function() {
+
+        $('#campaign_zone').multiselect({
+            enableFiltering: true,
+            includeSelectAllOption: true,
+            selectAllJustVisible: false
+        });
+
+        $('#campaign_postcode').multiselect({
+            enableFiltering: true,
+            includeSelectAllOption: true,
+            selectAllJustVisible: false
+        });
     });
 }
 

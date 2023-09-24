@@ -53,3 +53,60 @@
 .awesome-button-section .awesome-button .ok-button:hover {
     background: #CE367F;
 }
+
+#framework button {
+    width: inherit!important;
+}
+
+.campaign_zone_div .dropdown-menu.show {
+    display: block;
+    height: 250px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.campaign_zone_div .btn-group {
+    width: 100%;
+
+}
+.campaign_zone_div .btn-group button {
+    width: 100%;
+    overflow: hidden;
+    text-align: left;
+}
+
+.campaign_postcode_div .dropdown-menu.show {
+    display: block;
+    height: 250px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.campaign_postcode_div .btn-group {
+    width: 100%;
+
+}
+.campaign_postcode_div .btn-group button {
+    width: 100%;
+    overflow: hidden;
+    text-align: left;
+}
+.multiselect-search{
+    width: 95% !important;
+}
+.input-group-btn,
+.input-group-addon{
+    display: none;
+}
+
+.ms-options-wrap > .ms-options > ul label {
+    padding: 0px 4px;
+}
+.campaign_zone_div .dropdown-toggle::after,
+.campaign_postcode_div .dropdown-toggle::after{
+    content: none;
+}
+
+#campaign_postcode {
+    display: block;
+}
