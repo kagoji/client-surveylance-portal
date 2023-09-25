@@ -259,7 +259,7 @@
                                                     array_unshift($zone_array, "0");
                                                 ?>
 
-                                                    <select id="campaign_zone" onchange="getSubDistrictCodeForProfile()" name="campaign_zone[]" required multiple class="form-control" >
+                                                    <select id="campaign_zone" onchange="getSubDistrictCodeForProfile()" name="campaign_zone[]" multiple class="form-control" >
                                                         @forelse($districts as $key=>$district)
                                                             <?php $selected = (array_search($district->district_name,$zone_array) ? 'selected="selected"' : ''); ?>
                                                             <option value="{{$district->district_name}}" {{$selected}}>{{$district->district_name}}</option>
@@ -516,7 +516,7 @@
             var locationImageLength = src.length;
 
 
-            if (location_zone === "null") {
+            /*if (location_zone === "null") {
                 $("#campaign_zone").focus();
                 $("#location_zone_text").css({
                     // "border": "2px solid red";
@@ -528,7 +528,7 @@
                     "border": "2px solid white"
                 });
                 $("#location_zone_text").text('');
-            }
+            }*/
 
             if (locationImageLength == 0) {
                 $("#campaign_image").focus();

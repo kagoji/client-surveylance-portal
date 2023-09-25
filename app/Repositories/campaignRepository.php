@@ -30,7 +30,7 @@ class campaignRepository implements campaignRepositoryInterface
             'campaign_for' => 'required',
             'target_user_type' => 'required',
             'campaign_target_user' => 'required',
-            'campaign_zone' => 'required',
+//            'campaign_zone' => 'required',
 //            'campaign_image' => 'required',
         ],
             [
@@ -43,7 +43,7 @@ class campaignRepository implements campaignRepositoryInterface
                 'campaign_for.required' => "Campaign For is Required",
                 'target_user_type.required' => "Target User Type is Required",
                 'campaign_target_user.required' => "Campaign Total Target User is Required",
-                'campaign_zone.required' => "Campaign Zone is Required",
+//                'campaign_zone.required' => "Campaign Zone is Required",
 //                'campaign_image.required' => "Campaign Image is Required",
 
             ]

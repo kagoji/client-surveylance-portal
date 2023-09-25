@@ -232,12 +232,14 @@ $(document).ready(function() {
                 "border": "2px solid red"
             });
             $("#campaign_physical_prize_status").text('This Field Is Required');
-        } else if (campaign_zone === "null") {
+        }
+        /*else if (campaign_zone === "null") {
             $("#campaign_zone").css({
                 "border": "2px solid red"
             });
             $("#campaign_zone_status").text('This Field Is Required');
-        }else {
+        }*/
+        else {
             $('#survey-modal').modal('hide');
             // $('#modalDescription').modal('show');
         }

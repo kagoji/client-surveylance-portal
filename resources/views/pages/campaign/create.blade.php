@@ -512,11 +512,11 @@
 
 
         // $(function() {
-        $('#campaign_data').validate({
+        /*$('#campaign_data').validate({
             rules: {
                 "location_zone[]": "required"
             }
-        });
+        });*/
         // });
 
 
@@ -526,7 +526,7 @@
 
             var locationImageLength = location_image.length;
 
-            if (location_zone === "null") {
+            /*if (location_zone === "null") {
                 $("#campaign_zone").focus();
                 $("#location_zone_text").css({
                     // "border": "2px solid red";
@@ -538,7 +538,7 @@
                     "border": "2px solid white"
                 });
                 $("#location_zone_text").text('');
-            }
+            }*/
 
             if (locationImageLength == 0) {
                 $("#campaign_image").focus();

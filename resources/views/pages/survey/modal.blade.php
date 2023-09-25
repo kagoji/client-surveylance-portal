@@ -126,7 +126,7 @@
                             <div class="form-group formBox">
                                 <label class=" col-form-label" for="inputSuccess"> Campaign Zone Detail </label>
                                 <div class="formInput campaign_zone_div">
-                                    <select id="campaign_zone" name="campaign_zone2[]" onchange="getSubDistrictCodeForProfile()"  multiple class="form-control campaign_zone" required>
+                                    <select id="campaign_zone" name="campaign_zone2[]" onchange="getSubDistrictCodeForProfile()"  multiple class="form-control campaign_zone">
                                         @forelse($districts as $key=>$district)
                                             <option value="{{$district->district_name}}">{{$district->district_name}}</option>
                                         @empty
@@ -137,7 +137,6 @@
                                     <span id="campaign_zone_status" style="color: red"></span>
                                 </div>
                             </div>
-
                         </div>
                         <div class="col-md-4 col-sm-6 col-12" >
                         <div class="form-group formBox campaign_postcode_div" id="campaign_postcode_div">
