@@ -67,6 +67,12 @@
             width: 30em;
             position: relative;
         }*/
+        .form-check input[type=checkbox],
+        .form-check input[type=radio]{
+            margin-right: 5px !important;
+            position: static !important;
+            margin-top: 0 !important;
+        }
 
 
 
@@ -336,7 +342,7 @@
                                             <div class="col-md-12">
                                                 <div class="form-group formBox">
                                                     <label class="col-form-label" for="Conditional"> Select your options </label>
-                                                    <div class="formInput">
+                                                    <div class="formInput form-input-check">
                                                         <!-- checkbox -->
                                                         <div class="row">
                                                             <div class="col-6">

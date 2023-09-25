@@ -67,6 +67,13 @@
             position: relative;
         }*/
 
+        .form-check input[type=checkbox],
+        .form-check input[type=radio]{
+            margin-right: 5px !important;
+            position: static !important;
+            margin-top: 0 !important;
+        }
+
 
 
 
@@ -312,7 +319,7 @@
                                             <div class="col-md-6">
                                                 <label class="col-md-6 col-form-label" for="inputSuccess"> Campaign Image(Min:440×280) </label>
                                                 <div class="col-md-6">
-                                                    <input type="file" name="campaign_image" class="form-control" id="campaign_image" placeholder="Campaign Image" accept="image/png, image/gif, image/jpeg">
+                                                    <input type="file" name="campaign_image" value="{{$campaign->campaign_image??''}}" class="form-control" id="campaign_image" placeholder="Campaign Image" accept="image/png, image/gif, image/jpeg">
                                                     @error('campaign_image')
                                                     <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
@@ -504,6 +511,7 @@
         $('#survey_info').click(function() {
             var location_zone = $('#campaign_zone :selected').val()??'null';
             var location_image = $('#campaign_image').val()??'null';
+            // alert(img.src);
 
             var locationImageLength = location_image.length;
 
