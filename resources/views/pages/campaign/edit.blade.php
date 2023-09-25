@@ -510,10 +510,11 @@
 
         $('#survey_info').click(function() {
             var location_zone = $('#campaign_zone :selected').val()??'null';
-            var location_image = $('#campaign_image').val()??'null';
-            // alert(img.src);
+            // var location_image = $('#campaign_image').val()??'null';
+            const img = document.getElementById('blah');
+            const src = img.getAttribute('src');
+            var locationImageLength = src.length;
 
-            var locationImageLength = location_image.length;
 
             if (location_zone === "null") {
                 $("#campaign_zone").focus();
