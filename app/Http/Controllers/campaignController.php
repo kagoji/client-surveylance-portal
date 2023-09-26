@@ -102,6 +102,9 @@ class campaignController extends Controller
     public function show($id,Request $request)
     {
         try{
+            $client = new \GuzzleHttp\Client(['base_uri' => 'https://cms.surveylancer.com/']);
+            $res = $client->request('GET', '/portal-cache-clear');
+            $body = $res->getBody();            
             $success = $this->campaign->activeCampaign($id,$request);
             return back()->with('success', 'Campaign Status Update Successfully!');
         }catch (\Exception $e) {
@@ -120,6 +123,7 @@ class campaignController extends Controller
      */
     public function edit($id)
     {
+
         try{
             $user = Auth::user();
             $categorys = Category::where('category_status',1)->get();

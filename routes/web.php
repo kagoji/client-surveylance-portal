@@ -21,6 +21,21 @@ use Illuminate\Support\Facades\Route;
     Route::get('/welcome', function () {
         return view('pages/welcome_user');
     });
+
+
+    Route::get('/cash-clr', function () {
+
+        $client = new \GuzzleHttp\Client(['base_uri' => 'http://127.0.0.1:8000/']);
+        $client = new \GuzzleHttp\Client(['base_uri' => 'https://surveylancer.com/']);
+        $res = $client->request('GET', '/portal-cache-clear');
+        return $res->getBody();
+
+
+        $client = new \GuzzleHttp\Client();
+        $response = $client->get('https://surveylancer.com/portal-cache-clear');
+//        https://surveylancer.com/portal-cache-clear
+        return $response;
+    });
     Route::get('/signup', function () {
         return view('pages/signup');
     });
