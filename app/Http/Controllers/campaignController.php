@@ -104,7 +104,7 @@ class campaignController extends Controller
         try{
             $client = new \GuzzleHttp\Client(['base_uri' => 'https://cms.surveylancer.com/']);
             $res = $client->request('GET', '/portal-cache-clear');
-            $body = $res->getBody();            
+            $body = $res->getBody();
             $success = $this->campaign->activeCampaign($id,$request);
             return back()->with('success', 'Campaign Status Update Successfully!');
         }catch (\Exception $e) {

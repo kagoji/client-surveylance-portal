@@ -989,6 +989,714 @@
     </div>
 
 
+    <div id="op_div_image">
+        <?php if($question_detail->answer_type == 'image' || $question_detail->answer_type == 'flash_image'){ ?>
+        <div class="optionSectionImage" id="optionSectionImage">
+
+
+            <div class="form-group formBox">
+                <label class="col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>
+                <div class="formInput">
+                    <input type="text" value="{{$question_detail->question_option_1}}" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required>
+                </div>
+            </div>
+
+            <div class="form-group formBox">
+                <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
+                <div class="row">
+                    <div class="formInput col-md-8">
+                        <div class="input-fld-img-upload">
+                            <input type="file" accept="image/*" value="" name="question_option_1_image" onchange="show_image(1)" class="form-control" id="question_option_image_1" placeholder="Question Image 1" {{isset($question_detail->question_option_1_image)?'':'required'}}>
+                            <label for="question_option_image_1" class="campaign_image_label">
+                                <span>Upload Image</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 formInput">
+                        <div class="form-group formBox">
+                            <div class="image elevation-2">
+                                <img src="{{asset(isset($question_detail->question_option_1_image)?$question_detail->question_option_1_image:'/assets/images/no_image.png')}}" id="blah_1" class=" img-fluid" alt="Option Image">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {{--<div class="form-group formBox">
+                <label class="col-form-label" for="inputSuccess"> Image <span style="color: red">*</span></label>
+                <div class="formInput">
+                    <input type="file" accept="image/*" value="" name="question_option_1_image" onchange="show_image(1)" class="form-control" id="question_option_image_1" placeholder="Question Image 1" {{isset($question_detail->question_option_1_image)?'':'required'}}>
+                </div>
+                --}}{{--<div class="col-md-4"></div>--}}{{--
+                <div class="formInput">
+                    <div class="image" >
+                        --}}{{--<img src="{{asset(isset($question_detail->question_option_1_image)?$question_detail->question_option_1_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah_1" class="img-circle elevation-2" alt="Option Image" >--}}{{--
+                        <img src="{{asset(isset($question_detail->question_option_1_image)?$question_detail->question_option_1_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah_1" class="img-circle elevation-2" alt="Option Image" >
+                    </div>
+                </div>
+            </div>--}}
+
+
+
+            @if($question_detail->question_option_2!=null)
+                <div  class="optionSectionImage_2" id="optionSectionImage_2">
+                    <div class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Option 2 </label>
+                        <div class="formInput">
+                            <input type="text" value="{{$question_detail->question_option_2}}" name="question_option_2" class="form-control" id="campaign_title" placeholder="Question Option 2">
+                        </div>
+                    </div>
+                    <div class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
+                        <div class="row">
+                            <div class="formInput col-md-8">
+                                <div class="input-fld-img-upload">
+                                    <input type="file" accept="image/*" value="" name="question_option_2_image" onchange="show_image(2)" class="form-control" id="question_option_image_2" placeholder="Question Image 1" >
+                                    <label for="question_option_image_2" class="campaign_image_label">
+                                        <span>Upload Image</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 formInput">
+                                <div class="form-group formBox">
+                                    <div class="image elevation-2">
+                                        <img src="{{asset(isset($question_detail->question_option_2_image)?$question_detail->question_option_2_image:'/assets/images/no_image.png')}}" id="blah_2" class=" img-fluid" alt="Option Image">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            @endif
+            @if($question_detail->question_option_3!=null)
+                <div  class="optionSectionImage_3" id="optionSectionImage_3">
+                    <div id="optionParents_3" class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Option 3 </label>
+                        <div class="formInput">
+                            <input type="text" value="{{$question_detail->question_option_3}}" name="question_option_3" class="form-control" id="campaign_title" placeholder="Question Option 3">
+                        </div>
+                    </div>
+
+                    <div class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
+                        <div class="row">
+                            <div class="formInput col-md-8">
+                                <div class="input-fld-img-upload">
+                                    <input type="file" accept="image/*" value="" name="question_option_3_image" onchange="show_image(3)" class="form-control" id="question_option_image_3" placeholder="Question Image 1" >
+                                    <label for="question_option_image_3" class="campaign_image_label">
+                                        <span>Upload Image</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 formInput">
+                                <div class="form-group formBox">
+                                    <div class="image elevation-2">
+                                        <img src="{{asset(isset($question_detail->question_option_3_image)?$question_detail->question_option_3_image:'/assets/images/no_image.png')}}" id="blah_3" class=" img-fluid" alt="Option Image">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endif
+            @if($question_detail->question_option_4!=null)
+                <div  class="optionSectionImage_4" id="optionSectionImage_4">
+                    <div id="optionParents_4" class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Option 4 </label>
+                        <div class="formInput">
+                            <input type="text" value="{{$question_detail->question_option_4}}" name="question_option_4" class="form-control" id="campaign_title" placeholder="Question Option 4">
+                        </div>
+                    </div>
+
+
+                    <div class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
+                        <div class="row">
+                            <div class="formInput col-md-8">
+                                <div class="input-fld-img-upload">
+                                    <input type="file" accept="image/*" value="" name="question_option_4_image" onchange="show_image(4)" class="form-control" id="question_option_image_4" placeholder="Question Image 4" >
+                                    <label for="question_option_image_4" class="campaign_image_label">
+                                        <span>Upload Image</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 formInput">
+                                <div class="form-group formBox">
+                                    <div class="image elevation-2">
+                                        <img src="{{asset(isset($question_detail->question_option_4_image)?$question_detail->question_option_4_image:'/assets/images/no_image.png')}}" id="blah_4" class=" img-fluid" alt="Option Image">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{--<div class="form-group formBox">
+                    <label class="col-form-label" for="inputSuccess"> Image </label>
+                    <div class="formInput">
+                        <input type="file" accept="image/*" value="" name="question_option_4_image" onchange="show_image(4)" class="form-control" id="question_option_image_4" placeholder="Question Image 4" >
+                    </div>
+                    --}}{{--<div class="col-md-4"></div>--}}{{--
+                    <div class="formInput">
+                        <div class="image" >
+                            <img src="{{asset(isset($question_detail->question_option_4_image)?$question_detail->question_option_4_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah_4" class="img-circle elevation-2" alt="Option Image" >
+
+                        </div>
+                    </div>
+                </div>--}}
+                </div>
+            @endif
+            @if($question_detail->question_option_5!=null)
+                <div  class="optionSectionImage_5" id="optionSectionImage_5">
+                    <div id="optionParents_5" class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Option 5 </label>
+                        <div class="formInput">
+                            <input type="text" value="{{$question_detail->question_option_5}}" name="question_option_5" class="form-control" id="campaign_title" placeholder="Question Option 5">
+                        </div>
+                    </div>
+
+
+
+                    <div class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
+                        <div class="row">
+                            <div class="formInput col-md-8">
+                                <div class="input-fld-img-upload">
+                                    <input type="file" accept="image/*" value="" name="question_option_5_image" class="form-control" onchange="show_image(5)" id="question_option_image_5" placeholder="Question Image 5" >
+                                    <label for="question_option_image_5" class="campaign_image_label">
+                                        <span>Upload Image</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 formInput">
+                                <div class="form-group formBox">
+                                    <div class="image elevation-2">
+                                        <img src="{{asset(isset($question_detail->question_option_5_image)?$question_detail->question_option_5_image:'/assets/images/no_image.png')}}" id="blah_5" class=" img-fluid" alt="Option Image">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{--<div class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Image </label>
+                        <div class="formInput">
+                            <input type="file" accept="image/*" value="" name="question_option_5_image" class="form-control" onchange="show_image(5)" id="question_option_image_5" placeholder="Question Image 5" >
+                        </div>
+                        --}}{{--<div class="col-md-4"></div>--}}{{--
+                        <div class="formInput">
+                            <div class="image" >
+                                <img src="{{asset(isset($question_detail->question_option_5_image)?$question_detail->question_option_5_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah_5" class="img-circle elevation-2" alt="Option Image" >
+
+                            </div>
+                        </div>
+                    </div>--}}
+                </div>
+            @endif
+            @if($question_detail->question_option_6!=null)
+                <div  class="optionSectionImage_6" id="optionSectionImage_6">
+                    <div id="optionParents_6" class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Option 6 </label>
+                        <div class="formInput">
+                            <input type="text" value="{{$question_detail->question_option_6}}" name="question_option_6" class="form-control" id="campaign_title" placeholder="Question Option 6">
+                        </div>
+                    </div>
+
+
+                    <div class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
+                        <div class="row">
+                            <div class="formInput col-md-8">
+                                <div class="input-fld-img-upload">
+                                    <input type="file" accept="image/*" value="" name="question_option_6_image" class="form-control" onchange="show_image(6)" id="question_option_image_6" placeholder="Question Image 6" >
+                                    <label for="question_option_image_6" class="campaign_image_label">
+                                        <span>Upload Image</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 formInput">
+                                <div class="form-group formBox">
+                                    <div class="image elevation-2">
+                                        <img src="{{asset(isset($question_detail->question_option_6_image)?$question_detail->question_option_6_image:'/assets/images/no_image.png')}}" id="blah_6" class=" img-fluid" alt="Option Image">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{--<div class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Image </label>
+                        <div class="formInput">
+                            <input type="file" accept="image/*" value="" name="question_option_6_image" class="form-control" onchange="show_image(6)" id="question_option_image_6" placeholder="Question Image 6" >
+                        </div>
+                        --}}{{--<div class="col-md-4"></div>--}}{{--
+                        <div class="formInput">
+                            <div class="image" >
+                                <img src="{{asset(isset($question_detail->question_option_6_image)?$question_detail->question_option_6_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah_6" class="img-circle elevation-2" alt="Option Image" >
+
+                            </div>
+                        </div>
+                    </div>--}}
+                </div>
+            @endif
+            @if($question_detail->question_option_7!=null)
+                <div  class="optionSectionImage_7" id="optionSectionImage_7">
+                    <div id="optionParents_7" class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Option 7 </label>
+                        <div class="formInput">
+                            <input type="text" value="{{$question_detail->question_option_7}}" name="question_option_7" class="form-control" id="campaign_title" placeholder="Question Option 7">
+                        </div>
+                    </div>
+
+
+                    <div class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
+                        <div class="row">
+                            <div class="formInput col-md-8">
+                                <div class="input-fld-img-upload">
+                                    <input type="file" accept="image/*" value="" name="question_option_7_image" class="form-control" onchange="show_image(7)" id="question_option_image_7" placeholder="Question Image 1" >
+                                    <label for="question_option_image_7" class="campaign_image_label">
+                                        <span>Upload Image</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 formInput">
+                                <div class="form-group formBox">
+                                    <div class="image elevation-2">
+                                        <img src="{{asset(isset($question_detail->question_option_7_image)?$question_detail->question_option_7_image:'/assets/images/no_image.png')}}" id="blah_7" class=" img-fluid" alt="Option Image">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{-- <div class="form-group formBox">
+                         <label class="col-form-label" for="inputSuccess"> Image </label>
+                         <div class="formInput">
+                             <input type="file" accept="image/*" value="" name="question_option_7_image" class="form-control" onchange="show_image(7)" id="question_option_image_7" placeholder="Question Image 1" >
+                         </div>
+                         --}}{{--<div class="col-md-4"></div>--}}{{--
+                         <div class="formInput">
+                             <div class="image" >
+                                 <img src="{{asset(isset($question_detail->question_option_7_image)?$question_detail->question_option_7_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah_7" class="img-circle elevation-2" alt="Option Image" >
+
+                             </div>
+                         </div>
+                     </div>--}}
+                </div>
+            @endif
+            @if($question_detail->question_option_8!=null)
+                <div  class="optionSectionImage_8" id="optionSectionImage_8">
+
+                    <div id="optionParents_8" class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Option 8 </label>
+                        <div class="formInput">
+                            <input type="text" value="{{$question_detail->question_option_8}}" name="question_option_8" class="form-control" id="campaign_title" placeholder="Question Option 8">
+                        </div>
+                    </div>
+
+
+                    <div class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
+                        <div class="row">
+                            <div class="formInput col-md-8">
+                                <div class="input-fld-img-upload">
+                                    <input type="file" accept="image/*" value="" name="question_option_8_image" class="form-control" onchange="show_image(8)" id="question_option_image_8" placeholder="Question Image 8" >
+                                    <label for="question_option_image_8" class="campaign_image_label">
+                                        <span>Upload Image</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 formInput">
+                                <div class="form-group formBox">
+                                    <div class="image elevation-2">
+                                        <img src="{{asset(isset($question_detail->question_option_8_image)?$question_detail->question_option_8_image:'/assets/images/no_image.png')}}" id="blah_8" class=" img-fluid" alt="Option Image">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- <div class="form-group formBox">
+                         <label class="col-form-label" for="inputSuccess"> Image </label>
+                         <div class="formInput">
+                             <input type="file" accept="image/*" value="" name="question_option_8_image" class="form-control" onchange="show_image(8)" id="question_option_image_8" placeholder="Question Image 8" >
+                         </div>
+                         --}}{{--<div class="col-md-4"></div>--}}{{--
+                         <div class="formInput">
+                             <div class="image" >
+                                 <img src="{{asset(isset($question_detail->question_option_8_image)?$question_detail->question_option_8_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah_8" class="img-circle elevation-2" alt="Option Image" >
+
+                             </div>
+                         </div>
+                     </div>--}}
+                </div>
+            @endif
+            @if($question_detail->question_option_9!=null)
+                <div  class="optionSectionImage_9" id="optionSectionImage_9">
+
+                    <div id="optionParents_9" class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Option 9 </label>
+                        <div class="formInput">
+                            <input type="text" value="{{$question_detail->question_option_9}}" name="question_option_9" class="form-control" id="campaign_title" placeholder="Question Option 9">
+                        </div>
+                    </div>
+
+
+                    <div class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
+                        <div class="row">
+                            <div class="formInput col-md-8">
+                                <div class="input-fld-img-upload">
+                                    <input type="file" accept="image/*" value="" name="question_option_9_image" class="form-control" onchange="show_image(9)" id="question_option_image_9" placeholder="Question Image 9">
+                                    <label for="question_option_image_9" class="campaign_image_label">
+                                        <span>Upload Image</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 formInput">
+                                <div class="form-group formBox">
+                                    <div class="image elevation-2">
+                                        <img src="{{asset(isset($question_detail->question_option_9_image)?$question_detail->question_option_9_image:'/assets/images/no_image.png')}}" id="blah_9" class=" img-fluid" alt="Option Image">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{--<div class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Image </label>
+                        <div class="formInput">
+                            <input type="file" accept="image/*" value="" name="question_option_9_image" class="form-control" onchange="show_image(9)" id="question_option_image_9" placeholder="Question Image 9">
+                        </div>
+                        --}}{{--<div class="col-md-4"></div>--}}{{--
+                        <div class="formInput">
+                            <div class="image" >
+                                <img src="{{asset(isset($question_detail->question_option_9_image)?$question_detail->question_option_9_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah_9" class="img-circle elevation-2" alt="Option Image" >
+
+                            </div>
+                        </div>
+                    </div>--}}
+                </div>
+            @endif
+            @if($question_detail->question_option_10!=null)
+                <div  class="optionSectionImage_10" id="optionSectionImage_10">
+
+                    <div id="optionParents_10" class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Option 10 </label>
+                        <div class="formInput">
+                            <input type="text" value="{{$question_detail->question_option_10}}" name="question_option_10" class="form-control" id="campaign_title" placeholder="Question Option 10">
+                        </div>
+                    </div>
+
+                    <div class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
+                        <div class="row">
+                            <div class="formInput col-md-8">
+                                <div class="input-fld-img-upload">
+                                    <input type="file" accept="image/*" value="" name="question_option_10_image" class="form-control" onchange="show_image(10)" id="question_option_image_10" placeholder="Question Image 10">
+                                    <label for="question_option_image_10" class="campaign_image_label">
+                                        <span>Upload Image</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 formInput">
+                                <div class="form-group formBox">
+                                    <div class="image elevation-2">
+                                        <img src="{{asset(isset($question_detail->question_option_10_image)?$question_detail->question_option_10_image:'/assets/images/no_image.png')}}" id="blah_10" class=" img-fluid" alt="Option Image">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    {{--<div class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Image </label>
+                        <div class="formInput">
+                            <input type="file" accept="image/*" value="" name="question_option_10_image" class="form-control" onchange="show_image(10)" id="question_option_image_10" placeholder="Question Image 10">
+                        </div>
+                        --}}{{--<div class="col-md-4"></div>--}}{{--
+                        <div class="formInput">
+                            <div class="image" >
+                                <img src="{{asset(isset($question_detail->question_option_10_image)?$question_detail->question_option_10_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah_10" class="img-circle elevation-2" alt="Option Image" >
+
+                            </div>
+                        </div>
+                    </div>--}}
+                </div>
+            @endif
+            @if($question_detail->question_option_11!=null)
+                <div  class="optionSectionImage_11" id="optionSectionImage_11">
+
+                    <div id="optionParents_11" class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Option 11 </label>
+                        <div class="formInput">
+                            <input type="text" value="{{$question_detail->question_option_11}}" name="question_option_11" class="form-control" id="campaign_title" placeholder="Question Option 11">
+                        </div>
+                    </div>
+
+
+                    <div class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
+                        <div class="row">
+                            <div class="formInput col-md-8">
+                                <div class="input-fld-img-upload">
+                                    <input type="file" accept="image/*" value="" name="question_option_11_image" class="form-control" onchange="show_image(11)" id="question_option_image_11" placeholder="Question Image 11">
+                                    <label for="question_option_image_11" class="campaign_image_label">
+                                        <span>Upload Image</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 formInput">
+                                <div class="form-group formBox">
+                                    <div class="image elevation-2">
+                                        <img src="{{asset(isset($question_detail->question_option_11_image)?$question_detail->question_option_11_image:'/assets/images/no_image.png')}}" id="blah_11" class=" img-fluid" alt="Option Image">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{--<div class="form-group formBox">
+                        <label class="col-form-label" for="inputSuccess"> Image </label>
+                        <div class="formInput">
+                            <input type="file" accept="image/*" value="" name="question_option_11_image" class="form-control" onchange="show_image(11)" id="question_option_image_11" placeholder="Question Image 11">
+                        </div>
+                        --}}{{--<div class="col-md-4"></div>--}}{{--
+                        <div class="formInput">
+                            <div class="image" >
+                                <img src="{{asset(isset($question_detail->question_option_11_image)?$question_detail->question_option_11_image:'/assets/images/no_image.png')}}" height="80px" width="80px" id="blah_11" class="img-circle elevation-2" alt="Option Image" >
+
+                            </div>
+                        </div>
+                    </div>--}}
+                </div>
+            @endif
+
+
+        </div>
+            <?php } ?>
+    </div>
+
+    <div id="op_div_mcq">
+        <?php if($question_detail->answer_type == 'dropdown' || $question_detail->answer_type == 'mcq'){ ?>
+
+        <div class="optionSection">
+
+            <div class="form-group formBox">
+                <label class="col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>
+                <div class="formInput">
+                    <input type="text" value="{{$question_detail->question_option_1}}" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required>
+                </div>
+
+
+            </div>
+
+            @if($question_detail->question_option_2!=null)
+
+                <div id="optionParents_2" class="form-group formBox">
+                    <label class="col-form-label" for="inputSuccess"> Option 2 </label>
+                    <div class="formInput">
+                        <input type="text" value="{{$question_detail->question_option_2}}" name="question_option_2" class="form-control" id="campaign_title" placeholder="Question Option 2">
+                    </div>
+                </div>
+            @endif
+            @if($question_detail->question_option_3!=null)
+
+                <div id="optionParents_3" class="form-group formBox">
+                    <label class="col-form-label" for="inputSuccess"> Option 3 </label>
+                    <div class="formInput">
+                        <input type="text" value="{{$question_detail->question_option_3}}" name="question_option_3" class="form-control" id="campaign_title" placeholder="Question Option 3">
+                    </div>
+                </div>
+            @endif
+            @if($question_detail->question_option_4!=null)
+
+                <div id="optionParents_4" class="form-group formBox">
+                    <label class="col-form-label" for="inputSuccess"> Option 4 </label>
+                    <div class="formInput">
+                        <input type="text" value="{{$question_detail->question_option_4}}" name="question_option_4" class="form-control" id="campaign_title" placeholder="Question Option 4">
+                    </div>
+                </div>
+            @endif
+            @if($question_detail->question_option_5!=null)
+
+                <div id="optionParents_5" class="form-group formBox">
+                    <label class="col-form-label" for="inputSuccess"> Option 5 </label>
+                    <div class="formInput">
+                        <input type="text" value="{{$question_detail->question_option_5}}" name="question_option_5" class="form-control" id="campaign_title" placeholder="Question Option 5">
+                    </div>
+                </div>
+            @endif
+            @if($question_detail->question_option_6!=null)
+
+                <div id="optionParents_6" class="form-group formBox">
+                    <label class="col-form-label" for="inputSuccess"> Option 6 </label>
+                    <div class="formInput">
+                        <input type="text" value="{{$question_detail->question_option_6}}" name="question_option_6" class="form-control" id="campaign_title" placeholder="Question Option 6">
+                    </div>
+                </div>
+            @endif
+            @if($question_detail->question_option_7!=null)
+
+                <div id="optionParents_7" class="form-group formBox">
+                    <label class="col-form-label" for="inputSuccess"> Option 7 </label>
+                    <div class="formInput">
+                        <input type="text" value="{{$question_detail->question_option_7}}" name="question_option_7" class="form-control" id="campaign_title" placeholder="Question Option 7">
+                    </div>
+                </div>
+            @endif
+            @if($question_detail->question_option_8!=null)
+
+                <div id="optionParents_8" class="form-group formBox">
+                    <label class="col-form-label" for="inputSuccess"> Option 8 </label>
+                    <div class="formInput">
+                        <input type="text" value="{{$question_detail->question_option_8}}" name="question_option_8" class="form-control" id="campaign_title" placeholder="Question Option 8">
+                    </div>
+                </div>
+            @endif
+            @if($question_detail->question_option_9!=null)
+
+                <div id="optionParents_9" class="form-group formBox">
+                    <label class="col-form-label" for="inputSuccess"> Option 9 </label>
+                    <div class="formInput">
+                        <input type="text" value="{{$question_detail->question_option_9}}" name="question_option_9" class="form-control" id="campaign_title" placeholder="Question Option 9">
+                    </div>
+                </div>
+            @endif
+            @if($question_detail->question_option_10!=null)
+
+                <div id="optionParents_10" class="form-group formBox">
+                    <label class="col-form-label" for="inputSuccess"> Option 10 </label>
+                    <div class="formInput">
+                        <input type="text" value="{{$question_detail->question_option_10}}" name="question_option_10" class="form-control" id="campaign_title" placeholder="Question Option 10">
+                    </div>
+                </div>
+            @endif
+            @if($question_detail->question_option_11!=null)
+
+                <div id="optionParents_11" class="form-group formBox">
+                    <label class="col-form-label" for="inputSuccess"> Option 11 </label>
+                    <div class="formInput">
+                        <input type="text" value="{{$question_detail->question_option_11}}" name="question_option_11" class="form-control" id="campaign_title" placeholder="Question Option 11">
+                    </div>
+                </div>
+            @endif
+
+
+        </div>
+        <?php } ?>
+    </div>
+
+    <div id="op_div_rating">
+        <?php if($question_detail->answer_type == 'rating' || $question_detail->answer_type == 'slider'){ ?>
+
+        <div class="optionSection">
+
+            <div class="form-group formBox">
+                <label class="col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>
+                <div class="formInput">
+                    <input type="text" value="{{$question_detail->question_option_1}}" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required>
+                </div>
+
+
+            </div>
+
+            @if($question_detail->question_option_2!=null)
+
+                <div id="optionParents_2" class="form-group formBox">
+                    <label class="col-form-label" for="inputSuccess"> Option 2 </label>
+                    <div class="formInput">
+                        <input type="text" value="{{$question_detail->question_option_2}}" name="question_option_2" class="form-control" id="campaign_title" placeholder="Question Option 2">
+                    </div>
+                </div>
+            @endif
+            @if($question_detail->question_option_3!=null)
+
+                <div id="optionParents_3" class="form-group formBox">
+                    <label class="col-form-label" for="inputSuccess"> Option 3 </label>
+                    <div class="formInput">
+                        <input type="text" value="{{$question_detail->question_option_3}}" name="question_option_3" class="form-control" id="campaign_title" placeholder="Question Option 3">
+                    </div>
+                </div>
+            @endif
+            @if($question_detail->question_option_4!=null)
+
+                <div id="optionParents_4" class="form-group formBox">
+                    <label class="col-form-label" for="inputSuccess"> Option 4 </label>
+                    <div class="formInput">
+                        <input type="text" value="{{$question_detail->question_option_4}}" name="question_option_4" class="form-control" id="campaign_title" placeholder="Question Option 4">
+                    </div>
+                </div>
+            @endif
+            @if($question_detail->question_option_5!=null)
+
+                <div id="optionParents_5" class="form-group formBox">
+                    <label class="col-form-label" for="inputSuccess"> Option 5 </label>
+                    <div class="formInput">
+                        <input type="text" value="{{$question_detail->question_option_5}}" name="question_option_5" class="form-control" id="campaign_title" placeholder="Question Option 5">
+                    </div>
+                </div>
+            @endif
+            @if($question_detail->question_option_6!=null)
+
+                <div id="optionParents_6" class="form-group formBox">
+                    <label class="col-form-label" for="inputSuccess"> Option 6 </label>
+                    <div class="formInput">
+                        <input type="text" value="{{$question_detail->question_option_6}}" name="question_option_6" class="form-control" id="campaign_title" placeholder="Question Option 6">
+                    </div>
+                </div>
+            @endif
+            @if($question_detail->question_option_7!=null)
+
+                <div id="optionParents_7" class="form-group formBox">
+                    <label class="col-form-label" for="inputSuccess"> Option 7 </label>
+                    <div class="formInput">
+                        <input type="text" value="{{$question_detail->question_option_7}}" name="question_option_7" class="form-control" id="campaign_title" placeholder="Question Option 7">
+                    </div>
+                </div>
+            @endif
+            @if($question_detail->question_option_8!=null)
+
+                <div id="optionParents_8" class="form-group formBox">
+                    <label class="col-form-label" for="inputSuccess"> Option 8 </label>
+                    <div class="formInput">
+                        <input type="text" value="{{$question_detail->question_option_8}}" name="question_option_8" class="form-control" id="campaign_title" placeholder="Question Option 8">
+                    </div>
+                </div>
+            @endif
+            @if($question_detail->question_option_9!=null)
+
+                <div id="optionParents_9" class="form-group formBox">
+                    <label class="col-form-label" for="inputSuccess"> Option 9 </label>
+                    <div class="formInput">
+                        <input type="text" value="{{$question_detail->question_option_9}}" name="question_option_9" class="form-control" id="campaign_title" placeholder="Question Option 9">
+                    </div>
+                </div>
+            @endif
+            @if($question_detail->question_option_10!=null)
+
+                <div id="optionParents_10" class="form-group formBox">
+                    <label class="col-form-label" for="inputSuccess"> Option 10 </label>
+                    <div class="formInput">
+                        <input type="text" value="{{$question_detail->question_option_10}}" name="question_option_10" class="form-control" id="campaign_title" placeholder="Question Option 10">
+                    </div>
+                </div>
+            @endif
+            @if($question_detail->question_option_11!=null)
+
+                <div id="optionParents_11" class="form-group formBox">
+                    <label class="col-form-label" for="inputSuccess"> Option 11 </label>
+                    <div class="formInput">
+                        <input type="text" value="{{$question_detail->question_option_11}}" name="question_option_11" class="form-control" id="campaign_title" placeholder="Question Option 11">
+                    </div>
+                </div>
+            @endif
+
+
+        </div>
+        <?php } ?>
+    </div>
+
+
 @endsection
 @section('js')
     @parent
@@ -996,6 +1704,10 @@
 
         $('#answer_type').change(function(){
             var value = $(this).val();
+            var dbValue = "<?php echo $question_detail->answer_type ?>" ;
+            var a = $('#mydiv').data('myval');
+
+
             if(value == 'rating' || value == 'dropdown' || value == 'slider') {
                 var ques_div = '<select class="custom-select" name="question_type" id="question_type" required>\n' +
                     '<option value="">Select</option>\n' +
@@ -1005,17 +1717,21 @@
                 $("#question_type").val("single");
             }
             if(value == 'image' || value == 'flash_image'){
-                var ques_div = '<select class="custom-select" name="question_type" id="question_type" required>\n' +
-                    '<option value="">Select</option>\n' +
-                    '<option value="multi">Multi</option>\n' +
-                    '<option value="single">Single</option>\n' +
-                    '</select>';
-                $('#question_type_div').html(ques_div);
-                // $('.optionSectionImage').removeAttr('hidden');
 
+                if(dbValue == 'image' || dbValue == 'flash_image') {
+                    var image_opt_div = $('#op_div_image').html();
 
-                var image_opt_div =
-                    `<div class="optionSectionImage" id="optionSectionImage">
+                    var image_btn_div = '<div class="row" id="op_btn2">' +
+                        '<div class="col-md-4"></div>' +
+                        '<div class="optionBtnImage" id="optionBtnImage">' +
+                        '<div class="col-md-2 optionBtnImage d-flex" id="optionBtnImage">' +
+                        '<button type="button" class="btn btn-success addImageOption mr-2" id="mydiv" data-myval="'+a+'">Add</button>' +
+                        '<button type="button" class="btn btn-danger float-right removeButton" id="mydiv" data-myval="'+a+'">X</button>' +
+                        '</div></div></div>';
+
+                }else{
+                    var image_opt_div =
+                        `<div class="optionSectionImage" id="optionSectionImage">
                     <div class="form-group formBox">
                         <label class="col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>
                          <div class="formInput">
@@ -1044,29 +1760,17 @@
                     </div>
               </div>`;
 
+                    var image_btn_div = '<div class="row" id="op_btn2">' +
+                        '<div class="col-md-4"></div>' +
+                        '<div class="optionBtnImage" id="optionBtnImage">' +
+                        '<div class="col-md-2 optionBtnImage d-flex" id="optionBtnImage">' +
+                        '<button type="button" class="btn btn-success addImageOption mr-2" id="mydiv" data-myval="1">Add</button>' +
+                        '<button type="button" class="btn btn-danger float-right removeButton" id="mydiv" data-myval="1">X</button>' +
+                        '</div></div></div>';
+                }
 
-               /* var image_opt_div = '<div class="optionSectionImage" id="optionSectionImage">'+
-                    '<div class="form-group formBox">'+
-                    '<label class="col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>'+
-                    '<div class="formInput">'+
-                    '<input type="text" value="" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required></div></div>'+
-                    '<div class="form-group formBox">'+
-                    '<label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span></label>'+
-                    '<div class="formInput">'+
-                    '<input type="file" accept="image/!*" value="" name="question_option_1_image" onchange="show_image(1)" class="form-control campaign_image" id="question_option_image_1" placeholder="Question Option 1" required>'+
-                    '</div>'+
-                    '<div class="formInput">'+
-                    '<div class="image" >'+
-                    '<img src="'+'/assets/images/no_image.png'+'" height="80px" width="80px" id="blah_1" class="img-circle elevation-2" alt="Option Image" >'+
-                    '</div></div></div></div>';*/
 
-                var image_btn_div = '<div class="row" id="op_btn2">' +
-                    '<div class="col-md-4"></div>' +
-                    '<div class="optionBtnImage" id="optionBtnImage">' +
-                    '<div class="col-md-2 optionBtnImage d-flex" id="optionBtnImage">' +
-                    '<button type="button" class="btn btn-success addImageOption mr-2" id="mydiv" data-myval="1">Add</button>' +
-                    '<button type="button" class="btn btn-danger float-right removeButton" id="mydiv" data-myval="1">X</button>' +
-                    '</div></div></div>';
+
 
                 // console.log(image_btn_div);
                 $('#op_div').html(image_opt_div);
@@ -1074,7 +1778,7 @@
                 $('#optionSection').remove();
                 $('#op_btn1').remove();
 
-            }else{
+            }else if(value == 'dropdown' || value == 'mcq' || value == 'checkbox'){
                 if(value != 'rating' && value != 'dropdown' && value != 'slider') {
                     var ques_div = '<select class="custom-select" name="question_type" id="question_type" required>\n' +
                         '<option value="">Select</option>\n' +
@@ -1083,20 +1787,36 @@
                         '</select>';
                     $('#question_type_div').html(ques_div);
                 }
-                var option_div = '<div class="optionSection" id="optionSection">' +
-                    '<div class="form-group formBox">' +
-                    '<label class="col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>' +
-                    '<div class="formInput">' +
-                    '<input type="text" value="" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required>' +
-                    '</div></div></div>';
 
-                var  btn_div = '<div class="row" id="op_btn1">' +
-                    '<div class="col-md-4"></div>' +
-                    '<div class="optionBtnImage" id="optionBtnImage">' +
-                    '<div class="col-md-2 optionBtnImage d-flex" id="optionBtnImage">' +
-                    '<button type="button" class="btn btn-success addnewOption mr-2" id="mydiv" data-myval="1">Add</button>' +
-                    '<button type="button" class="btn btn-danger float-right removeButton" id="mydiv" data-myval="1">X</button>' +
-                    '</div></div></div>';
+
+                if(dbValue == 'dropdown' || dbValue == 'mcq') {
+
+                    var option_div = $('#op_div_mcq').html();
+
+                    var  btn_div = '<div class="row" id="op_btn1">' +
+                        '<div class="col-md-4"></div>' +
+                        '<div class="optionBtnImage" id="optionBtnImage">' +
+                        '<div class="col-md-2 optionBtnImage d-flex" id="optionBtnImage">' +
+                        '<button type="button" class="btn btn-success addnewOption mr-2" id="mydiv" data-myval="'+a+'">Add</button>' +
+                        '<button type="button" class="btn btn-danger float-right removeButton" id="mydiv" data-myval="'+a+'">X</button>' +
+                        '</div></div></div>';
+
+                }else{
+                    var option_div = '<div class="optionSection" id="optionSection">' +
+                        '<div class="form-group formBox">' +
+                        '<label class="col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>' +
+                        '<div class="formInput">' +
+                        '<input type="text" value="" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required>' +
+                        '</div></div></div>';
+
+                    var  btn_div = '<div class="row" id="op_btn1">' +
+                        '<div class="col-md-4"></div>' +
+                        '<div class="optionBtnImage" id="optionBtnImage">' +
+                        '<div class="col-md-2 optionBtnImage d-flex" id="optionBtnImage">' +
+                        '<button type="button" class="btn btn-success addnewOption mr-2" id="mydiv" data-myval="1">Add</button>' +
+                        '<button type="button" class="btn btn-danger float-right removeButton" id="mydiv" data-myval="1">X</button>' +
+                        '</div></div></div>';
+                }
 
                 console.log(btn_div);
                 $('#op_div').html(option_div);
@@ -1110,6 +1830,62 @@
                 } else {
                     $(".removeButton").show();
                 }
+            }else{
+
+                if(value != 'rating' && value != 'dropdown' && value != 'slider') {
+                    var ques_div = '<select class="custom-select" name="question_type" id="question_type" required>\n' +
+                        '<option value="">Select</option>\n' +
+                        '<option value="multi">Multi</option>\n' +
+                        '<option value="single">Single</option>\n' +
+                        '</select>';
+                    $('#question_type_div').html(ques_div);
+                }
+
+
+                if(dbValue == 'rating' || dbValue == 'slider') {
+                    var option_div = $('#op_div_rating').html();
+
+                    var  btn_div = '<div class="row" id="op_btn1">' +
+                        '<div class="col-md-4"></div>' +
+                        '<div class="optionBtnImage" id="optionBtnImage">' +
+                        '<div class="col-md-2 optionBtnImage d-flex" id="optionBtnImage">' +
+                        '<button type="button" class="btn btn-success addnewOption mr-2" id="mydiv" data-myval="'+a+'">Add</button>' +
+                        '<button type="button" class="btn btn-danger float-right removeButton" id="mydiv" data-myval="'+a+'">X</button>' +
+                        '</div></div></div>';
+
+                }else{
+                    var option_div = '<div class="optionSection" id="optionSection">' +
+                        '<div class="form-group formBox">' +
+                        '<label class="col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>' +
+                        '<div class="formInput">' +
+                        '<input type="text" value="" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required>' +
+                        '</div></div></div>';
+
+                    var  btn_div = '<div class="row" id="op_btn1">' +
+                        '<div class="col-md-4"></div>' +
+                        '<div class="optionBtnImage" id="optionBtnImage">' +
+                        '<div class="col-md-2 optionBtnImage d-flex" id="optionBtnImage">' +
+                        '<button type="button" class="btn btn-success addnewOption mr-2" id="mydiv" data-myval="1">Add</button>' +
+                        '<button type="button" class="btn btn-danger float-right removeButton" id="mydiv" data-myval="1">X</button>' +
+                        '</div></div></div>';
+                }
+
+
+
+
+                console.log(btn_div);
+                $('#op_div').html(option_div);
+                $('#op_btn').html(btn_div);
+                $('#optionSectionImage').remove();
+                $('#op_btn2').remove();
+
+                var div_value = $('#mydiv').data('myval');
+                if (div_value == 1) {
+                    $(".removeButton").hide();
+                } else {
+                    $(".removeButton").show();
+                }
+
             }
         });
 
