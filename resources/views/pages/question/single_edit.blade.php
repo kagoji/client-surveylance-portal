@@ -668,10 +668,11 @@
     </div>
 
    // for previous data
-    <div id="op_div_image">
+    <div id="op_div_image" hidden>
         <?php if($question_detail->answer_type == 'image' || $question_detail->answer_type == 'flash_image'){ ?>
         <div class="optionSectionImage">
-
+            @if($question_detail->question_option_1!=null)
+                <div  class="optionSectionImage_1" id="optionSectionImage_1">
             <div class="form-group row">
                 <label class="col-sm-4 col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>
                 <div class="col-sm-4">
@@ -691,6 +692,7 @@
                     </div>
                 </div>
             </div>
+                    @endif
 
 
 
@@ -931,17 +933,17 @@
 
 
         </div><?php } ?></div>
-    <div id="op_div_mcq">
+    <div id="op_div_mcq" hidden>
         <?php if($question_detail->answer_type == 'dropdown' || $question_detail->answer_type == 'mcq'){ ?>
         <div class="optionSection">
-
-            <div class="form-group row">
+            @if($question_detail->question_option_1!=null)
+            <div id="optionParents_1" class="form-group row">
                 <label class="col-sm-4 col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>
                 <div class="col-sm-5">
                     <input type="text" value="{{$question_detail->question_option_1}}" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required>
                 </div>
-
             </div>
+            @endif
             @if($question_detail->question_option_2!=null)
 
                 <div id="optionParents_2" class="form-group row">
@@ -1037,19 +1039,18 @@
         </div>
         <?php } ?>
     </div>
-    <div id="op_div_rating">
+    <div id="op_div_rating" hidden>
         <?php if($question_detail->answer_type == 'rating' || $question_detail->answer_type == 'slider'){ ?>
         <div class="optionSection">
-
-            <div class="form-group row">
+            @if($question_detail->question_option_1!=null)
+            <div id="optionParents_1" class="form-group row">
                 <label class="col-sm-4 col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>
                 <div class="col-sm-5">
                     <input type="text" value="{{$question_detail->question_option_1}}" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required>
                 </div>
-
             </div>
+            @endif
             @if($question_detail->question_option_2!=null)
-
                 <div id="optionParents_2" class="form-group row">
                     <label class="col-sm-4 col-form-label" for="inputSuccess"> Option 2 </label>
                     <div class="col-sm-5">
@@ -1162,7 +1163,6 @@
             var value = $(this).val();
             var dbValue = "<?php echo $question_detail->answer_type ?>" ;
             var a = $('#mydiv').data('myval');
-
 
             if(value == 'rating' || value == 'slider') {
                 var ques_div = '<select class="custom-select" name="question_type" id="question_type" required>\n' +
@@ -1406,7 +1406,9 @@
             }).then(function (isConfirm) {
                 if (isConfirm) {
                     var a = $('#mydiv').data('myval'); //getter
-                    $('#optionParents_'+a).remove();
+                    // $('#optionParents_'+a).remove();
+                    var contentToRemove = document.querySelectorAll('#optionParents_'+a);
+                    $(contentToRemove).remove();
                     a-=1;
                     $('#mydiv').data('myval',a);
                     if(a==1){
@@ -1531,7 +1533,9 @@
             }).then(function (isConfirm) {
                 if (isConfirm) {
                     var a = $('#mydiv').data('myval'); //getter
-                    $('#optionSectionImage_'+a).remove();
+                    // $('#optionSectionImage_'+a).remove();
+                    var contentToRemove = document.querySelectorAll('#optionSectionImage_'+a);
+                    $(contentToRemove).remove();
                     a-=1;
                     $('#mydiv').data('myval',a);
                     if(a==1){

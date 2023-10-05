@@ -989,7 +989,7 @@
     </div>
 
 
-    <div id="op_div_image">
+    <div id="op_div_image" hidden>
         <?php if($question_detail->answer_type == 'image' || $question_detail->answer_type == 'flash_image'){ ?>
         <div class="optionSectionImage" id="optionSectionImage">
 
@@ -1476,7 +1476,7 @@
             <?php } ?>
     </div>
 
-    <div id="op_div_mcq">
+    <div id="op_div_mcq" hidden>
         <?php if($question_detail->answer_type == 'dropdown' || $question_detail->answer_type == 'mcq'){ ?>
 
         <div class="optionSection">
@@ -1586,7 +1586,7 @@
         <?php } ?>
     </div>
 
-    <div id="op_div_rating">
+    <div id="op_div_rating" hidden>
         <?php if($question_detail->answer_type == 'rating' || $question_detail->answer_type == 'slider'){ ?>
 
         <div class="optionSection">
@@ -1957,7 +1957,9 @@
             }).then(function (isConfirm) {
                 if (isConfirm) {
                     var a = $('#mydiv').data('myval'); //getter
-                    $('#optionParents_'+a).remove();
+                    // $('#optionParents_'+a).remove();
+                    var contentToRemove = document.querySelectorAll('#optionParents_'+a);
+                    $(contentToRemove).remove();
                     a-=1;
                     $('#mydiv').data('myval',a);
                     if(a==1){
@@ -2059,7 +2061,9 @@
             }).then(function (isConfirm) {
                 if (isConfirm) {
                     var a = $('#mydiv').data('myval'); //getter
-                    $('#optionSectionImage_'+a).remove();
+                    // $('#optionSectionImage_'+a).remove();
+                    var contentToRemove = document.querySelectorAll('#optionSectionImage_'+a);
+                    $(contentToRemove).remove();
                     a-=1;
                     $('#mydiv').data('myval',a);
                     if(a==1){
