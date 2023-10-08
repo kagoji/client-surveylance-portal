@@ -423,7 +423,7 @@
                                                                         <option value="rating">Classification according to grade between 1 to 10</option>
                                                                         {{--<option value="matrix">Matrix</option>--}}
                                                                         <option value="dropdown">List Option With Drop-down</option>
-                                                                        <option value="image">Question Option With Image</option>
+                                                                        {{--<option value="image">Question Option With Image</option>--}}
                                                                         {{--<option value="flash_image">Flash Image</option>--}}
                                                                         <option value="slider">Range Between 1 to 10</option>
                                                                     </select>
@@ -432,7 +432,7 @@
 
                                                             <div class="form-group formBox">
                                                                 <label class="col-form-label" for="inputSuccess"> Text Description <span style="color: red">*</span>
-                                                                    
+
                                                                 </label>
                                                                 <div class="formInput">
                                                                     <textarea style="width: 100%" name="text_description" required>  </textarea>
