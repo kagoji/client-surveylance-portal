@@ -141,6 +141,91 @@ class questionRepository
         }
     }
 
+
+    public function saveTextQuestion($request)
+    {
+        // TODO: Implement saveCampaign() method.
+        try {
+            $now = date('Y-m-d H:i:s');
+            $user = Auth::user();
+            $question_srl = $this->getQuestionPosition($request->question_campaign_id);
+            $ques_position = count($question_srl)>0?$question_srl[0]:$request->question_position;
+
+
+
+            if ($request->answer_type=='checkbox'){
+                $answerType = 'mcq';
+                $questionType = 'multi';
+            }else{
+                $answerType = $request->answer_type;
+                $questionType = 'single';
+            }
+
+//            echo $answerType . $questionType;exit;
+
+
+//            return $question_option_1_image;
+
+
+            $text_description=$request->input('text_description');
+
+            $final_text_description=nl2br($text_description);
+
+            $all_option_info =explode('<br />', $final_text_description);
+
+            $question_title = isset($all_option_info[0])? trim($all_option_info[0] ): '';
+            $question_option_1 = isset($all_option_info[1])? trim($all_option_info[1] ): '';
+            $question_option_2 = isset($all_option_info[2])? trim($all_option_info[2] ): '';
+            $question_option_3 = isset($all_option_info[3])? trim($all_option_info[3] ): '';
+            $question_option_4 = isset($all_option_info[4])? trim($all_option_info[4] ): '';
+            $question_option_5 = isset($all_option_info[5])? trim($all_option_info[5] ): '';
+            $question_option_6 = isset($all_option_info[6])? trim($all_option_info[6] ): '';
+            $question_option_7 = isset($all_option_info[7])? trim($all_option_info[7] ): '';
+            $question_option_8 = isset($all_option_info[8])? trim($all_option_info[8] ): '';
+            $question_option_9 = isset($all_option_info[9])? trim($all_option_info[9] ): '';
+            $question_option_10 = isset($all_option_info[10])? trim($all_option_info[10]) : '';
+            $question_option_11 = isset($all_option_info[11])? trim($all_option_info[11]) : '';
+
+            if(empty($question_title) || empty($question_option_1)){
+                return redirect()->back()->with('errormessage','Invalid title or option');
+            }
+
+
+
+            $question = new Question();
+            $question->question_campaign_name = $request->question_campaign_name;
+            $question->question_campaign_id = $request->question_campaign_id;
+            $question->question_type = $questionType;
+            $question->answer_type = $answerType;
+            $question->question_title = $question_title;
+            $question->question_points = $request->question_points;
+            $question->question_position = $ques_position;
+            $question->question_option_1 = $question_option_1;
+            $question->question_option_2 = $question_option_2;
+            $question->question_option_3 = $question_option_3;
+            $question->question_option_4 = $question_option_4;
+            $question->question_option_5 = $question_option_5;
+            $question->question_option_6 = $question_option_6;
+            $question->question_option_7 = $question_option_7;
+            $question->question_option_8 = $question_option_8;
+            $question->question_option_9 = $question_option_9;
+            $question->question_option_10 = $question_option_10;
+            $question->question_option_11 = $question_option_11;
+            $question->is_nps = isset($request->is_nps)?$request->is_nps:0;
+            $question->is_ces = isset($request->is_ces)?$request->is_ces:0;
+            $question->is_csat = isset($request->is_csat)?$request->is_csat:0;
+            $question->question_created_by = $user->id;
+            $question->question_updated_by = $user->id;
+            $question->created_at =$now;
+            $question->updated_at = $now;
+            $question->save();
+            \App\Model\Campaign::SurveyPortalCacheClear();
+            return $question;
+        } catch (Exception $e) {
+            echo 'Caught exception: ', $e->getMessage(), "\n";
+        }
+    }
+
     private function imageUpload($request,$file_name){
 //        return $request->file('question_option_1_image');
         if($request->hasFile($file_name)) {

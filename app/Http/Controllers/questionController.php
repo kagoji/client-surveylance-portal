@@ -132,6 +132,66 @@ class questionController extends Controller
         }
     }
 
+
+    public function textQuestionstore(Request $request)
+    {
+        try{
+//            echo '<pre>';
+//            print_r($request->all());
+//            exit;
+
+            $text_description=$request->input('text_description');
+
+            $final_text_description=nl2br($text_description);
+
+            $all_option_info =explode('<br />', $final_text_description);
+
+            $question_title = isset($all_option_info[0])? trim($all_option_info[0] ): '';
+            $question_option_1 = isset($all_option_info[1])? trim($all_option_info[1] ): '';
+
+
+            if(empty($question_title) || empty($question_option_1)){
+//                return redirect()->back()->with('errormessage','Invalid title or option');
+                return back()->with('error_msg', 'Invalid title or option!');
+            }
+
+
+            $check_dublicate = DB::table('question_tbl')->where('question_title', 'LIKE', "%$question_title%")->where('question_campaign_id',$request->question_campaign_id)->get();
+            if(count($check_dublicate)>0){
+                return back()->with('error_msg', 'Duplicate Question Create!');
+            }
+
+
+
+            $success = $this->question->saveTextQuestion($request);
+            $session = $this->question->questionSession($success);
+
+            if($request->save_question=='save_publish'){
+//                session()->forget('last_question');
+//                session()->forget('question_array');
+                return $this->publishQuestion($request->question_campaign_id);
+//                return redirect('/publish-question');
+            }elseIf($request->save_question=='save_complete'){
+                session()->forget('last_question');
+                session()->forget('question_array');
+                return redirect('/campaign-question-list/campaign/'.$request->question_campaign_id)->with('success', 'Question Save Successfully!');
+            }else{
+                $campaign_detail = Campaign::where('id',$request->question_campaign_id)->first();
+                return redirect('/question/create/?campaign_category='.$request->question_campaign_id);
+            }
+
+
+
+//            $campaign_detail = Campaign::where('id',$request->question_campaign_id)->first();
+//            return redirect('/question/create/?campaign_category='.$request->question_campaign_id);
+        }catch (\Exception $e) {
+            dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Something wrong!!!'];
+        }
+    }
+
     /**
      * Display the specified resource.
      *

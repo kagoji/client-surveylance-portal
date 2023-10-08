@@ -6,6 +6,64 @@
 
 @section('content')
 
+    <style>
+        body {
+            padding : 10px ;
+
+        }
+
+        #exTab1 .tab-content {
+            color : white;
+            /*background-color: #428bca;*/
+            padding : 5px 15px;
+        }
+
+        #exTab2 h3 {
+            color : white;
+            /*background-color: #428bca;*/
+            padding : 5px 15px;
+        }
+
+        /* remove border radius for the tab */
+
+        #exTab1 .nav-pills > li > a {
+            border-radius: 0;
+        }
+
+        /* change border radius for the tab , apply corners on top*/
+
+        #exTab3 .nav-pills > li > a {
+            border-radius: 4px 4px 0 0 ;
+        }
+
+        #exTab3 .tab-content {
+            color : white;
+            /*background-color: #428bca;*/
+            padding : 5px 15px;
+        }
+        .formInput h4{
+            color: #000;
+        }
+        .tab-menu ul{
+            margin: 0 -5px;
+            padding-left: 25px;
+        }
+        /*.tab-menu ul li{*/
+            /*padding: 0 5px;*/
+        /*}*/
+        .tab-menu ul li a {
+            font-size: 14px;
+            line-height: 1;
+            color: #fff;
+            background: #ce367f;
+            padding: 8px 10px;
+            border-radius:0 !important;
+        }
+        .tab-menu ul li.active a{
+            background: #4169e1;
+        }
+    </style>
+
 <div class="content-wrapper">
 
     <?php
@@ -41,225 +99,400 @@
                                 <p style="text-align: center; margin-top: 10px">QUESTION : {{$new_possition}}</p>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-12">
-                                {{--<div class="card-body">--}}
-                                <div class="cardw">
-                                    <form id="question_data" action="{{ url('/question') }}" method="post" enctype="multipart/form-data">
-                                        <div class="row">
-                                            <div class="col-md-6" style="padding: 10px">
-                                                <div class="cardw" style="padding: 10px">
-                                                    {!! csrf_field() !!}
-
-                                                    <div class="form-group formBox">
-                                                        <label class="col-form-label" for="inputSuccess"> Campaign Name</label>
-                                                        <div class="formInput">
-                                                            <h4>{{$campaign_detail->campaign_name}}</h4>
-                                                        </div>
-                                                    </div>
-
-                                                    <input type="hidden" value="{{$campaign_detail->campaign_name}}" name="question_campaign_name" class="form-control " id="campaign_total_cost" placeholder="Campaign Total Cost">
-                                                    <input type="hidden" value="{{$campaign_detail->id}}" name="question_campaign_id" class="form-control " id="campaign_total_cost" placeholder="Campaign Total Cost">
-                                                    <!-- input states -->
 
 
-                                                    <div class="form-group formBox">
-                                                        <label class="col-form-label" for="inputSuccess"> Question Position</label>
-                                                        <div class="formInput">
-                                                            <input type="number" readonly value="{{$new_possition}}" name="question_position" class="form-control " id="campaign_total_cost" placeholder="Question Position">
-                                                        </div>
-                                                    </div>
+                        <div id="exTab3" class="container tab-menu">
+                            <ul  class="nav nav-pills">
+                                <li class="active">
+                                    <a  href="#1b" data-toggle="tab">Question</a>
+                                </li>
+                                <li><a href="#2b" data-toggle="tab">Text Question</a>
+                                </li>
+
+                            </ul>
 
 
-                                                    <div class="form-group formBox">
-                                                        <label class="col-form-label" for="inputSuccess"> Question Point</label>
-                                                        <div class="formInput">
-                                                            <input type="number" value="0" readonly name="question_points" class="form-control " id="question_points" placeholder="Question Point" required>
-                                                        </div>
-                                                    </div>
+                            <div class="tab-content clearfix">
+                                <div class="row tab-pane active" id="1b">
+                                    <div class="col-md-12">
+                                    {{--<div class="card-body">--}}
+                                    <div class="cardw">
+                                        <form id="question_data" action="{{ url('/question') }}" method="post" enctype="multipart/form-data">
+                                            <div class="row">
+                                                <div class="col-md-6" style="padding: 10px">
+                                                    <div class="cardw" style="padding: 10px">
+                                                        {!! csrf_field() !!}
 
-
-                                                    {{--<div class="form-group formBox">
-                                                        <label class="col-form-label" for="inputSuccess"> Question Image</label>
-                                                        <div class="formInput">
-                                                            <input type="file" name="question_image" class="form-control " id="question_image" accept="image/png, image/gif, image/jpeg">
-                                                        </div>
-                                                    </div>--}}
-
-                                                    {{--<div class="form-group row">
-                                                            <label class="col-sm-8 col-form-label" for="inputSuccess"> Surveyor can skip this question </label>
-                                                            <div class="form-group">
-                                                                <div class="form-check">
-                                                                    <input name="is_conditional_question" class="form-check-input" value="1" type="checkbox">
-                                                                    <label class="form-check-label">Yes</label>
-                                                                </div>
-                                                                <div class="form-check">
-                                                                    <input class="form-check-input" name="is_paid_campaign" value="1" type="checkbox">
-                                                                    <label class="form-check-label">No</label>
-                                                                </div>
-
+                                                        <div class="form-group formBox">
+                                                            <label class="col-form-label" for="inputSuccess"> Campaign Name</label>
+                                                            <div class="formInput">
+                                                                <h4>{{$campaign_detail->campaign_name}}</h4>
                                                             </div>
                                                         </div>
 
-                                                        <div class="form-group row">
-                                                            <label class="col-sm-8 col-form-label" for="inputSuccess"> Surveyor can edit his/her answer: </label>
-                                                            <div class="col-sm-4">
-                                                                <div class="form-group d-inline">
-                                                                    <div class="form-check">
-                                                                        <input name="is_conditional_question" class="form-check-input" value="1" type="checkbox">
-                                                                        <label class="checkbox-inline">Yes</label>
-                                                                    </div>
-                                                                    <div class="form-check">
-                                                                        <input class="form-check-input" name="is_paid_campaign" value="1" type="checkbox">
-                                                                        <label class="checkbox-inline">No</label>
-                                                                    </div>
+                                                        <input type="hidden" value="{{$campaign_detail->campaign_name}}" name="question_campaign_name" class="form-control " id="campaign_total_cost" placeholder="Campaign Total Cost">
+                                                        <input type="hidden" value="{{$campaign_detail->id}}" name="question_campaign_id" class="form-control " id="campaign_total_cost" placeholder="Campaign Total Cost">
+                                                        <!-- input states -->
 
-                                                                </div>
+
+                                                        <div class="form-group formBox">
+                                                            <label class="col-form-label" for="inputSuccess"> Question Position</label>
+                                                            <div class="formInput">
+                                                                <input type="number" readonly value="{{$new_possition}}" name="question_position" class="form-control " id="campaign_total_cost" placeholder="Question Position">
+                                                            </div>
+                                                        </div>
+
+
+                                                        <div class="form-group formBox">
+                                                            <label class="col-form-label" for="inputSuccess"> Question Point</label>
+                                                            <div class="formInput">
+                                                                <input type="number" value="0" readonly name="question_points" class="form-control " id="question_points" placeholder="Question Point" required>
+                                                            </div>
+                                                        </div>
+
+
+                                                        {{--<div class="form-group formBox">
+                                                            <label class="col-form-label" for="inputSuccess"> Question Image</label>
+                                                            <div class="formInput">
+                                                                <input type="file" name="question_image" class="form-control " id="question_image" accept="image/png, image/gif, image/jpeg">
                                                             </div>
                                                         </div>--}}
 
+                                                        {{--<div class="form-group row">
+                                                                <label class="col-sm-8 col-form-label" for="inputSuccess"> Surveyor can skip this question </label>
+                                                                <div class="form-group">
+                                                                    <div class="form-check">
+                                                                        <input name="is_conditional_question" class="form-check-input" value="1" type="checkbox">
+                                                                        <label class="form-check-label">Yes</label>
+                                                                    </div>
+                                                                    <div class="form-check">
+                                                                        <input class="form-check-input" name="is_paid_campaign" value="1" type="checkbox">
+                                                                        <label class="form-check-label">No</label>
+                                                                    </div>
 
-                                                    <div class="form-group formBox">
-                                                        <label class="col-form-label" for="inputSuccess"> Treat this question as: </label>
-                                                        <div class="formInput col-12">
+                                                                </div>
+                                                            </div>
+
                                                             <div class="form-group row">
-                                                                <div class="form-check col-3">
-                                                                    <input name="is_nps" class="form-check-input" value="1" id="nps" type="checkbox">
-                                                                    <label for="nps" class="form-check-label">NPS</label>
+                                                                <label class="col-sm-8 col-form-label" for="inputSuccess"> Surveyor can edit his/her answer: </label>
+                                                                <div class="col-sm-4">
+                                                                    <div class="form-group d-inline">
+                                                                        <div class="form-check">
+                                                                            <input name="is_conditional_question" class="form-check-input" value="1" type="checkbox">
+                                                                            <label class="checkbox-inline">Yes</label>
+                                                                        </div>
+                                                                        <div class="form-check">
+                                                                            <input class="form-check-input" name="is_paid_campaign" value="1" type="checkbox">
+                                                                            <label class="checkbox-inline">No</label>
+                                                                        </div>
+
+                                                                    </div>
                                                                 </div>
-                                                                <div class="form-check col-3">
-                                                                    <input id='ces' class="form-check-input" name="is_ces" value="1" type="checkbox">
-                                                                    <label for="ces" class="form-check-label">CES</label>
-                                                                </div>
-                                                                <div class="form-check col-3">
-                                                                    <input id='csat' class="form-check-input" name="is_csat" value="1" type="checkbox">
-                                                                    <label for='csat' class="form-check-label">CSAT</label>
-                                                                </div>
-
-                                                            </div>
-                                                        </div>
-                                                    </div>
+                                                            </div>--}}
 
 
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6" style="padding: 10px">
-                                                <div class="cardw" style="padding: 10px">
-                                                    <div class="form-group formBox">
-                                                        <label class="col-form-label" for="inputSuccess"> Question Title <span style="color: red">*</span></label>
-                                                        <div class="formInput">
-                                                            <input type="text" value="" name="question_title" class="form-control" id="campaign_title" placeholder="Question Title" required>
-                                                        </div>
-                                                    </div>
+                                                        <div class="form-group formBox">
+                                                            <label class="col-form-label" for="inputSuccess"> Treat this question as: </label>
+                                                            <div class="formInput col-12">
+                                                                <div class="form-group row">
+                                                                    <div class="form-check col-3">
+                                                                        <input name="is_nps" class="form-check-input" value="1" id="nps" type="checkbox">
+                                                                        <label for="nps" class="form-check-label">NPS</label>
+                                                                    </div>
+                                                                    <div class="form-check col-3">
+                                                                        <input id='ces' class="form-check-input" name="is_ces" value="1" type="checkbox">
+                                                                        <label for="ces" class="form-check-label">CES</label>
+                                                                    </div>
+                                                                    <div class="form-check col-3">
+                                                                        <input id='csat' class="form-check-input" name="is_csat" value="1" type="checkbox">
+                                                                        <label for='csat' class="form-check-label">CSAT</label>
+                                                                    </div>
 
-
-
-
-                                                    <!-- input states -->
-                                                    <div class="form-group formBox">
-                                                        <label class="col-form-label" for="inputSuccess"> Answer Type <span style="color: red">*</span>
-                                                            <span onclick="getHint()"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-question-circle" viewBox="0 0 16 16">
-                                                                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
-                                                                    <path d="M5.255 5.786a.237.237 0 0 0 .241.247h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286zm1.557 5.763c0 .533.425.927 1.01.927.609 0 1.028-.394 1.028-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94z"></path>
-                                                                </svg></span>
-                                                            </label>
-                                                        <div class="formInput">
-                                                            <select class="custom-select" name="answer_type" id="answer_type" required>
-                                                                <option value="">Select</option>
-                                                                <option value="mcq">Question with single answer</option>
-                                                                <option value="checkbox">Question With multiple answer</option>
-                                                                <option value="rating">Classification according to grade between 1 to 10</option>
-                                                                {{--<option value="matrix">Matrix</option>--}}
-                                                                <option value="dropdown">List Option With Drop-down</option>
-                                                                <option value="image">Question Option With Image</option>
-                                                                {{--<option value="flash_image">Flash Image</option>--}}
-                                                                <option value="slider">Range Between 1 to 10</option>
-                                                            </select>
-                                                        </div>
-                                                    </div>
-
-                                                    {{--<div class="form-group formBox">
-                                                        <label class="col-form-label" for="inputSuccess"> Question Type </label>
-                                                        <div class="formInput" id="question_type_div">
-                                                            <select readonly class="custom-select" name="question_type" id="question_type" required>
-                                                                <option value="">Select</option>
-                                                                <option value="multi">Multi</option>
-                                                                <option value="single">Single</option>
-                                                            </select>
-                                                        </div>
-                                                    </div>--}}
-
-                                                    <div id="op_div">
-                                                        <div class="optionSection" id="optionSection">
-                                                            <div class="form-group formBox">
-                                                                <label class="col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>
-                                                                <div class="formInput">
-                                                                    <input type="text" value="" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required>
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        {{--</div>--}}
-                                                        {{--<div id="op_img_div">--}}
+
 
                                                     </div>
-                                                    <div id="op_btn">
-                                                        <div class="row" id="op_btn1">
-                                                            <div class="col-md-4"></div>
-                                                            <div class="optionBtn" id="optionBtn">
-                                                                <div class="col-md-2 optionBtn d-flex" id="optionBtn">
-                                                                    <button type="button" class="btn btn-success addnewOption  mr-2" id="mydiv" data-myval="1">Add</button>
-                                                                    <button type="button" class="btn btn-danger float-right removeButton" id="mydiv" data-myval="1">X</button>
+                                                </div>
+                                                <div class="col-md-6" style="padding: 10px">
+                                                    <div class="cardw" style="padding: 10px">
+                                                        <div class="form-group formBox">
+                                                            <label class="col-form-label" for="inputSuccess"> Question Title <span style="color: red">*</span></label>
+                                                            <div class="formInput">
+                                                                <input type="text" value="" name="question_title" class="form-control" id="campaign_title" placeholder="Question Title" required>
+                                                            </div>
+                                                        </div>
+
+
+
+
+                                                        <!-- input states -->
+                                                        <div class="form-group formBox">
+                                                            <label class="col-form-label" for="inputSuccess"> Answer Type <span style="color: red">*</span>
+                                                                <span onclick="getHint()"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-question-circle" viewBox="0 0 16 16">
+                                                                        <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
+                                                                        <path d="M5.255 5.786a.237.237 0 0 0 .241.247h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286zm1.557 5.763c0 .533.425.927 1.01.927.609 0 1.028-.394 1.028-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94z"></path>
+                                                                    </svg></span>
+                                                                </label>
+                                                            <div class="formInput">
+                                                                <select class="custom-select" name="answer_type" id="answer_type" required>
+                                                                    <option value="">Select</option>
+                                                                    <option value="mcq">Question with single answer</option>
+                                                                    <option value="checkbox">Question With multiple answer</option>
+                                                                    <option value="rating">Classification according to grade between 1 to 10</option>
+                                                                    {{--<option value="matrix">Matrix</option>--}}
+                                                                    <option value="dropdown">List Option With Drop-down</option>
+                                                                    <option value="image">Question Option With Image</option>
+                                                                    {{--<option value="flash_image">Flash Image</option>--}}
+                                                                    <option value="slider">Range Between 1 to 10</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+
+                                                        {{--<div class="form-group formBox">
+                                                            <label class="col-form-label" for="inputSuccess"> Question Type </label>
+                                                            <div class="formInput" id="question_type_div">
+                                                                <select readonly class="custom-select" name="question_type" id="question_type" required>
+                                                                    <option value="">Select</option>
+                                                                    <option value="multi">Multi</option>
+                                                                    <option value="single">Single</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>--}}
+
+                                                        <div id="op_div">
+                                                            <div class="optionSection" id="optionSection">
+                                                                <div class="form-group formBox">
+                                                                    <label class="col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>
+                                                                    <div class="formInput">
+                                                                        <input type="text" value="" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            {{--</div>--}}
+                                                            {{--<div id="op_img_div">--}}
+
+                                                        </div>
+                                                        <div id="op_btn">
+                                                            <div class="row" id="op_btn1">
+                                                                <div class="col-md-4"></div>
+                                                                <div class="optionBtn" id="optionBtn">
+                                                                    <div class="col-md-2 optionBtn d-flex" id="optionBtn">
+                                                                        <button type="button" class="btn btn-success addnewOption  mr-2" id="mydiv" data-myval="1">Add</button>
+                                                                        <button type="button" class="btn btn-danger float-right removeButton" id="mydiv" data-myval="1">X</button>
+                                                                    </div>
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                    </div>
 
+                                                    </div>
                                                 </div>
-                                            </div>
-                                            <div class="col-md-12" style="display: flex;justify-content: space-between;">
-                                                @if($last_question!=null)
-                                                <div class="btn pull-left">
-                                                    <a href="/question/{{$last_question[0]}}/edit"><button type="button" id="survey_info" class="btn custom-btn float-left">Back</button></a>
-                                                </div>
-                                                @endif
-                                                    @if($last_question==null)
-                                                        <div class="btn pull-left">
-                                                            <a href="/campaign"><button type="button" id="survey_info" class="btn custom-btn float-left">Exit</button></a>
-                                                        </div>
+                                                <div class="col-md-12" style="display: flex;justify-content: space-between;">
+                                                    @if($last_question!=null)
+                                                    <div class="btn pull-left">
+                                                        <a href="/question/{{$last_question[0]}}/edit"><button type="button" id="survey_info" class="btn custom-btn float-left">Back</button></a>
+                                                    </div>
                                                     @endif
-                                                <div class="btn text-right">
-                                                    <button type="submit" id="question_info" name="save_question" class="btn custom-btn float-right" value="save_next">Save & Next</button>
+                                                        @if($last_question==null)
+                                                            <div class="btn pull-left">
+                                                                <a href="/campaign"><button type="button" id="survey_info" class="btn custom-btn float-left">Exit</button></a>
+                                                            </div>
+                                                        @endif
+                                                    <div class="btn text-right">
+                                                        <button type="submit" id="question_info" name="save_question" class="btn custom-btn float-right" value="save_next">Save & Next</button>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
 
 
-                                {{--</div>--}}
-                                @if($last_question!=null || $new_possition>1)
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="card">
-                                                {{--<a style="background-color: royalblue; text-align: center" href="/campaign-question-list/campaign/{{$campaign_id}}">--}}
-                                                    <button type="submit" name="save_question" id="question_info" style="background-color: royalblue; text-align: center" class="btn custom-btn" value="save_complete">Save & Complete</button>
-                                                {{--</a>--}}
-                                            </div>
-
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="card">
-                                                <button type="submit" name="save_question" style="background-color: royalblue" id="question_info" class="btn custom-btn publish_qus1" value="save_publish">Save & Publish</button>
+                                    {{--</div>--}}
+                                    @if($last_question!=null || $new_possition>1)
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="card">
+                                                    {{--<a style="background-color: royalblue; text-align: center" href="/campaign-question-list/campaign/{{$campaign_id}}">--}}
+                                                        <button type="submit" name="save_question" id="question_info" style="background-color: royalblue; text-align: center" class="btn custom-btn" value="save_complete">Save & Complete</button>
+                                                    {{--</a>--}}
+                                                </div>
 
                                             </div>
+                                            <div class="col-md-6">
+                                                <div class="card">
+                                                    <button type="submit" name="save_question" style="background-color: royalblue" id="question_info" class="btn custom-btn publish_qus1" value="save_publish">Save & Publish</button>
 
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    @endif
+                                    <!-- /.card -->
+                                    {{--</div>--}}
+                                    </form>
+                                </div>
+                            </div>
+                                </div>
+
+
+                                {{--// text question tab--}}
+
+
+                                <div class="row tab-pane" id="2b">
+                                    <div class="col-md-12">
+                                        {{--<div class="card-body">--}}
+                                        <div class="cardw">
+                                            <form id="question_data" action="{{ url('/text_question_store') }}" method="post" >
+                                                <div class="row">
+                                                    <div class="col-md-6" style="padding: 10px">
+                                                        <div class="cardw" style="padding: 10px">
+                                                            {!! csrf_field() !!}
+
+                                                            <div class="form-group formBox">
+                                                                <label class="col-form-label" for="inputSuccess"> Campaign Name</label>
+                                                                <div class="formInput">
+                                                                    <h4>{{$campaign_detail->campaign_name}}</h4>
+                                                                </div>
+                                                            </div>
+
+                                                            <input type="hidden" value="{{$campaign_detail->campaign_name}}" name="question_campaign_name" class="form-control " id="campaign_total_cost" placeholder="Campaign Total Cost">
+                                                            <input type="hidden" value="{{$campaign_detail->id}}" name="question_campaign_id" class="form-control " id="campaign_total_cost" placeholder="Campaign Total Cost">
+                                                            <!-- input states -->
+
+
+                                                            <div class="form-group formBox">
+                                                                <label class="col-form-label" for="inputSuccess"> Question Position</label>
+                                                                <div class="formInput">
+                                                                    <input type="number" readonly value="{{$new_possition}}" name="question_position" class="form-control " id="campaign_total_cost" placeholder="Question Position">
+                                                                </div>
+                                                            </div>
+
+
+                                                            <div class="form-group formBox">
+                                                                <label class="col-form-label" for="inputSuccess"> Question Point</label>
+                                                                <div class="formInput">
+                                                                    <input type="number" value="0" readonly name="question_points" class="form-control " id="question_points" placeholder="Question Point" required>
+                                                                </div>
+                                                            </div>
+
+
+                                                            <div class="form-group formBox">
+                                                                <label class="col-form-label" for="inputSuccess"> Treat this question as: </label>
+                                                                <div class="formInput col-12">
+                                                                    <div class="form-group row">
+                                                                        <div class="form-check col-3">
+                                                                            <input name="is_nps" class="form-check-input" value="1" id="nps" type="checkbox">
+                                                                            <label for="nps" class="form-check-label">NPS</label>
+                                                                        </div>
+                                                                        <div class="form-check col-3">
+                                                                            <input id='ces' class="form-check-input" name="is_ces" value="1" type="checkbox">
+                                                                            <label for="ces" class="form-check-label">CES</label>
+                                                                        </div>
+                                                                        <div class="form-check col-3">
+                                                                            <input id='csat' class="form-check-input" name="is_csat" value="1" type="checkbox">
+                                                                            <label for='csat' class="form-check-label">CSAT</label>
+                                                                        </div>
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6" style="padding: 10px">
+                                                        <div class="cardw" style="padding: 10px">
+                                                            {{--<div class="form-group formBox">
+                                                                <label class="col-form-label" for="inputSuccess"> Question Title <span style="color: red">*</span></label>
+                                                                <div class="formInput">
+                                                                    <input type="text" value="" name="question_title" class="form-control" id="campaign_title" placeholder="Question Title" required>
+                                                                </div>
+                                                            </div>--}}
+
+                                                            <!-- input states -->
+                                                            <div class="form-group formBox">
+                                                                <label class="col-form-label" for="inputSuccess"> Answer Type <span style="color: red">*</span>
+                                                                    <span onclick="getHint()"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-question-circle" viewBox="0 0 16 16">
+                                                                        <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
+                                                                        <path d="M5.255 5.786a.237.237 0 0 0 .241.247h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286zm1.557 5.763c0 .533.425.927 1.01.927.609 0 1.028-.394 1.028-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94z"></path>
+                                                                    </svg></span>
+                                                                </label>
+                                                                <div class="formInput">
+                                                                    <select class="custom-select" name="answer_type" id="answer_type" required>
+                                                                        <option value="">Select</option>
+                                                                        <option value="mcq">Question with single answer</option>
+                                                                        <option value="checkbox">Question With multiple answer</option>
+                                                                        <option value="rating">Classification according to grade between 1 to 10</option>
+                                                                        {{--<option value="matrix">Matrix</option>--}}
+                                                                        <option value="dropdown">List Option With Drop-down</option>
+                                                                        <option value="image">Question Option With Image</option>
+                                                                        {{--<option value="flash_image">Flash Image</option>--}}
+                                                                        <option value="slider">Range Between 1 to 10</option>
+                                                                    </select>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="form-group formBox">
+                                                                <label class="col-form-label" for="inputSuccess"> Answer Type <span style="color: red">*</span>
+                                                                    <span onclick="getHint()"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-question-circle" viewBox="0 0 16 16">
+                                                                        <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
+                                                                        <path d="M5.255 5.786a.237.237 0 0 0 .241.247h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286zm1.557 5.763c0 .533.425.927 1.01.927.609 0 1.028-.394 1.028-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94z"></path>
+                                                                    </svg></span>
+                                                                </label>
+                                                                <div class="formInput">
+                                                                    <textarea style="width: 100%" name="text_description" required>  </textarea>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12" style="display: flex;justify-content: space-between;">
+                                                        @if($last_question!=null)
+                                                            <div class="btn pull-left">
+                                                                <a href="/question/{{$last_question[0]}}/edit"><button type="button" id="survey_info" class="btn custom-btn float-left">Back</button></a>
+                                                            </div>
+                                                        @endif
+                                                        @if($last_question==null)
+                                                            <div class="btn pull-left">
+                                                                <a href="/campaign"><button type="button" id="survey_info" class="btn custom-btn float-left">Exit</button></a>
+                                                            </div>
+                                                        @endif
+                                                        <div class="btn text-right">
+                                                            <button type="submit" id="question_info" name="save_question" class="btn custom-btn float-right" value="save_next">Save & Next</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+
+                                                {{--</div>--}}
+                                                @if($last_question!=null || $new_possition>1)
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <div class="card">
+                                                                {{--<a style="background-color: royalblue; text-align: center" href="/campaign-question-list/campaign/{{$campaign_id}}">--}}
+                                                                <button type="submit" name="save_question" id="question_info" style="background-color: royalblue; text-align: center" class="btn custom-btn" value="save_complete">Save & Complete</button>
+                                                                {{--</a>--}}
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="card">
+                                                                <button type="submit" name="save_question" style="background-color: royalblue" id="question_info" class="btn custom-btn publish_qus1" value="save_publish">Save & Publish</button>
+
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                @endif
+                                            <!-- /.card -->
+                                                {{--</div>--}}
+                                            </form>
                                         </div>
                                     </div>
-                                @endif
-                                <!-- /.card -->
-                                {{--</div>--}}
-                                </form>
+                                </div>
+                                {{--<div class="tab-pane" id="2b">
+                                    <h3>We use the class nav-pills instead of nav-tabs which automatically creates a background color for the tab</h3>
+                                </div>--}}
                             </div>
                         </div>
-                    </div>
                     <!-- /.card -->
                 </div>
 
@@ -386,6 +619,9 @@
 @endsection
 @section('js')
 @parent
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+<script src="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
 <script>
 
     function validateForm() {
