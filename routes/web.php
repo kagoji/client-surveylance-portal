@@ -98,7 +98,7 @@ Route::group(['middleware' => ['auth']], function() {
 
     //question
     Route::resource('/question', 'questionController')->name('*','question');
-    Route::post('/text_question_store', 'questionController@textQuestionstore')->name('text_question_store');
+    Route::post('/text_question_store', 'questionController@textQuestionstore')->name('text_question_storesearch-question');
     Route::get('/question-edit/{id}', 'questionController@questionEdit')->name('question-edit');
     Route::post('/question_update', 'questionController@questionUpdate')->name('question_update');
     Route::get('/question-create', 'questionController@questionCreateType')->name('question-create');

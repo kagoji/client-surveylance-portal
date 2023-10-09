@@ -34,9 +34,10 @@ class questionController extends Controller
             foreach ($campaigns as $campaign){
                 array_push($campaign_array,$campaign->id);
             }
-            $questions = DB::table('question_tbl')->select('question_tbl.*','campaign_tbl.campaign_name')
+            $questions = DB::table('question_tbl')->select('question_tbl.*','campaign_tbl.campaign_name','campaign_tbl.is_conditional_question')
                 ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
-            ->whereIn('question_campaign_id',$campaign_array)->orderBy('question_campaign_id')->orderBy('question_campaign_id','DESC')->orderBy('id','DESC')->paginate(25);
+            ->whereIn('question_campaign_id',$campaign_array)->orderBy('question_campaign_id')->orderBy('question_campaign_id','DESC')->orderBy('id','DESC')->paginate(15);
+//            $questions = array();
             return view('pages.question.question_list', compact('questions','campaigns'));
         }catch (\Exception $e) {
             dd($e->getMessage());
@@ -394,7 +395,7 @@ class questionController extends Controller
 
             $questions = $this->question->getSelectedQuestionList($request);
 
-            return view('pages.question.question_list', compact('questions','campaigns'));
+            return view('pages.question.question_list_detail', compact('questions','campaigns'));
         }catch (\Exception $e) {
             dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();

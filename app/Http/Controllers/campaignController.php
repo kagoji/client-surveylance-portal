@@ -152,6 +152,19 @@ class campaignController extends Controller
     public function update(Request $request, $id)
     {
         try{
+
+//                        $district = DB::table('districts')->whereIn('id',$request->campaign_zone)->pluck('district_name')->toArray();
+
+//            echo '<pre>';
+//            print_r($district);
+//            print_r($request->campaign_postcode);
+//            print_r(implode(",", $district));
+//            exit;
+
+
+
+
+
             $validation = $this->campaign->campaignValidation($request);
             if($validation->fails()){
                 return back()->withErrors($validation)->withInput();
