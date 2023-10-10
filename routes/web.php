@@ -107,6 +107,27 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/search-question', 'questionController@searchQuestion')->name('search-question');
     Route::get('/campaign-question-list/campaign/{id}', 'questionController@campaignQuestion')->name('question-edit');
 
+    // conditional-question
+    Route::get('/conditional-question', 'questionController@conditionalQuestion')->name('conditional-question');
+    #Create
+    Route::get('/conditional/question/create/{campaign_id}/{question_id}','questionController@conditionalQuestionCreate')->name('conditional/question/create');
+    #Store
+    Route::post('/conditional/question/save','questionController@conditionalQuestionStore');
+
+    Route::get('/search-conditional-question', 'questionController@searchConditionalQuestion')->name('search-question');
+    #Edit
+    Route::get('/conditional/question/edit/id-{id}/{campaign_id}/{question_id}','questionController@conditionalQuestionEdit')->name('/conditional/question/edit/id-');
+    #Update
+    Route::post('/conditional/question/update/id-{id}/{campaign_id}/{question_id}','questionController@conditionalQuestionUpdate');
+    #ChangeStatus
+    Route::get('/conditional/question/change/status/{id}/{status}','questionController@ChangePublishStatus');
+    #Delete
+    Route::get('/conditional/question/delete/id-{id}','questionController@conditionalQuestionDelete');
+
+
+
+
+
 
     //report
     Route::get('/question-report', 'QuestionAnswerController@getQuestionReport')->name('campaign-create');

@@ -174,12 +174,12 @@
                                 <p>Question List</p>
                             </a>
                         </li>
-                       {{-- <li class="nav-item">
-                            <a href="/question" class="nav-link">
+                        <li class="nav-item">
+                            <a href="/conditional-question" class="nav-link">
                                 <i class="far fa-circle nav-icon"></i>
                                 <p>Conditional Question List</p>
                             </a>
-                        </li>--}}
+                        </li>
 
                     </ul>
                 </li>

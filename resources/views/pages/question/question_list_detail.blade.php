@@ -175,11 +175,11 @@
                                                             <i class="fa fa-trash"></i> Delete
                                                         </a>
 
-                                                        {{--<div class="dropdown-divider"></div>
+                                                        <div class="dropdown-divider"></div>
 
                                                         @if(isset($question->is_conditional_question) && ($question->is_conditional_question == "1"))
                                                             <a class="dropdown-item submit" href="{{url('/conditional/question/create/'.$question->question_campaign_id.'/'.$question->id)}}"><i class="fa fa-edit"></i> Conditional Question</a>
-                                                        @endif--}}
+                                                        @endif
                                                     </div>
                                                 </div>
 

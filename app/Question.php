@@ -81,7 +81,7 @@ class Question extends Model
     public static function getSingleQuestion($id)
     {
 
-        $all_question_info = \DB::table('question_tbl')->where('id',$id)->where('question_status','1')->first();
+        $all_question_info = \DB::table('question_tbl')->where('id',$id)->first();
         return $all_question_info;
 
     }

@@ -438,7 +438,7 @@ class questionRepository
             array_push($campaign_array,$campaign->id);
         }
 
-        $questions = DB::table('question_tbl')->select('question_tbl.*','campaign_tbl.campaign_name','campaign_tbl.id as campaign_id');
+        $questions = DB::table('question_tbl')->select('question_tbl.*','campaign_tbl.campaign_name','campaign_tbl.is_conditional_question','campaign_tbl.id as campaign_id');
         $questions = $questions->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id');
         if($request->campaign_id != null){
             $questions = $questions->where('question_campaign_id',$request->campaign_id);
@@ -449,6 +449,66 @@ class questionRepository
         }
         $questions = $questions->orderBy('question_campaign_id')->orderBy('id','DESC')->paginate(10);
         return $questions;
+    }
+
+
+    public function getSelectedConditionalQuestionList($request){
+
+        $user = Auth::user();
+        $campaigns = Campaign::where('campaign_requester_id',$user->id)->where('is_conditional_question',1)->get();
+        $campaign_array = array();
+        foreach ($campaigns as $campaign){
+            array_push($campaign_array,$campaign->id);
+        }
+
+        $questions = DB::table('question_tbl')->select('question_tbl.*','campaign_tbl.campaign_name','campaign_tbl.is_conditional_question','campaign_tbl.id as campaign_id');
+        $questions = $questions->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id');
+        if($request->campaign_id != null){
+            $questions = $questions->where('question_campaign_id',$request->campaign_id);
+        }if($request->campaign_id == null){
+            $questions = $questions->whereIn('question_campaign_id',$campaign_array);
+        }if($request->question_published_status!=null){
+            $questions = $questions->where('question_published_status',$request->question_published_status);
+        }
+        $questions = $questions->orderBy('question_campaign_id')->orderBy('id','DESC')->paginate(10);
+//        return $questions;
+
+
+        $conditional_question = DB::table('conditional_question_details_tbl')
+            ->select( 'conditional_question_details_tbl.*',
+                'question_tbl.id AS original_question_id',
+                'question_tbl.question_campaign_name',
+                'question_tbl.question_title',
+                'question_tbl.question_option_1',
+                'question_tbl.question_option_2',
+                'question_tbl.question_option_3',
+                'question_tbl.question_option_4',
+                'question_tbl.question_option_5',
+                'question_tbl.question_option_6',
+                'question_tbl.question_option_7',
+                'question_tbl.question_option_8',
+                'question_tbl.question_option_9',
+                'question_tbl.question_option_10',
+                'question_tbl.question_option_11'
+            );
+        $conditional_question = $conditional_question->join('question_tbl', 'question_tbl.id', '=', 'conditional_question_details_tbl.conditional_question_id');
+        if($request->campaign_id != null){
+            $conditional_question = $conditional_question->where('conditional_question_details_tbl.conditional_question_campaign_id',$request->campaign_id);
+        }if($request->campaign_id == null){
+            $conditional_question = $conditional_question->whereIn('conditional_question_details_tbl.conditional_question_campaign_id',$campaign_array);
+        }if($request->question_published_status!=null){
+            $conditional_question = $conditional_question->where('conditional_question_details_tbl.conditional_question_status',$request->question_published_status);
+        }
+        $conditional_question = $conditional_question->orderBy('conditional_question_details_tbl.id','DESC')->paginate(10);
+
+
+        $data['questions'] = $questions;
+        $data['conditional_question'] = $conditional_question;
+
+
+        return $data;
+
+
     }
     public function getCampaignQuestionList($campaign){
             $questions = DB::table('question_tbl')->select('question_tbl.*','campaign_tbl.campaign_name','campaign_tbl.id as campaign_id');

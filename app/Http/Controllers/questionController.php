@@ -29,7 +29,7 @@ class questionController extends Controller
     {
         try{
             $user = Auth::user();
-            $campaigns = Campaign::where('campaign_requester_id',$user->id)->orderBy('campaign_name','ASC')->get();
+            $campaigns = Campaign::where('campaign_requester_id',$user->id)->where('is_conditional_question',0)->orderBy('campaign_name','ASC')->get();
             $campaign_array = array();
             foreach ($campaigns as $campaign){
                 array_push($campaign_array,$campaign->id);
@@ -46,6 +46,31 @@ class questionController extends Controller
             return ['status' => false, 'message' => 'Something wrong!!!'];
         }
     }
+
+    public function conditionalQuestion()
+    {
+        try{
+            $user = Auth::user();
+            $campaigns = Campaign::where('campaign_requester_id',$user->id)->where('is_conditional_question',1)->orderBy('campaign_name','ASC')->get();
+            $campaign_array = array();
+            foreach ($campaigns as $campaign){
+                array_push($campaign_array,$campaign->id);
+            }
+            $questions = DB::table('question_tbl')->select('question_tbl.*','campaign_tbl.campaign_name','campaign_tbl.is_conditional_question')
+                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
+                ->whereIn('question_campaign_id',$campaign_array)->orderBy('question_campaign_id')->orderBy('question_campaign_id','DESC')->orderBy('id','DESC')->paginate(15);
+//            $questions = array();
+            return view('pages.question.conditional_question_list', compact('questions','campaigns'));
+        }catch (\Exception $e) {
+            dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Something wrong!!!'];
+        }
+    }
+
+
+
 
     /**
      * Show the form for creating a new resource.
@@ -331,6 +356,7 @@ class questionController extends Controller
         }
     }
 
+
     public function questionEdit($id)
     {
         try{
@@ -403,6 +429,318 @@ class questionController extends Controller
             return ['status' => false, 'message' => 'Something wrong!!!'];
         }
     }
+    public function searchConditionalQuestion(Request $request)
+        {
+            try{
+
+//            return $request->all();
+                $user = Auth::user();
+                $campaigns = Campaign::where('campaign_requester_id',$user->id)->where('is_conditional_question',1)->orderBy('campaign_name','ASC')->get();
+
+                $questions_data = $this->question->getSelectedConditionalQuestionList($request);
+                $questions = $questions_data['questions'];
+                $all_content = $questions_data['conditional_question'];
+
+
+                return view('pages.question.condition_question_list_detail', compact('questions','campaigns','all_content'));
+            }catch (\Exception $e) {
+                dd($e->getMessage());
+                $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+                \App\System::ErrorLogWrite($message);
+                return ['status' => false, 'message' => 'Something wrong!!!'];
+            }
+        }
+
+
+    public function conditionalQuestionCreate($campaign_id, $question_id)
+    {
+        try{
+
+            $campaign_info = \DB::table('campaign_tbl')->whereNotIn('campaign_status', array('1','5'))->where('id',$campaign_id)->where('is_conditional_question',1)->first();
+            $question_info=\DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('id', '!=', $question_id)->get();
+            $selected_question_info=\DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('id',$question_id)->first();
+
+            if(!empty($campaign_info) && !empty($question_info) && !empty($selected_question_info)){
+
+                $data['campaign_info'] = $campaign_info;
+                $data['question_info'] = $question_info;
+                $data['selected_question_info'] = $selected_question_info;
+
+                $data['campaign_id'] = $campaign_id;
+                $data['question_id'] = $question_id;
+                return view('pages.question.conditional_question_create',$data);
+
+            }else return redirect()->back()->with('errormessage','You do not permission to allow this as a conditional question.');
+
+        }catch (\Exception $e){
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return redirect()->back()->with('errormessage','Something wrong happend in Conditional question Upload');
+        }
+
+    }
+
+    public function conditionalQuestionStore(Request $request)
+    {
+        $v = \Validator::make($request->all(), [
+            'conditional_question_campaign_id' => 'required',
+            'conditional_question_id' => 'required'
+        ]);
+
+
+        if($v->passes()){
+
+            try{
+
+                $now = date('Y-m-d H:i:s');
+                $conditional_question_campaign_id=$request->input('conditional_question_campaign_id');
+                $conditional_question_id=$request->input('conditional_question_id');
+
+                $campaign_info = \DB::table('campaign_tbl')->where('id',$conditional_question_campaign_id)->first();
+                $questiin_info =\DB::table('question_tbl')->where('question_campaign_id',$conditional_question_campaign_id)->where('id',$conditional_question_id)->first();
+
+
+                $data['conditional_question_campaign_id']=$conditional_question_campaign_id;
+                $data['conditional_question_id']=$conditional_question_id;
+
+                $data['question_for_option_1']=$request->input('question_for_option_1');
+                $data['question_for_option_2']=$request->input('question_for_option_2');
+                $data['question_for_option_3']=$request->input('question_for_option_3');
+                $data['question_for_option_4']=$request->input('question_for_option_4');
+                $data['question_for_option_5']=$request->input('question_for_option_5');
+                $data['question_for_option_6']=$request->input('question_for_option_6');
+                $data['question_for_option_7']=$request->input('question_for_option_7');
+                $data['question_for_option_8']=$request->input('question_for_option_8');
+                $data['question_for_option_9']=$request->input('question_for_option_9');
+                $data['question_for_option_10']=$request->input('question_for_option_10');
+                $data['question_for_option_11']=$request->input('question_for_option_11');
+                $data['name_of_option_1']=$questiin_info->question_option_1;
+                $data['name_of_option_2']=$questiin_info->question_option_2;
+                $data['name_of_option_3']=$questiin_info->question_option_3;
+                $data['name_of_option_4']=$questiin_info->question_option_4;
+                $data['name_of_option_5']=$questiin_info->question_option_5;
+                $data['name_of_option_6']=$questiin_info->question_option_6;
+                $data['name_of_option_7']=$questiin_info->question_option_7;
+                $data['name_of_option_8']=$questiin_info->question_option_8;
+                $data['name_of_option_9']=$questiin_info->question_option_9;
+                $data['name_of_option_10']=$questiin_info->question_option_10;
+                $data['name_of_option_11']=$questiin_info->question_option_11;
+
+                $data['conditional_question_status']=1;
+                $data['question_created_by'] = \Auth::user()->id;
+                $data['question_updated_by'] = \Auth::user()->id;
+                $data['created_at'] = $now;
+                $data['updated_at'] = $now;
+
+                // $conditional_question_insert=\DB::table('conditional_question_details_tbl')->insert($data);
+
+                $conditional_question_insert = \App\ConditionalQuestionDetails::updateOrCreate(
+                    [
+                        'conditional_question_id' => $conditional_question_id,
+                    ],
+                    $data
+                );
+
+
+                if($conditional_question_insert){
+
+                    \App\System::EventLogWrite('insert,conditional_question_details_tbl',json_encode($data));
+                    return redirect()->back()->with('message','Conditional Question Created Successfully');
+
+                }else return redirect()->back()->with('errormessage','ConditionalQuestion already created.');
+
+            }catch (\Exception $e){
+                $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+                \App\System::ErrorLogWrite($message);
+                return redirect()->back()->with('errormessage','Something wrong happend in Conditional question Upload');
+            }
+        } else{
+            return redirect()->back()->withErrors($v)->withInput();
+        }
+
+    }
+
+    public function conditionalQuestionEdit($id, $campaign_id, $question_id)
+    {
+        try{
+            $conditional_question_info = \DB::table('conditional_question_details_tbl')
+                ->join('question_tbl', 'question_tbl.id', '=', 'conditional_question_details_tbl.conditional_question_id')
+                ->where('conditional_question_details_tbl.id',$id)
+                ->first();
+
+            /*if(empty($conditional_question_info)){
+                return redirect()->back()->with('errormessage','Invalid Info');
+            }*/
+
+            $data['campaign_info'] = \DB::table('campaign_tbl')
+                ->whereNotIn('campaign_status', array('1','5'))
+                ->where('id',$campaign_id)
+                ->first();
+
+            if(empty($data['campaign_info'])){
+                return redirect()->back()->with('errormessage','You do not permission to allow this as a conditional question.');
+            }
+
+            $data['question_info']=\DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('id', '!=', $question_id)->get();
+            $data['selected_question_info']=\DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->where('id',$question_id)->first();
+            $data['conditional_question_info'] = $conditional_question_info;
+            $data['campaign_id'] = $campaign_id;
+            $data['question_id'] = $question_id;
+            return view('pages.question.conditional_question_edit',$data);
+        }catch (\Exception $e) {
+            dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Something wrong!!!'];
+        }
+
+    }
+
+    public function conditionalQuestionUpdate(Request $request, $id)
+    {
+        $v = \Validator::make($request->all(), [
+            'conditional_question_campaign_id' => 'required',
+            'conditional_question_id' => 'required'
+        ]);
+
+        if($v->passes()){
+
+            try{
+
+                $now = date('Y-m-d H:i:s');
+                $conditional_question_campaign_id=$request->input('conditional_question_campaign_id');
+                $conditional_question_id=$request->input('conditional_question_id');
+
+                $campaign_info = \DB::table('campaign_tbl')->where('id',$conditional_question_campaign_id)->first();
+                $questiin_info =\DB::table('question_tbl')->where('question_campaign_id',$conditional_question_campaign_id)->where('id',$conditional_question_id)->first();
+
+
+                $data['conditional_question_campaign_id']=$conditional_question_campaign_id;
+                $data['conditional_question_id']=$conditional_question_id;
+
+                $data['question_for_option_1']=$request->input('question_for_option_1');
+                $data['question_for_option_2']=$request->input('question_for_option_2');
+                $data['question_for_option_3']=$request->input('question_for_option_3');
+                $data['question_for_option_4']=$request->input('question_for_option_4');
+                $data['question_for_option_5']=$request->input('question_for_option_5');
+                $data['question_for_option_6']=$request->input('question_for_option_6');
+                $data['question_for_option_7']=$request->input('question_for_option_7');
+                $data['question_for_option_8']=$request->input('question_for_option_8');
+                $data['question_for_option_9']=$request->input('question_for_option_9');
+                $data['question_for_option_10']=$request->input('question_for_option_10');
+                $data['question_for_option_11']=$request->input('question_for_option_11');
+                $data['name_of_option_1']=$questiin_info->question_option_1;
+                $data['name_of_option_2']=$questiin_info->question_option_2;
+                $data['name_of_option_3']=$questiin_info->question_option_3;
+                $data['name_of_option_4']=$questiin_info->question_option_4;
+                $data['name_of_option_5']=$questiin_info->question_option_5;
+                $data['name_of_option_6']=$questiin_info->question_option_6;
+                $data['name_of_option_7']=$questiin_info->question_option_7;
+                $data['name_of_option_8']=$questiin_info->question_option_8;
+                $data['name_of_option_9']=$questiin_info->question_option_9;
+                $data['name_of_option_10']=$questiin_info->question_option_10;
+                $data['name_of_option_11']=$questiin_info->question_option_11;
+                $data['question_updated_by'] = \Auth::user()->id;
+                $data['updated_at'] = $now;
+
+
+                $conditional_question_update = \App\ConditionalQuestionDetails::updateOrCreate(
+                    [
+                        'conditional_question_id' => $conditional_question_id,
+                    ],
+                    $data
+                );
+
+                if($conditional_question_update){
+
+                    \App\System::EventLogWrite('insert,conditional_question_details_tbl',json_encode($data));
+                    return redirect()->back()->with('message','Conditional Question Updated Successfully');
+
+                }else return redirect()->back()->with('errormessage','Conditional Question already updated.');
+
+            }catch (\Exception $e){
+
+                $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+                \App\System::ErrorLogWrite($message);
+                return redirect()->back()->with('errormessage','Something wrong happend in Content Update !!');
+            }
+
+        }else return redirect()->back()->withErrors($v)->withInput();
+    }
+
+    public function ChangePublishStatus($id, $status)
+    {
+        //check if this questions has any content published or not
+        $content_exists =\DB::table('conditional_question_details_tbl')
+            ->where('id',$id)
+            ->first();
+
+        if($content_exists)
+        {
+            $now = date('Y-m-d H:i:s');
+            if($status=='1'){
+                $data['conditional_question_status']='1';
+                $data['updated_at']=$now;
+            } else{
+                $data['conditional_question_status']='0';
+                $data['updated_at']=$now;
+            }
+            $update=\DB::table('conditional_question_details_tbl')->where('id',$id)->update($data);
+
+            if($update) {
+//                echo 'Status updated successfully.';
+                return back()->with('success', 'Status updated successfully.');
+                \App\System::EventLogWrite('update,conditional_question_status|Status updated successfully.',$id);
+            } else {
+//                echo 'Status did not update.';
+                return back()->with('error_msg', 'Status did not update!');
+                \App\System::EventLogWrite('update,conditional_question_status|Status did not updated.',$id);
+            }
+        } else{
+            echo 'There is no published content for this questions.';
+        }
+
+    }
+
+    public function conditionalQuestionDelete($id)
+    {
+
+        $select_question_info =  \DB::table('conditional_question_details_tbl')
+            ->where('id',$id)
+            ->first();
+
+        if(!empty($select_question_info)){
+
+            $question_answer_info =  \DB::table('question_answer_tbl')->where('answer_question_id', $select_question_info->conditional_question_id)->first();
+
+            if(!empty($question_answer_info)){
+                return back()->with('error_msg', 'You have already play this question!');
+//                echo 'You have already play this question.';
+            }else{
+
+                $delete = \DB::table('conditional_question_details_tbl')
+                    ->where('id',$id)
+                    ->delete();
+                if($delete) {
+                    \App\System::EventLogWrite('delete,conditional_question_details_tbl|Content deleted successfully.',$id);
+                    return back()->with('success', 'Content deleted successfully');
+//                    echo 'Content deleted successfully.';
+                } else {
+                    \App\System::EventLogWrite('delete,conditional_question_details_tbl|Content did not delete.',$id);
+                    return back()->with('error_msg', 'Content did not delete successfully!');
+//                    echo 'Content did not delete successfully.';
+                }
+            }
+
+        }else{
+
+            echo 'You do not have permission';
+
+        }
+
+    }
+
+
 
     public function campaignQuestion($id){
         try{
