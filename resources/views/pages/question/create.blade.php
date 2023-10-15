@@ -44,23 +44,45 @@
         .formInput h4{
             color: #000;
         }
-        .tab-menu ul{
-            margin: 0 -5px;
-            padding-left: 25px;
+        .tab-menu ul {
+            margin: 0 20px;
+            padding-left: 0;
+            border-bottom: 1px solid#000;
+            padding-bottom: 5px;
         }
-        /*.tab-menu ul li{*/
-            /*padding: 0 5px;*/
-        /*}*/
+        .tab-menu ul li{
+            padding: 0;
+            padding-right: 2px;
+        }
         .tab-menu ul li a {
             font-size: 14px;
             line-height: 1;
-            color: #fff;
-            background: #ce367f;
+            color: #4169e1;
+            /* background: #ce367f; */
+            background: transparent;
             padding: 8px 10px;
-            border-radius:0 !important;
+            border-radius:5px 5px 0px 0px !important;
+            border: 1px solid#000;
+            border-bottom: 0;
         }
         .tab-menu ul li.active a{
-            background: #4169e1;
+            /*background: #4169e1;*/
+            color: #000;
+            border-bottom: 1px solid#fff;
+            position: relative;
+        }
+        .tab-menu ul li.active a:after{
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #fff;
+            width: 100%;
+            height: 1px;
+        }
+        .form-check-label{
+            color: black;
         }
     </style>
 
