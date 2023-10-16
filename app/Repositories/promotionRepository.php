@@ -122,6 +122,7 @@ class promotionRepository implements promotionRepositoryInterface{
             $promotion->plan_target_email = $totalEmail;
             $promotion->plan_target_location = isset($request->location_zone)?(count($districts)==count($request->location_zone)?'All':implode(",", $request->location_zone)):'';
             $promotion->plan_target_profession = isset($request->profession)?implode(",", $request->profession):'';
+            $promotion->plan_target_police_station = isset($request->campaign_postcode)?implode(",", $request->campaign_postcode):'';
             $promotion->plan_target_sms_cost = $smsCost;
             $promotion->plan_target_email_cost = $emailCost;
             $promotion->plan_target_subtotal_cost = $totalCost;

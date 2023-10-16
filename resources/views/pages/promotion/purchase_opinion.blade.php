@@ -392,8 +392,10 @@
 
 
 @endsection
+
 @section('js')
     @parent
+
     <script src="{{asset('assets/multiselect/jquery.multiselect.js')}}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/js/select2.min.js"></script>
 
