@@ -64,8 +64,8 @@
                                         </div>
                                     </div>
                                     <div class="col-md-6">
-                                        {{--<a href="/question-create"><button class="custom-btn btn float-right"><b>+</b> CREATE QUESTIONNAIRE</button></a>--}}
-                                        <a href="/question-campaign"><button class="custom-btn btn float-right"><b>+</b> CREATE QUESTIONNAIRE</button></a>
+                                        <a href="/question/create?campaign_category={{isset($campaign_detail->id)?$campaign_detail->id:''}}"><button class="custom-btn btn float-right"><b>+</b> CREATE QUESTIONNAIRE</button></a>
+                                        {{--<a href="/question-campaign"><button class="custom-btn btn float-right"><b>+</b> CREATE QUESTIONNAIRE</button></a>--}}
                                     </div>
                                 </div>
                             </div>

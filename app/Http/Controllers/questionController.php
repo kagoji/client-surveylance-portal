@@ -417,11 +417,17 @@ class questionController extends Controller
 
 //        return $request->all();
             $user = Auth::user();
+            $campaign_detail = Campaign::where('id',$request->campaign_id)->first();
+
+            if(isset($campaign_detail) && $user->id != $campaign_detail->campaign_requester_id){
+                return back()->with('error_msg', 'Invalid Campaign!');
+            }
+//            $user = Auth::user();
             $campaigns = Campaign::where('campaign_requester_id',$user->id)->orderBy('campaign_name','ASC')->get();
 
             $questions = $this->question->getSelectedQuestionList($request);
 
-            return view('pages.question.question_list_detail', compact('questions','campaigns'));
+            return view('pages.question.question_list_detail', compact('questions','campaigns','campaign_detail'));
         }catch (\Exception $e) {
             dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
