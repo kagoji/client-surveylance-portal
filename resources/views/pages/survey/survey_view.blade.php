@@ -233,9 +233,10 @@
                 </div>
             </div>
             <div class="col-md-4 col-sm-6 col-xs-12 createSurveyCol">
-                {{--<a href="/template">--}}
+                <a href="/template">
                 {{--<div class="createSurveySingleItem" onclick="getQuestion(2)">--}}
-                <div class="createSurveySingleItem" onclick="getCampaign()">
+                {{--<div class="createSurveySingleItem" onclick="getCampaign()">--}}
+                <div class="createSurveySingleItem">
                     <div class="itemInner">
                         <div class="itemIcon">
                             <img src="{{asset('assets/img/signup/icon_2.svg')}}" alt="icon">
@@ -246,7 +247,7 @@
                         </div>
                     </div>
                 </div>
-                {{--</a>--}}
+                </a>
             </div>
             <div class="col-md-4 col-sm-4 col-xs-12 createSurveyCol">
                 <div class="createSurveySingleItem" data-toggle="modal" data-target="#contactInfo">

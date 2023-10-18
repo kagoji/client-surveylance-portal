@@ -2031,6 +2031,7 @@ class QuestionAnswerController extends Controller
     public function getAllQuestionContentCountdown()
     {
         try{
+//            echo request()->path(); exit;
             $user = Auth::user();
             if(isset($_GET['search_campaign_id'])){
             $campaign_id = $_GET['search_campaign_id'];

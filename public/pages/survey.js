@@ -20,6 +20,7 @@ function createCampaign(id) {
     $('#demo_question').val(1);
     $('#campaign_category').attr("disabled", true);
     $("#survey-modal").modal();
+    // $("#survey-modal-demo").modal();
     $("#templateModal").modal('hide');
 }
 $(document).ready(function() {

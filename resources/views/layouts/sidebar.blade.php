@@ -128,14 +128,14 @@
                 </li>--}}
 
                  <li class="nav-item">
-                    <a href="/dashboard" class="nav-link">
+                    <a href="/dashboard" class="nav-link {{ (request()->path()=='dashboard')?'active':''}}">
                         <i class="nav-icon fas fa-laptop"></i>
                         <p>
                             Dashboard
                         </p>
                     </a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item {{ (request()->path()=='campaign' or request()->path()=='campaign-create')?'menu-open':''}}">
                     <a href="#" class="nav-link">
                         <i class="nav-icon fas fa-map"></i>
                         <p>
@@ -145,13 +145,13 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="/campaign" class="nav-link">
+                            <a href="/campaign" class="nav-link {{ (request()->path()=='campaign')?'active':''}}">
                                 <i class="far fa-circle nav-icon"></i>
                                 <p>List</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="/campaign-create" class="nav-link">
+                            <a href="/campaign-create" class="nav-link {{ (request()->path()=='campaign-create')?'active':''}}">
                                 <i class="far fa-circle nav-icon"></i>
                                 <p>Create</p>
                             </a>
@@ -159,7 +159,7 @@
 
                     </ul>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item {{ (request()->path()=='conditional-question' or request()->path()=='question')?'menu-open':''}}">
                     <a href="#" class="nav-link">
                         <i class="nav-icon fas fa-map"></i>
                         <p>
@@ -169,13 +169,13 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="/question" class="nav-link">
+                            <a href="/question" class="nav-link {{ (request()->path()=='question')?'active':''}}">
                                 <i class="far fa-circle nav-icon"></i>
                                 <p>Question List</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="/conditional-question" class="nav-link">
+                            <a href="/conditional-question" class="nav-link {{ (request()->path()=='conditional-question')?'active':''}}">
                                 <i class="far fa-circle nav-icon"></i>
                                 <p>Conditional Question List</p>
                             </a>
@@ -194,7 +194,7 @@
                 </li>--}}
                 <li class="nav-item">
                     {{--<a href="/question/campaign/participate/countdown" class="nav-link">--}}
-                    <a href="/question-report" class="nav-link">
+                    <a href="/question-report" class="nav-link {{ (request()->path()=='question/campaign/participate/countdown')?'active':''}}">
                         <i class="nav-icon fas fa-signal"></i>
                         <p>
                             Report
@@ -203,7 +203,7 @@
                 </li>
                 <li class="nav-item">
                     {{--<a href="/campaign" class="nav-link">--}}
-                    <a href="/template" class="nav-link">
+                    <a href="/template" class="nav-link {{ (request()->path()=='template')?'active':''}}">
                         <i class="nav-icon fas fa-shopping-basket"></i>
                         <p>
                             Template
@@ -218,7 +218,7 @@
                         </p>
                     </a>
                 </li>--}}
-                <li class="nav-item">
+                <li class="nav-item {{ (request()->path()=='promotion-view' or request()->path()=='promotion')?'menu-open':''}}">
                     <a href="#" class="nav-link">
                         <i class="nav-icon fas fa-shopping-cart"></i>
                         <p>
@@ -228,13 +228,13 @@
                     </a>
                 <ul class="nav nav-treeview">
                     <li class="nav-item">
-                        <a href="/promotion-view" class="nav-link">
+                        <a href="/promotion-view" class="nav-link {{ (request()->path()=='promotion-view')?'active':''}}">
                             <i class="far fa-circle nav-icon"></i>
                             <p>My Plan</p>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="/promotion" class="nav-link">
+                        <a href="/promotion" class="nav-link {{ (request()->path()=='promotion')?'active':''}}">
                             <i class="far fa-circle nav-icon"></i>
                             <p>Plan Create</p>
                         </a>

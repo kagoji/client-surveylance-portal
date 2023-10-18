@@ -9,10 +9,12 @@
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
-                    <h1 class="default-colour">Create Survey</h1>
+                    <h1 class="default-colour">Create Survey12</h1>
                     {!! csrf_field() !!}
 
                     <div class="row">
+
+
 
                         <div class="col-md-12">
                             <div class="form-group formBox">
@@ -160,6 +162,8 @@
     </div>
     <!-- /.modal-dialog -->
 </div>
+
+
 <!-- /.content -->
 {{--</div>--}}
 
