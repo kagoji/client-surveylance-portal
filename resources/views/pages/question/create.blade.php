@@ -1128,7 +1128,6 @@
                 //         contentType: false,
                 //         processData: false
                 //     });
-                    alert('next');
                 }
                 if($(this).attr("value")=="save_complete"){
                     alert('complete');
