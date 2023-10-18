@@ -84,6 +84,9 @@
         .form-check-label{
             color: black;
         }
+        .modal{
+            opacity: 1 !important;
+        }
     </style>
 
 <div class="content-wrapper">
@@ -146,7 +149,7 @@
                                                         {!! csrf_field() !!}
 
                                                         <div class="form-group formBox">
-                                                            <label class="col-form-label" for="inputSuccess"> Campaign Name</label>
+                                                            <label class="col-form-label" > Campaign Name</label>
                                                             <div class="formInput">
                                                                 <h4>{{$campaign_detail->campaign_name}}</h4>
                                                             </div>
@@ -158,7 +161,7 @@
 
 
                                                         <div class="form-group formBox">
-                                                            <label class="col-form-label" for="inputSuccess"> Question Position</label>
+                                                            <label class="col-form-label" > Question Position</label>
                                                             <div class="formInput">
                                                                 <input type="number" readonly value="{{$new_possition}}" name="question_position" class="form-control " id="campaign_total_cost" placeholder="Question Position">
                                                             </div>
@@ -166,7 +169,7 @@
 
 
                                                         <div class="form-group formBox">
-                                                            <label class="col-form-label" for="inputSuccess"> Question Point</label>
+                                                            <label class="col-form-label"> Question Point</label>
                                                             <div class="formInput">
                                                                 <input type="number" value="0" readonly name="question_points" class="form-control " id="question_points" placeholder="Question Point" required>
                                                             </div>
@@ -174,14 +177,14 @@
 
 
                                                         {{--<div class="form-group formBox">
-                                                            <label class="col-form-label" for="inputSuccess"> Question Image</label>
+                                                            <label class="col-form-label"> Question Image</label>
                                                             <div class="formInput">
                                                                 <input type="file" name="question_image" class="form-control " id="question_image" accept="image/png, image/gif, image/jpeg">
                                                             </div>
                                                         </div>--}}
 
                                                         {{--<div class="form-group row">
-                                                                <label class="col-sm-8 col-form-label" for="inputSuccess"> Surveyor can skip this question </label>
+                                                                <label class="col-sm-8 col-form-label"> Surveyor can skip this question </label>
                                                                 <div class="form-group">
                                                                     <div class="form-check">
                                                                         <input name="is_conditional_question" class="form-check-input" value="1" type="checkbox">
@@ -196,7 +199,7 @@
                                                             </div>
 
                                                             <div class="form-group row">
-                                                                <label class="col-sm-8 col-form-label" for="inputSuccess"> Surveyor can edit his/her answer: </label>
+                                                                <label class="col-sm-8 col-form-label"> Surveyor can edit his/her answer: </label>
                                                                 <div class="col-sm-4">
                                                                     <div class="form-group d-inline">
                                                                         <div class="form-check">
@@ -214,7 +217,7 @@
 
 
                                                         <div class="form-group formBox">
-                                                            <label class="col-form-label" for="inputSuccess"> Treat this question as: </label>
+                                                            <label class="col-form-label"> Treat this question as: </label>
                                                             <div class="formInput col-12">
                                                                 <div class="form-group row">
                                                                     <div class="form-check col-3">
@@ -240,7 +243,7 @@
                                                 <div class="col-md-6" style="padding: 10px">
                                                     <div class="cardw" style="padding: 10px">
                                                         <div class="form-group formBox">
-                                                            <label class="col-form-label" for="inputSuccess"> Question Title <span style="color: red">*</span></label>
+                                                            <label class="col-form-label"> Question Title <span style="color: red">*</span></label>
                                                             <div class="formInput">
                                                                 <input type="text" value="" name="question_title" class="form-control" id="campaign_title" placeholder="Question Title" required>
                                                             </div>
@@ -251,7 +254,7 @@
 
                                                         <!-- input states -->
                                                         <div class="form-group formBox">
-                                                            <label class="col-form-label" for="inputSuccess"> Answer Type <span style="color: red">*</span>
+                                                            <label class="col-form-label"> Answer Type <span style="color: red">*</span>
                                                                 <span onclick="getHint()"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-question-circle" viewBox="0 0 16 16">
                                                                         <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
                                                                         <path d="M5.255 5.786a.237.237 0 0 0 .241.247h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286zm1.557 5.763c0 .533.425.927 1.01.927.609 0 1.028-.394 1.028-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94z"></path>
@@ -273,7 +276,7 @@
                                                         </div>
 
                                                         {{--<div class="form-group formBox">
-                                                            <label class="col-form-label" for="inputSuccess"> Question Type </label>
+                                                            <label class="col-form-label"> Question Type </label>
                                                             <div class="formInput" id="question_type_div">
                                                                 <select readonly class="custom-select" name="question_type" id="question_type" required>
                                                                     <option value="">Select</option>
@@ -286,7 +289,7 @@
                                                         <div id="op_div">
                                                             <div class="optionSection" id="optionSection">
                                                                 <div class="form-group formBox">
-                                                                    <label class="col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>
+                                                                    <label class="col-form-label"> Option 1<span style="color: red">*</span></label>
                                                                     <div class="formInput">
                                                                         <input type="text" value="" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required>
                                                                     </div>
@@ -370,7 +373,7 @@
                                                             {!! csrf_field() !!}
 
                                                             <div class="form-group formBox">
-                                                                <label class="col-form-label" for="inputSuccess"> Campaign Name</label>
+                                                                <label class="col-form-label"> Campaign Name</label>
                                                                 <div class="formInput">
                                                                     <h4>{{$campaign_detail->campaign_name}}</h4>
                                                                 </div>
@@ -382,7 +385,7 @@
 
 
                                                             <div class="form-group formBox">
-                                                                <label class="col-form-label" for="inputSuccess"> Question Position</label>
+                                                                <label class="col-form-label"> Question Position</label>
                                                                 <div class="formInput">
                                                                     <input type="number" readonly value="{{$new_possition}}" name="question_position" class="form-control " id="campaign_total_cost" placeholder="Question Position">
                                                                 </div>
@@ -390,7 +393,7 @@
 
 
                                                             <div class="form-group formBox">
-                                                                <label class="col-form-label" for="inputSuccess"> Question Point</label>
+                                                                <label class="col-form-label"> Question Point</label>
                                                                 <div class="formInput">
                                                                     <input type="number" value="0" readonly name="question_points" class="form-control " id="question_points" placeholder="Question Point" required>
                                                                 </div>
@@ -398,7 +401,7 @@
 
 
                                                             <div class="form-group formBox">
-                                                                <label class="col-form-label" for="inputSuccess"> Treat this question as: </label>
+                                                                <label class="col-form-label"> Treat this question as: </label>
                                                                 <div class="formInput col-12">
                                                                     <div class="form-group row">
                                                                         <div class="form-check col-3">
@@ -423,7 +426,7 @@
                                                     <div class="col-md-6" style="padding: 10px">
                                                         <div class="cardw" style="padding: 10px">
                                                             {{--<div class="form-group formBox">
-                                                                <label class="col-form-label" for="inputSuccess"> Question Title <span style="color: red">*</span></label>
+                                                                <label class="col-form-label"> Question Title <span style="color: red">*</span></label>
                                                                 <div class="formInput">
                                                                     <input type="text" value="" name="question_title" class="form-control" id="campaign_title" placeholder="Question Title" required>
                                                                 </div>
@@ -431,11 +434,11 @@
 
                                                             <!-- input states -->
                                                             <div class="form-group formBox">
-                                                                <label class="col-form-label" for="inputSuccess"> Answer Type <span style="color: red">*</span>
-                                                                    <span onclick="getHint()"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-question-circle" viewBox="0 0 16 16">
+                                                                <label class="col-form-label"> Answer Type <span style="color: red">*</span>
+                                                                    {{--<span onclick="getHint()"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-question-circle" viewBox="0 0 16 16">
                                                                         <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
                                                                         <path d="M5.255 5.786a.237.237 0 0 0 .241.247h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286zm1.557 5.763c0 .533.425.927 1.01.927.609 0 1.028-.394 1.028-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94z"></path>
-                                                                    </svg></span>
+                                                                    </svg></span>--}}
                                                                 </label>
                                                                 <div class="formInput">
                                                                     <select class="custom-select" name="answer_type" id="answer_type" required>
@@ -453,7 +456,7 @@
                                                             </div>
 
                                                             <div class="form-group formBox">
-                                                                <label class="col-form-label" for="inputSuccess"> Text Description <span style="color: red">*</span>
+                                                                <label class="col-form-label"> Text Description <span style="color: red">*</span>
 
                                                                 </label>
                                                                 <div class="formInput">
@@ -621,7 +624,7 @@
                         <span class="fa fa-check checked-icon"></span>
                         <h2 class="awesome-heaading">Sample Question</h2>
                         {{--<p class="booking-text">Please Go to My Campaign List<br> And published the campaign</p>--}}
-                        <img id="my_image" src="first.jpg" alt="Insert link 1 alt text here" />
+                        <img id="my_image" src="" alt="Insert link 1 alt text here" />
 
                         <button type="button" class="ok-button" data-dismiss="modal" aria-label="Close" class="">Close</button>
 
@@ -641,18 +644,44 @@
 
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
 <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+
+<script>
+    function getHint() {
+        var answerType = $('#answer_type').val();
+
+        if (answerType=='slider'){
+            $('#my_image').attr('src','/sample_question/slide.png');
+        }else if(answerType=='rating'){
+            $('#my_image').attr('src','/sample_question/rating.png');
+        }else if(answerType=='image'){
+            $('#my_image').attr('src','/sample_question/image.png');
+        }else if(answerType=='mcq'){
+            $('#my_image').attr('src','/sample_question/mcq.png');
+        }else if(answerType=='checkbox'){
+            $('#my_image').attr('src','/sample_question/checkbox.png');
+        }else if(answerType=='matrix'){
+            $('#my_image').attr('src','/sample_question/matrix.png');
+        }else if(answerType=='dropdown'){
+            $('#my_image').attr('src','/sample_question/dropdown.png');
+        }else{
+            $('#my_image').attr('src','/sample_question/no_image.png');
+        }
+        $("#hintModal").modal('show');
+    }
+</script>
+
 <script>
 
-    function validateForm() {
+    // function validateForm() {
 
-        alert('dfdfdf');
+        // alert('dfdfdf');
 
         // let x = document.forms["question_data"]["question_option_1_image"].value;
         // if (x == "") {
         //     alert("Name must be filled out");
         //     return false;
         // }
-    }
+    // }
 
 
     $('#answer_type').change(function() {
@@ -678,13 +707,13 @@
             var image_opt_div =
                 `<div class="optionSectionImage" id="optionSectionImage">
                     <div class="form-group formBox">
-                        <label class="col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>
+                        <label class="col-form-label"> Option 1<span style="color: red">*</span></label>
                          <div class="formInput">
                             <input type="text" value="" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required>
                          </div>
                     </div>
                     <div class="form-group formBox">
-                        <label class="col-form-label" for="inputSuccess"> Image<span style="color: red">*</span> </label>
+                        <label class="col-form-label"> Image<span style="color: red">*</span> </label>
                         <div class="row">
                             <div class="formInput col-md-8">
                                 <div class="input-fld-img-upload">
@@ -708,13 +737,13 @@
 
             // var image_opt_div = '<div class="optionSectionImage" id="optionSectionImage">' +
             //     '<div class="form-group row">' +
-            //     '<label class="col-sm-4 col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>' +
+            //     '<label class="col-sm-4 col-form-label"> Option 1<span style="color: red">*</span></label>' +
             //     '<div class="col-sm-4">' +
             //     '<input type="text" value="" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required></div></div>' +
             //
             //
             //     '<div class="form-group row">' +
-            //     '<label class="col-sm-4 col-form-label" for="inputSuccess"> Image<span style="color: red">*</span></label>' +
+            //     '<label class="col-sm-4 col-form-label"> Image<span style="color: red">*</span></label>' +
             //     '<div class="col-sm-4">' +
             //     '<input type="file" accept="image/*" value="" name="question_option_1_image" class="form-control" onchange="show_image(1)" id="question_option_image_1" placeholder="Question Option 1" required>' +
             //     '</div>' +
@@ -758,7 +787,7 @@
 
             var option_div = `<div class="optionSection" id="optionSection">
                 <div class="form-group formBox">
-                <label class="col-form-label" for="inputSuccess"> Option 1<span style="color: red">*</span></label>
+                <label class="col-form-label"> Option 1<span style="color: red">*</span></label>
                  <div class="formInput">
                     <input type="text" value="" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required>
                   </div>
@@ -816,7 +845,7 @@
 
 
         $(".optionSection").append(`<div id='optionParents_${a}' class="form-group formBox">
-            <label class="col-form-label" for="inputSuccess"> Option ${a}<span style="color: red">*</span></label>
+            <label class="col-form-label"> Option ${a}<span style="color: red">*</span></label>
         <div class="formInput">
             <input type="text" value="" name="question_option_${a}" class="form-control" id="question_option_${a}" placeholder="Question Option ${a}" required>
         </div>
@@ -881,11 +910,11 @@
         $(".removeImageButton").show();
         // $(".optionSectionImage").append('<div class="optionSectionImage_' + a + '" id="optionSectionImage_' + a + '">' +
         //     '<div class="form-group row">' +
-        //     '<label class="col-sm-4 col-form-label" for="inputSuccess"> Option ' + a + '</label>' +
+        //     '<label class="col-sm-4 col-form-label"> Option ' + a + '</label>' +
         //     '<div class="col-sm-4">' +
         //     '<input type="text" value="" name="question_option_' + a + '" class="form-control" id="question_option_' + a + '" placeholder="Question Option ' + a + '"></div></div>' +
         //     '<div class="form-group row">' +
-        //     '<label class="col-sm-4 col-form-label" for="inputSuccess"> Image</label>' +
+        //     '<label class="col-sm-4 col-form-label"> Image</label>' +
         //     '<div class="col-sm-4">' +
         //     '<input type="file" accept="image/*" value="" name="question_option_' + a + '_image" onchange="show_image(' + a + ')" class="form-control question_image_' + a + '" id="question_option_image_' + a + '" placeholder="Question Image">' +
         //     '</div>' +
@@ -900,13 +929,13 @@
         $(".optionSectionImage").append(`
                     <div class="optionSectionImage_${a}" id="optionSectionImage_${a}">
                         <div class="form-group formBox">
-                        <label class="col-form-label" for="inputSuccess"> Option ${a}<span style="color: red">*</span></label>
+                        <label class="col-form-label"> Option ${a}<span style="color: red">*</span></label>
                          <div class="formInput">
                             <input type="text" value="" name="question_option_${a}" class="form-control" id="question_option_${a}" placeholder="Question Option ${a}" required>
                          </div>
                     </div>
                     <div class="form-group formBox">
-                        <label class="col-form-label" for="inputSuccess"> Campaign Image<span style="color: red">*</span> </label>
+                        <label class="col-form-label" > Campaign Image<span style="color: red">*</span> </label>
                         <div class="row">
                             <div class="formInput col-md-8">
                                 <div class="input-fld-img-upload">
@@ -1051,29 +1080,7 @@
     });
 </script>
 
-    <script>
-        function getHint() {
-            var answerType = $('#answer_type').val();
-            if (answerType=='slider'){
-                $('#my_image').attr('src','/sample_question/slide.png');
-            }else if(answerType=='rating'){
-                $('#my_image').attr('src','/sample_question/rating.png');
-            }else if(answerType=='image'){
-                $('#my_image').attr('src','/sample_question/image.png');
-            }else if(answerType=='mcq'){
-                $('#my_image').attr('src','/sample_question/mcq.png');
-            }else if(answerType=='checkbox'){
-                $('#my_image').attr('src','/sample_question/checkbox.png');
-            }else if(answerType=='matrix'){
-                $('#my_image').attr('src','/sample_question/matrix.png');
-            }else if(answerType=='dropdown'){
-                $('#my_image').attr('src','/sample_question/dropdown.png');
-            }else{
-                $('#my_image').attr('src','/sample_question/no_image.png');
-            }
-            $("#hintModal").modal();
-        }
-    </script>
+
 
     <script>
         // $("#question_data").submit(function(e) {
@@ -1085,19 +1092,19 @@
         //
         //
         //
-            $.ajax({
-                type: "POST",
-                url: actionUrl,
-                data: formData, // serializes the form's elements.
-                success: function(data) {
-                    console.log(data); // show response from the php script.
-                    $('#modalDescription').modal('hide');
-                    $('#modalSuccess').modal('show');
-                },
-                cache: false,
-                contentType: false,
-                processData: false
-            });
+        //     $.ajax({
+        //         type: "POST",
+        //         url: actionUrl,
+        //         data: formData, // serializes the form's elements.
+        //         success: function(data) {
+        //             console.log(data); // show response from the php script.
+        //             $('#modalDescription').modal('hide');
+        //             $('#modalSuccess').modal('show');
+        //         },
+        //         cache: false,
+        //         contentType: false,
+        //         processData: false
+        //     });
         //
         // });
         jQuery( document ).ready( function( $ ) {

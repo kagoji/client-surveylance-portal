@@ -342,7 +342,7 @@
                                                                 <label class="col-form-label" for="inputSuccess"> Location</label>
                                                                 <div class="formInput location_zone_div">
                                                                     {{--<input type="text" value="{{ old('location_zone') }}" name="location_zone" class="form-control " id="location_zone" placeholder="Campaign Zone Detail">--}}
-                                                                    <select id="location_zone" name="location_zone[]" multiple class="custom-select" onchange="getSubDistrictCodeForProfile()">
+                                                                    <select id="location_zone" name="location_zone[]" multiple class="custom-select" onchange="getSubDistrictCode()">
                                                                         {{--<option value="all">All</option>--}}
                                                                         @forelse($districts as $key=>$district)
                                                                             <option value="{{$district->district_name}}">{{$district->district_name}}</option>
@@ -1044,7 +1044,7 @@
         }
     </script>
     <script>
-        function getSubDistrictCodeForProfile() {
+        function getSubDistrictCode() {
 
             // $("#campaign_zone").multiselect("disable");
             var options = document.getElementById('location_zone').selectedOptions;
@@ -1066,6 +1066,7 @@
 
 
                         if(response){
+                            console.log(response);
                             document.getElementById('campaign_postcode_div').innerHTML = response;
                             $('#campaign_postcode').multiselect({
                                 enableFiltering: true,

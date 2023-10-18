@@ -5,7 +5,8 @@
     <link rel="stylesheet" href="{{asset('assets/multiselect/jquery.multiselect.css')}}">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/css/select2.min.css" rel="stylesheet" />
     {{--<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/css/bootstrap-multiselect.css" />--}}
-    <style>
+    <link rel="stylesheet" href="{{asset('assets/multiselect-dropdown/css/bootstrap-multiselect.css')}}">
+    {{--<style>
 
 
         .select2-container--default .select2-selection--single .select2-selection__rendered {
@@ -33,6 +34,47 @@
             width: 100%;
 
         }
+        .location_zone_div .btn-group button {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .ms-options-wrap > .ms-options > ul label {
+            padding: 0px 4px;
+        }
+
+    </style>--}}
+    <style>
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            color: #444;
+            line-height: 18px;
+        }
+
+        .select2-search--dropdown .select2-search__field {
+            height: 30px;
+            border-radius: 6.5px
+        }
+        #framework button {
+            width: inherit!important;
+        }
+        .campaign-postcode .dropdown-menu.show,
+        .profession-select .dropdown-menu.show,
+        .age-group .dropdown-menu.show,
+        .location_zone_div .dropdown-menu.show {
+            display: block;
+            height: 250px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        .campaign-postcode .btn-group,
+        .profession-select .btn-group,
+        .age-group .btn-group,
+        .location_zone_div .btn-group {
+            width: 100%;
+        }
+        .campaign-postcode .btn-group button,
+        .profession-select .btn-group button,
+        .age-group .btn-group button,
         .location_zone_div .btn-group button {
             width: 100%;
             overflow: hidden;
@@ -255,7 +297,7 @@
 
                                                             <div class="form-group formBox">
                                                                 <label class="col-form-label" for="inputSuccess"> Age Group:</label>
-                                                                <div class="formInput">
+                                                                <div class="formInput age-group">
                                                                     <select multiple class="custom-select" name="age_group[]" id="age_group" required>
                                                                         <option value="11-20">11-20</option>
                                                                         <option value="21-30">21-30</option>
@@ -273,10 +315,10 @@
                                                                 <label class="col-form-label" for="inputSuccess"> Location</label>
                                                                 <div class="formInput location_zone_div">
                                                                     {{--<input type="text" value="{{ old('location_zone') }}" name="location_zone" class="form-control " id="location_zone" placeholder="Campaign Zone Detail">--}}
-                                                                    <select id="location_zone" name="location_zone[]" multiple class="custom-select" >
+                                                                    <select id="location_zone" name="location_zone[]" multiple class="custom-select" onchange="getSubDistrictCode()" >
                                                                         {{--<option value="all">All</option>--}}
                                                                         @forelse($districts as $key=>$district)
-                                                                            <option value="{{$district->id}}">{{$district->district_name}}</option>
+                                                                            <option value="{{$district->district_name}}">{{$district->district_name}}</option>
                                                                         @empty
                                                                             <option value="">Empty</option>
                                                                         @endforelse
@@ -288,10 +330,21 @@
                                                                 </div>
                                                                 <span id="location_zone_text" style="color: red"></span>
                                                             </div>
+                                                            <div class="form-group" id="campaign_postcode_div">
+                                                                <div class="form-group formBox ">
+                                                                    <label class="col-form-label" for="campaign_postcode"> Police Station </label>
+                                                                    <div class="formInput campaign-postcode">
+                                                                        <select name="campaign_postcode[]" id="campaign_postcode"  class="form-control" multiple multiselect-search='true' multiselect-select-all='true' >
+
+                                                                        </select>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <span id="campaign_postcode_text" style="color: red"></span>
 
                                                             <div class="form-group formBox">
                                                                 <label class="col-form-label" for="inputSuccess"> Profession</label>
-                                                                <div class="formInput">
+                                                                <div class="formInput profession-select">
                                                                     {{--<select class="custom-select" name="profession" id="profession">--}}
                                                                         <select id="profession" name="profession[]" multiple class="custom-select" >
                                                                         @forelse($professions as $key=>$profession)
@@ -396,8 +449,10 @@
 @section('js')
     @parent
 
-    <script src="{{asset('assets/multiselect/jquery.multiselect.js')}}"></script>
+    {{--<script src="{{asset('assets/multiselect/jquery.multiselect.js')}}"></script>--}}
     <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/js/select2.min.js"></script>
+    <script src="{{asset('assets/multiselect-dropdown/js/bootstrap-3.3.2.min.js')}}"></script>
+    <script src="{{asset('assets/multiselect-dropdown/js/bootstrap-multiselect.js')}}"></script>
 
     <script>
 
@@ -591,7 +646,7 @@
                 }
             });
 
-            $('#location_zone').multiselect({
+            /*$('#location_zone').multiselect({
                 columns: 1,
                 placeholder: 'Select Zone',
                 search: true,
@@ -610,8 +665,75 @@
                 placeholder: 'Select Age',
                 search: true,
                 selectAll: true
+            });*/
+            $('#age_group').multiselect({
+                enableFiltering: true,
+                includeSelectAllOption: true,
+                selectAllJustVisible: false
+            });
+
+            $('#location_zone').multiselect({
+                enableFiltering: true,
+                includeSelectAllOption: true,
+                selectAllJustVisible: false
+            });
+
+            $('#profession').multiselect({
+                enableFiltering: true,
+                includeSelectAllOption: true,
+                selectAllJustVisible: false
+            });
+
+            $('#campaign_postcode').multiselect({
+                enableFiltering: true,
+                includeSelectAllOption: true,
+                selectAllJustVisible: false
             });
         });
+    </script>
+
+    <script>
+        function getSubDistrictCode() {
+
+            // alert('sdsd');
+
+            // $("#campaign_zone").multiselect("disable");
+            var options = document.getElementById('location_zone').selectedOptions;
+            var postCode = Array.from(options).map(({ value }) => value);
+            console.log(postCode.toLocaleString());
+
+
+            var site_url = '{{url('/')}}';
+            console.log(site_url);
+
+
+
+            if(postCode.toLocaleString()){
+                $.ajax({
+                    url: site_url+'/get-zip-code-by-district/'+postCode.toLocaleString(),
+                    type: "GET",
+                    success: function(response) {
+                        // console.log(response);
+
+
+                        if(response){
+
+                            console.log(response);
+                            document.getElementById('campaign_postcode_div').innerHTML = response;
+                            $('#campaign_postcode').multiselect({
+                                enableFiltering: true,
+                                includeSelectAllOption: true,
+                                selectAllJustVisible: false
+                            });
+
+
+                        }
+                    },
+
+                });
+            }
+
+        }
     </script>
 
     <script>
