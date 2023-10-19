@@ -47,29 +47,6 @@ class questionController extends Controller
         }
     }
 
-    public function conditionalQuestion()
-    {
-        try{
-            $user = Auth::user();
-            $campaigns = Campaign::where('campaign_requester_id',$user->id)->where('is_conditional_question',1)->orderBy('campaign_name','ASC')->get();
-            $campaign_array = array();
-            foreach ($campaigns as $campaign){
-                array_push($campaign_array,$campaign->id);
-            }
-            $questions = DB::table('question_tbl')->select('question_tbl.*','campaign_tbl.campaign_name','campaign_tbl.is_conditional_question')
-                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
-                ->whereIn('question_campaign_id',$campaign_array)->orderBy('question_campaign_id')->orderBy('question_campaign_id','DESC')->orderBy('id','DESC')->paginate(15);
-//            $questions = array();
-            return view('pages.question.conditional_question_list', compact('questions','campaigns'));
-        }catch (\Exception $e) {
-            dd($e->getMessage());
-            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-            \App\System::ErrorLogWrite($message);
-            return ['status' => false, 'message' => 'Something wrong!!!'];
-        }
-    }
-
-
 
 
     /**
@@ -435,12 +412,64 @@ class questionController extends Controller
             return ['status' => false, 'message' => 'Something wrong!!!'];
         }
     }
+
+    public function campaignQuestion($id){
+        try{
+
+            $user = Auth::user();
+            $campaign_detail = Campaign::where('id',$id)->first();
+            if(isset($campaign_detail) && $user->id != $campaign_detail->campaign_requester_id){
+                return back()->with('error_msg', 'Invalid Campaign!');
+            }
+
+            $user = Auth::user();
+            $campaigns = Campaign::where('campaign_requester_id',$user->id)->orderBy('campaign_name','ASC')->get();
+            $questions = $this->question->getCampaignQuestionList($id);
+            $campaign_id = $id;
+
+            return view('pages.question.campaign_question', compact('questions','campaigns','campaign_id'));
+        }catch (\Exception $e) {
+            dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Something wrong!!!'];
+        }
+    }
+
+    public function conditionalQuestion()
+    {
+        try{
+            $user = Auth::user();
+            $campaigns = Campaign::where('campaign_requester_id',$user->id)->where('is_conditional_question',1)->orderBy('campaign_name','ASC')->get();
+            $campaign_array = array();
+            foreach ($campaigns as $campaign){
+                array_push($campaign_array,$campaign->id);
+            }
+            $questions = DB::table('question_tbl')->select('question_tbl.*','campaign_tbl.campaign_name','campaign_tbl.is_conditional_question')
+                ->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id')
+                ->whereIn('question_campaign_id',$campaign_array)->orderBy('question_campaign_id')->orderBy('question_campaign_id','DESC')->orderBy('id','DESC')->paginate(15);
+//            $questions = array();
+            return view('pages.question.conditional_question_list', compact('questions','campaigns'));
+        }catch (\Exception $e) {
+            dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Something wrong!!!'];
+        }
+    }
+
+
     public function searchConditionalQuestion(Request $request)
         {
             try{
 
 //            return $request->all();
                 $user = Auth::user();
+                $campaign_detail = Campaign::where('id',$request->campaign_id)->first();
+
+                if(isset($campaign_detail) && $user->id != $campaign_detail->campaign_requester_id){
+                    return back()->with('error_msg', 'Invalid Campaign!');
+                }
                 $campaigns = Campaign::where('campaign_requester_id',$user->id)->where('is_conditional_question',1)->orderBy('campaign_name','ASC')->get();
 
                 $questions_data = $this->question->getSelectedConditionalQuestionList($request);
@@ -448,7 +477,7 @@ class questionController extends Controller
                 $all_content = $questions_data['conditional_question'];
 
 
-                return view('pages.question.condition_question_list_detail', compact('questions','campaigns','all_content'));
+                return view('pages.question.condition_question_list_detail', compact('questions','campaigns','all_content','campaign_detail'));
             }catch (\Exception $e) {
                 dd($e->getMessage());
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -748,26 +777,5 @@ class questionController extends Controller
 
 
 
-    public function campaignQuestion($id){
-        try{
 
-            $user = Auth::user();
-            $campaign_detail = Campaign::where('id',$id)->first();
-            if(isset($campaign_detail) && $user->id != $campaign_detail->campaign_requester_id){
-                return back()->with('error_msg', 'Invalid Campaign!');
-            }
-
-            $user = Auth::user();
-            $campaigns = Campaign::where('campaign_requester_id',$user->id)->orderBy('campaign_name','ASC')->get();
-            $questions = $this->question->getCampaignQuestionList($id);
-            $campaign_id = $id;
-
-            return view('pages.question.campaign_question', compact('questions','campaigns','campaign_id'));
-        }catch (\Exception $e) {
-            dd($e->getMessage());
-            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-            \App\System::ErrorLogWrite($message);
-            return ['status' => false, 'message' => 'Something wrong!!!'];
-        }
-    }
 }
