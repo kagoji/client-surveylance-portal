@@ -717,7 +717,7 @@
                         <div class="row">
                             <div class="formInput col-md-8">
                                 <div class="input-fld-img-upload">
-                                    <input type="file" accept="image/*" value="" name="question_option_1_image" class="form-control" onchange="show_image(1)" id="question_option_image_1" placeholder="Question Option 1" required>
+                                    <input type="file" accept="image/*" value="" name="question_option_1_image" class="form-control" onclick="resetImage(1)" onchange="show_image(1)" id="question_option_image_1" placeholder="Question Option 1" required>
                                     <label for="question_option_image_1" class="campaign_image_label">
                                         <span>Upload Image</span>
                                     </label>
@@ -824,6 +824,12 @@
         if (file) {
             document.getElementById(image_id).src = URL.createObjectURL(file)
         }
+    }
+
+    function resetImage(id) {
+        var image_id = 'blah_' + id;
+        document.getElementById(image_id).src="{{asset('/assets/images/no_image.png')}}";
+        // alert(id);
     }
 </script>
 
@@ -939,7 +945,7 @@
                         <div class="row">
                             <div class="formInput col-md-8">
                                 <div class="input-fld-img-upload">
-                                    <input type="file" accept="image/*" value="" name="question_option_${a}_image" class="form-control" onchange="show_image(${a})" id="question_option_image_${a}" placeholder="Question Option ${a}" required>
+                                    <input type="file" accept="image/*" value="" name="question_option_${a}_image" class="form-control" onclick="resetImage(${a})" onchange="show_image(${a})" id="question_option_image_${a}" placeholder="Question Option ${a}" required>
                                     <label for="question_option_image_${a}" class="campaign_image_label">
                                         <span>Upload Image</span>
                                     </label>

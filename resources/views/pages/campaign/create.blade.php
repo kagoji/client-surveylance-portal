@@ -319,7 +319,7 @@
                                                     <div class="row">
                                                         <div class="formInput col-md-8">
                                                             <div class=" campaign_image_Wrap">
-                                                                <input type="file" name="campaign_image" class="form-control" id="campaign_image" placeholder="Campaign Title" accept="image/png, image/gif, image/jpeg" required>
+                                                                <input type="file" name="campaign_image" class="form-control" onclick="resetImage()" id="campaign_image" placeholder="Campaign Title" accept="image/png, image/gif, image/jpeg" required>
                                                                 <label for="campaign_image" class="campaign_image_label">
                                                                     <span>Upload Image</span>
                                                                 </label>
@@ -430,10 +430,17 @@
         });
 
 
+        function resetImage() {
+            document.getElementById('blah').src="{{asset('/assets/images/no_image.png')}}";
+        }
+
+
 
         var _URL = window.URL || window.webkitURL;
         $("#campaign_image").change(function (e) {
             var file, img;
+
+
             if ((file = this.files[0])) {
                 img = new Image();
                 var objectUrl = _URL.createObjectURL(file);
