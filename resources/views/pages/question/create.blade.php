@@ -460,7 +460,7 @@
 
                                                                 </label>
                                                                 <div class="formInput">
-                                                                    <textarea style="width: 100%" name="text_description" required>  </textarea>
+                                                                    <textarea style="width: 100%; min-height: 230px" name="text_description" required>  </textarea>
                                                                 </div>
                                                             </div>
 
