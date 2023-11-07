@@ -1136,10 +1136,10 @@
                 //     });
                 }
                 if($(this).attr("value")=="save_complete"){
-                    alert('complete');
+                    // alert('complete');
                 }
                 if($(this).attr("value")=="save_publish"){
-                    alert('publish');
+                    // alert('publish');
                 }
                 // $("#my-form").submit(); if you want to submit the form
             });
