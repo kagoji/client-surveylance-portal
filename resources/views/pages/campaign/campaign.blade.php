@@ -135,9 +135,10 @@
                                             <td>{{date("d/m/Y", strtotime($campaign->campaign_end_date))}}</td>
                                             <td style="color:{{$campaign->campaign_status==1?'Green':'Red'}} ">{{$campaign->campaign_status==1?'Publish':'Unpublish'}}</td>
                                             @if($campaign->campaign_status==1)
-                                            <td><button class="btn-purple btn-sm" id="linkBtn" onclick="copyUrl('{{$campaign_url}}')">Copy Link</button></td>
+                                            <td><button class="btn-purple btn-sm" id="linkBtn" onclick="copyUrl('{{$campaign_url}}')">Main Link</button></td>
                                             @else
-                                                <td>No Link</td>
+                                                {{--<td>No Link</td>--}}
+                                                <td><button class="btn-purple btn-sm" id="linkBtn" onclick="copyUrl('{{$campaign_url}}')">Demo Link</button></td>
                                             @endif
                                             <td>
                                                 <div class="card" style="margin-top: 10px" onclick="getQuestion({{$campaign->id}})">
@@ -160,11 +161,11 @@
 
                                                         </a>
                                                         <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-
+                                                            @if($campaign->campaign_status==0)
                                                             <a href="/campaign/{{$campaign->id}}/edit" class="dropdown-item">
                                                                 <i class="fa fa-edit"></i> Edit
                                                             </a>
-
+                                                            @endif
                                                             <div class="dropdown-divider"></div>
 
                                                             @if($campaign->campaign_status == 1)
