@@ -53,7 +53,7 @@ class campaignController extends Controller
             $districts = DB::table('districts')->orderBy('district_name')->get();
             return view('pages/campaign/create',compact('categorys','districts'));
         }catch (\Exception $e) {
-            
+
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -153,8 +153,7 @@ class campaignController extends Controller
     {
         try{
 
-//                        $district = DB::table('districts')->whereIn('id',$request->campaign_zone)->pluck('district_name')->toArray();
-
+//            $district = DB::table('districts')->whereIn('id',$request->campaign_zone)->pluck('district_name')->toArray();
 //            echo '<pre>';
 //            print_r($district);
 //            print_r($request->campaign_postcode);
@@ -176,7 +175,7 @@ class campaignController extends Controller
             //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
-            return ['status' => false, 'message' => 'Something wrong!!!'];
+            return ['status' => false, 'message' => $message];
         }
     }
 

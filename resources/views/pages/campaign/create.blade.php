@@ -289,6 +289,21 @@
                                                     </div>
                                                 </div>
                                             </div>
+
+                                            <div class="col-md-4 col-sm-6 col-12">
+                                                <div class="form-group formBox">
+                                                    <label class="col-form-label" for="is_login_required"> Login status required <span style="color: red">*</span></label>
+                                                    <div class="formInput">
+                                                        <select class="custom-select" name="is_login_required" id="is_login_required" required>
+                                                            <option value="0">Login not required</option>
+                                                            <option value="1">Login required</option>
+                                                        </select>
+                                                        @error('is_login_required')
+                                                        <div class="alert alert-danger">{{ $message }}</div>
+                                                        @enderror
+                                                    </div>
+                                                </div>
+                                            </div>
                                             {{--<div class="col-md-8 col-sm-6 col-12">
                                                 <div class="form-group formBox">
                                                     <label class=" col-form-label" > Campaign Number Of Zone </label>

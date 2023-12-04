@@ -105,13 +105,13 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="card">
-                            {{--<div class="card-header">
-                                <h3 class="card-title">Campaign Edit</h3>
-                            </div>--}}
+                        {{--<div class="card-header">
+                            <h3 class="card-title">Campaign Edit</h3>
+                        </div>--}}
 
                         @include('layouts.msg')
 
-                            <!-- /.card-header -->
+                        <!-- /.card-header -->
                             <div class="card-body">
                                 <form id="campaign_data" action="/campaign/{{$campaign->id}}" method="post" enctype="multipart/form-data">
                                     <div class="modal-body">
@@ -221,7 +221,7 @@
                                                         <option value="{{ old('target_user_type',2) }}" {{ $campaign->target_user_type == 2 ? 'selected' : '' }}>MSISDN</option>
                                                         <option value="{{ old('target_user_type',3) }}" {{ $campaign->target_user_type == 3 ? 'selected' : '' }}>Verified MSISDN</option>
                                                     </select>
-                                                    @error('campaign_image')
+                                                    @error('target_user_type')
                                                     <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
                                                 </div>
@@ -247,6 +247,7 @@
                                                     @enderror
                                                 </div>
                                             </div>
+
                                         </div>
 
                                         <div class="form-group row">
@@ -255,9 +256,9 @@
                                                 <div class="formInput campaign_zone_div">
                                                     {{--<input type="text" value="{{ old('campaign_zone',$campaign->campaign_zone) }}" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail">--}}
 
-                                                <?php $zone_array = explode(",", $campaign->campaign_zone);
+                                                    <?php $zone_array = explode(",", $campaign->campaign_zone);
                                                     array_unshift($zone_array, "0");
-                                                ?>
+                                                    ?>
 
                                                     <select id="campaign_zone" onchange="getSubDistrictCodeForProfile()" name="campaign_zone[]" multiple class="form-control" >
                                                         @forelse($districts as $key=>$district)
@@ -273,41 +274,53 @@
                                                     @enderror
                                                 </div>
                                             </div>
-                                           
 
-                                                <div class="col-md-6" id="campaign_postcode_div">
-                                                    <div class="form-group formBox">
-                                                        <label class="col-form-label" for="inputSuccess"> Police Station </label>
-                                                        <div class="formInput campaign_postcode_div">
 
-                                                            <?php $postcode_array = explode(",", $campaign->campaign_postcode);
-                                                                    array_unshift($postcode_array, "0");
-                                                                    
-                                                            ?>
+                                            <div class="col-md-6" id="campaign_postcode_div">
+                                                <div class="form-group formBox">
+                                                    <label class="col-form-label" for="inputSuccess"> Police Station </label>
+                                                    <div class="formInput campaign_postcode_div">
 
-                                                            <select name="campaign_postcode[]" id="campaign_postcode"  class="form-control" multiple>
-                                                                
-                                                                @forelse($postcodes as $key=>$postcode)
-                                                                    <?php $selected = (array_search($postcode->postCode,$postcode_array) ? 'selected="selected"' : ''); ?>
-                                                                    <option value="{{$postcode->postCode}}" {{$selected}}>{{ucfirst($postcode->postOffice)}}({{$postcode->postCode}})</option>
-                                                                @empty
-                                                                    <option value="">Empty</option>
-                                                                @endforelse
-        
-                                                            </select>
-                                                        </div>
+                                                        <?php $postcode_array = explode(",", $campaign->campaign_postcode);
+                                                        array_unshift($postcode_array, "0");
+
+                                                        ?>
+
+                                                        <select name="campaign_postcode[]" id="campaign_postcode"  class="form-control" multiple>
+
+                                                            @forelse($postcodes as $key=>$postcode)
+                                                                <?php $selected = (array_search($postcode->postCode,$postcode_array) ? 'selected="selected"' : ''); ?>
+                                                                <option value="{{$postcode->postCode}}" {{$selected}}>{{ucfirst($postcode->postOffice)}}({{$postcode->postCode}})</option>
+                                                            @empty
+                                                                <option value="">Empty</option>
+                                                            @endforelse
+
+                                                        </select>
                                                     </div>
                                                 </div>
-                                            
+                                            </div>
+
                                         </div>
 
                                         <div class="form-group row">
 
-                                            <div class="col-md-12">
+                                            <div class="col-md-6">
                                                 <label class="col-md-6 col-form-label" for="inputSuccess"> Description </label>
                                                 <div class="col-sm-12">
                                                     <textarea class="form-control" name="campaign_description" id="campaign_description" placeholder="Campaign Description">{{$campaign->campaign_description}}</textarea>
                                                     @error('campaign_description')
+                                                    <div class="alert alert-danger">{{ $message }}</div>
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="col-form-label" for="is_login_required"> Login status required <span style="color: red">*</span></label>
+                                                <div class="formInput">
+                                                    <select class="custom-select" name="is_login_required" id="is_login_required" required>
+                                                        <option value="{{ old('is_login_required',0) }}" {{ $campaign->is_login_required == 0 ? 'selected' : '' }}>Login not required</option>
+                                                        <option value="{{ old('is_login_required',1) }}" {{ $campaign->is_login_required == 1 ? 'selected' : '' }}>Login required</option>
+                                                    </select>
+                                                    @error('is_login_required')
                                                     <div class="alert alert-danger">{{ $message }}</div>
                                                     @enderror
                                                 </div>
