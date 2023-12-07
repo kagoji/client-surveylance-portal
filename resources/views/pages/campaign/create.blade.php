@@ -204,9 +204,9 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="col-md-4 col-sm-6 col-12">
+                                            {{--<div class="col-md-4 col-sm-6 col-12">
                                                 <div class="form-group formBox">
-                                                    <label class="col-form-label" for="target_user_type"> Targer User Type <span style="color: red">*</span></label>
+                                                    <label class="col-form-label" for="target_user_type"> Target User Type <span style="color: red">*</span></label>
                                                     <div class="formInput">
                                                         <select class="custom-select" name="target_user_type" id="target_user_type" required>
                                                             <option value="1">All</option>
@@ -218,7 +218,7 @@
                                                         @enderror
                                                     </div>
                                                 </div>
-                                            </div>
+                                            </div>--}}
                                             <div class="col-md-4 col-sm-6 col-12">
                                                 <div class="form-group formBox">
                                                     <label class="col-form-label" for="campaign_target_user"> Campaign Total Target User <span style="color: red">*</span></label>
@@ -294,7 +294,7 @@
                                                 <div class="form-group formBox">
                                                     <label class="col-form-label" for="is_login_required"> Login status required <span style="color: red">*</span></label>
                                                     <div class="formInput">
-                                                        <select class="custom-select" name="is_login_required" id="is_login_required" required>
+                                                        <select class="custom-select" onclick="set" name="is_login_required" id="is_login_required" required>
                                                             <option value="0">Login not required</option>
                                                             <option value="1">Login required</option>
                                                         </select>

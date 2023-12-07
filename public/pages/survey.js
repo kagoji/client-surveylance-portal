@@ -104,7 +104,8 @@ $(document).ready(function() {
         var campaign_end_date = $("#campaign_end_date").val();
         var campaign_num_of_days = $("#campaign_num_of_days").val();
         var campaign_total_cost = $("#campaign_total_cost").val();
-        var campaign_for = $('#campaign_for :selected').val();
+        // var campaign_for = $('#campaign_for :selected').val();
+        var is_login_required = $('#is_login_required :selected').val();
         var target_user_type = $('#target_user_type :selected').val();
         var campaign_target_user = $("#campaign_target_user").val();
         var campaign_physical_prize = $("#campaign_physical_prize").val();
@@ -123,46 +124,62 @@ $(document).ready(function() {
             "border": "1px solid #ced4da"
         });
         $("#campaign_title_status").text('');
+
         $(".campaign_category").css({
             "border": "1px solid #ced4da"
         });
         $("#campaign_category_status").text('');
+
         $("#campaign_start_date").css({
             "border": "1px solid #ced4da"
         });
         $("#campaign_start_date_status").text('');
+
         $("#campaign_end_date").css({
             "border": "1px solid #ced4da"
         });
         $("#campaign_end_date_status").text('');
-        $(".campaign_for").css({
+
+        /*$(".campaign_for").css({
             "border": "1px solid #ced4da"
         });
-        $("#campaign_total_cost_status").text('');
+        $("#campaign_for_status").text('');*/
+
+        $(".is_login_required").css({
+            "border": "1px solid #ced4da"
+        });
+        $("#is_login_required_status").text('');
+
+
         $(".campaign_total_cost").css({
             "border": "1px solid #ced4da"
         });
-        $("#campaign_for_status").text('');
+        $("#campaign_total_cost_status").text('');
+
         $(".target_user_type").css({
             "border": "1px solid #ced4da"
         });
         $("#target_user_type_status").text('');
+
         $("#campaign_num_of_days").css({
             "border": "1px solid #ced4da"
         });
         $("#campaign_num_of_days_status").text('');
+
         $("#campaign_target_user").css({
             "border": "1px solid #ced4da"
         });
         $("#campaign_target_user_status").text('');
+
         $("#campaign_total_cost").css({
             "border": "1px solid #ced4da"
         });
+        $("#campaign_total_cost_status").text('');
 
-        $("#campaign_physical_prize_status").text('');
         $("#campaign_physical_prize").css({
             "border": "1px solid #ced4da"
         });
+        $("#campaign_physical_prize_status").text('');
 
         $("#campaign_zone_status").text('');
         $("#campaign_zone").css({
@@ -208,11 +225,11 @@ $(document).ready(function() {
                 "border": "2px solid red"
             });
             $("#campaign_num_of_days_status").text('This Field Is Required');
-        } else if (campaign_for === "") {
-            $(".campaign_for").css({
+        } else if (is_login_required === "") {
+            $(".is_login_required").css({
                 "border": "2px solid red"
             });
-            $("#campaign_for_status").text('This Field Is Required');
+            $("#is_login_required_status").text('This Field Is Required');
         } else if (target_user_type === "") {
             $(".target_user_type").css({
                 "border": "2px solid red"
@@ -252,7 +269,7 @@ $(document).ready(function() {
         $("#campaign_end_date2").val(campaign_end_date);
         $("#campaign_num_of_days2").val(campaign_num_of_days);
         $("#campaign_total_cost2").val(campaign_total_cost);
-        $("#campaign_for2").val(campaign_for);
+        $("#is_login_required2").val(is_login_required);
         $("#target_user_type2").val(target_user_type);
         $("#campaign_target_user2").val(campaign_target_user);
         $("#campaign_physical_prize2").val(campaign_physical_prize);
@@ -261,7 +278,7 @@ $(document).ready(function() {
         $("#campaign_total_num_of_zone2").val(campaign_total_num_of_zone);
 
 
-        if (campaign_title !== "" && campaign_start_date !== "" && campaign_end_date !== "" && campaign_category !== "" && campaign_num_of_days !== "" && campaign_for !== "" && target_user_type !== "" && campaign_target_user >0 && campaign_target_user !== "" && campaign_total_cost !== "" && campaign_physical_prize !== "" && campaign_zone !== "null") {
+        if (campaign_title !== "" && campaign_start_date !== "" && campaign_end_date !== "" && campaign_category !== "" && campaign_num_of_days !== "" && is_login_required !== "" && target_user_type !== "" && campaign_target_user >0 && campaign_target_user !== "" && campaign_total_cost !== "" && campaign_physical_prize !== "" && campaign_zone !== "null") {
 
             $('#modalDescription').modal('show');
         }

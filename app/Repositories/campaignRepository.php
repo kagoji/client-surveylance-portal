@@ -28,7 +28,7 @@ class campaignRepository implements campaignRepositoryInterface
             'campaign_num_of_days' => 'required',
             'campaign_total_cost' => 'required',
             'campaign_for' => 'required',
-            'target_user_type' => 'required',
+//            'target_user_type' => 'required',
             'campaign_target_user' => 'required',
             'is_login_required' => 'required',
 //            'campaign_zone' => 'required',
@@ -42,7 +42,7 @@ class campaignRepository implements campaignRepositoryInterface
                 'campaign_num_of_days.required' => "Campaign Num Of Days is Required",
                 'campaign_total_cost.required' => "Campaign Total Cost is Required",
                 'campaign_for.required' => "Campaign For is Required",
-                'target_user_type.required' => "Target User Type is Required",
+//                'target_user_type.required' => "Target User Type is Required",
                 'campaign_target_user.required' => "Campaign Total Target User is Required",
                 'is_login_required.required' => "Campaign Login Status is Required",
 //                'campaign_zone.required' => "Campaign Zone is Required",
@@ -101,7 +101,8 @@ class campaignRepository implements campaignRepositoryInterface
             $campaign->campaign_num_of_days = $request->campaign_num_of_days;
             $campaign->campaign_total_cost = $request->campaign_total_cost;
             $campaign->campaign_for = $request->campaign_for;
-            $campaign->target_user_type = $request->target_user_type;
+//            $campaign->target_user_type = $request->target_user_type;
+            $campaign->target_user_type = 1;
             $campaign->campaign_target_user = $request->campaign_target_user;
             $campaign->campaign_physical_prize = $request->campaign_physical_prize;
 //            $campaign->campaign_zone = $request->campaign_zone;
@@ -172,7 +173,8 @@ class campaignRepository implements campaignRepositoryInterface
             $campaign->campaign_num_of_days = $request->campaign_num_of_days;
             $campaign->campaign_total_cost = $request->campaign_total_cost;
             $campaign->campaign_for = $request->campaign_for;
-            $campaign->target_user_type = $request->target_user_type;
+//            $campaign->target_user_type = $request->target_user_type;
+            $campaign->target_user_type = 1;
             $campaign->campaign_target_user = $request->campaign_target_user;
             $campaign->campaign_physical_prize = $request->campaign_physical_prize;
 //            $campaign->campaign_zone = $request->campaign_zone;

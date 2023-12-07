@@ -295,67 +295,75 @@
                                                                 </div>
                                                             </div>
 
-                                                            <div class="form-group formBox">
-                                                                <label class="col-form-label" for="inputSuccess"> Age Group:</label>
-                                                                <div class="formInput age-group">
-                                                                    <select multiple class="custom-select" name="age_group[]" id="age_group" required>
-                                                                        <option value="11-20">11-20</option>
-                                                                        <option value="21-30">21-30</option>
-                                                                        <option value="31-40">31-40</option>
-                                                                        <option value="41-50">41-50</option>
-                                                                        <option value="51-60">51-60</option>
-                                                                        <option value="61-70">61-70</option>
-                                                                        <option value="71-80">71-80</option>
-                                                                    </select>
-                                                                </div>
-                                                                <span id="age_group_text" style="color: red"></span>
-                                                            </div>
-
-                                                            <div class="form-group formBox">
-                                                                <label class="col-form-label" for="inputSuccess"> Location</label>
-                                                                <div class="formInput location_zone_div">
-                                                                    {{--<input type="text" value="{{ old('location_zone') }}" name="location_zone" class="form-control " id="location_zone" placeholder="Campaign Zone Detail">--}}
-                                                                    <select id="location_zone" name="location_zone[]" multiple class="custom-select" onchange="getSubDistrictCode()" >
-                                                                        {{--<option value="all">All</option>--}}
-                                                                        @forelse($districts as $key=>$district)
-                                                                            <option value="{{$district->district_name}}">{{$district->district_name}}</option>
-                                                                        @empty
-                                                                            <option value="">Empty</option>
-                                                                        @endforelse
-                                                                    </select>
-
-                                                                    @error('location_zone')
-                                                                    <div class="alert alert-danger">{{ $message }}</div>
-                                                                    @enderror
-                                                                </div>
-                                                                <span id="location_zone_text" style="color: red"></span>
-                                                            </div>
-                                                            <div class="form-group" id="campaign_postcode_div">
-                                                                <div class="form-group formBox ">
-                                                                    <label class="col-form-label" for="campaign_postcode"> Police Station </label>
-                                                                    <div class="formInput campaign-postcode">
-                                                                        <select name="campaign_postcode[]" id="campaign_postcode"  class="form-control" multiple multiselect-search='true' multiselect-select-all='true' >
-
+                                                            <div class="row">
+                                                                <div class="col-md-6 form-group formBox">
+                                                                    <label class="col-form-label" for="inputSuccess"> Age Group:</label>
+                                                                    <div class="formInput age-group">
+                                                                        <select multiple class="custom-select" name="age_group[]" id="age_group" required>
+                                                                            <option value="11-20">11-20</option>
+                                                                            <option value="21-30">21-30</option>
+                                                                            <option value="31-40">31-40</option>
+                                                                            <option value="41-50">41-50</option>
+                                                                            <option value="51-60">51-60</option>
+                                                                            <option value="61-70">61-70</option>
+                                                                            <option value="71-80">71-80</option>
                                                                         </select>
                                                                     </div>
+                                                                    <span id="age_group_text" style="color: red"></span>
                                                                 </div>
-                                                            </div>
-                                                            <span id="campaign_postcode_text" style="color: red"></span>
 
-                                                            <div class="form-group formBox">
-                                                                <label class="col-form-label" for="inputSuccess"> Profession</label>
-                                                                <div class="formInput profession-select">
-                                                                    {{--<select class="custom-select" name="profession" id="profession">--}}
-                                                                        <select id="profession" name="profession[]" multiple class="custom-select" >
-                                                                        @forelse($professions as $key=>$profession)
-                                                                            <option value="{{$profession->participate_designation}}">{{$profession->participate_designation}}</option>
-                                                                        @empty
-                                                                            <option value="">Empty</option>
-                                                                        @endforelse
-                                                                    </select>
+                                                                <div class="col-md-6 form-group formBox">
+                                                                    <label class="col-form-label" for="inputSuccess"> Location</label>
+                                                                    <div class="formInput location_zone_div">
+                                                                        {{--<input type="text" value="{{ old('location_zone') }}" name="location_zone" class="form-control " id="location_zone" placeholder="Campaign Zone Detail">--}}
+                                                                        <select id="location_zone" name="location_zone[]" multiple class="custom-select" onchange="getSubDistrictCode()" >
+                                                                            {{--<option value="all">All</option>--}}
+                                                                            @forelse($districts as $key=>$district)
+                                                                                <option value="{{$district->district_name}}">{{$district->district_name}}</option>
+                                                                            @empty
+                                                                                <option value="">Empty</option>
+                                                                            @endforelse
+                                                                        </select>
+
+                                                                        @error('location_zone')
+                                                                        <div class="alert alert-danger">{{ $message }}</div>
+                                                                        @enderror
+                                                                    </div>
+                                                                    <span id="location_zone_text" style="color: red"></span>
                                                                 </div>
-                                                                <span id="profession_text" style="color: red"></span>
                                                             </div>
+
+                                                            <div class="row">
+                                                                <div class="col-md-6 form-group" id="campaign_postcode_div">
+                                                                    <div class="form-group formBox ">
+                                                                        <label class="col-form-label" for="campaign_postcode"> Police Station </label>
+                                                                        <div class="formInput campaign-postcode">
+                                                                            <select name="campaign_postcode[]" id="campaign_postcode"  class="form-control" multiple multiselect-search='true' multiselect-select-all='true' >
+
+                                                                            </select>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <span id="campaign_postcode_text" style="color: red"></span>
+
+                                                                <div class="col-md-6 form-group formBox">
+                                                                    <label class="col-form-label" for="inputSuccess"> Profession</label>
+                                                                    <div class="formInput profession-select">
+                                                                        {{--<select class="custom-select" name="profession" id="profession">--}}
+                                                                        <select id="profession" name="profession[]" multiple class="custom-select" >
+                                                                            @forelse($professions as $key=>$profession)
+                                                                                <option value="{{$profession->participate_designation}}">{{$profession->participate_designation}}</option>
+                                                                            @empty
+                                                                                <option value="">Empty</option>
+                                                                            @endforelse
+                                                                        </select>
+                                                                    </div>
+                                                                    <span id="profession_text" style="color: red"></span>
+                                                                </div>
+                                                            </div>
+
+
+
 
                                                         </div>
                                                     </div>

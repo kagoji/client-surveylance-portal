@@ -9,7 +9,7 @@
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
-                    <h1 class="default-colour">Create Survey12</h1>
+                    <h1 class="default-colour">Create Survey</h1>
                     {!! csrf_field() !!}
 
                     <div class="row">
@@ -78,7 +78,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-4 col-sm-6 col-12">
+                        {{--<div class="col-md-4 col-sm-6 col-12">
                             <div class="form-group formBox">
                                 <label class="col-form-label" for="inputSuccess"> Campaign For <span style="color: red">*</span></label>
                                 <div class="formInput">
@@ -89,6 +89,19 @@
                                         <option value="individual">Individual</option>
                                     </select>
                                     <span id="campaign_for_status" style="color: red"></span>
+                                </div>
+                            </div>
+                        </div>--}}
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group formBox">
+                                <label class="col-form-label" for="inputSuccess"> Login status required <span style="color: red">*</span></label>
+                                <div class="formInput">
+                                    <select class="custom-select form-control is_login_required" onclick="set" name="is_login_required" id="is_login_required" required>
+                                        <option value="">Select</option>
+                                        <option value="0">Login not required</option>
+                                        <option value="1">Login required</option>
+                                    </select>
+                                    <span id="is_login_required_status" style="color: red"></span>
                                 </div>
                             </div>
                         </div>
@@ -187,7 +200,8 @@
                     <input type="hidden" value="" name="campaign_end_date" id="campaign_end_date2">
                     <input type="hidden" value="" name="campaign_num_of_days" id="campaign_num_of_days2">
                     <input type="hidden" value="" name="campaign_total_cost" id="campaign_total_cost2">
-                    <input type="hidden" value="" name="campaign_for" id="campaign_for2">
+                    {{--<input type="hidden" value="" name="campaign_for" id="campaign_for2">--}}
+                    <input type="hidden" value="" name="is_login_required" id="is_login_required2">
                     <input type="hidden" value="" name="target_user_type" id="target_user_type2">
                     <input type="hidden" value="" name="campaign_target_user" id="campaign_target_user2">
                     <input type="hidden" value="" name="campaign_physical_prize" id="campaign_physical_prize2">
