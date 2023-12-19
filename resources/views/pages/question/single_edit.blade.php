@@ -68,7 +68,7 @@
                                                         <div class="form-group row">
                                                             <label class="col-form-label col-sm-4" for="inputSuccess"> Question Point </label>
                                                             <div class="col-sm-8">
-                                                                <input type="number" readonly value="{{$question_detail->question_points}}" name="question_points" class="form-control " id="question_points" placeholder="Question Point" required>
+                                                                <input type="number" value="{{$question_detail->question_points}}" name="question_points" class="form-control " id="question_points" placeholder="Question Point" required>
                                                             </div>
                                                         </div>
 

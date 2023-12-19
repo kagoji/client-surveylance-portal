@@ -171,7 +171,7 @@
                                                         <div class="form-group formBox">
                                                             <label class="col-form-label"> Question Point</label>
                                                             <div class="formInput">
-                                                                <input type="number" value="0" readonly name="question_points" class="form-control " id="question_points" placeholder="Question Point" required>
+                                                                <input type="number" value="0" name="question_points" class="form-control " id="question_points" placeholder="Question Point" required>
                                                             </div>
                                                         </div>
 

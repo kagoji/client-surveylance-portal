@@ -249,8 +249,12 @@
                                 </table>
                                 </div>
                                         {{--</div>--}}
+                                        <div class="card-footer clearfix">
+                                            {{ $questions->links() }}
+                                        </div>
 
                                     </div>
+
                                     <div class="row tab-pane" id="2b">
                                         {{--<div class="card-body">--}}
 
@@ -454,15 +458,16 @@
                                             </table>
                                         </div>
                                         {{--</div>--}}
+                                        <div class="card-footer clearfix">
+                                            {{ $all_content->links() }}
+                                        </div>
 
                                     </div>
                                 </div>
                                 </div>
                             </div>
                             <!-- /.card-body -->
-                            <div class="card-footer clearfix">
-                                {{ $all_content->links() }}
-                            </div>
+
                         </div>
                     </div>
                 </div>
