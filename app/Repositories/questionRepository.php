@@ -470,7 +470,7 @@ class questionRepository
         }if($request->question_published_status!=null){
             $questions = $questions->where('question_published_status',$request->question_published_status);
         }
-        $questions = $questions->orderBy('question_campaign_id')->orderBy('id','DESC')->paginate(10);
+        $questions = $questions->orderBy('question_campaign_id')->orderBy('id','ASC')->paginate(10);
 //        return $questions;
 
 
