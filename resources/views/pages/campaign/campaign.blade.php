@@ -125,7 +125,7 @@
                                     <tbody>
                                         <?php $i = 1; ?>
                                         @forelse($campaigns as $key=>$campaign)
-                                            <?php $campaign_url = base64_encode('maz_'.$campaign->id) ; ?>
+                                            <?php echo $campaign_url = base64_encode('maz_'.$campaign->id) ; ?>
                                         <tr>
                                             <td>{{ $campaigns->firstItem() + $key }}</td>
                                             {{--<td>{{$campaign->campaign_name}}</td>--}}

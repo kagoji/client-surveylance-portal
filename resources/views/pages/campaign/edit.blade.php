@@ -42,6 +42,10 @@
             overflow: hidden;
             text-align: left;
         }
+
+        .custom-select{
+            height: calc(3.25rem + 2px) !important;
+        }
         .multiselect-search{
             width: 95% !important;
         }
@@ -315,6 +319,19 @@
                                         </div>
 
                                         <div class="form-group row">
+
+                                            <div class="col-md-6">
+                                                <label class="col-form-label" for="is_login_required"> Language <span style="color: red">*</span></label>
+                                                <div class="formInput">
+                                                    <select class="custom-select" name="language" id="language">
+                                                        <option value="{{ old('language','en') }}" {{ $campaign->language == 'en' ? 'selected' : '' }}>English</option>
+                                                        <option value="{{ old('language','bn') }}" {{ $campaign->language == 'bn' ? 'selected' : '' }}>Bangla</option>
+                                                    </select>
+                                                    @error('language')
+                                                    <div class="alert alert-danger">{{ $message }}</div>
+                                                    @enderror
+                                                </div>
+                                            </div>
 
                                             <div class="col-md-6">
                                                 <label class="col-md-6 col-form-label" for="inputSuccess"> Description </label>

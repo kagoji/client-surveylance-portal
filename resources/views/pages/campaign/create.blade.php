@@ -304,6 +304,21 @@
                                                     </div>
                                                 </div>
                                             </div>
+
+                                            <div class="col-md-4 col-sm-6 col-12">
+                                                <div class="form-group formBox">
+                                                    <label class="col-form-label" for="language"> Language <span style="color: red">*</span></label>
+                                                    <div class="formInput">
+                                                        <select class="custom-select" name="language" id="language">
+                                                            <option value="en">English</option>
+                                                            <option value="bn">Bangla</option>
+                                                        </select>
+                                                        @error('language')
+                                                        <div class="alert alert-danger">{{ $message }}</div>
+                                                        @enderror
+                                                    </div>
+                                                </div>
+                                            </div>
                                             {{--<div class="col-md-8 col-sm-6 col-12">
                                                 <div class="form-group formBox">
                                                     <label class=" col-form-label" > Campaign Number Of Zone </label>

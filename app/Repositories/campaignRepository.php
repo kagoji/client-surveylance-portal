@@ -118,6 +118,7 @@ class campaignRepository implements campaignRepositoryInterface
             $campaign->campaign_payment_status = 0;
             $campaign->campaign_published_status = 0;
             $campaign->campaign_status = 0;
+            $campaign->language = isset($request->language)?$request->language:'en';
             $campaign->campaign_description = $request->campaign_description;
             $campaign->is_login_required = $request->is_login_required;
             $campaign->campaign_image = $file_name;
@@ -189,6 +190,7 @@ class campaignRepository implements campaignRepositoryInterface
             $campaign->campaign_payment_status = 0;
 //            $campaign->campaign_published_status = 0;
 //            $campaign->campaign_status = 0;
+            $campaign->language = isset($request->language)?$request->language:'en';
             $campaign->campaign_description = $request->campaign_description;
             $campaign->is_login_required = $request->is_login_required;
             if($request->hasFile('campaign_image')) {
