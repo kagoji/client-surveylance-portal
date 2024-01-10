@@ -260,6 +260,9 @@ class questionRepository
 
     public function updateQuestionDetail($request,$id){
         try {
+
+
+
             $user = Auth::user();
             if($request->hasFile('question_image')) {
                 $file = $request->file('question_image');

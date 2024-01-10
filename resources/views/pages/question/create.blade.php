@@ -271,6 +271,7 @@
                                                                     <option value="image">Question Option With Image</option>
                                                                     {{--<option value="flash_image">Flash Image</option>--}}
                                                                     <option value="slider">Range Between 1 to 10</option>
+                                                                    <option value="emoji">Emoji</option>
                                                                 </select>
                                                             </div>
                                                         </div>
@@ -772,6 +773,79 @@
             } else {
                 $(".removeImageButton").show();
             }
+
+        }else if (value == 'emoji') {
+            // $('.optionSectionImage').removeAttr('hidden');
+            var image_opt_div =
+                `<div class="optionSectionImage" id="optionSectionImage">
+                    <div class="form-group formBox">
+                         <div class="formInput">
+                            <input type="hidden" value="1" name="question_option_1" class="form-control" id="question_option_1" placeholder="Question Option 1" required>
+                            <input type="hidden" value="2" name="question_option_2" class="form-control" id="question_option_2" placeholder="Question Option 2" required>
+                            <input type="hidden" value="3" name="question_option_3" class="form-control" id="question_option_3" placeholder="Question Option 3" required>
+                            <input type="hidden" value="4" name="question_option_4" class="form-control" id="question_option_4" placeholder="Question Option 4" required>
+                            <input type="hidden" value="5" name="question_option_5" class="form-control" id="question_option_5" placeholder="Question Option 5" required>
+                         </div>
+                    </div>
+                    <div class="form-group formBox">
+                        <label class="col-form-label"> Emoji </label>
+                        <div class="row">
+                            <div class="col-md-12">
+                               <div class="formBox-img-wrp">
+                                  <ul class="clearfix">
+                                     <li>
+                                         <div class="form-group formBox">
+                                            <div class="emoji_image">
+                                                <img src="/assets/images/emoji_5.png" id="blah_1" class=" img-fluid" alt="Option Image">
+                                            </div>
+                                        </div>
+                                    </li>
+                                       <li>
+                                         <div class="form-group formBox">
+                                            <div class="emoji_image">
+                                                <img src="/assets/images/emoji_4.png" id="blah_1" class=" img-fluid" alt="Option Image">
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li>
+                                         <div class="form-group formBox">
+                                            <div class="emoji_image">
+                                                <img src="/assets/images/emoji_3.png" id="blah_1" class=" img-fluid" alt="Option Image">
+                                            </div>
+                                        </div>
+                                    </li>
+                                       <li>
+                                         <div class="form-group formBox">
+                                            <div class="emoji_image">
+                                                <img src="/assets/images/emoji_2.png" id="blah_1" class=" img-fluid" alt="Option Image">
+                                            </div>
+                                        </div>
+                                    </li>
+                                       <li>
+                                         <div class="form-group formBox">
+                                            <div class="emoji_image">
+                                                <img src="/assets/images/emoji_1.png" id="blah_1" class=" img-fluid" alt="Option Image">
+                                            </div>
+                                        </div>
+                                    </li>
+                                  </ul>
+                               </div>
+                            </div>
+                        </div>
+                    </div>
+              </div>`;
+
+
+
+
+
+            // console.log(image_btn_div);
+            $('#op_div').html(image_opt_div);
+            // $('#op_btn').html(image_btn_div);
+            $('#optionSection').remove();
+            $('#op_btn1').remove();
+
+
 
         } else {
             if (value != 'rating' && value != 'dropdown' && value != 'slider') {

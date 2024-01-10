@@ -254,6 +254,9 @@ class questionController extends Controller
     public function update(Request $request, $id)
     {
         try{
+//            echo '<pre>';
+//            print_r($request->all());
+//            exit;
             $success = $this->question->updateQuestionDetail($request,$id);
             $question_array = Session::get('question_array')== null?0:Session::get('question_array');
 
