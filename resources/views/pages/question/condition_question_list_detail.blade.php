@@ -32,7 +32,7 @@
         }
 
         #exTab3 .tab-content {
-            color : white;
+            color : black;
             /*background-color: #428bca;*/
             padding : 5px 15px;
         }
@@ -61,10 +61,54 @@
             background: #ce367f;
             padding: 8px 10px;
             border-radius:0 !important;
+            border: 1px solid;
         }
         .tab-menu ul li.active a{
             background: #4169e1;
         }
+
+
+
+        /*tree view css*/
+        ul, #myUL {
+            list-style-type: none;
+        }
+
+        #myUL {
+            margin: 0;
+            padding: 0;
+        }
+
+        .caret {
+            cursor: pointer;
+            -webkit-user-select: none; /* Safari 3.1+ */
+            -moz-user-select: none; /* Firefox 2+ */
+            -ms-user-select: none; /* IE 10+ */
+            user-select: none;
+        }
+
+        .caret::before {
+            content: "\25B6";
+            color: black;
+            display: inline-block;
+            margin-right: 6px;
+        }
+
+        .caret-down::before {
+            -ms-transform: rotate(90deg); /* IE 9 */
+            -webkit-transform: rotate(90deg); /* Safari */'
+        transform: rotate(90deg);
+        }
+
+        .nested {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+
     </style>
 
     <div class="content-wrapper">
@@ -142,7 +186,11 @@
                                 <li class="active">
                                     <a  href="#1b" data-toggle="tab">Question</a>
                                 </li>
-                                <li><a href="#2b" data-toggle="tab">Conditional Question</a>
+                                <li>
+                                    <a href="#2b" data-toggle="tab">Conditional Question</a>
+                                </li>
+                                <li>
+                                    <a href="#3b" data-toggle="tab">Conditional Question Tree View</a>
                                 </li>
 
                             </ul>
@@ -150,6 +198,9 @@
 
                                 <div class="card-body">
                                 <div class="tab-content clearfix">
+
+                                    {{--QUESTION TAB--}}
+
                                     <div class="row tab-pane active" id="1b">
 
 
@@ -254,6 +305,8 @@
                                         </div>
 
                                     </div>
+
+                                    {{--Conditional QUESTION TAB--}}
 
                                     <div class="row tab-pane" id="2b">
                                         {{--<div class="card-body">--}}
@@ -463,6 +516,254 @@
                                         </div>
 
                                     </div>
+
+                                    {{--Conditional QUESTION TREE VIEW TAB--}}
+
+                                    <div class="row tab-pane" id="3b">
+                                        {{--<div class="card-body">--}}
+
+                                        <ul id="myUL">
+                                            <li><span class="caret">Beverages</span>
+                                                <ul class="nested">
+                                                    <li>Water</li>
+                                                    <li>Coffee</li>
+                                                    <li><span class="caret">Tea</span>
+                                                        <ul class="nested">
+                                                            <li>Black Tea</li>
+                                                            <li>White Tea</li>
+                                                            <li><span class="caret">Green Tea</span>
+                                                                <ul class="nested">
+                                                                    <li>Sencha</li>
+                                                                    <li>Gyokuro</li>
+                                                                    <li>Matcha</li>
+                                                                    <li>Pi Lo Chun</li>
+                                                                </ul>
+                                                            </li>
+                                                        </ul>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                        <ul id="myUL">
+                                            @if(!empty($all_content_map) && count($all_content_map) > 0)
+                                                @foreach($all_content_map as $key => $question)
+                                            <li><span class="caret">{{$question->question_title}}</span>
+                                                <ul class="nested">
+                                                    @if(empty($question->question_for_option_1))
+                                                        <li><b>-></b>{{$question->name_of_option_1}}</li>
+                                                    @else
+                                                        <li><span class="caret">{{$question->name_of_option_1}}</span>
+                                                            <ul class="nested">
+                                                                <li>{{getTree($question->question_for_option_1)}}</li>
+                                                                {{--<li>White Tea</li>
+                                                                <li><span class="caret">Green Tea</span>
+                                                                    <ul class="nested">
+                                                                        <li>Sencha</li>
+                                                                        <li>Gyokuro</li>
+                                                                        <li>Matcha</li>
+                                                                        <li>Pi Lo Chun</li>
+                                                                    </ul>
+                                                                </li>--}}
+                                                            </ul>
+                                                        </li>
+                                                    @endif
+                                                        @if(empty($question->question_for_option_2))
+                                                            <li><b>-></b>{{$question->name_of_option_2}}</li>
+                                                        @else
+                                                            <li><span class="caret">{{$question->name_of_option_2}}</span>
+                                                                <ul class="nested">
+                                                                    <li>{{getTree($question->question_for_option_2)}}</li>
+                                                                    {{--<li>White Tea</li>
+                                                                    <li><span class="caret">Green Tea</span>
+                                                                        <ul class="nested">
+                                                                            <li>Sencha</li>
+                                                                            <li>Gyokuro</li>
+                                                                            <li>Matcha</li>
+                                                                            <li>Pi Lo Chun</li>
+                                                                        </ul>
+                                                                    </li>--}}
+                                                                </ul>
+                                                            </li>
+                                                        @endif
+                                                        @if(empty($question->question_for_option_3))
+                                                            <li><b>-></b>{{$question->name_of_option_3}}</li>
+                                                        @else
+                                                            <li><span class="caret">{{$question->name_of_option_3}}</span>
+                                                                <ul class="nested">
+                                                                    <li>{{getTree($question->question_for_option_3)}}</li>
+                                                                    {{--<li>White Tea</li>
+                                                                    <li><span class="caret">Green Tea</span>
+                                                                        <ul class="nested">
+                                                                            <li>Sencha</li>
+                                                                            <li>Gyokuro</li>
+                                                                            <li>Matcha</li>
+                                                                            <li>Pi Lo Chun</li>
+                                                                        </ul>
+                                                                    </li>--}}
+                                                                </ul>
+                                                            </li>
+                                                        @endif
+                                                        @if(empty($question->question_for_option_4))
+                                                            <li><b>-></b>{{$question->name_of_option_4}}</li>
+                                                        @else
+                                                            <li><span class="caret">{{$question->name_of_option_4}}</span>
+                                                                <ul class="nested">
+                                                                    <li>{{getTree($question->question_for_option_4)}}</li>
+                                                                    {{--<li>White Tea</li>
+                                                                    <li><span class="caret">Green Tea</span>
+                                                                        <ul class="nested">
+                                                                            <li>Sencha</li>
+                                                                            <li>Gyokuro</li>
+                                                                            <li>Matcha</li>
+                                                                            <li>Pi Lo Chun</li>
+                                                                        </ul>
+                                                                    </li>--}}
+                                                                </ul>
+                                                            </li>
+                                                        @endif
+                                                        @if(empty($question->question_for_option_5))
+                                                            <li><b>-></b>{{$question->name_of_option_5}}</li>
+                                                        @else
+                                                            <li><span class="caret">{{$question->name_of_option_5}}</span>
+                                                                <ul class="nested">
+                                                                    <li>{{getTree($question->question_for_option_5)}}</li>
+                                                                    {{--<li>White Tea</li>
+                                                                    <li><span class="caret">Green Tea</span>
+                                                                        <ul class="nested">
+                                                                            <li>Sencha</li>
+                                                                            <li>Gyokuro</li>
+                                                                            <li>Matcha</li>
+                                                                            <li>Pi Lo Chun</li>
+                                                                        </ul>
+                                                                    </li>--}}
+                                                                </ul>
+                                                            </li>
+                                                        @endif
+                                                        @if(empty($question->question_for_option_6))
+                                                            <li><b>-></b>{{$question->name_of_option_6}}</li>
+                                                        @else
+                                                            <li><span class="caret">{{$question->name_of_option_6}}</span>
+                                                                <ul class="nested">
+                                                                    <li>{{getTree($question->question_for_option_6)}}</li>
+                                                                    {{--<li>White Tea</li>
+                                                                    <li><span class="caret">Green Tea</span>
+                                                                        <ul class="nested">
+                                                                            <li>Sencha</li>
+                                                                            <li>Gyokuro</li>
+                                                                            <li>Matcha</li>
+                                                                            <li>Pi Lo Chun</li>
+                                                                        </ul>
+                                                                    </li>--}}
+                                                                </ul>
+                                                            </li>
+                                                        @endif
+                                                        @if(empty($question->question_for_option_7))
+                                                            <li><b>-></b>{{$question->name_of_option_7}}</li>
+                                                        @else
+                                                            <li><span class="caret">{{$question->name_of_option_7}}</span>
+                                                                <ul class="nested">
+                                                                    <li>{{getTree($question->question_for_option_7)}}</li>
+                                                                    {{--<li>White Tea</li>
+                                                                    <li><span class="caret">Green Tea</span>
+                                                                        <ul class="nested">
+                                                                            <li>Sencha</li>
+                                                                            <li>Gyokuro</li>
+                                                                            <li>Matcha</li>
+                                                                            <li>Pi Lo Chun</li>
+                                                                        </ul>
+                                                                    </li>--}}
+                                                                </ul>
+                                                            </li>
+                                                        @endif
+                                                        @if(empty($question->question_for_option_8))
+                                                            <li><b>-></b>{{$question->name_of_option_8}}</li>
+                                                        @else
+                                                            <li><span class="caret">{{$question->name_of_option_8}}</span>
+                                                                <ul class="nested">
+                                                                    <li>{{getTree($question->question_for_option_8)}}</li>
+                                                                    {{--<li>White Tea</li>
+                                                                    <li><span class="caret">Green Tea</span>
+                                                                        <ul class="nested">
+                                                                            <li>Sencha</li>
+                                                                            <li>Gyokuro</li>
+                                                                            <li>Matcha</li>
+                                                                            <li>Pi Lo Chun</li>
+                                                                        </ul>
+                                                                    </li>--}}
+                                                                </ul>
+                                                            </li>
+                                                        @endif
+                                                        @if(empty($question->question_for_option_9))
+                                                            <li><b>-></b>{{$question->name_of_option_9}}</li>
+                                                        @else
+                                                            <li><span class="caret">{{$question->name_of_option_9}}</span>
+                                                                <ul class="nested">
+                                                                    <li>{{getTree($question->question_for_option_9)}}</li>
+                                                                    {{--<li>White Tea</li>
+                                                                    <li><span class="caret">Green Tea</span>
+                                                                        <ul class="nested">
+                                                                            <li>Sencha</li>
+                                                                            <li>Gyokuro</li>
+                                                                            <li>Matcha</li>
+                                                                            <li>Pi Lo Chun</li>
+                                                                        </ul>
+                                                                    </li>--}}
+                                                                </ul>
+                                                            </li>
+                                                        @endif
+                                                        @if(empty($question->question_for_option_10))
+                                                            <li>{{isset($question->name_of_option_10)?'->'.$question->name_of_option_10:$question->name_of_option_10}}</li>
+                                                        @else
+                                                            <li><span class="caret">{{$question->name_of_option_10}}</span>
+                                                                <ul class="nested">
+                                                                    <li>{{getTree($question->question_for_option_10)}}</li>
+                                                                    {{--<li>White Tea</li>
+                                                                    <li><span class="caret">Green Tea</span>
+                                                                        <ul class="nested">
+                                                                            <li>Sencha</li>
+                                                                            <li>Gyokuro</li>
+                                                                            <li>Matcha</li>
+                                                                            <li>Pi Lo Chun</li>
+                                                                        </ul>
+                                                                    </li>--}}
+                                                                </ul>
+                                                            </li>
+                                                        @endif
+                                                        @if(empty($question->question_for_option_11))
+                                                            <li>{{isset($question->name_of_option_11)?'<b>-></b>'.$question->name_of_option_11:$question->name_of_option_11}}</li>
+                                                        @else
+                                                            <li><span class="caret">{{$question->name_of_option_11}}</span>
+                                                                <ul class="nested">
+                                                                    <li>{{getTree($question->question_for_option_11)}}</li>
+                                                                    {{--<li>White Tea</li>
+                                                                    <li><span class="caret">Green Tea</span>
+                                                                        <ul class="nested">
+                                                                            <li>Sencha</li>
+                                                                            <li>Gyokuro</li>
+                                                                            <li>Matcha</li>
+                                                                            <li>Pi Lo Chun</li>
+                                                                        </ul>
+                                                                    </li>--}}
+                                                                </ul>
+                                                            </li>
+                                                        @endif
+                                                </ul>
+                                            </li>
+                                                @endforeach
+                                                    @else
+                                                        <li class="text-center">
+                                                            No Data available
+                                                        </li>
+                                                    @endif
+                                        </ul>
+                                        {{--</div>--}}
+                                        <div class="card-footer clearfix">
+                                            {{ $all_content->links() }}
+                                        </div>
+
+                                    </div>
+
+
                                 </div>
                                 </div>
                             </div>
@@ -589,5 +890,18 @@
                 }
             })
         };
+    </script>
+
+    {{--tree view js--}}
+    <script>
+        var toggler = document.getElementsByClassName("caret");
+        var i;
+
+        for (i = 0; i < toggler.length; i++) {
+            toggler[i].addEventListener("click", function() {
+                this.parentElement.querySelector(".nested").classList.toggle("active");
+                this.classList.toggle("caret-down");
+            });
+        }
     </script>
 @endsection

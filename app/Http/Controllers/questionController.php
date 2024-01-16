@@ -478,9 +478,16 @@ class questionController extends Controller
                 $questions_data = $this->question->getSelectedConditionalQuestionList($request);
                 $questions = $questions_data['questions'];
                 $all_content = $questions_data['conditional_question'];
+                $all_content_map = $questions_data['conditional_question_map'];
 
 
-                return view('pages.question.condition_question_list_detail', compact('questions','campaigns','all_content','campaign_detail'));
+//                echo '<pre>';
+//                print_r($questions_data['conditional_question_map']);
+//                dd($questions_data['conditional_question_map']);
+//                exit;
+
+
+                return view('pages.question.condition_question_list_detail', compact('questions','campaigns','all_content','all_content_map','campaign_detail'));
             }catch (\Exception $e) {
                 dd($e->getMessage());
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
