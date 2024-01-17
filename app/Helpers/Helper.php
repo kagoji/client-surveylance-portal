@@ -22,6 +22,8 @@ function en2bnNumber ($number){
 
 function getTree($q_id){
 
+    $new_div_id= 1;
+
     $conditional_question = DB::table('conditional_question_details_tbl')
         ->select( 'conditional_question_details_tbl.*',
             'question_tbl.id AS original_question_id',
@@ -46,6 +48,6 @@ function getTree($q_id){
     $question = $conditional_question;
 
 
-        return view('pages.tree_view',compact('question'));
+        return view('pages.tree_view',compact('question','new_div_id'));
 }
 

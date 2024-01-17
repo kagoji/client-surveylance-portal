@@ -123,6 +123,8 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/conditional/question/change/status/{id}/{status}','questionController@ChangePublishStatus');
     #Delete
     Route::get('/conditional/question/delete/id-{id}','questionController@conditionalQuestionDelete');
+    #ajax tree view
+    Route::get('/conditional/question/treeView','questionController@ajaxGetTreeView');
 
 
 

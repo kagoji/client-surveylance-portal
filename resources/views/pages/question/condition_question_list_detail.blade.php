@@ -520,9 +520,11 @@
                                     {{--Conditional QUESTION TREE VIEW TAB--}}
 
                                     <div class="row tab-pane" id="3b">
+
+                                        <button hidden type="button" class="btn btn-success addnewOption mr-2" id="mydiv" data-myval="20">Add</button>
                                         {{--<div class="card-body">--}}
 
-                                        <ul id="myUL">
+                                        {{--<ul id="myUL">
                                             <li><span class="caret">Beverages</span>
                                                 <ul class="nested">
                                                     <li>Water</li>
@@ -543,207 +545,119 @@
                                                     </li>
                                                 </ul>
                                             </li>
-                                        </ul>
+                                        </ul>--}}
                                         <ul id="myUL">
                                             @if(!empty($all_content_map) && count($all_content_map) > 0)
                                                 @foreach($all_content_map as $key => $question)
                                             <li><span class="caret">{{$question->question_title}}</span>
                                                 <ul class="nested">
                                                     @if(empty($question->question_for_option_1))
-                                                        <li><b>-></b>{{$question->name_of_option_1}}</li>
+                                                        <li>{{($question->name_of_option_1 != NULL)?'->'.$question->name_of_option_1:$question->name_of_option_1}}</li>
                                                     @else
-                                                        <li><span class="caret">{{$question->name_of_option_1}}</span>
-                                                            <ul class="nested">
-                                                                <li>{{getTree($question->question_for_option_1)}}</li>
-                                                                {{--<li>White Tea</li>
-                                                                <li><span class="caret">Green Tea</span>
-                                                                    <ul class="nested">
-                                                                        <li>Sencha</li>
-                                                                        <li>Gyokuro</li>
-                                                                        <li>Matcha</li>
-                                                                        <li>Pi Lo Chun</li>
-                                                                    </ul>
-                                                                </li>--}}
+                                                        <li><span class="caret" onclick="treeView1({{$question->question_for_option_1}})">{{$question->name_of_option_1}}</span>
+                                                            <ul id="nest_tree_1" class="nested">
+                                                                <li id="nest_tree_1" ></li>
+
                                                             </ul>
                                                         </li>
                                                     @endif
                                                         @if(empty($question->question_for_option_2))
-                                                            <li><b>-></b>{{$question->name_of_option_2}}</li>
+                                                            <li>{{($question->name_of_option_2 != NULL)?'->'.$question->name_of_option_2:$question->name_of_option_2}}</li>
                                                         @else
-                                                            <li><span class="caret">{{$question->name_of_option_2}}</span>
+                                                            <li><span class="caret" onclick="treeView2({{$question->question_for_option_2}})">{{$question->name_of_option_2}}</span>
                                                                 <ul class="nested">
-                                                                    <li>{{getTree($question->question_for_option_2)}}</li>
-                                                                    {{--<li>White Tea</li>
-                                                                    <li><span class="caret">Green Tea</span>
-                                                                        <ul class="nested">
-                                                                            <li>Sencha</li>
-                                                                            <li>Gyokuro</li>
-                                                                            <li>Matcha</li>
-                                                                            <li>Pi Lo Chun</li>
-                                                                        </ul>
-                                                                    </li>--}}
+                                                                    <li id="nest_tree_2"></li>
+
                                                                 </ul>
                                                             </li>
                                                         @endif
                                                         @if(empty($question->question_for_option_3))
-                                                            <li><b>-></b>{{$question->name_of_option_3}}</li>
+                                                            <li>{{($question->name_of_option_3 != NULL)?'->'.$question->name_of_option_3:$question->name_of_option_3}}</li>
                                                         @else
-                                                            <li><span class="caret">{{$question->name_of_option_3}}</span>
+                                                            <li><span class="caret" onclick="treeView3({{$question->question_for_option_3}})">{{$question->name_of_option_3}}</span>
                                                                 <ul class="nested">
-                                                                    <li>{{getTree($question->question_for_option_3)}}</li>
-                                                                    {{--<li>White Tea</li>
-                                                                    <li><span class="caret">Green Tea</span>
-                                                                        <ul class="nested">
-                                                                            <li>Sencha</li>
-                                                                            <li>Gyokuro</li>
-                                                                            <li>Matcha</li>
-                                                                            <li>Pi Lo Chun</li>
-                                                                        </ul>
-                                                                    </li>--}}
+                                                                    <li id="nest_tree_3"></li>
+
                                                                 </ul>
                                                             </li>
                                                         @endif
                                                         @if(empty($question->question_for_option_4))
-                                                            <li><b>-></b>{{$question->name_of_option_4}}</li>
+                                                            <li>{{($question->name_of_option_4 != NULL)?'->'.$question->name_of_option_4:$question->name_of_option_4}}</li>
                                                         @else
-                                                            <li><span class="caret">{{$question->name_of_option_4}}</span>
+                                                            <li><span class="caret" onclick="treeView4({{$question->question_for_option_4}})">{{$question->name_of_option_4}}</span>
                                                                 <ul class="nested">
-                                                                    <li>{{getTree($question->question_for_option_4)}}</li>
-                                                                    {{--<li>White Tea</li>
-                                                                    <li><span class="caret">Green Tea</span>
-                                                                        <ul class="nested">
-                                                                            <li>Sencha</li>
-                                                                            <li>Gyokuro</li>
-                                                                            <li>Matcha</li>
-                                                                            <li>Pi Lo Chun</li>
-                                                                        </ul>
-                                                                    </li>--}}
+                                                                    <li id="nest_tree_4"></li>
+
                                                                 </ul>
                                                             </li>
                                                         @endif
                                                         @if(empty($question->question_for_option_5))
-                                                            <li><b>-></b>{{$question->name_of_option_5}}</li>
+                                                            <li>{{($question->name_of_option_5 != NULL)?'->'.$question->name_of_option_5:$question->name_of_option_5}}</li>
                                                         @else
-                                                            <li><span class="caret">{{$question->name_of_option_5}}</span>
+                                                            <li><span class="caret" onclick="treeView5({{$question->question_for_option_5}})">{{$question->name_of_option_5}}</span>
                                                                 <ul class="nested">
-                                                                    <li>{{getTree($question->question_for_option_5)}}</li>
-                                                                    {{--<li>White Tea</li>
-                                                                    <li><span class="caret">Green Tea</span>
-                                                                        <ul class="nested">
-                                                                            <li>Sencha</li>
-                                                                            <li>Gyokuro</li>
-                                                                            <li>Matcha</li>
-                                                                            <li>Pi Lo Chun</li>
-                                                                        </ul>
-                                                                    </li>--}}
+                                                                    <li id="nest_tree_5"></li>
+
                                                                 </ul>
                                                             </li>
                                                         @endif
                                                         @if(empty($question->question_for_option_6))
-                                                            <li><b>-></b>{{$question->name_of_option_6}}</li>
+                                                            <li>{{($question->name_of_option_6 != NULL)?'->'.$question->name_of_option_6:$question->name_of_option_6}}</li>
                                                         @else
-                                                            <li><span class="caret">{{$question->name_of_option_6}}</span>
+                                                            <li><span class="caret" onclick="treeView6({{$question->question_for_option_6}})">{{$question->name_of_option_6}}</span>
                                                                 <ul class="nested">
-                                                                    <li>{{getTree($question->question_for_option_6)}}</li>
-                                                                    {{--<li>White Tea</li>
-                                                                    <li><span class="caret">Green Tea</span>
-                                                                        <ul class="nested">
-                                                                            <li>Sencha</li>
-                                                                            <li>Gyokuro</li>
-                                                                            <li>Matcha</li>
-                                                                            <li>Pi Lo Chun</li>
-                                                                        </ul>
-                                                                    </li>--}}
+                                                                    <li id="nest_tree_6"></li>
+
                                                                 </ul>
                                                             </li>
                                                         @endif
                                                         @if(empty($question->question_for_option_7))
-                                                            <li><b>-></b>{{$question->name_of_option_7}}</li>
+                                                            <li>{{($question->name_of_option_7 != NULL)?'->'.$question->name_of_option_7:$question->name_of_option_7}}</li>
                                                         @else
-                                                            <li><span class="caret">{{$question->name_of_option_7}}</span>
+                                                            <li><span class="caret" onclick="treeView7({{$question->question_for_option_7}})">{{$question->name_of_option_7}}</span>
                                                                 <ul class="nested">
-                                                                    <li>{{getTree($question->question_for_option_7)}}</li>
-                                                                    {{--<li>White Tea</li>
-                                                                    <li><span class="caret">Green Tea</span>
-                                                                        <ul class="nested">
-                                                                            <li>Sencha</li>
-                                                                            <li>Gyokuro</li>
-                                                                            <li>Matcha</li>
-                                                                            <li>Pi Lo Chun</li>
-                                                                        </ul>
-                                                                    </li>--}}
+                                                                    <li id="nest_tree_7"></li>
+
                                                                 </ul>
                                                             </li>
                                                         @endif
                                                         @if(empty($question->question_for_option_8))
-                                                            <li><b>-></b>{{$question->name_of_option_8}}</li>
+                                                            <li>{{($question->name_of_option_8 != NULL)?'->'.$question->name_of_option_8:$question->name_of_option_8}}</li>
                                                         @else
-                                                            <li><span class="caret">{{$question->name_of_option_8}}</span>
+                                                            <li><span class="caret" onclick="treeView8({{$question->question_for_option_8}})">{{$question->name_of_option_8}}</span>
                                                                 <ul class="nested">
-                                                                    <li>{{getTree($question->question_for_option_8)}}</li>
-                                                                    {{--<li>White Tea</li>
-                                                                    <li><span class="caret">Green Tea</span>
-                                                                        <ul class="nested">
-                                                                            <li>Sencha</li>
-                                                                            <li>Gyokuro</li>
-                                                                            <li>Matcha</li>
-                                                                            <li>Pi Lo Chun</li>
-                                                                        </ul>
-                                                                    </li>--}}
+                                                                    <li id="nest_tree_8"></li>
+
                                                                 </ul>
                                                             </li>
                                                         @endif
                                                         @if(empty($question->question_for_option_9))
-                                                            <li><b>-></b>{{$question->name_of_option_9}}</li>
+                                                            <li>{{($question->name_of_option_9 != NULL)?'->'.$question->name_of_option_9:$question->name_of_option_9}}</li>
                                                         @else
-                                                            <li><span class="caret">{{$question->name_of_option_9}}</span>
+                                                            <li><span class="caret" onclick="treeView9({{$question->question_for_option_9}})">{{$question->name_of_option_9}}</span>
                                                                 <ul class="nested">
-                                                                    <li>{{getTree($question->question_for_option_9)}}</li>
-                                                                    {{--<li>White Tea</li>
-                                                                    <li><span class="caret">Green Tea</span>
-                                                                        <ul class="nested">
-                                                                            <li>Sencha</li>
-                                                                            <li>Gyokuro</li>
-                                                                            <li>Matcha</li>
-                                                                            <li>Pi Lo Chun</li>
-                                                                        </ul>
-                                                                    </li>--}}
+                                                                    <li id="nest_tree_9"></li>
+
                                                                 </ul>
                                                             </li>
                                                         @endif
                                                         @if(empty($question->question_for_option_10))
-                                                            <li>{{isset($question->name_of_option_10)?'->'.$question->name_of_option_10:$question->name_of_option_10}}</li>
+                                                            <li>{{($question->name_of_option_10 != NULL)?'->'.$question->name_of_option_10:$question->name_of_option_10}}</li>
                                                         @else
-                                                            <li><span class="caret">{{$question->name_of_option_10}}</span>
+                                                            <li><span class="caret" onclick="treeView10({{$question->question_for_option_10}})">{{$question->name_of_option_10}}</span>
                                                                 <ul class="nested">
-                                                                    <li>{{getTree($question->question_for_option_10)}}</li>
-                                                                    {{--<li>White Tea</li>
-                                                                    <li><span class="caret">Green Tea</span>
-                                                                        <ul class="nested">
-                                                                            <li>Sencha</li>
-                                                                            <li>Gyokuro</li>
-                                                                            <li>Matcha</li>
-                                                                            <li>Pi Lo Chun</li>
-                                                                        </ul>
-                                                                    </li>--}}
+                                                                    <li id="nest_tree_10"></li>
+
                                                                 </ul>
                                                             </li>
                                                         @endif
                                                         @if(empty($question->question_for_option_11))
-                                                            <li>{{isset($question->name_of_option_11)?'<b>-></b>'.$question->name_of_option_11:$question->name_of_option_11}}</li>
+                                                            <li>{{($question->name_of_option_11 != NULL)?'<b>-></b>'.$question->name_of_option_11:$question->name_of_option_11}}</li>
                                                         @else
-                                                            <li><span class="caret">{{$question->name_of_option_11}}</span>
+                                                            <li><span class="caret" onclick="treeView11({{$question->question_for_option_11}})">{{$question->name_of_option_11}}</span>
                                                                 <ul class="nested">
-                                                                    <li>{{getTree($question->question_for_option_11)}}</li>
-                                                                    {{--<li>White Tea</li>
-                                                                    <li><span class="caret">Green Tea</span>
-                                                                        <ul class="nested">
-                                                                            <li>Sencha</li>
-                                                                            <li>Gyokuro</li>
-                                                                            <li>Matcha</li>
-                                                                            <li>Pi Lo Chun</li>
-                                                                        </ul>
-                                                                    </li>--}}
+                                                                    <li id="nest_tree_11"></li>
+
                                                                 </ul>
                                                             </li>
                                                         @endif
@@ -757,9 +671,9 @@
                                                     @endif
                                         </ul>
                                         {{--</div>--}}
-                                        <div class="card-footer clearfix">
+                                        {{--<div class="card-footer clearfix">
                                             {{ $all_content->links() }}
-                                        </div>
+                                        </div>--}}
 
                                     </div>
 
@@ -782,6 +696,272 @@
 @section('js')
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
     <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+    <script>
+        var toggler = document.getElementsByClassName("caret");
+        var i;
+        console.log(toggler.length);
+
+        for (i = 0; i < toggler.length; i++) {
+            toggler[i].addEventListener("click", function() {
+                this.parentElement.querySelector(".nested").classList.toggle("active");
+                this.classList.toggle("caret-down");
+            });
+        }
+    </script>
+    <script>
+        function treeView(id,ad_div_id) {
+            var div_id = $('#mydiv').data('myval');
+            var new_div_id = div_id + 1;
+            // $('#mydiv').data('myval', a);
+            // alert(ad_div_id);
+
+            $.ajax({
+                url: '/conditional/question/treeView',
+                type: "GET",
+                data: {
+                    id: id,
+                    div_id: new_div_id
+                    // Add more key-value pairs as needed
+                },
+                success: function(data) {
+                    // console.log(data);
+
+                    $('#mydiv').data('myval', new_div_id);
+
+                    var main_div_id = '#nest_tree_' + ad_div_id;
+                    $(main_div_id).html(data);
+
+
+                    // var targetElement = document.getElementById('nested');
+                    // addClassToParents(targetElement, 'active');
+                    // $(new_ad_div_id).html(data);
+                    // $("#myModal").modal();
+                }
+            });
+        }
+    function treeView1(id) {
+            var div_id = $('#mydiv').data('myval');
+            div_id += 1;
+
+            $.ajax({
+                url: '/conditional/question/treeView',
+                type: "GET",
+                data: {
+                    id: id,
+                    div_id: div_id
+                    // Add more key-value pairs as needed
+                },
+                success: function(data) {
+                    console.log(data);
+                    $('#mydiv').data('myval', div_id);
+                    $('#nest_tree_1').html(data);
+                    // this.parentElement.querySelector(".nested").classList.toggle("active");
+                    // this.classList.toggle("caret-down");
+                    // $("#myModal").modal();
+                }
+            });
+        }
+    function treeView2(id) {
+            var div_id = $('#mydiv').data('myval');
+            div_id += 1;
+
+            $.ajax({
+                url: '/conditional/question/treeView',
+                type: "GET",
+                data: {
+                    id: id,
+                    div_id: div_id
+                    // Add more key-value pairs as needed
+                },
+                success: function(data) {
+                    console.log(data);
+                    $('#mydiv').data('myval', div_id);
+                    $('#nest_tree_2').html(data);
+                    // $("#myModal").modal();
+                }
+            });
+        }
+    function treeView3(id) {
+            var div_id = $('#mydiv').data('myval');
+            div_id += 1;
+
+            $.ajax({
+                url: '/conditional/question/treeView',
+                type: "GET",
+                data: {
+                    id: id,
+                    div_id: div_id
+                    // Add more key-value pairs as needed
+                },
+                success: function(data) {
+                    console.log(data);
+                    $('#mydiv').data('myval', div_id);
+                    $('#nest_tree_3').html(data);
+                    // $("#myModal").modal();
+                }
+            });
+        }
+    function treeView4(id) {
+            var div_id = $('#mydiv').data('myval');
+            div_id += 1;
+
+            $.ajax({
+                url: '/conditional/question/treeView',
+                type: "GET",
+                data: {
+                    id: id,
+                    div_id: div_id
+                    // Add more key-value pairs as needed
+                },
+                success: function(data) {
+                    console.log(data);
+                    $('#mydiv').data('myval', div_id);
+                    $('#nest_tree_4').html(data);
+                    // $("#myModal").modal();
+                }
+            });
+        }
+    function treeView5(id) {
+            var div_id = $('#mydiv').data('myval');
+            div_id += 1;
+
+            $.ajax({
+                url: '/conditional/question/treeView',
+                type: "GET",
+                data: {
+                    id: id,
+                    div_id: div_id
+                    // Add more key-value pairs as needed
+                },
+                success: function(data) {
+                    console.log(data);
+                    $('#mydiv').data('myval', div_id);
+                    $('#nest_tree_5').html(data);
+                    // $("#myModal").modal();
+                }
+            });
+        }
+    function treeView6(id) {
+            var div_id = $('#mydiv').data('myval');
+            div_id += 1;
+
+            $.ajax({
+                url: '/conditional/question/treeView',
+                type: "GET",
+                data: {
+                    id: id,
+                    div_id: div_id
+                    // Add more key-value pairs as needed
+                },
+                success: function(data) {
+                    console.log(data);
+                    $('#mydiv').data('myval', div_id);
+                    $('#nest_tree_6').html(data);
+                    // $("#myModal").modal();
+                }
+            });
+        }
+    function treeView7(id) {
+            var div_id = $('#mydiv').data('myval');
+            div_id += 1;
+
+            $.ajax({
+                url: '/conditional/question/treeView',
+                type: "GET",
+                data: {
+                    id: id,
+                    div_id: div_id
+                    // Add more key-value pairs as needed
+                },
+                success: function(data) {
+                    console.log(data);
+                    $('#mydiv').data('myval', div_id);
+                    $('#nest_tree_7').html(data);
+                    // $("#myModal").modal();
+                }
+            });
+        }
+    function treeView8(id) {
+            var div_id = $('#mydiv').data('myval');
+            div_id += 1;
+
+            $.ajax({
+                url: '/conditional/question/treeView',
+                type: "GET",
+                data: {
+                    id: id,
+                    div_id: div_id
+                    // Add more key-value pairs as needed
+                },
+                success: function(data) {
+                    console.log(data);
+                    $('#mydiv').data('myval', div_id);
+                    $('#nest_tree_8').html(data);
+                    // $("#myModal").modal();
+                }
+            });
+        }
+    function treeView9(id) {
+            var div_id = $('#mydiv').data('myval');
+            div_id += 1;
+
+            $.ajax({
+                url: '/conditional/question/treeView',
+                type: "GET",
+                data: {
+                    id: id,
+                    div_id: div_id
+                    // Add more key-value pairs as needed
+                },
+                success: function(data) {
+                    console.log(data);
+                    $('#mydiv').data('myval', div_id);
+                    $('#nest_tree_9').html(data);
+                    // $("#myModal").modal();
+                }
+            });
+        }
+    function treeView10(id) {
+            var div_id = $('#mydiv').data('myval');
+            div_id += 1;
+
+            $.ajax({
+                url: '/conditional/question/treeView',
+                type: "GET",
+                data: {
+                    id: id,
+                    div_id: div_id
+                    // Add more key-value pairs as needed
+                },
+                success: function(data) {
+                    console.log(data);
+                    $('#mydiv').data('myval', div_id);
+                    $('#nest_tree_10').html(data);
+                    // $("#myModal").modal();
+                }
+            });
+        }
+    function treeView11(id) {
+            var div_id = $('#mydiv').data('myval');
+            div_id += 1;
+
+            $.ajax({
+                url: '/conditional/question/treeView',
+                type: "GET",
+                data: {
+                    id: id,
+                    div_id: div_id
+                    // Add more key-value pairs as needed
+                },
+                success: function(data) {
+                    console.log(data);
+                    $('#mydiv').data('myval', div_id);
+                    $('#nest_tree_11').html(data);
+                    // $("#myModal").modal();
+                }
+            });
+        }
+    </script>
     <script>
         $(document).ready(function () {
             $('#dtHorizontalExample').DataTable({
@@ -893,15 +1073,5 @@
     </script>
 
     {{--tree view js--}}
-    <script>
-        var toggler = document.getElementsByClassName("caret");
-        var i;
 
-        for (i = 0; i < toggler.length; i++) {
-            toggler[i].addEventListener("click", function() {
-                this.parentElement.querySelector(".nested").classList.toggle("active");
-                this.classList.toggle("caret-down");
-            });
-        }
-    </script>
 @endsection
