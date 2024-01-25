@@ -530,7 +530,7 @@ class questionRepository
         }if($request->question_published_status!=null){
             $conditional_question_map = $conditional_question_map->where('conditional_question_details_tbl.conditional_question_status',$request->question_published_status);
         }
-        $conditional_question_map = $conditional_question_map->orderBy('conditional_question_details_tbl.id','DESC')->take(1)->get();
+        $conditional_question_map = $conditional_question_map->orderBy('conditional_question_details_tbl.id','DESC')->get();
 
 
         $data['questions'] = $questions;

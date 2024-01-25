@@ -107,6 +107,31 @@
         .active {
             display: block;
         }
+        .notActive {
+            position: relative;
+            padding-left: 25px;
+        }
+        .notActive::before {
+            content:none;
+        }
+        .notActive::after {
+            content: "\f0da"!important;
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 600;
+            color: #fff;
+            font-size: 14px;
+            position: absolute;
+            top: 1px;
+            left: 2px;
+            line-height: 18px;
+            width: 17px;
+            height: 17px;
+            background: #ff0000;
+            text-align: center;
+        }
+        #myUL li ul{
+            padding-left: 26px !important;
+        }
 
 
     </style>
@@ -521,7 +546,7 @@
 
                                     <div class="row tab-pane" id="3b">
 
-                                        <button hidden type="button" class="btn btn-success addnewOption mr-2" id="mydiv" data-myval="20">Add</button>
+                                        <button hidden type="button" class="btn btn-success addnewOption mr-2" id="mydiv" data-myval="20000">Add</button>
                                         {{--<div class="card-body">--}}
 
                                         {{--<ul id="myUL">
@@ -549,114 +574,117 @@
                                         <ul id="myUL">
                                             @if(!empty($all_content_map) && count($all_content_map) > 0)
                                                 @foreach($all_content_map as $key => $question)
+
+
+                                                    <?php $new_key = (200*$key); ?>
                                             <li><span class="caret">{{$question->question_title}}</span>
                                                 <ul class="nested">
                                                     @if(empty($question->question_for_option_1))
-                                                        <li>{{($question->name_of_option_1 != NULL)?'->'.$question->name_of_option_1:$question->name_of_option_1}}</li>
+                                                        <li class="<?php echo ($question->name_of_option_1 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_1}}</li>
                                                     @else
-                                                        <li><span class="caret" onclick="treeView1({{$question->question_for_option_1}})">{{$question->name_of_option_1}}</span>
-                                                            <ul id="nest_tree_1" class="nested">
-                                                                <li id="nest_tree_1" ></li>
+                                                        <li><span class="caret" onclick="treeView({{$question->question_for_option_1}},{{$new_key+1}})">{{$question->name_of_option_1}}</span>
+                                                            <ul id="nest_tree_{{$new_key+1}}" class="nested">
+                                                                <li id="nest_tree_{{$new_key+1}}" ></li>
 
                                                             </ul>
                                                         </li>
                                                     @endif
                                                         @if(empty($question->question_for_option_2))
-                                                            <li>{{($question->name_of_option_2 != NULL)?'->'.$question->name_of_option_2:$question->name_of_option_2}}</li>
+                                                            <li class="<?php echo ($question->name_of_option_2 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_2}}</li>
                                                         @else
-                                                            <li><span class="caret" onclick="treeView2({{$question->question_for_option_2}})">{{$question->name_of_option_2}}</span>
+                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_2}},{{$new_key+2}})">{{$question->name_of_option_2}}</span>
                                                                 <ul class="nested">
-                                                                    <li id="nest_tree_2"></li>
+                                                                    <li id="nest_tree_{{$new_key+2}}"></li>
 
                                                                 </ul>
                                                             </li>
                                                         @endif
                                                         @if(empty($question->question_for_option_3))
-                                                            <li>{{($question->name_of_option_3 != NULL)?'->'.$question->name_of_option_3:$question->name_of_option_3}}</li>
+                                                            <li class="<?php echo ($question->name_of_option_3 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_3}}</li>
                                                         @else
-                                                            <li><span class="caret" onclick="treeView3({{$question->question_for_option_3}})">{{$question->name_of_option_3}}</span>
+                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_3}},{{$new_key+3}})">{{$question->name_of_option_3}}</span>
                                                                 <ul class="nested">
-                                                                    <li id="nest_tree_3"></li>
+                                                                    <li id="nest_tree_{{$new_key+3}}"></li>
 
                                                                 </ul>
                                                             </li>
                                                         @endif
                                                         @if(empty($question->question_for_option_4))
-                                                            <li>{{($question->name_of_option_4 != NULL)?'->'.$question->name_of_option_4:$question->name_of_option_4}}</li>
+                                                            <li class="<?php echo ($question->name_of_option_4 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_4}}</li>
                                                         @else
-                                                            <li><span class="caret" onclick="treeView4({{$question->question_for_option_4}})">{{$question->name_of_option_4}}</span>
+                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_4}},{{$new_key+4}})">{{$question->name_of_option_4}}</span>
                                                                 <ul class="nested">
-                                                                    <li id="nest_tree_4"></li>
+                                                                    <li id="nest_tree_{{$new_key+4}}"></li>
 
                                                                 </ul>
                                                             </li>
                                                         @endif
                                                         @if(empty($question->question_for_option_5))
-                                                            <li>{{($question->name_of_option_5 != NULL)?'->'.$question->name_of_option_5:$question->name_of_option_5}}</li>
+                                                            <li class="<?php echo ($question->name_of_option_5 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_5}}</li>
                                                         @else
-                                                            <li><span class="caret" onclick="treeView5({{$question->question_for_option_5}})">{{$question->name_of_option_5}}</span>
+                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_5}},{{$new_key+5}})">{{$question->name_of_option_5}}</span>
                                                                 <ul class="nested">
-                                                                    <li id="nest_tree_5"></li>
+                                                                    <li id="nest_tree_{{$new_key+5}}"></li>
 
                                                                 </ul>
                                                             </li>
                                                         @endif
                                                         @if(empty($question->question_for_option_6))
-                                                            <li>{{($question->name_of_option_6 != NULL)?'->'.$question->name_of_option_6:$question->name_of_option_6}}</li>
+                                                            <li class="<?php echo ($question->name_of_option_6 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_6}}</li>
                                                         @else
-                                                            <li><span class="caret" onclick="treeView6({{$question->question_for_option_6}})">{{$question->name_of_option_6}}</span>
+                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_6}},{{$new_key+6}})">{{$question->name_of_option_6}}</span>
                                                                 <ul class="nested">
-                                                                    <li id="nest_tree_6"></li>
+                                                                    <li id="nest_tree_{{$new_key+6}}"></li>
 
                                                                 </ul>
                                                             </li>
                                                         @endif
                                                         @if(empty($question->question_for_option_7))
-                                                            <li>{{($question->name_of_option_7 != NULL)?'->'.$question->name_of_option_7:$question->name_of_option_7}}</li>
+                                                            <li class="<?php echo ($question->name_of_option_7 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_7}}</li>
                                                         @else
-                                                            <li><span class="caret" onclick="treeView7({{$question->question_for_option_7}})">{{$question->name_of_option_7}}</span>
+                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_7}},{{$new_key+7}})">{{$question->name_of_option_7}}</span>
                                                                 <ul class="nested">
-                                                                    <li id="nest_tree_7"></li>
+                                                                    <li id="nest_tree_{{$new_key+7}}"></li>
 
                                                                 </ul>
                                                             </li>
                                                         @endif
                                                         @if(empty($question->question_for_option_8))
-                                                            <li>{{($question->name_of_option_8 != NULL)?'->'.$question->name_of_option_8:$question->name_of_option_8}}</li>
+                                                            <li class="<?php echo ($question->name_of_option_8 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_8}}</li>
                                                         @else
-                                                            <li><span class="caret" onclick="treeView8({{$question->question_for_option_8}})">{{$question->name_of_option_8}}</span>
+                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_8}},{{$new_key+8}})">{{$question->name_of_option_8}}</span>
                                                                 <ul class="nested">
-                                                                    <li id="nest_tree_8"></li>
+                                                                    <li id="nest_tree_{{$new_key+8}}"></li>
 
                                                                 </ul>
                                                             </li>
                                                         @endif
                                                         @if(empty($question->question_for_option_9))
-                                                            <li>{{($question->name_of_option_9 != NULL)?'->'.$question->name_of_option_9:$question->name_of_option_9}}</li>
+                                                            <li class="<?php echo ($question->name_of_option_9 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_9}}</li>
                                                         @else
-                                                            <li><span class="caret" onclick="treeView9({{$question->question_for_option_9}})">{{$question->name_of_option_9}}</span>
+                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_9}},{{$new_key+9}})">{{$question->name_of_option_9}}</span>
                                                                 <ul class="nested">
-                                                                    <li id="nest_tree_9"></li>
+                                                                    <li id="nest_tree_{{$new_key+9}}"></li>
 
                                                                 </ul>
                                                             </li>
                                                         @endif
                                                         @if(empty($question->question_for_option_10))
-                                                            <li>{{($question->name_of_option_10 != NULL)?'->'.$question->name_of_option_10:$question->name_of_option_10}}</li>
+                                                            <li class="<?php echo ($question->name_of_option_10 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_10}}</li>
                                                         @else
-                                                            <li><span class="caret" onclick="treeView10({{$question->question_for_option_10}})">{{$question->name_of_option_10}}</span>
+                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_10}},{{$new_key+10}})">{{$question->name_of_option_10}}</span>
                                                                 <ul class="nested">
-                                                                    <li id="nest_tree_10"></li>
+                                                                    <li id="nest_tree_{{$new_key+10}}"></li>
 
                                                                 </ul>
                                                             </li>
                                                         @endif
                                                         @if(empty($question->question_for_option_11))
-                                                            <li>{{($question->name_of_option_11 != NULL)?'<b>-></b>'.$question->name_of_option_11:$question->name_of_option_11}}</li>
+                                                            <li class="<?php echo ($question->name_of_option_11 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_11}}</li>
                                                         @else
-                                                            <li><span class="caret" onclick="treeView11({{$question->question_for_option_11}})">{{$question->name_of_option_11}}</span>
+                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_11}},{{$new_key+11}})">{{$question->name_of_option_11}}</span>
                                                                 <ul class="nested">
-                                                                    <li id="nest_tree_11"></li>
+                                                                    <li id="nest_tree_{{$new_key+11}}"></li>
 
                                                                 </ul>
                                                             </li>

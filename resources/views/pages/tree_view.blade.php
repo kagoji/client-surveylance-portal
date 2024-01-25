@@ -27,7 +27,7 @@
             <li><span class="caret caret-down">{{$question->question_title}}</span>
                 <ul class="nested active">
                     @if(empty($question->question_for_option_1))
-                        <li>{{($question->name_of_option_1 != NULL)?'->'.$question->name_of_option_1:$question->name_of_option_1}}</li>
+                        <li class="<?php echo ($question->name_of_option_1 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_1}}</li>
                     @else
                         <li><span onclick="treeView({{$question->question_for_option_1}},{{$new_div_id+1}})" class="caret caret-down">{{$question->name_of_option_1}}</span>
                             <ul class="nested active">
@@ -47,7 +47,7 @@
                         </li>
                     @endif
                     @if(empty($question->question_for_option_2))
-                        <li>{{($question->name_of_option_2 != NULL)?'->'.$question->name_of_option_2:$question->name_of_option_2}}</li>
+                        <li class="<?php echo ($question->name_of_option_2 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_2}}</li>
                     @else
                         <li><span class="caret caret-down" onclick="treeView({{$question->question_for_option_2}},{{$new_div_id+2}})">{{$question->name_of_option_2}}</span>
                             <ul class="nested active">
@@ -65,7 +65,7 @@
                         </li>
                     @endif
                     @if(empty($question->question_for_option_3))
-                        <li>{{($question->name_of_option_3 != NULL)?'->'.$question->name_of_option_3:$question->name_of_option_3}}</li>
+                        <li class="<?php echo ($question->name_of_option_3 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_3}}</li>
                     @else
                         <li><span class="caret caret-down" onclick="treeView({{$question->question_for_option_3}},{{$new_div_id+3}})">{{$question->name_of_option_3}}</span>
                             <ul class="nested active">
@@ -83,7 +83,7 @@
                         </li>
                     @endif
                     @if(empty($question->question_for_option_4))
-                        <li>{{($question->name_of_option_4 != NULL)?'->'.$question->name_of_option_4:$question->name_of_option_4}}</li>
+                        <li class="<?php echo ($question->name_of_option_4 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_4}}</li>
                     @else
                         <li><span class="caret caret-down" onclick="treeView({{$question->question_for_option_4}},{{$new_div_id+4}})">{{$question->name_of_option_4}}</span>
                             <ul class="nested active">
@@ -101,7 +101,7 @@
                         </li>
                     @endif
                     @if(empty($question->question_for_option_5))
-                        <li>{{($question->name_of_option_5 != NULL)?'->'.$question->name_of_option_5:$question->name_of_option_5}}</li>
+                        <li class="<?php echo ($question->name_of_option_5 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_5}}</li>
                     @else
                         <li><span class="caret caret-down" onclick="treeView({{$question->question_for_option_5}},{{$new_div_id+5}})">{{$question->name_of_option_5}}</span>
                             <ul class="nested active">
@@ -119,7 +119,7 @@
                         </li>
                     @endif
                     @if(empty($question->question_for_option_6))
-                        <li>{{($question->name_of_option_6 != NULL)?'->'.$question->name_of_option_6:$question->name_of_option_6}}</li>
+                        <li class="<?php echo ($question->name_of_option_6 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_6}}</li>
                     @else
                         <li><span class="caret caret-down" onclick="treeView({{$question->question_for_option_6}},{{$new_div_id+6}})">{{$question->name_of_option_6}}</span>
                             <ul class="nested active">
@@ -137,7 +137,7 @@
                         </li>
                     @endif
                     @if(empty($question->question_for_option_7))
-                        <li>{{($question->name_of_option_7 != NULL)?'->'.$question->name_of_option_7:$question->name_of_option_7}}</li>
+                        <li class="<?php echo ($question->name_of_option_7 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_7}}</li>
                     @else
                         <li><span class="caret caret-down" onclick="treeView({{$question->question_for_option_7}},{{$new_div_id+7}})">{{$question->name_of_option_7}}</span>
                             <ul class="nested active">
@@ -155,7 +155,7 @@
                         </li>
                     @endif
                     @if(empty($question->question_for_option_8))
-                        <li>{{($question->name_of_option_8 != NULL)?'->'.$question->name_of_option_8:$question->name_of_option_8}}</li>
+                        <li class="<?php echo ($question->name_of_option_8 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_8}}</li>
                     @else
                         <li><span class="caret caret-down" onclick="treeView({{$question->question_for_option_8}},{{$new_div_id+8}})">{{$question->name_of_option_8}}</span>
                             <ul class="nested active">
@@ -173,7 +173,7 @@
                         </li>
                     @endif
                     @if(empty($question->question_for_option_9))
-                        <li>{{($question->name_of_option_9 != NULL)?'->'.$question->name_of_option_9:$question->name_of_option_9}}</li>
+                        <li class="<?php echo ($question->name_of_option_9 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_9}}</li>
                     @else
                         <li><span class="caret caret-down" onclick="treeView({{$question->question_for_option_9}},{{$new_div_id+9}})">{{$question->name_of_option_9}}</span>
                             <ul class="nested active">
@@ -191,7 +191,7 @@
                         </li>
                     @endif
                     @if(empty($question->question_for_option_10))
-                        <li>{{($question->name_of_option_10 != NULL)?'->'.$question->name_of_option_10:$question->name_of_option_10}}</li>
+                        <li class="<?php echo ($question->name_of_option_10 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_10}}</li>
                     @else
                         <li><span class="caret caret-down" onclick="treeView({{$question->question_for_option_10}},{{$new_div_id+10}})">{{$question->name_of_option_10}}</span>
                             <ul class="nested active">
@@ -209,7 +209,7 @@
                         </li>
                     @endif
                     @if(empty($question->question_for_option_11))
-                        <li>{{($question->name_of_option_11 != NULL)?'->'.$question->name_of_option_11:$question->name_of_option_11}}</li>
+                        <li class="<?php echo ($question->name_of_option_11 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_11}}</li>
                     @else
                         <li><span class="caret caret-down" onclick="treeView({{$question->question_for_option_11}},{{$new_div_id+11}})">{{$question->name_of_option_11}}</span>
                             <ul class="nested active">
