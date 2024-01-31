@@ -85,13 +85,31 @@
             -moz-user-select: none; /* Firefox 2+ */
             -ms-user-select: none; /* IE 10+ */
             user-select: none;
+            position: relative;
+            padding-left: 25px;
         }
 
-        .caret::before {
-            content: "\25B6";
-            color: black;
-            display: inline-block;
-            margin-right: 6px;
+        /*.caret::before {*/
+        /*    content: "\25B6";*/
+        /*    color: black;*/
+        /*    display: inline-block;*/
+        /*    margin-right: 6px;*/
+        /*}*/
+        .caret::before{
+            content: "\f0da"!important;
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 600;
+            color: #fff;
+            font-size: 14px;
+            position: absolute;
+            top: 1px;
+            left: 2px;
+            line-height: 18px;
+            width: 17px;
+            height: 17px;
+            background: #ce367f;
+            /*background: #fdb827;*/
+            text-align: center;
         }
 
         .caret-down::before {
@@ -126,7 +144,8 @@
             line-height: 18px;
             width: 17px;
             height: 17px;
-            background: #fdb827;
+            background: #fcb603;
+            /*background: #fdb827;*/
             text-align: center;
         }
         #myUL li ul{
@@ -725,16 +744,24 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
     <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
     <script>
-        var toggler = document.getElementsByClassName("caret");
-        var i;
-        console.log(toggler.length);
 
-        for (i = 0; i < toggler.length; i++) {
-            toggler[i].addEventListener("click", function() {
-                this.parentElement.querySelector(".nested").classList.toggle("active");
-                this.classList.toggle("caret-down");
-            });
+        $(document).ready( function () {
+            treeLoad();
+        });
+
+        function treeLoad(){
+            var toggler = document.getElementsByClassName("caret");
+            var i;
+            console.log(toggler.length);
+
+            for (i = 0; i < toggler.length; i++) {
+                toggler[i].addEventListener("click", function() {
+                    this.parentElement.querySelector(".nested").classList.toggle("active");
+                    this.classList.toggle("caret-down");
+                });
+            }
         }
+
     </script>
     <script>
         function treeView(id,ad_div_id) {
@@ -742,6 +769,8 @@
             var new_div_id = div_id + 1;
             // $('#mydiv').data('myval', a);
             // alert(ad_div_id);
+
+
 
             $.ajax({
                 url: '/conditional/question/treeView',
@@ -756,14 +785,24 @@
 
                     $('#mydiv').data('myval', new_div_id);
 
-                    var main_div_id = '#nest_tree_' + ad_div_id;
+                    let main_div_id = '#nest_tree_' + ad_div_id;
                     $(main_div_id).html(data);
 
 
-                    // var targetElement = document.getElementById('nested');
-                    // addClassToParents(targetElement, 'active');
-                    // $(new_ad_div_id).html(data);
-                    // $("#myModal").modal();
+                    /*let toggler = document.getElementsByClassName("caret");
+                    let i;
+                    console.log(toggler);
+                    console.log(toggler.length);
+
+                    for (i = 0; i < toggler.length; i++) {
+                        toggler[i].addEventListener("click", function() {
+                            this.parentElement.querySelector(".nested").classList.toggle("active");
+                            this.classList.toggle("caret-down");
+                        });
+                    }*/
+
+                    // treeLoad();
+
                 }
             });
         }
