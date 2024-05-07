@@ -665,6 +665,8 @@
             $('#my_image').attr('src','/sample_question/matrix.png');
         }else if(answerType=='dropdown'){
             $('#my_image').attr('src','/sample_question/dropdown.png');
+        }else if(answerType=='text'){
+            $('#my_image').attr('src','/sample_question/text.png');
         }else{
             $('#my_image').attr('src','/sample_question/no_image.png');
         }
