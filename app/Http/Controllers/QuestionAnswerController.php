@@ -2030,8 +2030,8 @@ class QuestionAnswerController extends Controller
     }
     public function getAllQuestionContentCountdown()
     {
-        try{
-//            echo request()->path(); exit;
+        // try{
+        //    echo request()->path(); exit;
             $user = Auth::user();
             if(isset($_GET['search_campaign_id'])){
             $campaign_id = $_GET['search_campaign_id'];
@@ -2158,7 +2158,8 @@ class QuestionAnswerController extends Controller
                     $question_summery =array();
                     $all_question_info= \DB::table('question_tbl')
                         ->where('question_campaign_id',$_GET['search_campaign_id'])
-                        ->whereNotIn('answer_type',array('audio','text'))
+                        // ->whereNotIn('answer_type',array('audio','text'))
+                        ->whereNotIn('answer_type',array('audio'))
                         ->get();
 
                     if(!empty($all_question_info)){
@@ -2216,8 +2217,16 @@ class QuestionAnswerController extends Controller
                             $data['question_option_11'] = isset($question_info->question_option_11)? $question_info->question_option_11 : "Option 11";
 
 
-                            $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->count();
-                            $data['question_answer_text_value'] = $question_answer_text_value;
+                            $question_answer_text_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->first();
+                            $question_answer_text_valueAll = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_text_value','!=', '')->get();
+                            if($question_answer_text_value!=null){
+                                $question_answer_text_value = $question_answer_text_value->question_answer_text_value;
+                                $data['question_answer_text_value'] = $question_answer_text_value;
+                            }else{
+                                $question_answer_text_value = '0';
+                                $data['question_answer_text_value'] = '0';
+                            }
+                            
                             $data['question_option_new'] = isset($question_info->question_option_new)? $question_info->question_option_new : "Optional";
 
                             $total_content= \DB::table('question_answer_tbl')
@@ -2232,6 +2241,7 @@ class QuestionAnswerController extends Controller
                             $question_summery[$key+1] =[
                                 'answer_question_id' =>$answer_question_id,
                                 'question_title' =>$value->question_title,
+                                'question_type' =>$value->answer_type,
                                 'question_option_1' =>$value->question_option_1,
                                 'question_option_2' =>$value->question_option_2,
                                 'question_option_3' =>$value->question_option_3,
@@ -2257,6 +2267,7 @@ class QuestionAnswerController extends Controller
                                 'question_answer_option_10'=>$question_answer_option_10,
                                 'question_answer_option_11'=>$question_answer_option_11,
                                 'question_answer_text_value'=>$question_answer_text_value,
+                                'question_answer_text_value_all'=>$question_answer_text_valueAll,
                                 'option_1_percent'=>round((($question_answer_option_1 / $total_content_check)*100), 2),
                                 'option_2_percent'=>round((($question_answer_option_2 / $total_content_check)*100), 2),
                                 'option_3_percent'=>round((($question_answer_option_3 / $total_content_check)*100), 2),
@@ -2268,7 +2279,7 @@ class QuestionAnswerController extends Controller
                                 'option_9_percent'=>round((($question_answer_option_9 / $total_content_check)*100), 2),
                                 'option_10_percent'=>round((($question_answer_option_10 / $total_content_check)*100), 2),
                                 'option_11_percent'=>round((($question_answer_option_11 / $total_content_check)*100), 2),
-                                'optional_percent'=>round((($question_answer_text_value / $total_content_check)*100), 2),
+                                // 'optional_percent'=>round((($question_answer_text_value / $total_content_check)*100), 2),
                             ];
 
 
@@ -2296,10 +2307,10 @@ class QuestionAnswerController extends Controller
             }
 
 //            echo $target_info->campaign_for;
-////
-//            echo '<pre>';
-//            print_r($data);
-//            exit;
+//
+        //    echo '<pre>';
+        //    dd($data);
+        //    exit;
 
 
 
@@ -2308,11 +2319,20 @@ class QuestionAnswerController extends Controller
             $data['page_desc'] = $this->page_desc;
             return view('pages.question-answer.countdown2',$data);
 
-        }catch (\Exception $e){
-            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-            \App\System::ErrorLogWrite($message);
-            return redirect()->back()->with('errormessage','Something wrong happend');
-        }
+        // }catch (\Exception $e){
+        //     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+        //     \App\System::ErrorLogWrite($message);
+        //     return redirect()->back()->with('errormessage','Something wrong happend');
+        // }
+    }
+
+
+    public function getAllTextAnswer($campaignId,$questionId){
+        $campaignDetail = \DB::table('campaign_tbl')->where('id', $campaignId)->first();
+        $questionDetail = \DB::table('question_tbl')->where('id', $questionId)->first();
+        $questionAnswerValue = \DB::table('question_answer_tbl')->where('answer_question_id', $questionId)->where('question_answer_text_value','!=', '')->paginate(20);
+        
+        return view('pages.question-answer.text-question',compact('campaignDetail','questionDetail','questionAnswerValue'));
     }
 
 

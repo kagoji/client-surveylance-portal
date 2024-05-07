@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" href="{{asset('image/favicon.png')}}"/>
+    <link rel="icon" href="{{asset('image/icon.png')}}"/>
     <title>SurveyLancer</title>
 
     <!-- Google Font: Source Sans Pro -->

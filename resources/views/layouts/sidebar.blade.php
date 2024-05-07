@@ -1,7 +1,7 @@
 <aside class="main-sidebar sidebar-dark-primary elevation-4" style="background-color:#1F1C3A; !important; ">
     <!-- Brand Logo -->
     <a href="/dashboard" class="brand-link">
-        <img src="{{asset('dist/img/surveylancerlogo.png')}}" alt="Survey lancer Logo" class="brand-image">
+        <img src="{{asset('dist/img/SurveyLancerNewLogo.png')}}" alt="Survey lancer Logo" class="brand-image">
         <div style="margin-bottom: 30px"></div>
         <span class="brand-text font-weight-light"></span>
     </a>

@@ -135,6 +135,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/question-report', 'QuestionAnswerController@getQuestionReport')->name('campaign-create');
     Route::get('/admin/campaign/participate/countdown',array('as'=>'Campaign Survey Countdown' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getAllContentCountdown'));
     Route::get('/question/campaign/participate/countdown',array('as'=>'Campaign Survey Countdown' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getAllQuestionContentCountdown'));
+    Route::get('text/answer/{campaign_id}/{question_id}',array('as'=>'Campaign Survey Text Answer' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getAllTextAnswer'));
     Route::get('/corelation/report',array('as'=>'Corelation Report' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@CorelationReport'));
     Route::get('/corelation/report/excel',array('as'=>'Corelation Excel Report' , 'desc'=>'export excel', 'uses' =>'AnalyticReportController@CorelationReportExcel'));
     Route::get('/corelation/user/details/{campaign_id}/{question_id}/{option}/{independent_question}/{independent_option}',array('as'=>'Corelation Wise Participate' , 'desc'=>'entry & edit', 'uses' =>'AnalyticReportController@CorelationUserDetails'));

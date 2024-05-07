@@ -173,6 +173,7 @@
                                                                     {{--<option value="flash_image" {{ $question_detail->answer_type == 'flash_image' ? 'selected' : '' }}>Flash Image</option>--}}
                                                                     <option value="slider" {{ $question_detail->answer_type == 'slider' ? 'selected' : '' }}>Range Between 1 to 10</option>
                                                                     <option value="emoji" {{ $question_detail->answer_type == 'emoji' ? 'selected' : '' }}>Emoji</option>
+                                                                    <option value="text" {{ $question_detail->answer_type == 'text' ? 'selected' : '' }}>Text</option>
                                                                 </select>
                                                             </div>
                                                         </div>
@@ -772,6 +773,12 @@
                                                                 </div>
 
 
+                                                            <?php }else if($question_detail->answer_type == 'text'){ ?>
+                                                                <div class="optionSection">
+
+                                                                
+                                                                </div>
+
                                                             <?php }else{ ?>
 
                                                             <div class="optionSection">
@@ -901,6 +908,10 @@
 
 
 
+                                                            <?php }else if($question_detail->answer_type == 'text'){ ?>
+                                                                <div>
+
+                                                                </div>
                                                             <?php }else{?>
 
                                                                 <div class="row" id="op_btn1">
@@ -1976,7 +1987,28 @@
 
 
 
-            }else{
+            }else if(value == 'text'){
+            var option_div = `<div class="optionSection" id="optionSection">
+                <div class="form-group formBox">                
+              </div>`;
+
+            var btn_div = '<div class="row" id="op_btn1">' +
+                '<div class="col-md-4"></div>' +
+                '</div>';
+
+            console.log(btn_div);
+            $('#op_div').html(option_div);
+            $('#op_btn').html(btn_div);
+            $('#optionSectionImage').remove();
+            $('#op_btn2').remove();
+
+            var div_value = $('#mydiv').data('myval');
+            if (div_value == 1) {
+                $(".removeButton").hide();
+            } else {
+                $(".removeButton").show();
+            }
+        }else{
 
                 if(value != 'rating' && value != 'dropdown' && value != 'slider') {
                     var ques_div = '<select class="custom-select" name="question_type" id="question_type" required>\n' +

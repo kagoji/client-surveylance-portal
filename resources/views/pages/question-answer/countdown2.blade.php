@@ -168,7 +168,7 @@
                                                                             <div class="singleBox bgGray br20 p20">
                                                                                 <h1 class="singleBoxTitle">{{isset($response_rate)? $response_rate : 0}}%</h1>
                                                                                 <!-- <h5 class="singleBoxSubTitle">Response Rate</h5> -->
-                                                                                <h5 class="singleBoxSubTitle">Completation Status</h5>
+                                                                                <h5 class="singleBoxSubTitle">Completion Status</h5>
                                                                                 <div class="icon">
                                                                                     <img src="{{asset('assets/images/sustainability.png')}}" alt="icon" class="img-responsive">
                                                                                 </div>
@@ -296,6 +296,7 @@
                                                                             <div class="row mc-40">
                                                                             @if(!empty($question_summery))
                                                                                 @foreach($question_summery as $key => $list)
+                                                                                @if($list['question_type']!='text')
 
                                                                                     <!-- ####piechart###### -->
                                                                                         <script type="text/javascript">
@@ -539,9 +540,70 @@
 
                                                                                         </div>
 
+                                                                                        @else
+                                                                                        <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 pc-40 mb40">
+
+                                                                                            <div class="row">
+
+                                                                                                <div class="col-md-12">
+                                                                                                    <div class="panel panel-default chartBody">
+                                                                                                        <div class="col-md-12" style="margin-top: 10px">
+                                                                                                            <div class="qTitleWrap">
+                                                                                                                <div class="qnumber">Q<?php echo $key; ?></div>
+                                                                                                                <h3 class="qTitle">
+                                                                                                                    {{$list['question_title']}}
+                                                                                                                </h3>
+                                                                                                            </div>
+                                                                                                        </div>
+                                                                                                        <div>
+
+                                                                                                            <table  class="table table-bordered table-hover table-full-width">
+                                                                                                                <thead>
+                                                                                                                    <tr style="display: block">
+                                                                                                                        <th style="weight:10px">SERIAL</th>
+                                                                                                                        <th>Mobile Number</th>
+                                                                                                                        <th>Answer Text</th>
+                                                                                                                    </tr>
+                                                                                                                </thead>
+                                                                                                                <tbody>
+                                                                                                                    <?php $i = 1; ?>
+                                                                                                                    @forelse($list['question_answer_text_value_all'] as $key=>$answer)
+                                                                                                                    <?php 
+                                                                                                                    if($key>=5){
+                                                                                                                        continue;
+                                                                                                                    }
+                                                                                                                    ?>
+                                                                                                                    <tr style="display: block">
+                                                                                                                        <td>{{ $key+1 }}</td>
+                                                                                                                        <td>{{$answer->answer_participate_mobile??''}}</td>
+                                                                                                                        <td>{{$answer->question_answer_text_value??''}}</td>
+                                                                                                                    </tr>
+                                                                                                                    @empty
+                                                                                                                    <tr>
+                                                                                                                        <td colspan="2">No data found!</td>
+                                                                                                                    </tr>
+                                                                                                                    @endforelse
+                                                                                                                </tbody>
+                                                                                                            </table>
 
 
 
+                                                                                                            <h4 class="qTitle" style="margin-left: 5px">                                                                                                                
+                                                                                                                @if(isset($_GET['search_campaign_id']))
+                                                                                                                <a target="_blank" href="{{asset('text/answer/'.$_GET['search_campaign_id'].'/'.$list['answer_question_id'])}}"><button class="btn custom-btn-search" type="button">Get Full List</button></a>
+                                                                                                                @else
+                                                                                                                <button class="btn custom-btn-search">Invalid campaign</button>
+                                                                                                                @endif
+                                                                                                                
+                                                                                                                
+                                                                                                            </h4>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+
+                                                                                        @endif
                                                                                     @endforeach
                                                                                 @endif
 
@@ -553,6 +615,7 @@
 
                                                                             @if(!empty($question_summery))
                                                                                 @foreach($question_summery as $key => $list)
+                                                                                @if($list['question_type']!='text')
 
 
                                                                                     <!-- ####columnbarchart###### -->
@@ -828,6 +891,67 @@
                                                                                                 </div>
                                                                                             </div>
                                                                                         </div>
+
+                                                                                        @else
+                                                                                        <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 pc-40 mb40">
+
+                                                                                            <div class="row">
+
+                                                                                                <div class="col-md-12">
+                                                                                                    <div class="panel panel-default chartBody">
+                                                                                                        <div class="col-md-12" style="margin-top: 10px">
+                                                                                                            <div class="qTitleWrap">
+                                                                                                                <div class="qnumber">Q<?php echo $key; ?></div>
+                                                                                                                <h3 class="qTitle">
+                                                                                                                    {{$list['question_title']}}
+                                                                                                                </h3>
+                                                                                                            </div>
+                                                                                                        </div>
+                                                                                                        <div>
+                                                                                                            <table  class="table table-bordered table-hover table-full-width">
+                                                                                                                <thead>
+                                                                                                                    <tr style="display: block">
+                                                                                                                        <th style="weight:10px">SERIAL</th>
+                                                                                                                        <th>Mobile Number</th>
+                                                                                                                        <th>Answer Text</th>
+                                                                                                                    </tr>
+                                                                                                                </thead>
+                                                                                                                <tbody>
+                                                                                                                    <?php $i = 1; ?>
+                                                                                                                    @forelse($list['question_answer_text_value_all'] as $key=>$answer)
+                                                                                                                    <?php 
+                                                                                                                    if($key>=5){
+                                                                                                                        continue;
+                                                                                                                    }
+                                                                                                                    ?>
+                                                                                                                    <tr style="display: block">
+                                                                                                                        <td>{{ $key+1 }}</td>
+                                                                                                                        <td>{{$answer->answer_participate_mobile??''}}</td>
+                                                                                                                        <td>{{$answer->question_answer_text_value??''}}</td>
+                                                                                                                    </tr>
+                                                                                                                    @empty
+                                                                                                                    <tr>
+                                                                                                                        <td colspan="2">No data found!</td>
+                                                                                                                    </tr>
+                                                                                                                    @endforelse
+                                                                                                                </tbody>
+                                                                                                            </table>
+                                                                                                            <h4 class="qTitle" style="margin-left: 5px">                                                                                                                
+                                                                                                                @if(isset($_GET['search_campaign_id']))
+                                                                                                                <a target="_blank" href="{{asset('text/answer/'.$_GET['search_campaign_id'].'/'.$list['answer_question_id'])}}"><button class="btn custom-btn-search" type="button">Get Full List</button></a>
+                                                                                                                @else
+                                                                                                                <button class="btn custom-btn-search">Invalid campaign</button>
+                                                                                                                @endif
+                                                                                                                
+                                                                                                                
+                                                                                                            </h4>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        @endif
+
                                                                                     @endforeach
                                                                                 @endif
 
@@ -840,6 +964,8 @@
 
                                                                             @if(!empty($question_summery))
                                                                                 @foreach($question_summery as $key => $list)
+
+                                                                                @if($list['question_type']!='text')
 
                                                                                     <!-- ####linechart###### -->
                                                                                         <script type="text/javascript">
@@ -1109,8 +1235,67 @@
 
                                                                                         </div>
 
+                                                                                        @else
+                                                                                        <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 pc-40 mb40">
+
+                                                                                            <div class="row">
+
+                                                                                                <div class="col-md-12">
+                                                                                                    <div class="panel panel-default chartBody">
+                                                                                                        <div class="col-md-12" style="margin-top: 10px">
+                                                                                                            <div class="qTitleWrap">
+                                                                                                                <div class="qnumber">Q<?php echo $key; ?></div>
+                                                                                                                <h3 class="qTitle">
+                                                                                                                    {{$list['question_title']}}
+                                                                                                                </h3>
+                                                                                                            </div>
+                                                                                                        </div>
+                                                                                                        <div>
+                                                                                                            <table  class="table table-bordered table-hover table-full-width">
+                                                                                                                <thead>
+                                                                                                                    <tr style="display: block">
+                                                                                                                        <th style="weight:10px">SERIAL</th>
+                                                                                                                        <th>Mobile Number</th>
+                                                                                                                        <th>Answer Text</th>
+                                                                                                                    </tr>
+                                                                                                                </thead>
+                                                                                                                <tbody>
+                                                                                                                    <?php $i = 1; ?>
+                                                                                                                    @forelse($list['question_answer_text_value_all'] as $key=>$answer)
+                                                                                                                    <?php 
+                                                                                                                    if($key>=5){
+                                                                                                                        continue;
+                                                                                                                    }
+                                                                                                                    ?>
+                                                                                                                    <tr style="display: block">
+                                                                                                                        <td>{{ $key+1 }}</td>
+                                                                                                                        <td>{{$answer->answer_participate_mobile??''}}</td>
+                                                                                                                        <td>{{$answer->question_answer_text_value??''}}</td>
+                                                                                                                    </tr>
+                                                                                                                    @empty
+                                                                                                                    <tr>
+                                                                                                                        <td colspan="2">No data found!</td>
+                                                                                                                    </tr>
+                                                                                                                    @endforelse
+                                                                                                                </tbody>
+                                                                                                            </table>
+                                                                                                            <h4 class="qTitle" style="margin-left: 5px">                                                                                                                
+                                                                                                                @if(isset($_GET['search_campaign_id']))
+                                                                                                                <a target="_blank" href="{{asset('text/answer/'.$_GET['search_campaign_id'].'/'.$list['answer_question_id'])}}"><button class="btn custom-btn-search" type="button">Get Full List</button></a>
+                                                                                                                @else
+                                                                                                                <button class="btn custom-btn-search">Invalid campaign</button>
+                                                                                                                @endif
+                                                                                                                
+                                                                                                                
+                                                                                                            </h4>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
 
 
+                                                                                        @endif
 
                                                                                     @endforeach
                                                                                 @endif
