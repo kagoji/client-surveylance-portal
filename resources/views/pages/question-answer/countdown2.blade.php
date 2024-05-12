@@ -296,7 +296,7 @@
                                                                             <div class="row mc-40">
                                                                             @if(!empty($question_summery))
                                                                                 @foreach($question_summery as $key => $list)
-                                                                                @if($list['question_type']!='text')
+                                                                                @if($list['question_type']!='text' && $list['question_type']!='audio')
 
                                                                                     <!-- ####piechart###### -->
                                                                                         <script type="text/javascript">
@@ -540,7 +540,75 @@
 
                                                                                         </div>
 
+                                                                                        @elseif($list['question_type']=='audio')
+                                                                                        <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 pc-40 mb40">
+
+                                                                                            <div class="row">
+
+                                                                                                <div class="col-md-12">
+                                                                                                    <div class="panel panel-default chartBody">
+                                                                                                        <div class="col-md-12" style="margin-top: 10px">
+                                                                                                            <div class="qTitleWrap">
+                                                                                                                <div class="qnumber">Q<?php echo $key; ?></div>
+                                                                                                                <h3 class="qTitle">
+                                                                                                                    {{$list['question_title']}}
+                                                                                                                </h3>
+                                                                                                            </div>
+                                                                                                        </div>
+                                                                                                        <div>
+
+                                                                                                            <table  class="table table-bordered table-hover table-full-width">
+                                                                                                                <thead>
+                                                                                                                    <tr style="display: block">
+                                                                                                                        <th style="weight:10px">SERIAL</th>
+                                                                                                                        <th>Mobile Number</th>
+                                                                                                                        <th>Answer Audio</th>
+                                                                                                                    </tr>
+                                                                                                                </thead>
+                                                                                                                <tbody>
+                                                                                                                    <?php $i = 1; ?>
+                                                                                                                    @forelse($list['question_answer_audio_value_all'] as $key=>$answer)
+                                                                                                                    <?php 
+                                                                                                                    if($key>=5){
+                                                                                                                        continue;
+                                                                                                                    }
+                                                                                                                    ?>
+                                                                                                                    <tr style="display: block">
+                                                                                                                        <td>{{ $key+1 }}</td>
+                                                                                                                        <td>{{$answer->answer_participate_mobile??''}}</td>
+                                                                                                                        <td>
+                                                                                                                            <audio controls id="audioPlayer">
+                                                                                                                                <source src="{{$answer->question_answer_audio_value??''}}" type="audio/wav" >                                                                                                                                    
+                                                                                                                            </audio>
+                                                                                                                        </td>
+                                                                                                                    </tr>
+                                                                                                                    @empty
+                                                                                                                    <tr>
+                                                                                                                        <td colspan="2">No data found!</td>
+                                                                                                                    </tr>
+                                                                                                                    @endforelse
+                                                                                                                </tbody>
+                                                                                                            </table>
+
+
+
+                                                                                                            <h4 class="qTitle" style="margin-left: 5px">                                                                                                                
+                                                                                                                @if(isset($_GET['search_campaign_id']))
+                                                                                                                <a target="_blank" href="{{asset('audio/answer/'.$_GET['search_campaign_id'].'/'.$list['answer_question_id'])}}"><button class="btn custom-btn-search" type="button">Get Full List</button></a>
+                                                                                                                @else
+                                                                                                                <button class="btn custom-btn-search">Invalid campaign</button>
+                                                                                                                @endif
+                                                                                                                
+                                                                                                                
+                                                                                                            </h4>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+
                                                                                         @else
+
                                                                                         <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 pc-40 mb40">
 
                                                                                             <div class="row">
@@ -601,7 +669,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                                                             </div>
-                                                                                        </div>
+                                                                                            </div>
 
                                                                                         @endif
                                                                                     @endforeach
@@ -615,7 +683,7 @@
 
                                                                             @if(!empty($question_summery))
                                                                                 @foreach($question_summery as $key => $list)
-                                                                                @if($list['question_type']!='text')
+                                                                                @if($list['question_type']!='text' && $list['question_type']!='audio')
 
 
                                                                                     <!-- ####columnbarchart###### -->
@@ -892,6 +960,73 @@
                                                                                             </div>
                                                                                         </div>
 
+                                                                                        @elseif($list['question_type']=='audio')
+                                                                                        <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 pc-40 mb40">
+
+                                                                                            <div class="row">
+
+                                                                                                <div class="col-md-12">
+                                                                                                    <div class="panel panel-default chartBody">
+                                                                                                        <div class="col-md-12" style="margin-top: 10px">
+                                                                                                            <div class="qTitleWrap">
+                                                                                                                <div class="qnumber">Q<?php echo $key; ?></div>
+                                                                                                                <h3 class="qTitle">
+                                                                                                                    {{$list['question_title']}}
+                                                                                                                </h3>
+                                                                                                            </div>
+                                                                                                        </div>
+                                                                                                        <div>
+
+                                                                                                            <table  class="table table-bordered table-hover table-full-width">
+                                                                                                                <thead>
+                                                                                                                    <tr style="display: block">
+                                                                                                                        <th style="weight:10px">SERIAL</th>
+                                                                                                                        <th>Mobile Number</th>
+                                                                                                                        <th>Answer Audio</th>
+                                                                                                                    </tr>
+                                                                                                                </thead>
+                                                                                                                <tbody>
+                                                                                                                    <?php $i = 1; ?>
+                                                                                                                    @forelse($list['question_answer_audio_value_all'] as $key=>$answer)
+                                                                                                                    <?php 
+                                                                                                                    if($key>=5){
+                                                                                                                        continue;
+                                                                                                                    }
+                                                                                                                    ?>
+                                                                                                                    <tr style="display: block">
+                                                                                                                        <td>{{ $key+1 }}</td>
+                                                                                                                        <td>{{$answer->answer_participate_mobile??''}}</td>
+                                                                                                                        <td>
+                                                                                                                            <audio controls id="audioPlayer">
+                                                                                                                                <source src="{{$answer->question_answer_audio_value??''}}" type="audio/wav" >                                                                                                                                    
+                                                                                                                            </audio>
+                                                                                                                        </td>
+                                                                                                                    </tr>
+                                                                                                                    @empty
+                                                                                                                    <tr>
+                                                                                                                        <td colspan="2">No data found!</td>
+                                                                                                                    </tr>
+                                                                                                                    @endforelse
+                                                                                                                </tbody>
+                                                                                                            </table>
+
+
+
+                                                                                                            <h4 class="qTitle" style="margin-left: 5px">                                                                                                                
+                                                                                                                @if(isset($_GET['search_campaign_id']))
+                                                                                                                <a target="_blank" href="{{asset('audio/answer/'.$_GET['search_campaign_id'].'/'.$list['answer_question_id'])}}"><button class="btn custom-btn-search" type="button">Get Full List</button></a>
+                                                                                                                @else
+                                                                                                                <button class="btn custom-btn-search">Invalid campaign</button>
+                                                                                                                @endif
+                                                                                                                
+                                                                                                                
+                                                                                                            </h4>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+
                                                                                         @else
                                                                                         <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 pc-40 mb40">
 
@@ -965,7 +1100,7 @@
                                                                             @if(!empty($question_summery))
                                                                                 @foreach($question_summery as $key => $list)
 
-                                                                                @if($list['question_type']!='text')
+                                                                                @if($list['question_type']!='text' && $list['question_type']!='audio')
 
                                                                                     <!-- ####linechart###### -->
                                                                                         <script type="text/javascript">
@@ -1233,6 +1368,73 @@
                                                                                                 </div>
                                                                                             </div>
 
+                                                                                        </div>
+
+                                                                                        @elseif($list['question_type']=='audio')
+                                                                                        <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 pc-40 mb40">
+
+                                                                                            <div class="row">
+
+                                                                                                <div class="col-md-12">
+                                                                                                    <div class="panel panel-default chartBody">
+                                                                                                        <div class="col-md-12" style="margin-top: 10px">
+                                                                                                            <div class="qTitleWrap">
+                                                                                                                <div class="qnumber">Q<?php echo $key; ?></div>
+                                                                                                                <h3 class="qTitle">
+                                                                                                                    {{$list['question_title']}}
+                                                                                                                </h3>
+                                                                                                            </div>
+                                                                                                        </div>
+                                                                                                        <div>
+
+                                                                                                            <table  class="table table-bordered table-hover table-full-width">
+                                                                                                                <thead>
+                                                                                                                    <tr style="display: block">
+                                                                                                                        <th style="weight:10px">SERIAL</th>
+                                                                                                                        <th>Mobile Number</th>
+                                                                                                                        <th>Answer Audio</th>
+                                                                                                                    </tr>
+                                                                                                                </thead>
+                                                                                                                <tbody>
+                                                                                                                    <?php $i = 1; ?>
+                                                                                                                    @forelse($list['question_answer_audio_value_all'] as $key=>$answer)
+                                                                                                                    <?php 
+                                                                                                                    if($key>=5){
+                                                                                                                        continue;
+                                                                                                                    }
+                                                                                                                    ?>
+                                                                                                                    <tr style="display: block">
+                                                                                                                        <td>{{ $key+1 }}</td>
+                                                                                                                        <td>{{$answer->answer_participate_mobile??''}}</td>
+                                                                                                                        <td>
+                                                                                                                            <audio controls id="audioPlayer">
+                                                                                                                                <source src="{{$answer->question_answer_audio_value??''}}" type="audio/wav" >                                                                                                                                    
+                                                                                                                            </audio>                                                                                                                            
+                                                                                                                        </td>
+                                                                                                                    </tr>
+                                                                                                                    @empty
+                                                                                                                    <tr>
+                                                                                                                        <td colspan="2">No data found!</td>
+                                                                                                                    </tr>
+                                                                                                                    @endforelse
+                                                                                                                </tbody>
+                                                                                                            </table>
+
+
+
+                                                                                                            <h4 class="qTitle" style="margin-left: 5px">                                                                                                                
+                                                                                                                @if(isset($_GET['search_campaign_id']))
+                                                                                                                <a target="_blank" href="{{asset('audio/answer/'.$_GET['search_campaign_id'].'/'.$list['answer_question_id'])}}"><button class="btn custom-btn-search" type="button">Get Full List</button></a>
+                                                                                                                @else
+                                                                                                                <button class="btn custom-btn-search">Invalid campaign</button>
+                                                                                                                @endif
+                                                                                                                
+                                                                                                                
+                                                                                                            </h4>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                            </div>
                                                                                         </div>
 
                                                                                         @else

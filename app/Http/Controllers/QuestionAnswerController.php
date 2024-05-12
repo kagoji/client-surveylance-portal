@@ -2159,7 +2159,7 @@ class QuestionAnswerController extends Controller
                     $all_question_info= \DB::table('question_tbl')
                         ->where('question_campaign_id',$_GET['search_campaign_id'])
                         // ->whereNotIn('answer_type',array('audio','text'))
-                        ->whereNotIn('answer_type',array('audio'))
+                        // ->whereNotIn('answer_type',array('audio'))
                         ->get();
 
                     if(!empty($all_question_info)){
@@ -2226,6 +2226,16 @@ class QuestionAnswerController extends Controller
                                 $question_answer_text_value = '0';
                                 $data['question_answer_text_value'] = '0';
                             }
+
+                            $question_answer_audio_value = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_audio_value','!=', '')->first();
+                            $question_answer_audio_valueAll = \DB::table('question_answer_tbl')->where('answer_question_id', $answer_question_id)->where('question_answer_audio_value','!=', '')->get();
+                            if($question_answer_audio_value!=null){
+                                $question_answer_audio_value = $question_answer_audio_value->question_answer_audio_value;
+                                $data['question_answer_audio_value'] = $question_answer_audio_value;
+                            }else{
+                                $question_answer_audio_value = '0';
+                                $data['question_answer_audio_value'] = '0';
+                            }
                             
                             $data['question_option_new'] = isset($question_info->question_option_new)? $question_info->question_option_new : "Optional";
 
@@ -2268,6 +2278,8 @@ class QuestionAnswerController extends Controller
                                 'question_answer_option_11'=>$question_answer_option_11,
                                 'question_answer_text_value'=>$question_answer_text_value,
                                 'question_answer_text_value_all'=>$question_answer_text_valueAll,
+                                'question_answer_audio_value'=>$question_answer_audio_value,
+                                'question_answer_audio_value_all'=>$question_answer_audio_valueAll,
                                 'option_1_percent'=>round((($question_answer_option_1 / $total_content_check)*100), 2),
                                 'option_2_percent'=>round((($question_answer_option_2 / $total_content_check)*100), 2),
                                 'option_3_percent'=>round((($question_answer_option_3 / $total_content_check)*100), 2),
@@ -2333,6 +2345,14 @@ class QuestionAnswerController extends Controller
         $questionAnswerValue = \DB::table('question_answer_tbl')->where('answer_question_id', $questionId)->where('question_answer_text_value','!=', '')->paginate(20);
         
         return view('pages.question-answer.text-question',compact('campaignDetail','questionDetail','questionAnswerValue'));
+    }
+
+    public function getAllAudioAnswer($campaignId,$questionId){
+        $campaignDetail = \DB::table('campaign_tbl')->where('id', $campaignId)->first();
+        $questionDetail = \DB::table('question_tbl')->where('id', $questionId)->first();
+        $questionAnswerValue = \DB::table('question_answer_tbl')->where('answer_question_id', $questionId)->where('question_answer_audio_value','!=', '')->paginate(20);
+        
+        return view('pages.question-answer.audio-question',compact('campaignDetail','questionDetail','questionAnswerValue'));
     }
 
 
