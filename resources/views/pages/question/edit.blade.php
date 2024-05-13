@@ -174,6 +174,7 @@
                                                                     <option value="slider" {{ $question_detail->answer_type == 'slider' ? 'selected' : '' }}>Range Between 1 to 10</option>
                                                                     <option value="emoji" {{ $question_detail->answer_type == 'emoji' ? 'selected' : '' }}>Emoji</option>
                                                                     <option value="text" {{ $question_detail->answer_type == 'text' ? 'selected' : '' }}>Text</option>
+                                                                    <option value="audio" {{ $question_detail->answer_type == 'audio' ? 'selected' : '' }}>Audio</option>
                                                                 </select>
                                                             </div>
                                                         </div>
@@ -773,7 +774,7 @@
                                                                 </div>
 
 
-                                                            <?php }else if($question_detail->answer_type == 'text'){ ?>
+                                                            <?php }else if($question_detail->answer_type == 'text' || $question_detail->answer_type == 'audio'){ ?>
                                                                 <div class="optionSection">
 
                                                                 
@@ -908,7 +909,7 @@
 
 
 
-                                                            <?php }else if($question_detail->answer_type == 'text'){ ?>
+                                                            <?php }else if($question_detail->answer_type == 'text' || $question_detail->answer_type == 'audio'){ ?>
                                                                 <div>
 
                                                                 </div>
@@ -1987,7 +1988,7 @@
 
 
 
-            }else if(value == 'text'){
+            }else if(value == 'text' || value == 'audio'){
             var option_div = `<div class="optionSection" id="optionSection">
                 <div class="form-group formBox">                
               </div>`;

@@ -273,6 +273,7 @@
                                                                     <option value="slider">Range Between 1 to 10</option>
                                                                     <option value="emoji">Emoji</option>
                                                                     <option value="text">Text</option>
+                                                                    <option value="audio">Audio</option>
                                                                 </select>
                                                             </div>
                                                         </div>
@@ -850,7 +851,7 @@
 
 
 
-        }else if(value == 'text'){
+        }else if(value == 'text' || value == 'audio'){
             var option_div = `<div class="optionSection" id="optionSection">
                 <div class="form-group formBox">                
               </div>`;
