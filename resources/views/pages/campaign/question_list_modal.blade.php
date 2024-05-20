@@ -261,6 +261,52 @@
 
                                             @endif
 
+                                            @if($demo_question->answer_type=='audio')                                            
+                                            <audio controls id="audioPlayer_{{$demo_question->id}}"></audio>
+                                            @endif
+
+                                            @if($demo_question->answer_type=='emoji')                                            
+                                            <div class="imgSelectQuestion">
+                                            <label
+                                                        data-sm-radio-button-label
+                                                        class="imgSelectItem img"
+                                                        for="question_1">
+
+                                                    
+                                                    <img style="max-width: 10%"
+                                                            src="/assets/images/emoji_5.png"
+                                                            alt="Emoji image"
+                                                            class="">
+
+                                                       
+                                                            <img style="max-width: 10%"
+                                                                    src="/assets/images/emoji_4.png"
+                                                                    alt="Emoji image"
+                                                                    class="">
+
+                                                        
+                                                            <img  style="max-width: 10%"
+                                                                    src="/assets/images/emoji_3.png"
+                                                                    alt="Emoji image"
+                                                                    class="">
+
+                                                            
+                                                                <img style="max-width: 10%"
+                                                                        src="/assets/images/emoji_2.png"
+                                                                        alt="Emoji image"
+                                                                        class="">
+
+                                                                
+                                                                    <img style="max-width: 10%"
+                                                                            src="/assets/images/emoji_1.png"
+                                                                            alt="Emoji image"
+                                                                            class="">
+                                                        
+                                                </label>
+                                            </div>
+                                            @endif
+                                           
+
 
 
                                         </div>

@@ -253,7 +253,7 @@ class campaignController extends Controller
 
 
 //        echo '<pre>';
-//        print_r($demo_question_list);exit;
+//        print_r($demo_question_list);exit; 
 
         return view('pages/campaign/question_list_modal',compact('demo_question_list'));
 
