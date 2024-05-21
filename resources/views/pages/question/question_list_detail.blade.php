@@ -197,7 +197,8 @@
                             </div>
                             <!-- /.card-body -->
                             <div class="card-footer clearfix">
-                                {{ $questions->links() }}
+                                {{-- {{ $questions->links() }} --}}
+                                {{ $questions->appends(['query' => request('query')])->links() }}
                             </div>
                         </div>
                     </div>
