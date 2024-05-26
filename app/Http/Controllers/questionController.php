@@ -75,6 +75,8 @@ class questionController extends Controller
                 }else{
                     $question_count = 0;
                 }
+
+
 //            return $question_count;
                 return view('pages.question.create', compact('campaign_detail','question_count'));
             }else{
@@ -235,7 +237,8 @@ class questionController extends Controller
 //            print_r(Session::get('question_array'));
 //            exit;
             $question_detail = Question::where('id',$id)->first();
-            return view('pages.question.edit', compact('question_detail'));
+            $campaign_detail = Campaign::where('id',$question_detail->question_campaign_id)->first();
+            return view('pages.question.edit', compact('question_detail','campaign_detail'));
         }catch (\Exception $e) {
             dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -342,10 +345,11 @@ class questionController extends Controller
         try{
             $user = Auth::user();
             $question_detail = Question::where('id',$id)->first();
-            if(isset($campaign_detail) && $user->id != $question_detail->question_created_by){
+            $campaign_detail = Campaign::where('id',$question_detail->question_campaign_id)->first();
+            if(isset($question_detail) && $user->id != $question_detail->question_created_by){
                 return back()->with('error_msg', 'Invalid Question!');
             }
-            return view('pages.question.single_edit', compact('question_detail'));
+            return view('pages.question.single_edit', compact('question_detail','campaign_detail'));
         }catch (\Exception $e) {
             dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
