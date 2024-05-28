@@ -105,10 +105,13 @@
     width: 100%;
     padding-top: 5px;
     line-height: 1.2;
+    margin-bottom: 10px;
 }
 
 .SurveyorCountBoxContent {
     display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .SurveyorCountBox {
@@ -125,7 +128,7 @@
     font-family: "Rubik", sans-serif;
     font-size: 30px;
     font-weight: 400;
-    margin: 10px 0;
+    margin: 10px 0 0;
     color: #48474e;
 }
 

@@ -166,9 +166,9 @@
                                                                     <div class="row">
                                                                         <div class="col-md-6 col-sm-12 col-xs-12">
                                                                             <div class="singleBox bgGray br20 p20">
+                                                                                <h5 class="singleBoxSubTitle">Completion Status</h5>
                                                                                 <h1 class="singleBoxTitle">{{isset($response_rate)? $response_rate : 0}}%</h1>
                                                                                 <!-- <h5 class="singleBoxSubTitle">Response Rate</h5> -->
-                                                                                <h5 class="singleBoxSubTitle">Completion Status</h5>
                                                                                 <div class="icon">
                                                                                     <img src="{{asset('assets/images/sustainability.png')}}" alt="icon" class="img-responsive">
                                                                                 </div>
@@ -176,8 +176,8 @@
                                                                         </div>
                                                                         <div class="col-md-6 col-sm-12 col-xs-12">
                                                                             <div class="singleBox bgGray br20 p20">
-                                                                                <h1 class="singleBoxTitle">{{isset($total_participate)? $total_participate : ''}}</h1>
                                                                                 <h5 class="singleBoxSubTitle">Number of Participants</h5>
+                                                                                <h1 class="singleBoxTitle">{{isset($total_participate)? $total_participate : ''}}</h1>
                                                                                 <div class="icon">
                                                                                     <img src="{{asset('assets/images/Paticipatation.png')}}" alt="icon" class="img-responsive">
                                                                                 </div>
@@ -188,24 +188,24 @@
                                                                 <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                                                                     <div class="singleBox bgGray br20 SurveyorCountBoxContent">
                                                                         <div class="SurveyorCountBox">
-                                                                            <h3 class="SurveyorTitle text-center">{{isset($total_individual_participant)? $total_individual_participant : ''}}</h3>
                                                                             <p class="SurveyorType text-center">Individual Surveyor</p>
+                                                                            <h3 class="SurveyorTitle text-center">{{isset($total_individual_participant)? $total_individual_participant : ''}}</h3>
                                                                         </div>
                                                                         <div class="SurveyorCountBox">
-                                                                            <h3 class="SurveyorTitle text-center">{{isset($total_field_participate)? $total_field_participate : ''}}</h3>
                                                                             <p class="SurveyorType text-center">Through Field Surveyor</p>
+                                                                            <h3 class="SurveyorTitle text-center">{{isset($total_field_participate)? $total_field_participate : ''}}</h3>
                                                                         </div>
                                                                         <div class="SurveyorCountBox">
-                                                                            <h3 class="SurveyorTitle text-center">{{isset($total_anonymous_participate)? $total_anonymous_participate : ''}}</h3>
                                                                             <p class="SurveyorType text-center">Anonymous</p>
+                                                                            <h3 class="SurveyorTitle text-center">{{isset($total_anonymous_participate)? $total_anonymous_participate : ''}}</h3>
                                                                         </div>
                                                                         {{--<div class="SurveyorCountBox">
-                                                                            <h3 class="SurveyorTitle text-center">{{isset($total_hidden_participate)? $total_hidden_participate : ''}}</h3>
                                                                             <p class="SurveyorType text-center">Hidden Surveyor</p>
+                                                                            <h3 class="SurveyorTitle text-center">{{isset($total_hidden_participate)? $total_hidden_participate : ''}}</h3>
                                                                         </div>--}}
                                                                         <div class="SurveyorCountBox">
-                                                                            <h3 class="SurveyorTitle text-center">{{isset($total_valid_participate)? $total_valid_participate : ''}}</h3>
                                                                             <p class="SurveyorType text-center">Registered Surveyor</p>
+                                                                            <h3 class="SurveyorTitle text-center">{{isset($total_valid_participate)? $total_valid_participate : ''}}</h3>
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -216,25 +216,25 @@
                                                                         <div class="col-md-3 col-sm-6 col-xs-12">
                                                                             <div class="singleBox bgGray br20 SurveyorCountBoxContent">
                                                                                 <div class="SurveyorCountBox">
-                                                                                    <h3 class="SurveyorTitle text-center">{{isset($ago)? $ago : ''}}</h3>
                                                                                     <p class="SurveyorType text-center">Days ago <br> Survey Started</p>
+                                                                                    <h3 class="SurveyorTitle text-center">{{isset($ago)? $ago : ''}}</h3>
                                                                                 </div>
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-md-3 col-sm-6 col-xs-12">
                                                                             <div class="singleBox bgGray br20 SurveyorCountBoxContent">
                                                                                 <div class="SurveyorCountBox">
-                                                                                    <h3 class="SurveyorTitle text-center">{{isset($left)? $left : ''}}</h3>
                                                                                     <p class="SurveyorType text-center">Days <br> Time Left</p>
+                                                                                    <h3 class="SurveyorTitle text-center">{{isset($left)? $left : ''}}</h3>
                                                                                 </div>
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-md-6 col-sm-6 col-xs-12">
                                                                             <div class="singleBox bgGray br20 SurveyorCountBoxContent">
                                                                                 <div class="SurveyorCountBox text-center">
-                                                                                    <h3 class="SurveyorTitle">{{isset($target_info->campaign_target_user)? $target_info->campaign_target_user : ''}}</h3>
                                                                                     <p class="SurveyorType">Target Number of Survey</p>
                                                                                     <p class="SurveyorType"> Assign Surveyer : {{isset($total_assign_surveyer)? $total_assign_surveyer : ''}}</p>
+                                                                                    <h3 class="SurveyorTitle">{{isset($target_info->campaign_target_user)? $target_info->campaign_target_user : ''}}</h3>
                                                                                 </div>
                                                                             </div>
                                                                         </div>
@@ -251,16 +251,16 @@
                                                                 <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                                                                     <div class="singleBox bgGray br20 SurveyorCountBoxContent">
                                                                         <div class="SurveyorCountBox reportDate">
-                                                                            <h3 class="SurveyorTitle text-center">{{isset($report_date)? date("d M", strtotime($report_date)) : ''}}</h3>
                                                                             <p class="SurveyorType text-center"> <small>{{isset($report_date)? date("Y", strtotime($report_date)) : ''}}</small> <br> Report Date</p>
+                                                                            <h3 class="SurveyorTitle text-center">{{isset($report_date)? date("d M", strtotime($report_date)) : ''}}</h3>
                                                                         </div>
                                                                         <div class="SurveyorCountBox">
-                                                                            <h3 class="SurveyorTitle text-center">{{isset($target_info->campaign_start_date)? date("d M", strtotime($target_info->campaign_start_date)) : ''}}</h3>
                                                                             <p class="SurveyorType text-center"> <small>{{isset($target_info->campaign_end_date)? date("Y", strtotime($target_info->campaign_end_date)) : ''}}</small> <br> Survey Start Date</p>
+                                                                            <h3 class="SurveyorTitle text-center">{{isset($target_info->campaign_start_date)? date("d M", strtotime($target_info->campaign_start_date)) : ''}}</h3>
                                                                         </div>
                                                                         <div class="SurveyorCountBox">
-                                                                            <h3 class="SurveyorTitle text-center">{{isset($target_info->campaign_end_date)? date("d M", strtotime($target_info->campaign_end_date)) : ''}}</h3>
                                                                             <p class="SurveyorType text-center"> <small>{{isset($target_info->campaign_end_date)? date("Y", strtotime($target_info->campaign_end_date)) : ''}}</small> <br> Survey End Date</p>
+                                                                            <h3 class="SurveyorTitle text-center">{{isset($target_info->campaign_end_date)? date("d M", strtotime($target_info->campaign_end_date)) : ''}}</h3>
                                                                         </div>
                                                                     </div>
                                                                 </div>

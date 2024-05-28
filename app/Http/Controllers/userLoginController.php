@@ -16,7 +16,7 @@ class userLoginController extends Controller
 
     public function login(Request $request){
         
-        try{
+        // try{
 
             $validator = Validator::make($request->all(), [
                 'user_mobile' => 'required|numeric|digits:11',
@@ -41,11 +41,11 @@ class userLoginController extends Controller
                 return back()->with('error_msg', 'This credentials do not match our records. !');
             }
 
-        }catch (\Exception $e) {
-            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-            \App\System::ErrorLogWrite($message);
-            return ['status' => false, 'message' => 'Something wrong!!!'];
-        }
+        // }catch (\Exception $e) {
+        //     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+        //     \App\System::ErrorLogWrite($message);
+        //     return ['status' => false, 'message' => 'Something wrong!!!'];
+        // }
     }
 
     public function logout(Request $request) {
