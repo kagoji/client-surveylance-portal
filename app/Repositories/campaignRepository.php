@@ -15,6 +15,7 @@ use Auth;
 use Intervention\Image\Facades\Image;
 use Validator;
 use DB;
+use Illuminate\Support\Facades\File;
 
 class campaignRepository implements campaignRepositoryInterface
 {
@@ -66,7 +67,12 @@ class campaignRepository implements campaignRepositoryInterface
                 $image = $request->file('campaign_image');
                 $hostwithHttp = request()->getSchemeAndHttpHost();
                 $fileName = time() . '.' . $image->extension();
-                $destinationPath = public_path('/common/campaign_uploads/');
+                $destinationPath = public_path('/common/campaign_uploads');
+
+                if (!File::exists($destinationPath)) {
+                    File::makeDirectory($destinationPath, 0755, true);
+                }           
+
                 $file_path = $hostwithHttp.'/common/campaign_uploads/'.$fileName;
                 $img = Image::make($image->path());
                 $img->resize(440, 280)->save($destinationPath.'/'.$fileName);

@@ -64,6 +64,15 @@
                     <div class="card">
 
                         @include('layouts.msg')
+                        {{-- @if($errors->any())
+                            <div class="alert alert-danger">
+                                <ul>
+                                    @foreach($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif --}}
 
                         <!-- /.card-header -->
                         <div class="card-body">
@@ -144,7 +153,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        {{--<div class="col-md-4 col-sm-6 col-12">
+                                        <div class="col-md-4 col-sm-6 col-12">
                                             <div class="form-group formBox">
                                                 <label class="col-form-label" for="inputSuccess"> Campaign For <span style="color: red">*</span></label>
                                                 <div class="formInput">
@@ -158,7 +167,7 @@
                                                     @enderror
                                                 </div>
                                             </div>
-                                        </div>--}}
+                                        </div>
                                         <div class="col-md-4 col-sm-6 col-12">
                                             <div class="form-group formBox">
                                                 <label class="col-form-label" for="inputSuccess"> Targer User Type <span style="color: red">*</span></label>
@@ -242,7 +251,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-md-8">
+                                        <div class="col-md-12">
                                             <div class="form-group formBox">
                                                 <label class="col-form-label" for="inputSuccess"> Description </label>
                                                 <div class="formInput">

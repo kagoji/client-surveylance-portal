@@ -42,13 +42,18 @@ class demoCampaignController extends Controller
     public function store(Request $request)
     {
         try{
+            // return back()->with('success', 'Your message has been sent successfully!');
             $validation = $this->campaign->campaignValidation($request);
+            
+            if($validation->fails()){
+                // return back()->withErrors($validation)->with('error_msg', 'Campaign not save!')->withInput();
+                return back()->withErrors($validation)->withInput();
+            }
+
             session()->forget('last_campaign_category');
             session()->forget('last_campaign_title');
             session()->forget('last_campaign_id');
-            if($validation->fails()){
-                return back()->withErrors($validation)->withInput();
-            }
+
             $success = $this->campaign->saveCampaign($request);
             Session::push('last_campaign_category',$success->campaign_category);
             Session::push('last_campaign_title',$success->campaign_name);

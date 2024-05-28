@@ -472,7 +472,7 @@ class questionController extends Controller
 
 //            return $request->all();
                 $user = Auth::user();
-                $campaign_detail = Campaign::where('id',$request->campaign_id)->first();
+                $campaign_detail = Campaign::where('id',$request->campaign_id)->first(); 
 
                 if(isset($campaign_detail) && $user->id != $campaign_detail->campaign_requester_id){
                     return back()->with('error_msg', 'Invalid Campaign!');
@@ -485,10 +485,10 @@ class questionController extends Controller
                 $all_content_map = $questions_data['conditional_question_map'];
 
 
-//                echo '<pre>';
-//                print_r($questions_data['conditional_question_map']);
-//                dd($questions_data['conditional_question_map']);
-//                exit;
+            //    echo '<pre>';
+            //    print_r($questions_data['conditional_question_map']);
+            // //    dd($questions_data['conditional_question_map']);
+            //    exit;
 
 
                 return view('pages.question.condition_question_list_detail', compact('questions','campaigns','all_content','all_content_map','campaign_detail'));

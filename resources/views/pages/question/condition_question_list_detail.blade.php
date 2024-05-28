@@ -476,12 +476,12 @@
                                                             <td>
                                                                 @if($question->conditional_question_status == 1)
                                                                     <span class="label label-success">
-                                                    Published
-                                                </span>
+                                                                        Published
+                                                                    </span>
                                                                 @else
                                                                     <span class="label label-danger">
-                                                    Un-published
-                                                </span>
+                                                                        Un-published
+                                                                    </span>
                                                                 @endif
                                                             </td>
 
@@ -516,7 +516,7 @@
 
 
                                                                             @if($question->conditional_question_status == 0)
-                                                                                <a class="dropdown-item" style="cursor: pointer" onclick="return conditionPublishbox('{{$question->id}}','0','Do you want to publish the item!')"  title="Click for Publish">
+                                                                                <a class="dropdown-item" style="cursor: pointer" onclick="return conditionPublishbox('{{$question->id}}','1','Do you want to publish the item!')"  title="Click for Publish">
                                                                                     <i class="fa fa-unlock"></i> Published
                                                                                 </a>
                                                                             @else
@@ -596,15 +596,19 @@
                                                 @foreach($all_content_map as $key => $question)
 
 
-                                                    <?php $new_key = (200*$key); ?>
+                                                    <?php 
+                                                    $new_key = rand(1, 100);
+                                                    
+                                                    // $new_key = (200*($key+1));
+                                                     ?>
                                             <li><span class="caret">{{$question->question_title}}</span>
                                                 <ul class="nested">
                                                     @if(empty($question->question_for_option_1))
                                                         <li class="<?php echo ($question->name_of_option_1 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_1}}</li>
                                                     @else
-                                                        <li><span class="caret" onclick="treeView({{$question->question_for_option_1}},{{$new_key+1}})">{{$question->name_of_option_1}}</span>
-                                                            <ul id="nest_tree_{{$new_key+1}}" class="nested">
-                                                                <li id="nest_tree_{{$new_key+1}}" ></li>
+                                                        <li><span class="caret" onclick="treeView({{$question->question_for_option_1}},{{$new_key}})">{{$question->name_of_option_1}}</span>
+                                                            <ul class="nested">
+                                                                <li id="nest_tree_{{$new_key}}" ></li>
 
                                                             </ul>
                                                         </li>
@@ -612,9 +616,14 @@
                                                         @if(empty($question->question_for_option_2))
                                                             <li class="<?php echo ($question->name_of_option_2 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_2}}</li>
                                                         @else
-                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_2}},{{$new_key+2}})">{{$question->name_of_option_2}}</span>
+                                                        <?php 
+                                                            $new_key2 = rand(101, 200);
+                                                            
+                                                            // $new_key = (200*($key+1));
+                                                            ?>
+                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_2}},{{$new_key2}})">{{$question->name_of_option_2}}</span>
                                                                 <ul class="nested">
-                                                                    <li id="nest_tree_{{$new_key+2}}"></li>
+                                                                    <li id="nest_tree_{{$new_key2}}"></li>
 
                                                                 </ul>
                                                             </li>
@@ -622,9 +631,12 @@
                                                         @if(empty($question->question_for_option_3))
                                                             <li class="<?php echo ($question->name_of_option_3 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_3}}</li>
                                                         @else
-                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_3}},{{$new_key+3}})">{{$question->name_of_option_3}}</span>
+                                                        <?php
+                                                            $new_key3 = rand(201, 300);
+                                                        ?>
+                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_3}},{{$new_key3}})">{{$question->name_of_option_3}}</span>
                                                                 <ul class="nested">
-                                                                    <li id="nest_tree_{{$new_key+3}}"></li>
+                                                                    <li id="nest_tree_{{$new_key3}}"></li>
 
                                                                 </ul>
                                                             </li>
@@ -632,9 +644,12 @@
                                                         @if(empty($question->question_for_option_4))
                                                             <li class="<?php echo ($question->name_of_option_4 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_4}}</li>
                                                         @else
-                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_4}},{{$new_key+4}})">{{$question->name_of_option_4}}</span>
+                                                        <?php
+                                                            $new_key4 = rand(301, 400);
+                                                        ?>
+                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_4}},{{$new_key4}})">{{$question->name_of_option_4}}</span>
                                                                 <ul class="nested">
-                                                                    <li id="nest_tree_{{$new_key+4}}"></li>
+                                                                    <li id="nest_tree_{{$new_key4}}"></li>
 
                                                                 </ul>
                                                             </li>
@@ -642,9 +657,12 @@
                                                         @if(empty($question->question_for_option_5))
                                                             <li class="<?php echo ($question->name_of_option_5 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_5}}</li>
                                                         @else
-                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_5}},{{$new_key+5}})">{{$question->name_of_option_5}}</span>
+                                                        <?php
+                                                            $new_key5 = rand(401, 500);
+                                                        ?>
+                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_5}},{{$new_key5}})">{{$question->name_of_option_5}}</span>
                                                                 <ul class="nested">
-                                                                    <li id="nest_tree_{{$new_key+5}}"></li>
+                                                                    <li id="nest_tree_{{$new_key5}}"></li>
 
                                                                 </ul>
                                                             </li>
@@ -652,9 +670,12 @@
                                                         @if(empty($question->question_for_option_6))
                                                             <li class="<?php echo ($question->name_of_option_6 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_6}}</li>
                                                         @else
-                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_6}},{{$new_key+6}})">{{$question->name_of_option_6}}</span>
+                                                        <?php
+                                                            $new_key6 = rand(501, 600);
+                                                        ?>
+                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_6}},{{$new_key6}})">{{$question->name_of_option_6}}</span>
                                                                 <ul class="nested">
-                                                                    <li id="nest_tree_{{$new_key+6}}"></li>
+                                                                    <li id="nest_tree_{{$new_key6}}"></li>
 
                                                                 </ul>
                                                             </li>
@@ -662,9 +683,12 @@
                                                         @if(empty($question->question_for_option_7))
                                                             <li class="<?php echo ($question->name_of_option_7 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_7}}</li>
                                                         @else
-                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_7}},{{$new_key+7}})">{{$question->name_of_option_7}}</span>
+                                                        <?php
+                                                            $new_key7 = rand(601, 700);
+                                                        ?>
+                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_7}},{{$new_key7}})">{{$question->name_of_option_7}}</span>
                                                                 <ul class="nested">
-                                                                    <li id="nest_tree_{{$new_key+7}}"></li>
+                                                                    <li id="nest_tree_{{$new_key7}}"></li>
 
                                                                 </ul>
                                                             </li>
@@ -672,9 +696,12 @@
                                                         @if(empty($question->question_for_option_8))
                                                             <li class="<?php echo ($question->name_of_option_8 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_8}}</li>
                                                         @else
-                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_8}},{{$new_key+8}})">{{$question->name_of_option_8}}</span>
+                                                        <?php
+                                                            $new_key8 = rand(701, 800);
+                                                        ?>
+                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_8}},{{$new_key8}})">{{$question->name_of_option_8}}</span>
                                                                 <ul class="nested">
-                                                                    <li id="nest_tree_{{$new_key+8}}"></li>
+                                                                    <li id="nest_tree_{{$new_key8}}"></li>
 
                                                                 </ul>
                                                             </li>
@@ -682,9 +709,12 @@
                                                         @if(empty($question->question_for_option_9))
                                                             <li class="<?php echo ($question->name_of_option_9 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_9}}</li>
                                                         @else
-                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_9}},{{$new_key+9}})">{{$question->name_of_option_9}}</span>
+                                                        <?php
+                                                            $new_key9 = rand(801, 900);
+                                                        ?>
+                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_9}},{{$new_key9}})">{{$question->name_of_option_9}}</span>
                                                                 <ul class="nested">
-                                                                    <li id="nest_tree_{{$new_key+9}}"></li>
+                                                                    <li id="nest_tree_{{$new_key9}}"></li>
 
                                                                 </ul>
                                                             </li>
@@ -692,9 +722,12 @@
                                                         @if(empty($question->question_for_option_10))
                                                             <li class="<?php echo ($question->name_of_option_10 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_10}}</li>
                                                         @else
-                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_10}},{{$new_key+10}})">{{$question->name_of_option_10}}</span>
+                                                        <?php
+                                                            $new_key10 = rand(901, 1000);
+                                                        ?>
+                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_10}},{{$new_key10}})">{{$question->name_of_option_10}}</span>
                                                                 <ul class="nested">
-                                                                    <li id="nest_tree_{{$new_key+10}}"></li>
+                                                                    <li id="nest_tree_{{$new_key10}}"></li>
 
                                                                 </ul>
                                                             </li>
@@ -702,9 +735,12 @@
                                                         @if(empty($question->question_for_option_11))
                                                             <li class="<?php echo ($question->name_of_option_11 != NULL)? 'notActive':'' ?>">{{$question->name_of_option_11}}</li>
                                                         @else
-                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_11}},{{$new_key+11}})">{{$question->name_of_option_11}}</span>
+                                                        <?php
+                                                            $new_key11 = rand(1001, 1100);
+                                                        ?>
+                                                            <li><span class="caret" onclick="treeView({{$question->question_for_option_11}},{{$new_key11}})">{{$question->name_of_option_11}}</span>
                                                                 <ul class="nested">
-                                                                    <li id="nest_tree_{{$new_key+11}}"></li>
+                                                                    <li id="nest_tree_{{$new_key11}}"></li>
 
                                                                 </ul>
                                                             </li>
@@ -766,7 +802,8 @@
     </script>
     <script>
         function treeView(id,ad_div_id) {
-            var div_id = $('#mydiv').data('myval');
+            // var div_id = $('#mydiv').data('myval');
+            var div_id = ad_div_id;
             var new_div_id = div_id + 1;
             // $('#mydiv').data('myval', a);
             // alert(ad_div_id);
@@ -782,12 +819,14 @@
                     // Add more key-value pairs as needed
                 },
                 success: function(data) {
-                    // console.log(data);
+                    console.log(data);
 
                     $('#mydiv').data('myval', new_div_id);
 
                     let main_div_id = '#nest_tree_' + ad_div_id;
                     $(main_div_id).html(data);
+
+                    // treeLoad();
 
 
                     /*let toggler = document.getElementsByClassName("caret");
@@ -807,8 +846,9 @@
                 }
             });
         }
-    function treeView1(id) {
-            var div_id = $('#mydiv').data('myval');
+    function treeView1(id,ad_div_id) {
+            // var div_id = $('#mydiv').data('myval');
+            var div_id = ad_div_id;
             div_id += 1;
 
             $.ajax({
@@ -829,8 +869,9 @@
                 }
             });
         }
-    function treeView2(id) {
-            var div_id = $('#mydiv').data('myval');
+    function treeView2(id,ad_div_id) {
+            // var div_id = $('#mydiv').data('myval');
+            var div_id = ad_div_id;
             div_id += 1;
 
             $.ajax({
@@ -849,8 +890,9 @@
                 }
             });
         }
-    function treeView3(id) {
-            var div_id = $('#mydiv').data('myval');
+    function treeView3(id,ad_div_id) {
+            // var div_id = $('#mydiv').data('myval');
+            var div_id = ad_div_id;
             div_id += 1;
 
             $.ajax({
@@ -869,8 +911,9 @@
                 }
             });
         }
-    function treeView4(id) {
-            var div_id = $('#mydiv').data('myval');
+    function treeView4(id,ad_div_id) {
+            // var div_id = $('#mydiv').data('myval');
+            var div_id = ad_div_id;
             div_id += 1;
 
             $.ajax({
@@ -889,8 +932,9 @@
                 }
             });
         }
-    function treeView5(id) {
-            var div_id = $('#mydiv').data('myval');
+    function treeView5(id,ad_div_id) {
+            // var div_id = $('#mydiv').data('myval');
+            var div_id = ad_div_id;
             div_id += 1;
 
             $.ajax({
@@ -909,8 +953,9 @@
                 }
             });
         }
-    function treeView6(id) {
-            var div_id = $('#mydiv').data('myval');
+    function treeView6(id,ad_div_id) {
+            // var div_id = $('#mydiv').data('myval');
+            var div_id = ad_div_id;
             div_id += 1;
 
             $.ajax({
@@ -929,8 +974,9 @@
                 }
             });
         }
-    function treeView7(id) {
-            var div_id = $('#mydiv').data('myval');
+    function treeView7(id,ad_div_id) {
+            // var div_id = $('#mydiv').data('myval');
+            var div_id = ad_div_id;
             div_id += 1;
 
             $.ajax({
@@ -949,8 +995,9 @@
                 }
             });
         }
-    function treeView8(id) {
-            var div_id = $('#mydiv').data('myval');
+    function treeView8(id,ad_div_id) {
+            // var div_id = $('#mydiv').data('myval');
+            var div_id = ad_div_id;
             div_id += 1;
 
             $.ajax({
@@ -969,8 +1016,9 @@
                 }
             });
         }
-    function treeView9(id) {
-            var div_id = $('#mydiv').data('myval');
+    function treeView9(id,ad_div_id) {
+            // var div_id = $('#mydiv').data('myval');
+            var div_id = ad_div_id;
             div_id += 1;
 
             $.ajax({
@@ -989,8 +1037,9 @@
                 }
             });
         }
-    function treeView10(id) {
-            var div_id = $('#mydiv').data('myval');
+    function treeView10(id,ad_div_id) {
+            // var div_id = $('#mydiv').data('myval');
+            var div_id = ad_div_id;
             div_id += 1;
 
             $.ajax({
@@ -1009,8 +1058,9 @@
                 }
             });
         }
-    function treeView11(id) {
-            var div_id = $('#mydiv').data('myval');
+    function treeView11(id,ad_div_id) {
+            // var div_id = $('#mydiv').data('myval');
+            var div_id = ad_div_id;
             div_id += 1;
 
             $.ajax({

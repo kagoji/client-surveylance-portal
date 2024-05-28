@@ -530,12 +530,13 @@ class questionRepository
         }if($request->question_published_status!=null){
             $conditional_question_map = $conditional_question_map->where('conditional_question_details_tbl.conditional_question_status',$request->question_published_status);
         }
-        $conditional_question_map = $conditional_question_map->orderBy('conditional_question_details_tbl.id','DESC')->get();
+        $conditional_question_map = $conditional_question_map->orderBy('conditional_question_details_tbl.id','ASC')->limit(1)->get()->toArray();
 
 
         $data['questions'] = $questions;
         $data['conditional_question'] = $conditional_question;
-        $data['conditional_question_map'] = $conditional_question_map;
+        $data['conditional_question_map'] = $conditional_question_map ? (array) $conditional_question_map : [];
+        // $data['conditional_question_map'] = $conditional_question_map;
 
 
         return $data;
