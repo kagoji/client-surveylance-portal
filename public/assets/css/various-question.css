@@ -116,7 +116,10 @@
     height: 100px;
     padding: 10px;
 }
-
+.imgSelectQuestion .gallerySelectItem label img{
+    width: 100% !important;
+    height: 100% !important;
+}
 .imgSelectQuestion .imgSelectItem input[type='radio']:checked + label {
     border-color: #333;
 }

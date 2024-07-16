@@ -148,7 +148,7 @@
                                         <form id="promotion_data" action="{{ url('/purchase-broadcast-store') }}" method="post" enctype="multipart/form-data">
                                             <div class="row">
                                                 <div class="col-md-12" style="padding: 10px">
-                                                    <div class="card" style="padding: 15px">
+                                                    <div class="card" style="padding: 10px;margin:10px">
                                                         {!! csrf_field() !!}
                                                         <input type="hidden" name="plan_type" value="broadcast">
                                                         {{--<div class="form-group formBox">
@@ -195,7 +195,7 @@
                                                     </div>
 
                                                     <div class="col-md-12" style="padding: 10px">
-                                                        <div class="card" style="padding: 10px">
+                                                        <div class="card" style="padding: 10px;margin:10px">
                                                             <div class="form-group formBox">
                                                                 <label class="col-form-label" for="inputSuccess"> Campaign:</label>
                                                                 <div class="formInput">

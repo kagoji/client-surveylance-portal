@@ -185,7 +185,7 @@
                                         <form id="promotion_data" action="{{ url('/purchase-opinion-store') }}" method="post" enctype="multipart/form-data">
                                             <div class="row">
                                                 <div class="col-md-12" style="padding: 10px">
-                                                    <div class="card" style="padding: 15px">
+                                                    <div class="card" style="padding: 10px;margin:0 10px">
                                                         {!! csrf_field() !!}
 
                                                         <input type="hidden" name="plan_type" value="purchase_opinion">

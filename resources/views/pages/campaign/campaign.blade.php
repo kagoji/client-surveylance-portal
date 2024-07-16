@@ -23,7 +23,7 @@
     @media(max-width: 575px) {
 
 
-        .imgSelectQuestion .imgSelectItem {
+        .imgSelectQuestion .gallerySelectItem{
             float: left;
             width: 33.3333%;
         }

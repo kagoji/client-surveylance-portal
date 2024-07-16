@@ -47,6 +47,9 @@
 .campTabBody {
     padding: 0 0px;
 }
+.surveyResultBody{
+    padding-top: 30px;
+}
 
 .Title {
     font-family: "Poppins", sans-serif;
@@ -71,6 +74,7 @@
     margin-bottom: 30px;
     min-height: 140px;
 }
+
 
 
 .icon {
@@ -702,6 +706,12 @@
     .form-group-label strong{
         font-size: 15px !important;
     }
+    .graphTabItem,
+    .graphTabContent .nav-tabs li a{
+        font-size: 15px;
+        height: 40px;
+        width: 60px;
+    }
 }
 @media(max-width: 767px){
     .prd-xs-10{
@@ -727,6 +737,60 @@
     .graphTabItem, .graphTabContent .nav-tabs li a{
         font-size: 12px;
     }
+    .singleBox {
+        position: relative;
+        overflow-x: scroll;
+    }
+    .pichart-img{
+        width: 100% !important;
+    }
+    #piechart13,
+    #piechart12,
+    #piechart11,
+    #piechart10,
+    #piechart9,
+    #piechart8,
+    #piechart7,
+    #piechart6,
+    #piechart5,
+    #piechart4,
+    #piechart3,
+    #piechart2,
+    #piechart1{
+        overflow-x:scroll;
+        overflow-y: hidden;
+        white-space: normal;
+    }
+    #curve_chart13,
+    #curve_chart12,
+    #curve_chart11,
+    #curve_chart10,
+    #curve_chart9,
+    #curve_chart8,
+    #curve_chart7,
+    #curve_chart6,
+    #curve_chart5,
+    #curve_chart4,
+    #curve_chart3,
+    #curve_chart2,
+    #curve_chart1{
+        overflow-x:scroll;
+        overflow-y: hidden;
+        white-space: normal;
+    }
+    .top_x_div_bar {
+        margin-top: 30px;
+        overflow-x:scroll;
+        overflow-y: hidden;
+        white-space: normal;
+    }
+    .audio__table{
+        overflow-x: scroll;
+        position: relative;
+    }
+    .secTitle br{
+        display: none;
+    }
 }
 
 @media(max-width: 991px){
@@ -737,6 +801,12 @@
     }
     .nav-tabs-new li{
         float: left;
+    }
+    .secTitle{
+        margin-bottom: 10px;
+    }
+    .graphTabContent{
+        margin-bottom: 25px;
     }
 }
 
@@ -764,7 +834,12 @@
     border: none;
     border-top: 1px solid #ddd;
 }
-
+.chartMainBody .chartBody .table{
+    width: 100%;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    white-space: normal;
+}
 .chartMainBody .chartBody .table tbody {
     overflow: auto;
     height: 180px;
@@ -876,7 +951,8 @@ background-image: -webkit-gradient(linear, 40% 10%, 75% 84%, from(#ff97c9), to(#
         margin-bottom: 15px;
     }
     .secTitle {
-        font-size: 16px;
+        font-size: 15px;
+        text-align: center;
     }
     .content .card-body {
         padding: 0;
@@ -886,5 +962,25 @@ background-image: -webkit-gradient(linear, 40% 10%, 75% 84%, from(#ff97c9), to(#
     }
     .qTitleWrap {
         display: block !important;
+    }
+    .chartMainBody .chartBody .table tr td,
+    .chartMainBody .chartBody .table tr th {
+        font-size: 10px;
+        padding: 10px 5px;
+    }
+    .chartMainBody .chartBody .table tr th:nth-child(1) {
+        width: 12%;
+    }
+    
+    .chartMainBody .chartBody .table tr th:nth-child(2) {
+        width: 20%;
+    }
+    
+    .chartMainBody .chartBody .table tr th:nth-child(3) {
+        width: 26%;
+    }
+    
+    .chartMainBody .chartBody .table tr th:nth-child(4){
+        width: 45%;
     }
 }

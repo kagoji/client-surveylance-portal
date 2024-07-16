@@ -552,4 +552,7 @@
         font-size: 18px;
         padding-bottom: 0px;
     }
+    .createSurveyWrap .createSurveySingleItem {
+        padding: 20px;
+    }
 }

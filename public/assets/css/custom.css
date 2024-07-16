@@ -776,8 +776,11 @@ input::-webkit-input-placeholder {
         margin-bottom: 30px;
         display: flow-root !important;
     }
-    .chart-btn {
+    /* .chart-btn {
         max-width: 270px;
+    } */
+    .chart-btn {
+        max-width: 180px;
     }
 
     .q-list {
@@ -855,6 +858,15 @@ input::-webkit-input-placeholder {
     box-shadow: none;
     outline: none;
     font-size: 14px;
+    width: 100% !important;
+}
+.formInput .select2{
+    height: 40px;
+    width: 100% !important;
+}
+.formInput .select2-selection {
+    padding: 13px 0;
+    height: 40px !important;
 }
 .formInput .form-control[readonly] {
     background-color: #e9ecef;
