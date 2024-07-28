@@ -712,6 +712,25 @@
         height: 40px;
         width: 60px;
     }
+    .icon {
+        right: 10px;
+        width: 50px;
+        height: 50px;
+    }
+    .SurveyorType {
+        font-size: 12px;
+    }
+    .singleBoxSubTitle {
+        font-size: 16px;
+    }
+    .singleBox {
+        position: relative;
+        overflow-x: scroll;
+    }
+    /* .pichart-img{
+        width: 100% !important;
+        overflow: hidden;
+    } */
 }
 @media(max-width: 767px){
     .prd-xs-10{
@@ -741,8 +760,13 @@
         position: relative;
         overflow-x: scroll;
     }
+    #barchart{
+        background: #fff;
+        width: 100% !important;
+    }
     .pichart-img{
         width: 100% !important;
+        background: #fff;
     }
     #piechart13,
     #piechart12,

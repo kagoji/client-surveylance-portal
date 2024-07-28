@@ -379,6 +379,7 @@
     box-shadow: none;
     border: none;
     /*box-shadow: none !important;*/
+    padding: 8px 10px 10px;
 }
 
 .custom-btn:hover {
@@ -427,6 +428,12 @@
     font-size: smaller;
     /*box-shadow: none !important;*/
 }
+/* .card{
+    margin: 10px;
+} */
+#campaign_data{
+    padding: 10px;
+}
 
 
 /*
@@ -446,6 +453,12 @@
 @media(max-width: 575px){
     .FollowUpWrap .FollowUpTable tr td p {
         font-size: 12px;
+    }
+    /* .image{
+        padding-top: 20px;
+    } */
+    .form-control{
+        font-size: 14px;
     }
 }
 
@@ -807,7 +820,7 @@ input::-webkit-input-placeholder {
 
 
 .crfeateCampainContainer {
-    max-width: 700px;
+    max-width: 800px;
     width: 100%;
 }
 
@@ -859,10 +872,14 @@ input::-webkit-input-placeholder {
     outline: none;
     font-size: 14px;
     width: 100% !important;
+    height: 40px;
 }
 .formInput .select2{
     height: 40px;
     width: 100% !important;
+}
+.btn-group .multiselect{
+    height: 40px;
 }
 .formInput .select2-selection {
     padding: 13px 0;
