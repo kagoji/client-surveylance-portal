@@ -265,7 +265,7 @@
                                                 </div>
                                             </div>
 
-                                            <div class="col-md-4 col-sm-6 col-12" id="campaign_postcode_div">
+                                            {{-- <div class="col-md-4 col-sm-6 col-12" id="campaign_postcode_div">
                                                 <div class="form-group formBox campaign_postcode_div">
                                                     <label class="col-form-label" for="campaign_postcode"> Police Station </label>
                                                     <div class="formInput ">
@@ -274,7 +274,7 @@
                                                         </select>
                                                     </div>
                                                 </div>
-                                            </div>
+                                            </div> --}}
 
 
 
