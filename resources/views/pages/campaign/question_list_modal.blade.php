@@ -189,7 +189,7 @@
                                             @endif
 
                                             @if($demo_question->answer_type=='image')
-                                                <div class="question-body clearfix notranslate ">
+                                                <div class="question-body clearfix notranslate">
                                                     <div class="answer-option-colanswer-option-col-2">
                                                         <div class="imgSelectQuestion">
                                                             @for ($i = 1; $i <= 11; $i++)
@@ -201,7 +201,7 @@
                                                                 @endphp
                                                                 @if (isset($demo_question->$options) && !empty($demo_question->$options)
                                                                 && isset($demo_question->$options_image) && !empty($demo_question->$options_image))
-                                                                    <div class="imgSelectItem">
+                                                                    <div class="imgSelectItem gallerySelectItem">
                                                                         <input type="radio" hidden
                                                                                name="question_{{ $demo_question->id }}[]"
                                                                                value="{{ $demo_question->$options }}_{{ $i }}"
@@ -266,10 +266,10 @@
                                             @endif
 
                                             @if($demo_question->answer_type=='emoji')                                            
-                                            <div class="imgSelectQuestion">
+                                            <div class="imgSelectQuestion clearfix">
                                             <label
                                                         data-sm-radio-button-label
-                                                        class="imgSelectItem img"
+                                                        class="imgSelectItem img emojiSelectItem"
                                                         for="question_1">
 
                                                     

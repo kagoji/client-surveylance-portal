@@ -6,13 +6,11 @@
             padding : 10px ;
 
         }
-
         #exTab1 .tab-content {
             color : white;
             /*background-color: #428bca;*/
             padding : 5px 15px;
         }
-
         #exTab2 h3 {
             color : white;
             /*background-color: #428bca;*/
@@ -24,7 +22,6 @@
         #exTab1 .nav-pills > li > a {
             border-radius: 0;
         }
-
         /* change border radius for the tab , apply corners on top*/
 
         #exTab3 .nav-pills > li > a {
@@ -65,6 +62,35 @@
         }
         .tab-menu ul li.active a{
             background: #4169e1;
+        }
+        .pagination{
+            padding:0 !important;
+        }
+        .pagination li span,
+        .pagination li {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        @media(max-width:767px){
+            .question__btn ul {
+                margin: 0 -5px;
+                padding-left: 14px;
+                display: block;
+                text-align: center;
+            }
+            .question__btn li {
+                padding-bottom: 10px;
+                width: 50%;
+                float: left;
+            }
+            .tab-menu ul li a,
+            .question__btn li a{
+                display: block;
+                font-size:13px;
+            }
         }
 
 
@@ -225,8 +251,8 @@
                             </div>
                         @include('layouts.msg')
                             <!-- /.card-header -->
-                            <div id="exTab3" class="container tab-menu">
-                            <ul  class="nav nav-pills">
+                            <div id="exTab3" class="container tab-menu clearfix">
+                            <ul  class="nav nav-pills question__btn clearfix">
                                 <li class="active">
                                     <a  href="#1b" data-toggle="tab">Question</a>
                                 </li>

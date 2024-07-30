@@ -4902,3 +4902,10 @@ td.column-right {
 #page-sidebar .discussion .messages p{
     font-size: 12px;
 }
+
+@media(max-width:767px) {
+	.main-footer {
+		text-align: center;
+	}
+	
+}

@@ -555,7 +555,7 @@
                                                                                                                 </h3>
                                                                                                             </div>
                                                                                                         </div>
-                                                                                                        <div>
+                                                                                                        <div class="audio__table">
 
                                                                                                             <table  class="table table-bordered table-hover table-full-width">
                                                                                                                 <thead>
@@ -623,7 +623,7 @@
                                                                                                                 </h3>
                                                                                                             </div>
                                                                                                         </div>
-                                                                                                        <div>
+                                                                                                        <div class="audio__table">
 
                                                                                                             <table  class="table table-bordered table-hover table-full-width">
                                                                                                                 <thead>
@@ -975,7 +975,7 @@
                                                                                                                 </h3>
                                                                                                             </div>
                                                                                                         </div>
-                                                                                                        <div>
+                                                                                                        <div class="audio__table">
 
                                                                                                             <table  class="table table-bordered table-hover table-full-width">
                                                                                                                 <thead>
@@ -1042,7 +1042,7 @@
                                                                                                                 </h3>
                                                                                                             </div>
                                                                                                         </div>
-                                                                                                        <div>
+                                                                                                        <div class="audio__table">
                                                                                                             <table  class="table table-bordered table-hover table-full-width">
                                                                                                                 <thead>
                                                                                                                     <tr style="display: block">
@@ -1385,7 +1385,7 @@
                                                                                                                 </h3>
                                                                                                             </div>
                                                                                                         </div>
-                                                                                                        <div>
+                                                                                                        <div class="audio__table">
 
                                                                                                             <table  class="table table-bordered table-hover table-full-width">
                                                                                                                 <thead>
@@ -1452,7 +1452,7 @@
                                                                                                                 </h3>
                                                                                                             </div>
                                                                                                         </div>
-                                                                                                        <div>
+                                                                                                        <div class="audio__table">
                                                                                                             <table  class="table table-bordered table-hover table-full-width">
                                                                                                                 <thead>
                                                                                                                     <tr style="display: block">

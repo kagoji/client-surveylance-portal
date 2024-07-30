@@ -2,7 +2,7 @@
     <!-- Left navbar links -->
     <ul class="navbar-nav">
         <li class="nav-item">
-            <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+            <a class="nav-link" style="height: auto" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
         </li>
         {{--<li class="nav-item d-none d-sm-inline-block">
             <a href="/view-profile" class="nav-link">Profile</a>
@@ -96,10 +96,10 @@
         </li>--}}
         <!-- Notifications Dropdown Menu -->
         <li class="nav-item dropdown">
-            <a class="nav-link" data-toggle="dropdown" href="#">
+            <a class="nav-link hdr-menu-item" data-toggle="dropdown" href="#" style="padding-top: 3px">
                 {{--<i class="far fa-user">--}}
 
-                    <div class="image">
+                    <div class="image hdr-images">
                         <img style="height: 30px; width: 30px" src="{{asset(Auth::user()->user_profile_image?Auth::user()->user_profile_image:'assets/images/profile.png')}}" class="img-circle elevation-2" alt="User Image">
                                  <b style="color: purple; margin-left: 5px"><?php $user = explode(' ', Auth::user()->name); echo ucfirst(strtolower($user[0])); ?></b>
                     </div>
