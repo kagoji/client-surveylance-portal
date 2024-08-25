@@ -131,7 +131,7 @@ class userRepository implements userRepositoryInterface{
         $random_num = rand(1000,10000);
         $send_time = date("Y-m-d H:i:s");
         $currentDate = strtotime($send_time);
-        $futureDate = $currentDate+(60*5);
+        $futureDate = $currentDate+(60*3);
         $expire_time = date("Y-m-d H:i:s", $futureDate);
 
         OTP::where('msisdn', $request->user_mobile)->update(['otp_status' => 0]);
@@ -165,7 +165,7 @@ class userRepository implements userRepositoryInterface{
         $random_num = rand(1000,10000);
         $send_time = date("Y-m-d H:i:s");
         $currentDate = strtotime($send_time);
-        $futureDate = $currentDate+(60*5);
+        $futureDate = $currentDate+(60*3);
         $expire_time = date("Y-m-d H:i:s", $futureDate);
 
         // sms or mail send

@@ -496,4 +496,25 @@ class userRegistrationController extends Controller
         }
     }
 
+
+    public function OtpTimeReview(Request $request){
+        // return $request->mobile;
+        $now = date('Y-m-d H:i:s');
+        $today = date('Y-m-d');
+        $user_mobile = $request->mobile;
+
+
+        $client_otp_info = \DB::table('otp_tbl')->where('msisdn', $user_mobile)
+            ->where('expired_time', '>=', $now)
+            ->orderBy('id', 'desc')
+            ->first();
+
+            if (isset($client_otp_info) && !empty($client_otp_info)) {
+                $otp = 'continue';
+            }else{
+                $otp = 'expired';
+            }
+            return $otp;
+    }
+
 }

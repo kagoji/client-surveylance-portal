@@ -51,7 +51,7 @@
                     padding-top: 0;
                 }
             }
-        </style>--}}
+        </style>--}} 
 
         <div class="signUpWrap createSurveyWrap">
             <div class="container">

@@ -58,9 +58,10 @@
                                 <div class="signupFormContent">
                                     <div class="signupFormContentInner">
                                         <h3 class="signupTitle text-center"> <span>OTP Verification : {{$success}}</span> </h3>
-                                        <p class="text-center signupPara">OTP Expires After 5 Minutes </p>
+                                        {{-- <p class="text-center signupPara">OTP Expires After 3 Minutes </p> --}}
                                         <div class=""> @include('layouts.msg')</div>
                                         <div class="signupForm">
+                                            <input type="hidden" id="otpMobileNum" value="{{$success}}">
                                             <form action="/password-otp-verify" method="post" role="form">
                                                 {!! csrf_field() !!}
                                                 <div class="row">
@@ -103,10 +104,40 @@
 
 @section('js')
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    
+    <script>
+        $(document).ready(function(){
+        var mob = $("#otpMobileNum").val();
+            $.ajax({ 
+            url: '/otp-time-review',
+            method: 'GET',
+            data: {
+                mobile: mob
+            },
+            success: function(response) {
+                // alert(response.message); // Display success message
+                console.log(response); // Log the returned data
+                if(response=='expired'){
+                    $('#countdown').hide();
+                    $('#re-send').show();             
+                }else{
+                    $('#re-send').hide();
+                    $('#countdown').show();        
+
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error(xhr.responseText); // Handle errors
+            }
+            });
+        });
+    </script>
+    
+    
     <script>
 
         var timer1 = "0:00";
-        var timer2 = "1:01";
+        var timer2 = "3:01";
         var interval = setInterval(function() {
 
 

@@ -118,7 +118,7 @@ class demoCampaignController extends Controller
         $categories = DB::select(DB::raw("SELECT category_tbl.*,(SELECT COUNT(*) FROM demo_question_tbl
                       WHERE demo_question_tbl.question_category = category_tbl.id) AS TOTAL FROM category_tbl"));
 
-        return view('pages/demo-campaign/campaign_modal',compact('categories'));
+        return view('pages/demo-campaign/campaign_modal',compact('categories')); 
     }
 
 
