@@ -444,7 +444,9 @@ class userRegistrationController extends Controller
 
     public function resentOtp(){
         try{
-            $data = Session::get('forget_mobile');
+             $data = Session::get('forget_mobile');
+
+            //  return $data[0];
 
 //            session()->forget('forget_mobile');
             //return redirect("/user-otp/$save_otp->secret_key")->with('success', 'OTP Send!');
@@ -459,7 +461,9 @@ class userRegistrationController extends Controller
 
                 $otp_send = OTP::SendSMS($data[0], $message);
 
-                return redirect("/user-otp/$data[0]")->with('success', 'OTP Send!');
+                $enMobile = Crypt::encryptString($data[0]);
+
+                return redirect("/user-otp/$enMobile")->with('success', 'OTP Send!');
             }else {
                 return redirect('/forget-password')->with('errormessage', "Today limit is over, try tomorrow.");
             }
