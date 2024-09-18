@@ -20,7 +20,12 @@
                                 <div class="signupFormContent">
                                     <div class="signupFormContentInner">
                                         <h3 class="signupTitle text-center"> <span>OTP Verification</span> </h3>
-                                        <p class="text-center signupPara">OTP Expires After 5 Minutes </p>
+                                        <?php 
+                                        $data = Session::get('user_date');
+                                        // print_r($data[0]['user_mobile']);exit;
+                                        ?>
+                                        <p class="text-center signupPara">Your OTP send to {{$data[0]['user_mobile']}} </p>
+                                        {{-- <p class="text-center signupPara">OTP Expires After 5 Minutes </p> --}}
                                         <div class=""> @include('layouts.msg')</div>
                                         <div class="signupForm">
                                             <form action="/otp-verify" method="post" role="form">
@@ -90,7 +95,7 @@
 
 
     var timer1 = "0:00";
-    var timer2 = "1:01";
+    var timer2 = "3:01";
     var interval = setInterval(function() {
 
 

@@ -85,7 +85,7 @@
 
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 <script>
-    var timer2 = "5:01";
+    var timer2 = "3:01";
     var interval = setInterval(function() {
 
 

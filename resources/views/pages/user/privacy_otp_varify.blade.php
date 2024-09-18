@@ -19,7 +19,7 @@
                                     <div class="signupFormContentInner">
                                         <h3 class="signupTitle text-center"> <span>OTP Verification</span> </h3>
                                         <h3 class="text-center"> <span>OTP Send To {{$mob}}</span> </h3>
-                                        <p class="text-center signupPara">OTP Expires After 5 Minutes </p>
+                                        {{-- <p class="text-center signupPara">OTP Expires After 5 Minutes </p> --}}
                                         <div class=""> @include('layouts.msg')</div>
                                         <div class="signupForm">
                                             <form action="/submit-privacy-profile-update" method="post" role="form">
@@ -63,7 +63,7 @@
 @section('js')
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script>
-        var timer2 = "5:00";
+        var timer2 = "3:00";
         var interval = setInterval(function() {
 
 

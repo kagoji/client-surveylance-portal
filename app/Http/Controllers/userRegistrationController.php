@@ -198,6 +198,7 @@ class userRegistrationController extends Controller
     }
 
     public function otp(){
+        
         return view('pages.otp_varify');
     }
 
@@ -347,7 +348,7 @@ class userRegistrationController extends Controller
                 $type = 'mobile_number';
             }
 
-            $mobile_varify = $this->user->checkMobile($mobile_number);
+            $mobile_varify = $this->user->checkMobile($mobile_number); 
             if(count($mobile_varify)<1){
                 return back()->with('error_msg', 'Sorry! This mobile number is not registered to our portal.')->withInput();
             }
