@@ -30,11 +30,13 @@
                                         <div class="signupForm">
                                             <form action="/otp-verify" method="post" role="form">
                                             {!! csrf_field() !!}
+
+                                            <input type="hidden" id="otpMobileNum" value="{{$data[0]['user_mobile']}}">
                                                 <div class="row">
                                                     <div class="col-md-12 col-sm-12 col-xs-12">
                                                         <div class="form-group">
                                                             <div class="customInput">
-                                                            <input type="text" name="otp_number" class="form-control" id="inputSuccess" value="{{ old('otp_number') }}" placeholder="OTP" required>
+                                                            <input type="number" name="otp_number" class="form-control" id="inputSuccess" value="{{ old('otp_number') }}" placeholder="OTP" required oninput="if(this.value.length > 4) this.value = this.value.slice(0, 4);">
                                                             @error('otp_number')
                                                             <div class="alert alert-danger">{{ $message }}</div>
                                                             @enderror
@@ -70,6 +72,73 @@
 @section('js')
 
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+
+<script>
+    $(document).ready(function(){
+        // var realOtpTime = '';
+    var mob = $("#otpMobileNum").val();
+        $.ajax({ 
+        url: '/otp-time-count',
+        method: 'GET',
+        data: {
+            mobile: mob
+        },
+        success: function(response) {
+            // alert(response.message); // Display success message
+            console.log(response); // Log the returned data
+            var realOtpTime = response;
+
+            var timer1 = "0:00";
+        // var timer2 = "3:01";
+        var timer2 = realOtpTime;
+        console.log(timer2);
+        var interval = setInterval(function() {
+
+
+            var timer = timer2.split(':');
+            //by parsing integer, I avoid all extra string processing
+            var minutes = parseInt(timer[0], 10);
+            var seconds = parseInt(timer[1], 10);
+            --seconds;
+            minutes = (seconds < 0) ? --minutes : minutes;
+            if (minutes == 0 && seconds == 0) clearInterval(interval);
+            seconds = (seconds < 0) ? 59 : seconds;
+            seconds = (seconds < 10) ? '0' + seconds : seconds;
+            // minutes = (minutes < 10) ?  minutes : minutes;
+            $('.countdown').html(minutes + ':' + seconds);
+            timer2 = minutes + ':' + seconds;
+        }, 1000);
+
+        setInterval(function() {
+            if(timer2 == timer1) {
+                // alert('ok');
+                $('#countdown').hide();
+                $('#re-send').show();
+            }
+            $('.countdown').html(timer2);
+        }, 1000);
+
+
+            // if(response=='expired'){
+            //     $('#countdown').hide();
+            //     $('#re-send').show();             
+            // }else{
+            //     $('#re-send').hide();
+            //     $('#countdown').show();        
+
+            // }
+        },
+        error: function(xhr, status, error) {
+            console.error(xhr.responseText); // Handle errors
+        }
+        });
+
+        // console.log(realOtpTime);
+
+        
+
+    });
+</script>
 <script>
     /*var timer1 = "0:00";
     var timer2 = "1:01";
@@ -94,33 +163,33 @@
     }, 10);*/
 
 
-    var timer1 = "0:00";
-    var timer2 = "3:01";
-    var interval = setInterval(function() {
+    // var timer1 = "0:00";
+    // var timer2 = "3:01";
+    // var interval = setInterval(function() {
 
 
-        var timer = timer2.split(':');
-        //by parsing integer, I avoid all extra string processing
-        var minutes = parseInt(timer[0], 10);
-        var seconds = parseInt(timer[1], 10);
-        --seconds;
-        minutes = (seconds < 0) ? --minutes : minutes;
-        if (minutes == 0 && seconds == 0) clearInterval(interval);
-        seconds = (seconds < 0) ? 59 : seconds;
-        seconds = (seconds < 10) ? '0' + seconds : seconds;
-        // minutes = (minutes < 10) ?  minutes : minutes;
-        $('.countdown').html(minutes + ':' + seconds);
-        timer2 = minutes + ':' + seconds;
-    }, 1000);
+    //     var timer = timer2.split(':');
+    //     //by parsing integer, I avoid all extra string processing
+    //     var minutes = parseInt(timer[0], 10);
+    //     var seconds = parseInt(timer[1], 10);
+    //     --seconds;
+    //     minutes = (seconds < 0) ? --minutes : minutes;
+    //     if (minutes == 0 && seconds == 0) clearInterval(interval);
+    //     seconds = (seconds < 0) ? 59 : seconds;
+    //     seconds = (seconds < 10) ? '0' + seconds : seconds;
+    //     // minutes = (minutes < 10) ?  minutes : minutes;
+    //     $('.countdown').html(minutes + ':' + seconds);
+    //     timer2 = minutes + ':' + seconds;
+    // }, 1000);
 
-    setInterval(function() {
-        if(timer2 == timer1) {
-            // alert('ok');
-            $('#countdown').hide();
-            $('#re-send').show();
-        }
-        $('.countdown').html(timer2);
-    }, 1000);
+    // setInterval(function() {
+    //     if(timer2 == timer1) {
+    //         // alert('ok');
+    //         $('#countdown').hide();
+    //         $('#re-send').show();
+    //     }
+    //     $('.countdown').html(timer2);
+    // }, 1000);
 
 
 </script>

@@ -13,6 +13,7 @@ use Validator;
 use Illuminate\Support\Facades\Hash;
 use App\Model\userModel;
 use Illuminate\Support\Facades\Crypt;
+use Carbon\Carbon;
 
 
 
@@ -512,12 +513,51 @@ class userRegistrationController extends Controller
         $client_otp_info = \DB::table('otp_tbl')->where('msisdn', $user_mobile)
             ->where('expired_time', '>=', $now)
             ->orderBy('id', 'desc')
-            ->first();
+            ->first();           
+
+            // return json_encode($client_otp_info);
 
             if (isset($client_otp_info) && !empty($client_otp_info)) {
                 $otp = 'continue';
             }else{
                 $otp = 'expired';
+            }
+            return $otp;
+    }
+
+
+    public function OtpTimeCount(Request $request){
+        // return $request->mobile;
+        $now = date('Y-m-d H:i:s');
+        $today = date('Y-m-d');
+        $user_mobile = $request->mobile;
+
+
+        $client_otp_info = \DB::table('otp_tbl')->where('msisdn', $user_mobile)
+            ->where('expired_time', '>=', $now)
+            ->orderBy('id', 'desc')
+            ->first();
+
+
+            if (isset($client_otp_info) && !empty($client_otp_info)) {
+            $sendTime = Carbon::createFromFormat('Y-m-d H:i:s', $now);
+            $expiredTime = Carbon::createFromFormat('Y-m-d H:i:s', $client_otp_info->expired_time);
+
+            // Get the total difference in seconds
+            $totalSeconds = $sendTime->diffInSeconds($expiredTime);
+
+            // Calculate the minutes and seconds
+            $minutes = floor($totalSeconds / 60);
+            $seconds = $totalSeconds % 60;
+
+            // Format the result as "minute:second"
+            $timeDifference = sprintf('%02d:%02d', $minutes, $seconds);
+
+            // return "Exact time difference: $timeDifference";
+            
+                $otp = $timeDifference;
+            }else{
+                $otp = '00:01';
             }
             return $otp;
     }

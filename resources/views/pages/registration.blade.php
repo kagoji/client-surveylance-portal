@@ -105,7 +105,9 @@
                                                             <div class="icon">
                                                                 <div class="fa fa-lock"></div>
                                                             </div>
+                                                            
                                                             <input type="password" name="password" class="form-control" id="password" value="{{ old('password') }}" placeholder="Password" required>
+                                                            <span style="color: red; margin-left: 15px; font-size: 10px; position: absolute;left:0; bottom:-15px">8 character with number, uper & lower case and special character</span>
                                                             <span id="togglePassword1" style="position: absolute;    top: 0;    right: 0;    height: 100%;    margin: 0;    display: flex;    align-items: center;    width: 30px;    justify-content: center;    cursor: pointer;" type="checkbox" onclick="myFunction('togglePassword1','password')" class="fa fa-fw fa-eye-slash  field-icon toggle-password"></span>
                                                             {{--<div class="input-group-append">
                                                                 <div class="input-group-text">
