@@ -31,7 +31,8 @@
     margin: 0;
     font-size: 80%;
     color: #dc3545;
-    position: absolute;
+    /* position: absolute; */
+    position: static;
     top: 100%;
     left: 0;
     padding: 0;
