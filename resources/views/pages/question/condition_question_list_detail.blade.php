@@ -99,11 +99,20 @@
         ul, #myUL {
             list-style-type: none;
         }
+        .tab-content{
+            position: relative;
+            overflow: hidden;
+        }
 
         #myUL {
             margin: 0;
             padding: 0;
+            width: 100%;
+            overflow-x: scroll;
+            overflow-y: hidden;
+            white-space: normal;
         }
+
 
         .caret {
             cursor: pointer;
@@ -176,6 +185,7 @@
         }
         #myUL li ul{
             padding: 5px 0 5px 40px !important;
+            width: 300px;
         }
 
 
