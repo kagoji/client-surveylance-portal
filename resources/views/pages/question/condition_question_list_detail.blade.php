@@ -105,15 +105,27 @@
         }
 
         #myUL {
+            /* float: left; */
             margin: 0;
             padding: 0;
             width: 100%;
+            height: 500px;
             overflow-x: scroll;
-            overflow-y: hidden;
+            overflow-y: scroll;
             white-space: normal;
+            padding-top: 10px;
         }
-
-
+        .tree-step-menu-wrap button {
+            float: left;
+            padding: 10px 5px;
+            font-size: 14px;
+            line-height: 1;
+            color: #fff;
+            background: #ce367f;
+            border: 0;
+            border-radius: 5px;
+            margin-left: 0;
+        }
         .caret {
             cursor: pointer;
             -webkit-user-select: none; /* Safari 3.1+ */
@@ -187,6 +199,10 @@
             padding: 5px 0 5px 40px !important;
             width: 300px;
         }
+
+
+
+
 
 
     </style>
@@ -627,7 +643,11 @@
                                                 </ul>
                                             </li>
                                         </ul>--}}
+                                      <div class="tree-step-menu-wrap clearfix">
+                                      <button id="resetBtn">Reset</button>
+                                      <!-- <button id="resetBtn"><img src="{{asset('assets/img/reset-icon.png')}}" alt="'Reset Icon"/></button> -->
                                         <ul id="myUL">
+                                        
                                             @if(!empty($all_content_map) && count($all_content_map) > 0)
                                                 @foreach($all_content_map as $key => $question)
 
@@ -790,6 +810,8 @@
                                                         </li>
                                                     @endif
                                         </ul>
+                                        
+                                        </div>
                                         {{--</div>--}}
                                         {{--<div class="card-footer clearfix">
                                             {{ $all_content->links() }}
@@ -816,7 +838,30 @@
 @section('js')
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
     <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
-    <script>
+
+
+     <script>
+        $(document).ready(function () {
+            treeLoad();
+
+            // Reset button functionality
+            $("#resetBtn").click(function () {
+                $("ul.nested.active").removeClass("active");
+                $(".caret.caret-down").removeClass("caret-down");
+            });
+        });
+
+        function treeLoad() {
+            var toggler = document.getElementsByClassName("caret");
+            for (var i = 0; i < toggler.length; i++) {
+                toggler[i].addEventListener("click", function () {
+                    this.parentElement.querySelector(".nested").classList.toggle("active");
+                    this.classList.toggle("caret-down");
+                });
+            }
+        }
+    </script>
+    <!-- <script>
 
         $(document).ready( function () {
             treeLoad();
@@ -835,8 +880,33 @@
             }
         }
 
-    </script>
+    </script> -->
+
+    <!-- <script>
+            let clickCount = 0; // Track the number of clicks on ul#myUL
+
+            // Event listener for ul#myUL click
+            document.getElementById('myUL').addEventListener('click', function (event) {
+                // Check if clicked element is inside ul#myUL
+                if (event.target && event.target.closest('#myUL')) {
+                    clickCount++; // Increment click count
+
+                    if (clickCount === 2) { // On the second click
+                        // Select all nested ul with class 'active'
+                        const activeElements = document.querySelectorAll('#myUL .nested.active');
+                        activeElements.forEach(function (nested) {
+                            nested.classList.remove('active'); // Remove 'active' class
+                        });
+
+                        // Reset click count after removing 'active' classes
+                        clickCount = 0;
+                    }
+                }
+            });
+        </script> -->
+
     <script>
+
         function treeView(id,ad_div_id) {
             // var div_id = $('#mydiv').data('myval');
             var div_id = ad_div_id;
@@ -884,6 +954,8 @@
         }
     
     </script>
+
+    
     <script>
         $(document).ready(function () {
             $('#dtHorizontalExample').DataTable({
