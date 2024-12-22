@@ -178,8 +178,9 @@ Route::group(['middleware' => ['auth']], function() {
     Route::delete('/promotion-delete/{id}', 'promotionPlaneController@promotionDelete')->name('promotion-delete');
 
 
-    //Generalize with branch question
+    //Generalize with branch question $campaign_id,$question_id,$level,$branch,$option
     Route::get('/campaign-designing-by-question', 'DesignCampaignController@generateCampaignDesing')->name('campaign-designing');
+    Route::get('/campaign-design/{campaign_id}/{question_id}/{level}/{branch}/{option}/question', 'DesignCampaignController@generateBranchingOption')->name('campaign-designing');
 });
 
 

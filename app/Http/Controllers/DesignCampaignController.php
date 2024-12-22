@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Model\Utility;
-use App\Repositories\Interfaces\questionRepositoryInterface;
 use App\System;
 use Hamcrest\Util;
+use App\Model\Utility;
+use App\Model\Question;
 use Illuminate\Http\Request;
+use App\Repositories\Interfaces\questionRepositoryInterface;
 
 class DesignCampaignController extends Controller
 {
@@ -45,8 +46,6 @@ class DesignCampaignController extends Controller
 
             return view('pages.question.design-campaign',$data);
 
-
-
         }catch (\Exception $e) {
 
             $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
@@ -54,6 +53,43 @@ class DesignCampaignController extends Controller
             return redirect('/404')->with('error_message', $message);
         }
     }
+
+    /**
+     *  generate branching option
+     *
+     * @param  [int] campaign_id
+     * @param  [int] question_id
+     * @param  [int] level
+     * @param  [int] branch
+     * @param  [int] option
+     * @return [string] html
+     */
+
+     public function generateBranchingOption($campaign_id,$question_id,$level,$branch,$option)
+     {
+        try{
+            #getAllCampaignQuestion
+            $all_question_list = $this->questionRepository->getCampaignQuestionListByCampaign($campaign_id);
+            #getQuestionary
+            $Questionary = Question::find($question_id);
+
+            $data['all_question_list']= $all_question_list;
+            $data['Questionary']= $Questionary;
+            $data['campaign_id']= $campaign_id;
+            $data['question_id']= $question_id;
+            $data['level']= $level;
+            $data['branch']= $branch;
+            $data['option']= $option;
+
+            return view('pages.question.ajax_question_branch',$data);
+
+        }catch (\Exception $e) {
+
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect('/404')->with('error_message', $message);
+        }
+     }
      
 
 }
