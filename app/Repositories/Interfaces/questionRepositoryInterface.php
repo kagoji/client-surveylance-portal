@@ -11,5 +11,5 @@ namespace App\Repositories\Interfaces;
 
 interface questionRepositoryInterface
 {
-
+    public function getCampaignQuestionListByCampaign($campaign);
 }

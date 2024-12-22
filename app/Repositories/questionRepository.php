@@ -7,16 +7,17 @@
  */
 
 namespace App\Repositories;
-use Auth;
-use App\Model\Question;
-use App\Model\Campaign;
-use Illuminate\Support\Facades\Session;
 use DB;
-//use App\Repositories\Request;
+use Auth;
 use Request;
+use App\Model\Campaign;
+use App\Model\Question;
+//use App\Repositories\Request;
+use Illuminate\Support\Facades\Session;
+use App\Repositories\Interfaces\questionRepositoryInterface;
 
 
-class questionRepository
+class questionRepository implements questionRepositoryInterface
 {
 
     /*public function questionValidation($request){
@@ -543,13 +544,10 @@ class questionRepository
 
 
     }
-    public function getCampaignQuestionList($campaign){
-            $questions = DB::table('question_tbl')->select('question_tbl.*','campaign_tbl.campaign_name','campaign_tbl.id as campaign_id');
-            $questions = $questions->join('campaign_tbl', 'campaign_tbl.id', '=', 'question_tbl.question_campaign_id');
-            $questions = $questions->where('question_campaign_id',$campaign);
-            $questions = $questions->orderBy('question_campaign_id')->orderBy('id','DESC')->paginate(10);
+    public function getCampaignQuestionListByCampaign($campaign){
+            $questions = Question::where('question_campaign_id',$campaign)->orderBy('id','DESC')->get();
             return $questions;
-        }
+    }
 
     public function saveBatchQuestion($question_list,$campaign_id,$campaign_name){
         $user = Auth::user();

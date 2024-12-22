@@ -27,6 +27,9 @@
     <!-- summernote -->
     <link rel="stylesheet" href="{{asset('plugins/summernote/summernote-bs4.min.css')}}">
 
+    <!-- Select2 -->
+    <link rel="stylesheet" href="{{asset('plugins/select2/css/select2.min.css')}}">
+
     {{--<link rel="stylesheet" href="{{asset('assets/css/main.css')}}">--}}
     <link rel="stylesheet" href="{{asset('assets/css/custom.css')}}">
     <link rel="stylesheet" href="{{asset('assets/css/custom-responsive.css')}}">
@@ -115,13 +118,22 @@
 <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
 <script src="{{asset('dist/js/pages/dashboard.js')}}"></script>
 
+<!-- Select2 -->
+
+<script src="{{asset('plugins/select2/js/select2.full.min.js')}}"></script>
+
 <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
 
 
     <script>
     $(window).on('load', function () {
         $('#loader').hide();
+
+        //Initialize Select2 Elements
+       $('.select2').select2()
     });
+
+
 
     var myVar;
 

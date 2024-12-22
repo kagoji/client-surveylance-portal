@@ -176,6 +176,10 @@ Route::group(['middleware' => ['auth']], function() {
     Route::post('/purchase-opinion-store', 'promotionPlaneController@storePurchaseOpinion')->name('purchase-opinion-store');
     Route::post('/purchase-broadcast-store', 'promotionPlaneController@storePurchaseBroadcast')->name('purchase-broadcast-store');
     Route::delete('/promotion-delete/{id}', 'promotionPlaneController@promotionDelete')->name('promotion-delete');
+
+
+    //Generalize with branch question
+    Route::get('/campaign-designing-by-question', 'DesignCampaignController@generateCampaignDesing')->name('campaign-designing');
 });
 
 

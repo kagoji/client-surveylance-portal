@@ -1,0 +1,59 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Model\Utility;
+use App\Repositories\Interfaces\questionRepositoryInterface;
+use App\System;
+use Hamcrest\Util;
+use Illuminate\Http\Request;
+
+class DesignCampaignController extends Controller
+{
+    protected $questionRepository;
+    public function __construct(QuestionRepositoryInterface $questionRepository,Request $request)
+    {
+        $this->questionRepository = $questionRepository;
+        $this->page_title = $request->route()->getName();
+        $description = \Request::route()->getAction();
+        $this->page_desc = isset($description['desc']) ? $description['desc'] : $this->page_title;
+        System::AccessLogWrite();
+    }
+
+    /**
+     *  generate Campaign Desing
+     *
+     * @param  [int] campaign_id
+     * @return [string] campaign_level
+     */
+
+     public function generateCampaignDesing(Request $request)
+    {
+        try{
+            $campaign_id = 428;
+            $campaign_level = 3;
+
+            #getAllCampaignQuestion
+            $all_question_list = $this->questionRepository->getCampaignQuestionListByCampaign($campaign_id);
+            #getAllAnsweroption
+            $ans_option_list = Utility::getAllAnswertypeOption();
+
+            $data['campaign_id']= $campaign_id;
+            $data['campaign_level']= $campaign_level;
+            $data['all_question_list']= $all_question_list;
+            $data['ans_option_list']= $ans_option_list;
+
+            return view('pages.question.design-campaign',$data);
+
+
+
+        }catch (\Exception $e) {
+
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect('/404')->with('error_message', $message);
+        }
+    }
+     
+
+}
