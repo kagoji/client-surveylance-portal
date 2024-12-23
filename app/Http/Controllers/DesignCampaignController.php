@@ -54,15 +54,13 @@ class DesignCampaignController extends Controller
         }
     }
 
+
+
     /**
-     *  generate branching option
+     *  generate Campaign Desing
      *
      * @param  [int] campaign_id
-     * @param  [int] question_id
-     * @param  [int] level
-     * @param  [int] branch
-     * @param  [int] option
-     * @return [string] html
+     * @return [string] campaign_level
      */
 
      public function generateBranchingOption($campaign_id,$question_id,$level,$branch,$option)
@@ -90,6 +88,28 @@ class DesignCampaignController extends Controller
             return redirect('/404')->with('error_message', $message);
         }
      }
+
+    /**
+     *  design Campaign Flow Submit
+     *
+     * @param  [int] campaign_id
+     * @return [string] campaign_level
+     */
+
+     public function designCampaignFlowSubmit(Request $request)
+    {
+        try{
+            
+
+            dd($request->all());
+
+        }catch (\Exception $e) {
+
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect('/404')->with('error_message', $message);
+        }
+    }
      
 
 }

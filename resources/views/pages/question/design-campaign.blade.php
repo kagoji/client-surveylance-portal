@@ -21,7 +21,7 @@
         </section>
 
         <!-- Main content -->
-        <section class="content">
+        <section class="content flow-design">
             <div class="container-fluid">
                 @if (session()->has('message') || session()->has('status') || $errors->any() || session('error_msg'))
                     <div class="row justify-content-center">
@@ -35,84 +35,95 @@
                     </div>
                 @endif
 
-
-                @if(isset($campaign_level) && $campaign_level>0)
-                    @for($i=1;$i<=$campaign_level;$i++)
-                    <div class="row justify-content-center"><!-- Level row -->
-                        <div class="col-md-12 justify-content-center">
-                            <div class="card"><!-- main card -->
-                              
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <p style="text-align: center; margin-top: 10px">LEVEL : {{$i}}</p>
-                                    </div>
-                                </div>
-                                  
-                                <!-- Leval Row start -->
-                                <div class="row"> 
-                                    <div class="col-md-6" style="padding: 10px">
-                                        <div class="cardw" style="padding: 10px">
-                                            <div class="form-group formBox">
-                                                
-                                                <label class="col-form-label" for="inputSuccess">Level {{$i}}. Question: <span style="color: red">*</span></label>
-                                                <div class="formInput">
-                                                    <select class="form-control select2 questionSelection" name="campaign_category" id="level_question_{{$i}}_0_0" data-level="{{$i}}" data-branch="0" data-option="0" required>
-                                                        <option value="">Choose Question</option>
-                                                        @if(!empty($all_question_list) && $all_question_list->isNotEmpty())
-                                                            @foreach($all_question_list as $question_list)
-                                                                <option value="{{ $question_list->id }}_{{$question_list->answer_type}}">{{ $question_list->question_title }}</option>
-                                                            @endforeach
-                                                        @endif
-                                                    </select>
-                                                </div>
-                                                
-                                            </div>
+                <form id="question_data" action="{{ route('campaign-designing-submit') }}" method="post" enctype="multipart/form-data">
+                    {!! csrf_field() !!}
+                    @if(isset($campaign_level) && $campaign_level>0)
+                        @for($i=1;$i<=$campaign_level;$i++)
+                        <div class="row justify-content-center"><!-- Level row -->
+                            <div class="col-md-12 justify-content-center">
+                                <div class="card"><!-- main card -->
+                                
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <p style="text-align: center; margin-top: 10px">LEVEL : {{$i}}</p>
                                         </div>
                                     </div>
-                                    <div class="col-md-6" style="padding: 10px">
-                                        <div class="cardw" style="padding: 10px">
-                                            <div class="form-group formBox">
-                                                <label class="col-form-label"> Choose Option<span style="color: red">*</span></label>
-                                                <div class="formInput">
-                                                    <div class="custom-control custom-switch custom-switch-off-default custom-switch-on-success">
-                                                        <!-- switch_Campaign_id}}_Level}}_branch}}_option}}-->
-                                                        <input type="checkbox" class="custom-control-input branchswithchCheck" id="customSwitch_{{$campaign_id}}_{{$i}}_0_0" data-level="{{$i}}" data-branch="0" data-option="0">
-                                                        <label class="custom-control-label" for="customSwitch_{{$campaign_id}}_{{$i}}_0_0">Question  branching with option</label>
+                                    
+                                    <!-- Leval Row start -->
+                                    <div class="row"> 
+                                        <div class="col-md-6" style="padding: 10px">
+                                            <div class="cardw" style="padding: 10px">
+                                                <div class="form-group formBox">
+                                                    
+                                                    <label class="col-form-label" for="inputSuccess">Level {{$i}}. Question: <span style="color: red">*</span></label>
+                                                    <div class="formInput">
+                                                        <select class="form-control select2 questionSelection" name="level_question_{{$i}}_0_0" id="level_question_{{$i}}_0_0" data-level="{{$i}}" data-branch="0" data-option="0" required>
+                                                            <option value="">Choose Question</option>
+                                                            @if(!empty($all_question_list) && $all_question_list->isNotEmpty())
+                                                                @foreach($all_question_list as $question_list)
+                                                                    <option value="{{ $question_list->id }}_{{$question_list->answer_type}}">{{ $question_list->question_title }}</option>
+                                                                @endforeach
+                                                            @endif
+                                                        </select>
+                                                    </div>
+                                                    <input type="hidden" name="levelQuestionSelection[]" value="level_question_{{$i}}_0_0"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6" style="padding: 10px">
+                                            <div class="cardw" style="padding: 10px">
+                                                <div class="form-group formBox">
+                                                    <label class="col-form-label"> Choose Option<span style="color: red">*</span></label>
+                                                    <div class="formInput">
+                                                        <div class="custom-control custom-switch custom-switch-off-default custom-switch-on-success">
+                                                            <!-- switch_Campaign_id}}_Level}}_branch}}_option}}-->
+                                                            <input type="checkbox" class="custom-control-input branchswithchCheck" name="customSwitch_{{$campaign_id}}_{{$i}}_0_0" value="1" id="customSwitch_{{$campaign_id}}_{{$i}}_0_0" data-level="{{$i}}" data-branch="0" data-option="0">
+                                                            <label class="custom-control-label" for="customSwitch_{{$campaign_id}}_{{$i}}_0_0">Question  branching with option</label>
+
+                                                            <input type="hidden" name="levelbranchAction[]" value="customSwitch_{{$campaign_id}}_{{$i}}_0_0"/>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                <!-- Leval Row End -->
-                                <!-- Level Child Row start -->
-                                    <div class="branching_{{$i}}_0_0">
+                                    <!-- Leval Row End -->
+                                    <!-- Level Child Row start -->
+                                        <div class="branching_{{$i}}_0">
 
+                                        </div>
+                                    <!-- Level Child Row start -->
+                                    
+                                </div>
+                            </div>
+                        </div><!-- /.main row --><!-- /Level row -->
+                        @endfor
+                    @else
+                    <div class="row justify-content-center"><!-- Level row -->
+                        <div class="col-md-12 justify-content-center">
+                            <div class="card"><!-- main card -->
+                                @include('layouts.msg')
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="card-body"> <!-- .main card-body -->
+                                            <P>Campaign Level need to be defined</P>
+                                        </div>
+                                        <!-- /.main card-body -->
                                     </div>
-                                 <!-- Level Child Row start -->
-                                  
+                                </div><!-- /Level row -->
+                                <!-- /.main card -->
                             </div>
                         </div>
                     </div><!-- /.main row --><!-- /Level row -->
-                    @endfor
-                @else
-                <div class="row justify-content-center"><!-- Level row -->
-                    <div class="col-md-12 justify-content-center">
-                        <div class="card"><!-- main card -->
-                            @include('layouts.msg')
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="card-body"> <!-- .main card-body -->
-                                        <P>Campaign Level need to be defined</P>
-                                    </div>
-                                    <!-- /.main card-body -->
-                                </div>
-                            </div><!-- /Level row -->
-                            <!-- /.main card -->
+                    @endif
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="btn text-left">
+                                <button type="submit" id="question_info" name="save_question" class="btn custom-btn float-left" value="save_next">Save & Next</button>
+                            </div>
                         </div>
                     </div>
-                </div><!-- /.main row --><!-- /Level row -->
-                @endif
+                </form>
                 
 
 
@@ -130,7 +141,7 @@
     $(document).ready(function(){
 
        
-        $('.branchswithchCheck').change(function(){
+        $('.flow-design').on('change','.branchswithchCheck',function(e){
 
             let site_url = $('.site_url').val();
             let campaign_id = $('.campaign_id').val();
@@ -162,8 +173,13 @@
             let question_id = parts[0];
             let question_answer_type = parts[1];
 
-            let branchingDiv = `.branching_${level}_${branch}_${option}`;
+            let branchingDiv = `.branching_${level}_${branch}`;
             console.log("branchingDiv",branchingDiv);
+
+
+            // Ensure `nestBranchingDiv` is properly defined
+            let nestBranchingDivClass = `nested_branching_${level}_${branch}_${option}`;
+            let nestBranchingDivSelector = `.${nestBranchingDivClass}`;
 
             let question_answer_arr = ["mcq","dropdown","emoji"];
 
@@ -177,8 +193,27 @@
                         
                         success: function(response) {
                             // Handle the response
-                            console.log("response",response);
-                            $(branchingDiv).html(response);
+                            //console.log("response",response);
+                            console.log("response");
+
+                            if (branch == 0) {
+                                $(branchingDiv).html(response);
+                            } else {
+                                
+                                
+                                if ($(nestBranchingDivSelector).length > 0) {
+                                    console.log('The nestBranchingDiv exists.');
+                                } else {
+                                    console.log('The nestBranchingDiv is being created.');
+                                    $(branchingDiv).append(`<div class="${nestBranchingDivClass}"></div>`);
+                                }
+                                
+                                // Update the nested div's content
+                                $(nestBranchingDivSelector).html(response);
+                            }
+                            
+
+                            
                         },
                         error: function(xhr, status, error) {
                             // Handle errors
@@ -189,8 +224,15 @@
 
                 }else{
                     console.log("brnach div clear");
-                    if(tgr_action=="remove")
-                        $(branchingDiv).remove();
+                    if(tgr_action=="remove"){
+                        if(branch==0){
+                            $(branchingDiv).empty();
+
+                        }else{
+                            $(nestBranchingDivSelector).empty();
+                        }
+                    }
+                        
                 }
 
             }else{

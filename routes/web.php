@@ -180,6 +180,7 @@ Route::group(['middleware' => ['auth']], function() {
 
     //Generalize with branch question $campaign_id,$question_id,$level,$branch,$option
     Route::get('/campaign-designing-by-question', 'DesignCampaignController@generateCampaignDesing')->name('campaign-designing');
+    Route::post('/campaign-designing-by-question', 'DesignCampaignController@designCampaignFlowSubmit')->name('campaign-designing-submit');
     Route::get('/campaign-design/{campaign_id}/{question_id}/{level}/{branch}/{option}/question', 'DesignCampaignController@generateBranchingOption')->name('campaign-designing');
 });
 
