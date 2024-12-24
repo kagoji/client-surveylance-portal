@@ -37,6 +37,8 @@
 
                 <form id="question_data" action="{{ route('campaign-designing-submit') }}" method="post" enctype="multipart/form-data">
                     {!! csrf_field() !!}
+                    <input type="hidden" name="campaign_id" value="{{$campaign_id}}"/>
+                    <input type="hidden" name="campaign_level" value="{{$campaign_level}}"/>
                     @if(isset($campaign_level) && $campaign_level>0)
                         @for($i=1;$i<=$campaign_level;$i++)
                         <div class="row justify-content-center"><!-- Level row -->

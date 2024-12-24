@@ -28,6 +28,7 @@
                                 <label class="col-form-label" >Option {{$op}}</span></label>
                                 <div class="formInput">
                                     <input type="text" class="form-control" value="{{$Questionary->$options}}" disabled>
+                                    <input type="hidden" name="questionary_option_{{$Questionary->id}}[]" value="branch_question_{{$Questionary->id}}_{{$level}}_{{$branch+1}}_{{$op}}_{{$Questionary->$options}}" >
                                 </div>  
                                 @endif
                             @endfor
@@ -74,7 +75,7 @@
                                 <div class="formInput">
                                     <div class="custom-control custom-switch custom-switch-off-default custom-switch-on-success">
                                         <!-- switch_Campaign_id}}_Level}}_branch}}_option}}-->
-                                        <input type="checkbox" class="custom-control-input branchswithchCheck" id="customSwitch_{{$Questionary->id}}_{{$level}}_{{$branch+1}}_{{$op}}" data-level="{{$level}}" data-branch="{{$branch+1}}" data-option="{{$op}}">
+                                        <input type="checkbox" class="custom-control-input branchswithchCheck" name="nestSwitch_{{$Questionary->id}}_{{$level}}_{{$branch+1}}_{{$op}}" value="1" id="customSwitch_{{$Questionary->id}}_{{$level}}_{{$branch+1}}_{{$op}}" data-level="{{$level}}" data-branch="{{$branch+1}}" data-option="{{$op}}">
                                         <label class="custom-control-label" for="customSwitch_{{$Questionary->id}}_{{$level}}_{{$branch+1}}_{{$op}}">Question  branching with option</label>
                                     </div>
                                 </div>

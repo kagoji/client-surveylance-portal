@@ -6,7 +6,9 @@ use App\System;
 use Hamcrest\Util;
 use App\Model\Utility;
 use App\Model\Question;
+use App\Model\CampaignFlow;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use App\Repositories\Interfaces\questionRepositoryInterface;
 
 class DesignCampaignController extends Controller
@@ -99,9 +101,52 @@ class DesignCampaignController extends Controller
      public function designCampaignFlowSubmit(Request $request)
     {
         try{
-            
 
-            dd($request->all());
+            $now = date('Y-m-d H:i:s');
+            $campaign_id = $request->campaign_id;
+            $campaign_level = $request->campaign_level;
+            $levelQuestionSelection = $request->levelQuestionSelection;
+
+            //LevelCheck
+            foreach($levelQuestionSelection as $key => $levelQuestion){
+                //print_r($levelQuestion);
+                #getLevelQuestionID
+                $levelQuestion_str = $request->$levelQuestion;
+                $levelQuestion_arr = explode('_',$levelQuestion_str);
+                $levelQuestion_id = $levelQuestion_arr[0];
+                $Questionary = Question::find($levelQuestion_id);
+                //print_r($levelQuestion_arr);
+
+                #BrachCheck-Brach-0
+                $brach_check_arr = explode('_',$levelQuestion);
+                $current_level = $brach_check_arr[2];
+                $current_branch = $brach_check_arr[3];
+                $current_option = $brach_check_arr[4];
+
+                $levelbranchAction = $request->levelbranchAction[$key];
+                
+                if($request->$levelbranchAction==1){
+                    //branchexits
+                    //recursive way implement
+                    System::CustomLogWritter('eventlog','flow_design_log',"[$key] with branch $campaign_id,$current_level,1,$levelQuestion_id");
+                    CampaignFlow::branchNodeInsert($request,$campaign_id,$current_level,1,$levelQuestion_id);
+                    
+
+                }else{
+                    //no branch Level question Add
+                    
+                    CampaignFlow::leafNodeInsert($campaign_id,$current_level,0,$levelQuestion_id);
+
+                    System::CustomLogWritter('eventlog','flow_design_log',"[$key] No branch $campaign_id,$current_level,1,$levelQuestion_id");
+
+                }
+
+
+
+            }
+
+            return redirect('/campaign-designing-by-question')->with('success', 'Campaign flow design completed!');
+
 
         }catch (\Exception $e) {
 
