@@ -212,35 +212,51 @@ class DesignCampaignController extends Controller
      */
      public function generateCampaignTreeAjaxview($campaign_id,Request $request){
 
-        $id = $request->id;
-//        $div_id = $request->div_id;
-        $new_div_id = $request->div_id;
+//         $id = $request->id;
+// //        $div_id = $request->div_id;
+//         $new_div_id = $request->div_id;
 
-            $conditional_question = DB::table('conditional_question_details_tbl')
-                ->select( 'conditional_question_details_tbl.*',
-                    'question_tbl.id AS original_question_id',
-                    'question_tbl.question_campaign_name',
-                    'question_tbl.question_title',
-                    'question_tbl.question_option_1',
-                    'question_tbl.question_option_2',
-                    'question_tbl.question_option_3',
-                    'question_tbl.question_option_4',
-                    'question_tbl.question_option_5',
-                    'question_tbl.question_option_6',
-                    'question_tbl.question_option_7',
-                    'question_tbl.question_option_8',
-                    'question_tbl.question_option_9',
-                    'question_tbl.question_option_10',
-                    'question_tbl.question_option_11'
-                );
-            $conditional_question = $conditional_question->join('question_tbl', 'question_tbl.id', '=', 'conditional_question_details_tbl.conditional_question_id');
-            $conditional_question = $conditional_question->where('conditional_question_details_tbl.conditional_question_id',$id)->first();
+//             $conditional_question = DB::table('conditional_question_details_tbl')
+//                 ->select( 'conditional_question_details_tbl.*',
+//                     'question_tbl.id AS original_question_id',
+//                     'question_tbl.question_campaign_name',
+//                     'question_tbl.question_title',
+//                     'question_tbl.question_option_1',
+//                     'question_tbl.question_option_2',
+//                     'question_tbl.question_option_3',
+//                     'question_tbl.question_option_4',
+//                     'question_tbl.question_option_5',
+//                     'question_tbl.question_option_6',
+//                     'question_tbl.question_option_7',
+//                     'question_tbl.question_option_8',
+//                     'question_tbl.question_option_9',
+//                     'question_tbl.question_option_10',
+//                     'question_tbl.question_option_11'
+//                 );
+//             $conditional_question = $conditional_question->join('question_tbl', 'question_tbl.id', '=', 'conditional_question_details_tbl.conditional_question_id');
+//             $conditional_question = $conditional_question->where('conditional_question_details_tbl.conditional_question_id',$id)->first();
 
-//    $conditional_question = $conditional_question->orderBy('conditional_question_details_tbl.id','DESC')->paginate(10);
-            $question = $conditional_question;
+// //    $conditional_question = $conditional_question->orderBy('conditional_question_details_tbl.id','DESC')->paginate(10);
+//             $question = $conditional_question;
 
 
-            return view('pages.tree_view',compact('question','new_div_id'));
+
+            $question = DB::table('campaign_flow_question_tbl as cfq')
+            ->leftJoin('question_tbl as qd', 'cfq.conditional_question_id', '=', 'qd.id')
+            ->select(
+                'cfq.*',
+                'qd.question_title',
+                'qd.question_description',
+                'qd.answer_type'
+            )
+            ->where('cfq.conditional_question_campaign_id',$campaign_id)
+            ->where('cfq.conditional_question_id',$request->question_id)
+            ->where('cfq.conditional_question_child',$request->option)
+            ->where('cfq.conditional_question_parent_id',$request->parent_id)
+            ->first();
+
+
+            return view('pages.question.ajax_tree_view',compact('question'));
 
         }
 

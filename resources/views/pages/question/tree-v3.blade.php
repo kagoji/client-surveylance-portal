@@ -99,22 +99,25 @@
         ul, #myUL {
             list-style-type: none;
         }
-        .tab-content{
+        /* .tab-content{
             position: relative;
             overflow: hidden;
-        }
+        } */
 
         #myUL {
             /* float: left; */
             margin: 0;
             padding: 0;
             width: 100%;
-            height: 500px;
+            /* height: 500px;
             overflow-x: scroll;
             overflow-y: scroll;
-            white-space: normal;
+            white-space: normal; */
             padding-top: 10px;
+            padding-left: 20px;
         }
+   
+
         .tree-step-menu-wrap button {
             float: left;
             padding: 10px 5px;
@@ -123,8 +126,11 @@
             color: #fff;
             background: #ce367f;
             border: 0;
-            border-radius: 5px;
+            border-radius: 0px;
             margin-left: 0;
+            position: absolute;
+            right: 20px;
+            top: 103px;
         }
         .caret {
             cursor: pointer;
@@ -161,7 +167,7 @@
 
         .caret-down::before {
             -ms-transform: rotate(90deg); /* IE 9 */
-            -webkit-transform: rotate(90deg); /* Safari */'
+            -webkit-transform: rotate(90deg); /* Safari */
         transform: rotate(90deg);
         }
 
@@ -197,7 +203,7 @@
         }
         #myUL li ul{
             padding: 5px 0 5px 40px !important;
-            width: 300px;
+            /* width: 300px; */
         }
 
 
@@ -254,7 +260,7 @@
                         @include('layouts.msg')
                             <!-- /.card-header -->
                             <div id="exTab3" class="container tab-menu clearfix">
-                            <ul  class="nav nav-pills question__btn clearfix">
+                            <!-- <ul  class="nav nav-pills question__btn clearfix">
                                 <li class="active">
                                     <a  href="#1b" data-toggle="tab">Question</a>
                                 </li>
@@ -265,7 +271,7 @@
                                     <a href="#3b" data-toggle="tab">Conditional Question Tree View</a>
                                 </li>
 
-                            </ul>
+                            </ul> -->
 
 
                                 <div class="card-body">
@@ -288,8 +294,9 @@
                                             @foreach($all_questions as $key => $question)
 
                                                 @if(!in_array($question->conditional_question_level,$exits_array))
-                                                    <li><span class="caret caret-down"></span>{{ $question->question_title }}<span></span></li>
-                                                            <ul class="nested active">
+                                                    <!-- <li><span class="caret caret-down"></span>{{ $question->question_title }}<span></span></li> -->
+                                                    <li><span class="caret caret-up"></span>{{ $question->question_title }}
+                                                            <ul class="nested">
                                                                 @if($question->answer_type != 'text' )
                                                                     @for($op = 1; $op <= 11; $op++) 
                                                                         @php 
@@ -300,8 +307,8 @@
                                                                             @if($question->$optionCol != -1)
                                                                                 <!-- <li><span class="caret">{{$question->$optionName}}</span></li> -->
 
-                                                                                <li><span class="caret" onclick="treeView('{{$question->conditional_question_id}}','{{$op}}','{{$question->$optionCol}}')"> {{$question->$optionName}} <span class="toggle">[+]</span></span>
-                                                                                    <ul class="nested">
+                                                                                <li><span class="caret" onclick="treeView('{{$question->conditional_question_id}}','{{$op}}','{{$question->$optionCol}}')"> {{$question->$optionName}} <span style="color: green; padding-left: 5px;">[+]</span></span>
+                                                                                    <ul class="nested ">
                                                                                         <li id="nest_tree_{{$question->conditional_question_id}}_{{$op}}_{{$question->$optionCol}}"></li>
                                                                     
                                                                                     </ul>
@@ -318,6 +325,7 @@
                                                                     <li>{{ $question->question_for_option_text }}</li>
                                                                 @endif
                                                             </ul>
+                                                        </li>
                                                     @php
                                                         $exits_array []= $question->conditional_question_level;
                                                         
@@ -325,29 +333,7 @@
                                                 @endif
                                             @endforeach
                                         
-                                            <li><span class="caret caret-down">আপনার প্রিয় মুভি ঘরানা কী?</span>
-                                                <ul class="nested active">
-                                                    <li><span class="caret" onclick="treeView(1647,78)">? রোম্যান্স</span>
-                                                        <ul class="nested">
-                                                            <li id="nest_tree_78"></li>
-                                        
-                                                        </ul>
-                                                    </li>
-                                                    <li><span class="caret" onclick="treeView(1647,194)">? কমেডি</span>
-                                                        <ul class="nested">
-                                                            <li id="nest_tree_194"></li>
-                                        
-                                                        </ul>
-                                                    </li>
-                                                    <li><span class="caret" onclick="treeView(1647,230)">?️ থ্রিলার</span>
-                                                        <ul class="nested">
-                                                            <li id="nest_tree_230"></li>
-                                        
-                                                        </ul>
-                                                    </li>
-                                        
-                                                </ul>
-                                            </li>
+                                            
                                         </ul>
                                         
                                         </div>
@@ -392,6 +378,7 @@
 
         function treeLoad() {
             var toggler = document.getElementsByClassName("caret");
+            //var toggler = document.getElementsByClassName("toggle");
             for (var i = 0; i < toggler.length; i++) {
                 toggler[i].addEventListener("click", function () {
                     this.parentElement.querySelector(".nested").classList.toggle("active");
@@ -404,29 +391,31 @@
 
     <script>
 
-        function treeView(id,ad_div_id) {
+        function treeView(parent_id,option,question_id) {
             // var div_id = $('#mydiv').data('myval');
-            var div_id = ad_div_id;
-            var new_div_id = div_id + 1;
+            //var div_id = ad_div_id;
+            //var new_div_id = div_id + 1;
             // $('#mydiv').data('myval', a);
             // alert(ad_div_id);
 
             let campaign_id = $('.campaign_id').val();
+          
 
             $.ajax({
                 url: '/campaign-design/'+campaign_id+'/tree-view/ajax',
                 type: "GET",
                 data: {
-                    id: id,
-                    div_id: new_div_id
+                    question_id: question_id,
+                    option: option,
+                    parent_id: parent_id,
                     // Add more key-value pairs as needed
                 },
                 success: function(data) {
                     console.log(data);
 
-                    $('#mydiv').data('myval', new_div_id);
+                    //$('#mydiv').data('myval', new_div_id);
 
-                    let main_div_id = '#nest_tree_' + ad_div_id;
+                    let main_div_id = '#nest_tree_' + `${parent_id}_${option}_${question_id}`;
                     $(main_div_id).html(data);
 
                     // treeLoad();
