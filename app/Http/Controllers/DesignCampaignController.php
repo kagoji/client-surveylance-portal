@@ -8,6 +8,7 @@ use App\Model\Utility;
 use App\Model\Question;
 use App\Model\CampaignFlow;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use App\Repositories\Interfaces\questionRepositoryInterface;
 
@@ -102,6 +103,7 @@ class DesignCampaignController extends Controller
     {
         try{
 
+            //dd($request->all());
             $now = date('Y-m-d H:i:s');
             $campaign_id = $request->campaign_id;
             $campaign_level = $request->campaign_level;
@@ -128,14 +130,16 @@ class DesignCampaignController extends Controller
                 if($request->$levelbranchAction==1){
                     //branchexits
                     //recursive way implement
+                    dd("[$key] with branch $campaign_id,$current_level,1,$levelQuestion_id");
                     System::CustomLogWritter('eventlog','flow_design_log',"[$key] with branch $campaign_id,$current_level,1,$levelQuestion_id");
-                    CampaignFlow::branchNodeInsert($request,$campaign_id,$current_level,1,$levelQuestion_id);
+                    CampaignFlow::branchNodeInsert($request,$campaign_id,$current_level,0,$levelQuestion_id);
                     
 
                 }else{
                     //no branch Level question Add
                     
-                    CampaignFlow::leafNodeInsert($campaign_id,$current_level,0,$levelQuestion_id);
+                    //CampaignFlow::leafNodeInsert($campaign_id,$current_level,0,$levelQuestion_id);
+                    CampaignFlow::leafNodeInsert($campaign_id,$current_level,0,$levelQuestion_id,0);
 
                     System::CustomLogWritter('eventlog','flow_design_log',"[$key] No branch $campaign_id,$current_level,1,$levelQuestion_id");
 
@@ -156,5 +160,85 @@ class DesignCampaignController extends Controller
         }
     }
      
+
+     /**
+     *  generate Campaign Tree view
+     *
+     * @param  [int] campaign_id
+     * @return [string] campaign_level
+     */
+
+     public function generateCampaignTreeview($campaign_id)
+     {
+        try{
+
+
+            $all_questions = DB::table('campaign_flow_question_tbl as cfq')
+            ->leftJoin('question_tbl as qd', 'cfq.conditional_question_id', '=', 'qd.id')
+            ->select(
+                'cfq.*',
+                'qd.question_title',
+                'qd.question_description',
+                'qd.answer_type'
+            )
+            ->where('cfq.conditional_question_campaign_id',$campaign_id)
+            ->orderBy('cfq.conditional_question_level')
+            ->orderBy('cfq.conditional_question_child')
+            ->get();
+        
+            
+                //dd($all_questions);
+            //return view('pages.question.tree-view', compact('groupedQuestions'));
+            return view('pages.question.tree-v3', compact('all_questions','campaign_id'));
+
+
+
+        }catch (\Exception $e) {
+
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return redirect('/404')->with('error_message', $message);
+        }
+     }
+
+    /**
+     *  generate Campaign Tree view
+     *
+     * @param  [int] campaign_id
+     * @return [string] campaign_level
+     */
+     public function generateCampaignTreeAjaxview($campaign_id,Request $request){
+
+        $id = $request->id;
+//        $div_id = $request->div_id;
+        $new_div_id = $request->div_id;
+
+            $conditional_question = DB::table('conditional_question_details_tbl')
+                ->select( 'conditional_question_details_tbl.*',
+                    'question_tbl.id AS original_question_id',
+                    'question_tbl.question_campaign_name',
+                    'question_tbl.question_title',
+                    'question_tbl.question_option_1',
+                    'question_tbl.question_option_2',
+                    'question_tbl.question_option_3',
+                    'question_tbl.question_option_4',
+                    'question_tbl.question_option_5',
+                    'question_tbl.question_option_6',
+                    'question_tbl.question_option_7',
+                    'question_tbl.question_option_8',
+                    'question_tbl.question_option_9',
+                    'question_tbl.question_option_10',
+                    'question_tbl.question_option_11'
+                );
+            $conditional_question = $conditional_question->join('question_tbl', 'question_tbl.id', '=', 'conditional_question_details_tbl.conditional_question_id');
+            $conditional_question = $conditional_question->where('conditional_question_details_tbl.conditional_question_id',$id)->first();
+
+//    $conditional_question = $conditional_question->orderBy('conditional_question_details_tbl.id','DESC')->paginate(10);
+            $question = $conditional_question;
+
+
+            return view('pages.tree_view',compact('question','new_div_id'));
+
+        }
 
 }
