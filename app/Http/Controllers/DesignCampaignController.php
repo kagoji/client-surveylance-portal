@@ -104,6 +104,7 @@ class DesignCampaignController extends Controller
         try{
 
             //dd($request->all());
+
             $now = date('Y-m-d H:i:s');
             $campaign_id = $request->campaign_id;
             $campaign_level = $request->campaign_level;
@@ -124,28 +125,30 @@ class DesignCampaignController extends Controller
                 $current_level = $brach_check_arr[2];
                 $current_branch = $brach_check_arr[3];
                 $current_option = $brach_check_arr[4];
+                //dd($brach_check_arr);
 
                 $levelbranchAction = $request->levelbranchAction[$key];
                 
                 if($request->$levelbranchAction==1){
                     //branchexits
                     //recursive way implement
-                    dd("[$key] with branch $campaign_id,$current_level,1,$levelQuestion_id");
-                    System::CustomLogWritter('eventlog','flow_design_log',"[$key] with branch $campaign_id,$current_level,1,$levelQuestion_id");
-                    CampaignFlow::branchNodeInsert($request,$campaign_id,$current_level,0,$levelQuestion_id);
+                 
+                    System::CustomLogWritter('eventlog','flow_design_log',"[$key] with branch campaign_id:$campaign_id,current_level:$current_level,branch:$current_branch,levelQuestion_id: $levelQuestion_id,parent_id:0,option:0");
+                    CampaignFlow::branchNodeInsert($request,$campaign_id,$current_level,$current_branch,$levelQuestion_id,0,0);
                     
 
                 }else{
                     //no branch Level question Add
-                    
+                    //dd($levelQuestion_id);
                     //CampaignFlow::leafNodeInsert($campaign_id,$current_level,0,$levelQuestion_id);
-                    CampaignFlow::leafNodeInsert($campaign_id,$current_level,0,$levelQuestion_id,0);
+                    System::CustomLogWritter('eventlog','flow_design_log',"[$key] No branch campaign_id:$campaign_id,current_level:$current_level,branch:0,levelQuestion_id: $levelQuestion_id,parent_id:0,option:0");
+                    CampaignFlow::leafNodeInsert($campaign_id,$current_level,0,$levelQuestion_id,0,0);
 
-                    System::CustomLogWritter('eventlog','flow_design_log',"[$key] No branch $campaign_id,$current_level,1,$levelQuestion_id");
+                    
 
                 }
 
-
+                
 
             }
 
