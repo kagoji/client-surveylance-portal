@@ -139,7 +139,6 @@ class DesignCampaignController extends Controller
 
                 }else{
                     //no branch Level question Add
-                    //dd($levelQuestion_id);
                     //CampaignFlow::leafNodeInsert($campaign_id,$current_level,0,$levelQuestion_id);
                     System::CustomLogWritter('eventlog','flow_design_log',"[$key] No branch campaign_id:$campaign_id,current_level:$current_level,branch:0,levelQuestion_id: $levelQuestion_id,parent_id:0,option:0");
                     CampaignFlow::leafNodeInsert($campaign_id,$current_level,0,$levelQuestion_id,0,0);
@@ -189,9 +188,6 @@ class DesignCampaignController extends Controller
             ->orderBy('cfq.conditional_question_child')
             ->get();
         
-            
-                //dd($all_questions);
-            //return view('pages.question.tree-view', compact('groupedQuestions'));
             return view('pages.question.tree-v3', compact('all_questions','campaign_id'));
 
 
@@ -212,33 +208,6 @@ class DesignCampaignController extends Controller
      */
      public function generateCampaignTreeAjaxview($campaign_id,Request $request){
 
-//         $id = $request->id;
-// //        $div_id = $request->div_id;
-//         $new_div_id = $request->div_id;
-
-//             $conditional_question = DB::table('conditional_question_details_tbl')
-//                 ->select( 'conditional_question_details_tbl.*',
-//                     'question_tbl.id AS original_question_id',
-//                     'question_tbl.question_campaign_name',
-//                     'question_tbl.question_title',
-//                     'question_tbl.question_option_1',
-//                     'question_tbl.question_option_2',
-//                     'question_tbl.question_option_3',
-//                     'question_tbl.question_option_4',
-//                     'question_tbl.question_option_5',
-//                     'question_tbl.question_option_6',
-//                     'question_tbl.question_option_7',
-//                     'question_tbl.question_option_8',
-//                     'question_tbl.question_option_9',
-//                     'question_tbl.question_option_10',
-//                     'question_tbl.question_option_11'
-//                 );
-//             $conditional_question = $conditional_question->join('question_tbl', 'question_tbl.id', '=', 'conditional_question_details_tbl.conditional_question_id');
-//             $conditional_question = $conditional_question->where('conditional_question_details_tbl.conditional_question_id',$id)->first();
-
-// //    $conditional_question = $conditional_question->orderBy('conditional_question_details_tbl.id','DESC')->paginate(10);
-//             $question = $conditional_question;
-
 
 
             $question = DB::table('campaign_flow_question_tbl as cfq')
@@ -258,6 +227,8 @@ class DesignCampaignController extends Controller
 
             return view('pages.question.ajax_tree_view',compact('question'));
 
-        }
+    }
+
+    
 
 }

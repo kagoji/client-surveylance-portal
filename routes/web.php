@@ -87,7 +87,7 @@ Route::group(['middleware' => ['auth']], function() {
 
 
     //campaign
-    Route::resource('/campaign', 'campaignController')->name('*','/campaign');
+    //Route::resource('/campaign', 'campaignController')->name('*','/campaign');
     Route::get('/campaign-create', 'campaignController@campaignCreateType')->name('campaign-create');
     Route::post('/campaign-store', 'campaignController@storeCampaign')->name('campaign-store');
     Route::get('/campaign-search', 'campaignController@searchCampaign')->name('campaign-search');
@@ -96,6 +96,8 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/campaign/excel/{campaign_id}',array('as'=>'Campaign Excel' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@CampaignExcelReport'));
     ##Postcode for Campaign
     Route::get('/get-zip-code-by-district/{district}','campaignController@getZipCodeByDistrict');
+
+    
 
 
     //question
@@ -176,6 +178,28 @@ Route::group(['middleware' => ['auth']], function() {
     Route::post('/purchase-opinion-store', 'promotionPlaneController@storePurchaseOpinion')->name('purchase-opinion-store');
     Route::post('/purchase-broadcast-store', 'promotionPlaneController@storePurchaseBroadcast')->name('purchase-broadcast-store');
     Route::delete('/promotion-delete/{id}', 'promotionPlaneController@promotionDelete')->name('promotion-delete');
+
+
+    #######################V2#################################
+    Route::get('/campaign', 'CampaignV2Controller@index')->name('campaign');
+    Route::get('/campaign-build', 'CampaignV2Controller@campaignCreate')->name('campaign-build');
+    Route::post('/campaign-build', 'CampaignV2Controller@campaignStore')->name('campaign-build');
+    Route::get('/campaign-build/{campaign_id}/question/add', 'CampaignV2Controller@campaignQuestionCreate')->name('campaign-question-create');
+    Route::post('/campaign-build/{campaign_id}/question/add', 'CampaignV2Controller@campaignQuestionStore')->name('campaign-question-create');
+    Route::get('/campaign-build/{campaign_id}/question/list', 'CampaignV2Controller@campaignQuestionList')->name('campaign-question-list');
+
+    Route::get('/campaign-build/{campaign_id}/question/{question_id}/edit', 'CampaignV2Controller@campaignQuestionEdit')->name('campaign-question-edit');
+    Route::post('/campaign-build/{campaign_id}/question/{question_id}/edit', 'CampaignV2Controller@campaignQuestionUpdate')->name('campaign-question-update');
+
+    #Flow-design
+    Route::get('/campaign-build/{campaign_id}/flow-design', 'CampaignV2Controller@generateCampaignDesing')->name('campaign-flow-design');
+    Route::post('/campaign-build/{campaign_id}/flow-design', 'CampaignV2Controller@designCampaignFlowSubmit')->name('campaign-flow-design-submit');
+
+    Route::get('/campaign-build/{campaign_id}/{question_id}/{level}/{branch}/{option}/question', 'CampaignV2Controller@generateBranchingOption')->name('campaign-designing-ajax');
+
+    #Treeview
+    Route::get('/campaign-build/{campaign_id}/tree-view', 'CampaignV2Controller@generateCampaignTreeview')->name('campaign-build-tree-view');
+    Route::get('/campaign-build/{campaign_id}/tree-view/ajax', 'CampaignV2Controller@generateCampaignTreeAjaxview')->name('campaign-build-tree-view-ajax');
 
 
     //Generalize with branch question $campaign_id,$question_id,$level,$branch,$option

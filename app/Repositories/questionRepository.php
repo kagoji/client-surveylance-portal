@@ -10,9 +10,10 @@ namespace App\Repositories;
 use DB;
 use Auth;
 use Request;
+use Exception;
 use App\Model\Campaign;
-use App\Model\Question;
 //use App\Repositories\Request;
+use App\Model\Question;
 use Illuminate\Support\Facades\Session;
 use App\Repositories\Interfaces\questionRepositoryInterface;
 
@@ -52,40 +53,7 @@ class questionRepository implements questionRepositoryInterface
             }
             $file_name = isset($new_file)?$new_file:'';
 
-            if($request->hasFile('question_option_1_image')) {
-                $question_option_1_image = $this->imageUpload($request,'question_option_1_image');
-            }
-            if($request->hasFile('question_option_2_image')) {
-                $question_option_2_image = $this->imageUpload($request,'question_option_2_image');
-            }
-            if($request->hasFile('question_option_3_image')) {
-                $question_option_3_image = $this->imageUpload($request,'question_option_3_image');
-            }
-            if($request->hasFile('question_option_4_image')) {
-                $question_option_4_image = $this->imageUpload($request,'question_option_4_image');
-            }
-            if($request->hasFile('question_option_5_image')) {
-                $question_option_5_image = $this->imageUpload($request,'question_option_5_image');
-            }
-            if($request->hasFile('question_option_6_image')) {
-                $question_option_6_image = $this->imageUpload($request,'question_option_6_image');
-            }
-            if($request->hasFile('question_option_7_image')) {
-                $question_option_7_image = $this->imageUpload($request,'question_option_7_image');
-            }
-            if($request->hasFile('question_option_8_image')) {
-                $question_option_8_image = $this->imageUpload($request,'question_option_8_image');
-            }
-            if($request->hasFile('question_option_9_image')) {
-                $question_option_9_image = $this->imageUpload($request,'question_option_9_image');
-            }
-            if($request->hasFile('question_option_10_image')) {
-                $question_option_10_image = $this->imageUpload($request,'question_option_10_image');
-            }
-            if($request->hasFile('question_option_11_image')) {
-                $question_option_11_image = $this->imageUpload($request,'question_option_11_image');
-            }
-
+            
             if ($request->answer_type=='checkbox'){
                 $answerType = 'mcq';
                 $questionType = 'multi';
@@ -94,11 +62,7 @@ class questionRepository implements questionRepositoryInterface
                 $questionType = 'single';
             }
 
-//            echo $answerType . $questionType;exit;
-
-
-//            return $question_option_1_image;
-
+            #Questioninsert
             $question = new Question();
             $question->question_campaign_name = $request->question_campaign_name;
             $question->question_campaign_id = $request->question_campaign_id;
@@ -107,28 +71,19 @@ class questionRepository implements questionRepositoryInterface
             $question->question_title = $request->question_title;
             $question->question_points = $request->question_points;
             $question->question_position = $ques_position;
-            $question->question_option_1 = isset($request->question_option_1)?$request->question_option_1:'';
-            $question->question_option_2 = isset($request->question_option_2)?$request->question_option_2:'';
-            $question->question_option_3 = isset($request->question_option_3)?$request->question_option_3:'';
-            $question->question_option_4 = isset($request->question_option_4)?$request->question_option_4:'';
-            $question->question_option_5 = isset($request->question_option_5)?$request->question_option_5:'';
-            $question->question_option_6 = isset($request->question_option_6)?$request->question_option_6:'';
-            $question->question_option_7 = isset($request->question_option_7)?$request->question_option_7:'';
-            $question->question_option_8 = isset($request->question_option_8)?$request->question_option_8:'';
-            $question->question_option_9 = isset($request->question_option_9)?$request->question_option_9:'';
-            $question->question_option_10 = isset($request->question_option_10)?$request->question_option_10:'';
-            $question->question_option_11 = isset($request->question_option_11)?$request->question_option_11:'';
-            $question->question_option_1_image = isset($question_option_1_image)?$question_option_1_image:'';
-            $question->question_option_2_image = isset($question_option_2_image)?$question_option_2_image:'';
-            $question->question_option_3_image = isset($question_option_3_image)?$question_option_3_image:'';
-            $question->question_option_4_image = isset($question_option_4_image)?$question_option_4_image:'';
-            $question->question_option_5_image = isset($question_option_5_image)?$question_option_5_image:'';
-            $question->question_option_6_image = isset($question_option_6_image)?$question_option_6_image:'';
-            $question->question_option_7_image = isset($question_option_7_image)?$question_option_7_image:'';
-            $question->question_option_8_image = isset($question_option_8_image)?$question_option_8_image:'';
-            $question->question_option_9_image = isset($question_option_9_image)?$question_option_9_image:'';
-            $question->question_option_10_image = isset($question_option_10_image)?$question_option_10_image:'';
-            $question->question_option_11_image = isset($question_option_11_image)?$question_option_11_image:'';
+            for ($op = 1; $op <= 11; $op++) {
+
+                $options = 'question_option_'.$op;
+                $options_image = 'question_option_'.$op.'_image';
+                #Image_option_check
+                if($request->hasFile($options_image)) {
+                    $question->$options_image = $this->imageUpload($request,$options_image);
+                }
+                #option_check
+                if (isset($request->$options) && !empty($request->$options)) {
+                    $question->$options =$request->$options;
+                }
+            }
             $question->is_nps = isset($request->is_nps)?$request->is_nps:0;
             $question->is_ces = isset($request->is_ces)?$request->is_ces:0;
             $question->is_csat = isset($request->is_csat)?$request->is_csat:0;
@@ -138,7 +93,9 @@ class questionRepository implements questionRepositoryInterface
             \App\Model\Campaign::SurveyPortalCacheClear();
             return $question;
         } catch (Exception $e) {
-            echo 'Caught exception: ', $e->getMessage(), "\n";
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return false;
         }
     }
 
@@ -276,39 +233,7 @@ class questionRepository implements questionRepositoryInterface
             }
             $file_name = isset($new_file)?$new_file:'';
 
-            if($request->hasFile('question_option_1_image')) {
-                $question_option_1_image = $this->imageUpload($request,'question_option_1_image');
-            }
-            if($request->hasFile('question_option_2_image')) {
-                $question_option_2_image = $this->imageUpload($request,'question_option_2_image');
-            }
-            if($request->hasFile('question_option_3_image')) {
-                $question_option_3_image = $this->imageUpload($request,'question_option_3_image');
-            }
-            if($request->hasFile('question_option_4_image')) {
-                $question_option_4_image = $this->imageUpload($request,'question_option_4_image');
-            }
-            if($request->hasFile('question_option_5_image')) {
-                $question_option_5_image = $this->imageUpload($request,'question_option_5_image');
-            }
-            if($request->hasFile('question_option_6_image')) {
-                $question_option_6_image = $this->imageUpload($request,'question_option_6_image');
-            }
-            if($request->hasFile('question_option_7_image')) {
-                $question_option_7_image = $this->imageUpload($request,'question_option_7_image');
-            }
-            if($request->hasFile('question_option_8_image')) {
-                $question_option_8_image = $this->imageUpload($request,'question_option_8_image');
-            }
-            if($request->hasFile('question_option_9_image')) {
-                $question_option_9_image = $this->imageUpload($request,'question_option_9_image');
-            }
-            if($request->hasFile('question_option_10_image')) {
-                $question_option_10_image = $this->imageUpload($request,'question_option_10_image');
-            }
-            if($request->hasFile('question_option_11_image')) {
-                $question_option_11_image = $this->imageUpload($request,'question_option_11_image');
-            }
+ 
 
             if ($request->answer_type=='checkbox'){
                 $answerType = 'mcq';
@@ -318,7 +243,7 @@ class questionRepository implements questionRepositoryInterface
                 $questionType = 'single';
             }
 
-            $question = new Question();
+    
             $question = Question::find($id);
             $question->question_campaign_name = $request->question_campaign_name;
             $question->question_campaign_id = $request->question_campaign_id;
@@ -327,53 +252,25 @@ class questionRepository implements questionRepositoryInterface
             $question->question_title = $request->question_title;
             $question->question_points = $request->question_points;
             $question->question_position = $request->question_position;
-            $question->question_option_1 = isset($request->question_option_1)?$request->question_option_1:'';
-            $question->question_option_2 = isset($request->question_option_2)?$request->question_option_2:'';
-            $question->question_option_3 = isset($request->question_option_3)?$request->question_option_3:'';
-            $question->question_option_4 = isset($request->question_option_4)?$request->question_option_4:'';
-            $question->question_option_5 = isset($request->question_option_5)?$request->question_option_5:'';
-            $question->question_option_6 = isset($request->question_option_6)?$request->question_option_6:'';
-            $question->question_option_7 = isset($request->question_option_7)?$request->question_option_7:'';
-            $question->question_option_8 = isset($request->question_option_8)?$request->question_option_8:'';
-            $question->question_option_9 = isset($request->question_option_9)?$request->question_option_9:'';
-            $question->question_option_10 = isset($request->question_option_10)?$request->question_option_10:'';
-            $question->question_option_11 = isset($request->question_option_11)?$request->question_option_11:'';
-            if($request->hasFile('question_option_1_image')) {
-                $question->question_option_1_image = isset($question_option_1_image) ? $question_option_1_image : '';
-            }
-                if($request->hasFile('question_option_2_image')) {
-                    $question->question_option_2_image = isset($question_option_2_image) ? $question_option_2_image : '';
+
+            for ($op = 1; $op <= 11; $op++) {
+
+                $options = 'question_option_'.$op;
+                $options_image = 'question_option_'.$op.'_image';
+                #Image_option_check
+                if($request->hasFile($options_image)) {
+                    $question->$options_image = $this->imageUpload($request,$options_image);
                 }
-                    if($request->hasFile('question_option_3_image')) {
-                        $question->question_option_3_image = isset($question_option_3_image) ? $question_option_3_image : '';
-                    }
-                        if($request->hasFile('question_option_4_image')) {
-                            $question->question_option_4_image = isset($question_option_4_image) ? $question_option_4_image : '';
-                        }
-                            if($request->hasFile('question_option_5_image')) {
-                                $question->question_option_5_image = isset($question_option_5_image) ? $question_option_5_image : '';
-                            }
-                                if($request->hasFile('question_option_6_image')) {
-                                    $question->question_option_6_image = isset($question_option_6_image) ? $question_option_6_image : '';
-                                }
-                                    if($request->hasFile('question_option_7_image')) {
-                                        $question->question_option_7_image = isset($question_option_7_image) ? $question_option_7_image : '';
-                                    }
-                                        if($request->hasFile('question_option_8_image')) {
-                                            $question->question_option_8_image = isset($question_option_8_image) ? $question_option_8_image : '';
-                                        }
-                                            if($request->hasFile('question_option_9_image')) {
-                                                $question->question_option_9_image = isset($question_option_9_image) ? $question_option_9_image : '';
-                                            }
-                                                if($request->hasFile('question_option_10_image')) {
-                                                    $question->question_option_10_image = isset($question_option_10_image) ? $question_option_10_image : '';
-                                                }
-                                                    if($request->hasFile('question_option_11_image')) {
-                                                        $question->question_option_11_image = isset($question_option_11_image) ? $question_option_11_image : '';
-                                                    }
-            $question->is_nps = isset($request->is_nps)?$request->is_nps:0;
-            $question->is_ces = isset($request->is_ces)?$request->is_ces:0;
-            $question->is_csat = isset($request->is_csat)?$request->is_csat:0;
+                #option_check
+                if (isset($request->$options) && !empty($request->$options)) {
+                    $question->$options =$request->$options;
+                }
+            }
+                                               
+            $question->is_nps = $request->is_nps ?? 0;
+            $question->is_ces = $request->is_ces ?? 0;
+            $question->is_csat = $request->is_csat ?? 0;
+
             if($request->hasFile('question_image')) {
                 $question->question_image = $file_name;
             }
@@ -382,7 +279,9 @@ class questionRepository implements questionRepositoryInterface
             \App\Model\Campaign::SurveyPortalCacheClear();
             return $question;
         } catch (Exception $e) {
-            echo 'Caught exception: ', $e->getMessage(), "\n";
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return false;
         }
     }
 
@@ -395,12 +294,16 @@ class questionRepository implements questionRepositoryInterface
     public function questionEditSession($id){
         $question_array = Session::get('question_array')== null?0:Session::get('question_array');
         $last_question = Session::get('last_question')== null?0:Session::get('last_question');
-        $key = array_search($id, $question_array);
 
-        if($key!=0){
-            session()->forget('last_question');
-            Session::push('last_question',$question_array[$key-1]);
+        if(is_array($question_array)){
+            $key = array_search($id, $question_array);
+
+            if($key!=0){
+                session()->forget('last_question');
+                Session::push('last_question',$question_array[$key-1]);
+            }
         }
+        
     }
 
     public function activeQuestion($id,$current_status){

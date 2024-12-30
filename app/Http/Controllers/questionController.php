@@ -431,7 +431,7 @@ class questionController extends Controller
 
             $user = Auth::user();
             $campaigns = Campaign::where('campaign_requester_id',$user->id)->orderBy('campaign_name','ASC')->get();
-            $questions = $this->question->getCampaignQuestionList($id);
+            $questions = $this->question->getCampaignQuestionListByCampaign($id);
             $campaign_id = $id;
 
             return view('pages.question.campaign_question', compact('questions','campaigns','campaign_id'));

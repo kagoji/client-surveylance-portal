@@ -9,13 +9,14 @@
 namespace App\Repositories;
 
 
-use App\Repositories\Interfaces\campaignRepositoryInterface;
-use App\Model\Campaign;
-use Auth;
-use Intervention\Image\Facades\Image;
-use Validator;
 use DB;
+use Auth;
+use Exception;
+use Validator;
+use App\Model\Campaign;
 use Illuminate\Support\Facades\File;
+use Intervention\Image\Facades\Image;
+use App\Repositories\Interfaces\campaignRepositoryInterface;
 
 class campaignRepository implements campaignRepositoryInterface
 {
@@ -58,7 +59,6 @@ class campaignRepository implements campaignRepositoryInterface
 
     public function saveCampaign($request)
     {
-        // TODO: Implement saveCampaign() method.
         try {
             $user = Auth::user();
             if($request->hasFile('campaign_image')) {
@@ -76,21 +76,8 @@ class campaignRepository implements campaignRepositoryInterface
                 $file_path = $hostwithHttp.'/common/campaign_uploads/'.$fileName;
                 $img = Image::make($image->path());
                 $img->resize(440, 280)->save($destinationPath.'/'.$fileName);
-
-
-//                $file = $request->file('campaign_image');
-//                $fileName = time() . '.' . $file->extension();
-//                $hostwithHttp = request()->getSchemeAndHttpHost();
-//                $path = '/common/campaign_uploads/';
-//                $file_path = $hostwithHttp.'/common/campaign_uploads/'.$fileName;
-////        $fileName = time().'.'.$request->dis_file->getClientOriginalName();
-//                $file->move(public_path($path), $fileName);
             }
             $file_name = isset($file_path)?$file_path:'';
-
-//            $district = isset($request->campaign_zone)?DB::table('districts')->whereIn('id',$request->campaign_zone)->pluck('district_name')->toArray():'';
-
-
             $campaign = new Campaign();
             $campaign->campaign_title = $request->campaign_title;
             $campaign->campaign_name = $request->campaign_title;
@@ -107,14 +94,11 @@ class campaignRepository implements campaignRepositoryInterface
             $campaign->campaign_num_of_days = $request->campaign_num_of_days;
             $campaign->campaign_total_cost = $request->campaign_total_cost;
             $campaign->campaign_for = $request->campaign_for;
-//            $campaign->target_user_type = $request->target_user_type;
             $campaign->target_user_type = 1;
             $campaign->campaign_target_user = $request->campaign_target_user;
             $campaign->campaign_physical_prize = $request->campaign_physical_prize;
-//            $campaign->campaign_zone = $request->campaign_zone;
             $campaign->campaign_zone = isset($request->campaign_zone)?implode(",", $request->campaign_zone):'';
             $campaign->campaign_postcode = isset($request->campaign_postcode)?implode(",", $request->campaign_postcode):'';
-//            $campaign->campaign_total_num_of_zone = $request->campaign_total_num_of_zone;
             $campaign->campaign_total_num_of_zone = isset($request->campaign_zone)?count($request->campaign_zone):0;
             $campaign->is_conditional_question = isset($request->is_conditional_question)?$request->is_conditional_question:0;
             $campaign->is_paid_campaign = isset($request->is_paid_campaign)?$request->is_paid_campaign:0;
@@ -132,7 +116,9 @@ class campaignRepository implements campaignRepositoryInterface
             \App\Model\Campaign::SurveyPortalCacheClear();
             return $campaign;
         } catch (Exception $e) {
-            echo 'Caught exception: ', $e->getMessage(), "\n";
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return $e->getMessage();
         }
     }
 
