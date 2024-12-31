@@ -88,7 +88,7 @@ Route::group(['middleware' => ['auth']], function() {
 
     //campaign
     //Route::resource('/campaign', 'campaignController')->name('*','/campaign');
-    Route::get('/campaign-create', 'campaignController@campaignCreateType')->name('campaign-create');
+    //Route::get('/campaign-create', 'campaignController@campaignCreateType')->name('campaign-create');
     Route::post('/campaign-store', 'campaignController@storeCampaign')->name('campaign-store');
     Route::get('/campaign-search', 'campaignController@searchCampaign')->name('campaign-search');
     Route::get('/view-question-modal/{id}', 'campaignController@demoQuestionModal')->name('view-question-modal');
@@ -181,7 +181,12 @@ Route::group(['middleware' => ['auth']], function() {
 
 
     #######################V2#################################
+    #CampaignLanding Page
     Route::get('/campaign', 'CampaignV2Controller@index')->name('campaign');
+    
+    #Campaigncreate Option Page
+    Route::get('/campaign-create', 'CampaignV2Controller@campaignCreatOptionPage')->name('campaign-create');
+
     Route::get('/campaign-build', 'CampaignV2Controller@campaignCreate')->name('campaign-build');
     Route::post('/campaign-build', 'CampaignV2Controller@campaignStore')->name('campaign-build');
     Route::get('/campaign-build/{campaign_id}/question/add', 'CampaignV2Controller@campaignQuestionCreate')->name('campaign-question-create');

@@ -81,7 +81,7 @@
                 </div>
                 <div class="row createSurveyRow justify-content-center">
                     <div class="col-md-4 col-sm-6 col-xs-12 createSurveyCol">
-                        <a href="/campaign/create">
+                        <a href="{{route('campaign-build')}}">
                             <div class="createSurveySingleItem" data-toggle="modal" data-target="#modal-primary">
                                 <div class="itemInner">
                                     <div class="itemIcon">

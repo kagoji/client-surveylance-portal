@@ -32,6 +32,13 @@ class CampaignV2Controller extends Controller
         $this->question = $question;
     }
 
+    /**
+     * Campaign List Page
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+
     public function index()
     {
         try{
@@ -44,6 +51,18 @@ class CampaignV2Controller extends Controller
             \App\System::ErrorLogWrite($message);
             return back()->with('error_msg', $message);
         }
+    }
+
+    /**
+     * campaignCreateType
+     * 
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function campaignCreatOptionPage()
+    {
+        return view('pages/campaign-v2/index');
     }
 
     /**

@@ -101,7 +101,7 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="createBtnItemWrap d-flex align-items-center justify-content-end nh-background" style="display: inline-block">
-                                        <a href="{{route('campaign-build')}}"><button class="btn custom-btn  float-right"><b>+</b> CREATE NEW CAMPAIGN</button></a>
+                                        <a href="{{route('campaign-create')}}"><button class="btn custom-btn  float-right"><b>+</b> CREATE NEW CAMPAIGN</button></a>
                                       
                                     </div>
 
