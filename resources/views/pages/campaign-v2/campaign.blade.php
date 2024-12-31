@@ -135,7 +135,7 @@
                                         <tr>
                                             <td>{{ $campaigns->firstItem() + $key }}</td>
                                             {{--<td>{{$campaign->campaign_name}}</td>--}}
-                                            <td><span style="color: #CE367F"><a href="/campaign-question-list/campaign/{{$campaign->id}}">{{$campaign->campaign_title}}</a></span><br>{{date("F j, Y, g:i a",strtotime($campaign->created_at))}}</td>
+                                            <td><span style="color: #CE367F"><a href="{{route('campaign-question-list',$campaign->id)}}">{{$campaign->campaign_title}}</a></span><br>{{date("F j, Y, g:i a",strtotime($campaign->created_at))}}</td>
                                             <td>{{$campaign->getCategory->category_name??''}}</td>
                                             <td>{{date("d/m/Y", strtotime($campaign->campaign_start_date))}}</td>
                                             <td>{{date("d/m/Y", strtotime($campaign->campaign_end_date))}}</td>
@@ -168,19 +168,19 @@
                                                         </a>
                                                         <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
                                                             @if($campaign->campaign_status==0)
-                                                            <a href="/campaign/{{$campaign->id}}/edit" class="dropdown-item">
+                                                            <a href="{{route('campaign-edit',$campaign->id)}}" class="dropdown-item">
                                                                 <i class="fa fa-edit"></i> Edit
                                                             </a>
                                                             @endif
                                                             <div class="dropdown-divider"></div>
 
                                                             @if($campaign->campaign_status == 1)
-                                                            <a class="dropdown-item" style="cursor: pointer" onclick="return publishbox('{{$campaign->id}}?active=1','You Want To Unpublish!')" title="Click for Unpublish">
-                                                                <i class="fa fa-unlock"></i> UnPublish
+                                                            <a class="dropdown-item" style="cursor: pointer" onclick="return publishbox('{{$campaign->id}}','1','You Want To Unpublish!')" title="Click for Unpublish">
+                                                                <i class="fa fa-lock"></i> UnPublish
                                                             </a>
                                                             @else
-                                                            <a class="dropdown-item" style="cursor: pointer" onclick="return publishbox('{{$campaign->id}}?active=0','You Want To Publish!')" title="Click for Publish">
-                                                                <i class="fa fa-lock"></i> Published
+                                                            <a class="dropdown-item" style="cursor: pointer" onclick="return publishbox('{{$campaign->id}}','0','You Want To Publish!')" title="Click for Publish">
+                                                                <i class="fa fa-unlock"></i> Published
                                                             </a>
                                                             @endif
 
@@ -278,6 +278,8 @@
     </div>
 </div>
 
+<input type="hidden" class="site_url" value="{{url('/')}}" />
+
 @endsection
 
 @section('js')
@@ -290,8 +292,10 @@
     }
     function getQuestion(id) {
         // alert(id)
+        var site_url = $('.site_url').val();
+        var request_url = `${site_url}/campaign/view-question-modal/${id}/ajax`;
         $.ajax({
-            url: '/view-question-modal/'+id,
+            url: request_url,
             type: "GET",
             success: function(data) {
                 console.log(data);
@@ -339,7 +343,11 @@
     };
     // });
 
-    function publishbox(url, msg) {
+    function publishbox(campaign_id,status,msg) {
+
+        var site_url = $('.site_url').val();
+        var request_url = `${site_url}/campaign/${campaign_id}/publish-status/${status}`;
+        console.log(request_url);
         swal({
             title: "Are you sure?",
             text: msg,
@@ -356,7 +364,7 @@
                 //     text: 'Candidates are successfully shortlisted!',
                 //     icon: 'success'
                 // }).then(function () {
-                window.location = "/campaign/" + url;
+                window.location = request_url;
                 // });
             } else {
 

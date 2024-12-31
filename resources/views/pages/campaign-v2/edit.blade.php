@@ -117,10 +117,10 @@
 
                         <!-- /.card-header -->
                             <div class="card-body">
-                                <form id="campaign_data" action="/campaign/{{$campaign->id}}" method="post" enctype="multipart/form-data">
+                                <form id="campaign_data" action="{{route('campaign-edit',$campaign->id)}}" method="post" enctype="multipart/form-data">
                                     <div class="modal-body">
                                         {!! csrf_field() !!}
-                                        {{ method_field('PUT') }}
+                                      
                                         <input type="hidden" name="campaign_id" value="{{$campaign->id}}">
 
 
