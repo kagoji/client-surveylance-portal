@@ -163,7 +163,7 @@
                             <div class="card-footer clearfix">
                                 {{ $questions->links() }}
                                 
-                                <div class="btn float-right">
+                                <div class="btn float-right right-btn">
                                     <a href="{{route('campaign-flow-design',$campaign_id)}}"><button type="button" class="btn custom-btn float-right">Next</button></a>
                                 </div>
                                 

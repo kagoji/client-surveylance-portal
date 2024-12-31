@@ -55,6 +55,37 @@
                             <li class="active">
                                 <span><a>{{$step}}</a></span>
                                 <a>
+                                    <p><span></span></p>
+                                </a>
+                            </li>
+                            @php
+                                $active=0;
+                            @endphp
+                        @else
+                            <li class="{{$active==1?'completed':''}}">
+                                <span><a>{{$step}}</a></span>
+                                <a>
+                                    <p><span></span></p>
+                                </a>
+                            </li>
+                        @endif
+                    @else
+                        <li class="{{$key==0?'active':''}}">
+                            <span><a>{{$step}}</a></span>
+                            <a>
+                                <p><span></span></p>
+                            </a>
+                        </li>
+                    @endif
+                @endforeach
+
+
+                <!-- @foreach($step_array as $key => $step)
+                    @if($exits==1)
+                        @if($step_name==$step)
+                            <li class="active">
+                                <span><a>{{$step}}</a></span>
+                                <a>
                                     <svg class="icon icon-left">
                                         <use xlink:href="#icon-left"></use>
                                     </svg>
@@ -83,7 +114,7 @@
                             </a>
                         </li>
                     @endif
-                @endforeach
+                @endforeach -->
        
             <!-- <li class="completed">
                 <span><a>Campaign Create</a></span>

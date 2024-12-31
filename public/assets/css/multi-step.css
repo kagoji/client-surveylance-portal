@@ -130,9 +130,33 @@ a {
     justify-content: center;
     align-items: center;
     overflow: hidden;
-    height: 48px
+    height: 54px
 }
-
+.step-wrapper li>a > p{
+    
+}
+.step-wrapper li>a > p:after{
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 50%;
+    height: 10px;
+    background: #ddd;
+}
+.step-wrapper li:first-child > a > p:after{
+    content: none;
+}
+.step-wrapper li:last-child > a > p:before{
+    content: none;
+}
+.step-wrapper li>a > p:before{
+    content: '';
+    position: absolute;
+    right: 0;
+    width: 50%;
+    height: 10px;
+    background: #ddd;
+}
 .step-wrapper li:first-of-type>a {
     padding-left: 40px;
 }
@@ -140,7 +164,19 @@ a {
 .step-wrapper li:last-of-type>a {
     padding-right: 40px;
 }
-
+.step-wrapper li>a > p span {
+    display: inline-block;
+    vertical-align: baseline;
+    width: 50px;
+    height: 50px;
+    background: #ddd;
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    border-radius: 50%;
+    top: 50%;
+    /* box-shadow: 5px 5px 24px 0px rgba(0, 0, 0, 0.2); */
+}
 .step-wrapper li>a svg {
     height: 48px;
     min-height: 48px;
@@ -177,4 +213,15 @@ a.button {
 a.button span {
     color: #fff;
     font-size: 16px;
+}
+.btn.pull-left{
+    padding-left: 0;
+    padding-bottom: 15px;
+}
+.btn.text-right{
+    padding-right: 0;
+    padding-bottom: 15px;
+}
+.right-btn{
+    margin-right: -5px !important;
 }
