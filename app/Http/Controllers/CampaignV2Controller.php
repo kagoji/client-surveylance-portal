@@ -30,6 +30,11 @@ class CampaignV2Controller extends Controller
         Session::push('url','/campaign');
         $this->campaign = $campaignRepository;
         $this->question = $question;
+
+        $this->page_title = \Request::route()->getName();
+        $description = \Request::route()->getAction();
+        $this->page_desc = isset($description['desc']) ? $description['desc'] : $this->page_title;
+        System::AccessLogWrite();
     }
 
     /**
@@ -524,24 +529,114 @@ class CampaignV2Controller extends Controller
 
 
     /**
+     * campaignEditPage
+     * 
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function campaignEditPage($campaign_id)
+    {
+
+        try{
+            $user = Auth::user();
+            $categorys = Category::where('category_status',1)->get();
+            $campaign = Campaign::where('id',$campaign_id)->first();
+            $districts = DB::table('districts')->orderBy('district_name')->get();
+            if($user->id != $campaign->campaign_requester_id){
+                return back()->with('error_msg', 'Invalid Campaign!');
+            }
+            $postcodes = Postcode::all();
+            return view('pages/campaign-v2/edit',compact('categorys','campaign','districts','postcodes'));
+
+        }catch (\Exception $e) {
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return redirect(route('campaign'));
+        }
+    }
+
+    /**
+     * campaignUpdateStore
+     * 
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function campaignUpdateStore(CampaginCreateRequest $request, $campaign_id)
+    {
+        try{
+        
+            $success = $this->campaign->updateCampaignDetail($request);
+            return redirect(route('campaign-edit',$campaign_id))->with('success', 'Campaign Updated Successfully!');
+        }catch (\Exception $e) {
+            //dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return redirect(route('campaign'));
+        }
+    }
+
+    /**
+     * campaignQuestionModal
+     * 
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+
+    public function campaignQuestionModal($campaign_id){
+
+        $demo_question_list = DB::table('question_tbl')->where('question_campaign_id',$campaign_id)->get();
+        return view('pages/campaign-v2/question_list_modal',compact('demo_question_list'));
+    }
+
+
+    /**
+     * campaignPublishStatusChange
+     * 
      * Display the specified resource.
      *
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id,Request $request)
+    public function campaignPublishStatusChange($campaign_id,$status)
     {
         try{
-            $client = new \GuzzleHttp\Client(['base_uri' => 'https://cms.surveylancer.com/']);
-            $res = $client->request('GET', '/portal-cache-clear');
-            $body = $res->getBody();
-            $success = $this->campaign->activeCampaign($id,$request);
+
+            #permission
+            $user = Auth::user();
+            $campaign_detail = Campaign::where('id',$campaign_id)->first();
+            if(isset($campaign_detail) && $user->id != $campaign_detail->campaign_requester_id){
+                return back()->with('error_msg', 'Invalid Campaign!');
+            }
+
+            $campaign = Campaign::find($campaign_id);
+           
+            if($status == '1'){
+                $campaign->campaign_status = 0;
+                $campaign->campaign_published_status = 0;
+                
+            }else{
+                $campaign->campaign_status = 1;
+                $campaign->campaign_published_status = 1;
+            }
+
+            $campaign->save();
+            \App\Model\Campaign::SurveyPortalCacheClear();
+
             return back()->with('success', 'Campaign Status Update Successfully!');
+
         }catch (\Exception $e) {
-            //dd($e->getMessage());
+     
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
-            return ['status' => false, 'message' => 'Something wrong!!!'];
+            return redirect(route('campaign'));
         }
     }
 
