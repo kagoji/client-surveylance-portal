@@ -213,6 +213,9 @@
             padding: 5px 0 5px 40px !important;
             /* width: 300px; */
         }
+        .tree-view-reset-btn{
+            top:50px !important;
+        }
 
 
 
@@ -280,7 +283,7 @@
                                         <button hidden type="button" class="btn btn-success addnewOption mr-2" id="mydiv" data-myval="20000">Add</button>
                                       
                                       <div class="tree-step-menu-wrap clearfix">
-                                      <button id="resetBtn">Reset</button>
+                                      <button class='tree-view-reset-btn' id="resetBtn">Reset</button>
                                       <!-- <button id="resetBtn"><img src="{{asset('assets/img/reset-icon.png')}}" alt="'Reset Icon"/></button> -->
                                         <ul id="myUL">
                                             @php

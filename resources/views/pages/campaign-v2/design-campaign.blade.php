@@ -50,7 +50,7 @@
                                             <input type="number" class="form-control" name="campaign_level" value="{{isset($campaign_level)?$campaign_level:0}}">
                                         </div>
                                         
-                                        <div class="col-md-3 left" style="max-width: inherit !important;">
+                                        <div class="col-md-4 left" style="max-width: inherit !important;">
                                             <button type="submit" id="survey_info" class="btn custom-btn-search float-left mbMargin">Submit</button>
                                             @if(isset($campaign_level))
                                             

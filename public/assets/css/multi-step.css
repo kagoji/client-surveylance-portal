@@ -225,3 +225,7 @@ a.button span {
 .right-btn{
     margin-right: -5px !important;
 }
+.tab-pane{
+    display:inline-block;
+    vertical-align: baseline;
+}
