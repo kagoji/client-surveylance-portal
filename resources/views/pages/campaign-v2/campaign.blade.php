@@ -171,6 +171,12 @@
                                                             <a href="{{route('campaign-edit',$campaign->id)}}" class="dropdown-item">
                                                                 <i class="fa fa-edit"></i> Edit
                                                             </a>
+                                                            <a href="{{route('campaign-flow-design',$campaign->id)}}" class="dropdown-item">
+                                                                <i class="fa fa-edit"></i> Flow Design
+                                                            </a>
+                                                            <a href="{{route('campaign-flow-design-submit',$campaign->id)}}" class="dropdown-item">
+                                                                <i class="fa fa-edit"></i> Q Tree
+                                                            </a>
                                                             @endif
                                                             <div class="dropdown-divider"></div>
 
@@ -182,6 +188,7 @@
                                                             <a class="dropdown-item" style="cursor: pointer" onclick="return publishbox('{{$campaign->id}}','0','You Want To Publish!')" title="Click for Publish">
                                                                 <i class="fa fa-unlock"></i> Published
                                                             </a>
+
                                                             @endif
 
                                                             <div class="dropdown-divider"></div>

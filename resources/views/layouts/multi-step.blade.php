@@ -39,7 +39,9 @@
         </svg>
 
         @php
+            
             $step_array =["Campaign Create","Question Generate","Question List","Flow Design","Q Tree"];
+            $step_link =["campaign-build","campaign-question-create","campaign-question-list","campaign-flow-design","campaign-build-tree-view"];
             if(isset($step_name) && in_array($step_name,$step_array)){
                 $exits=1;
                 $active=1;
@@ -54,7 +56,12 @@
                         @if($step_name==$step)
                             <li class="active">
                                 <span><a>{{$step}}</a></span>
+                                @if(isset($campaign_id) && !empty($campaign_id) && $key !=0)
+                                <a href="{{ route($step_link[$key], $campaign_id) }}">
+                                @else
                                 <a>
+                                @endif
+                                
                                     <p><span></span></p>
                                 </a>
                             </li>
@@ -64,7 +71,11 @@
                         @else
                             <li class="{{$active==1?'completed':''}}">
                                 <span><a>{{$step}}</a></span>
+                                @if(isset($campaign_id) && !empty($campaign_id) && $key !=0)
+                                <a href="{{ route($step_link[$key], $campaign_id) }}">
+                                @else
                                 <a>
+                                @endif
                                     <p><span></span></p>
                                 </a>
                             </li>
@@ -72,7 +83,7 @@
                     @else
                         <li class="{{$key==0?'active':''}}">
                             <span><a>{{$step}}</a></span>
-                            <a>
+                           <a>
                                 <p><span></span></p>
                             </a>
                         </li>
