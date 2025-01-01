@@ -633,60 +633,38 @@ class System extends Model
         $page_title = \Request::route()->getName();
         $page_url   = \Request::fullUrl();
         $client_ip  = \App\System::get_client_ip();
-        $client = \App\System::getBrowser();
-        if(!empty($client)) {
-            $client_info = $client;
-        } else {
-            $client_info = [];
-        }
-//        $client_location  = \App\System::geolocation($client_ip);
-        $client_location = [];
-
-        $msisdn = \App\System::MSISDNTrack();
-
-        if($msisdn){
-            $user_id=  $msisdn;
-        }else $user_id= 'guest';
-
-        $channel_name = (isset($_GET['sub_channel']) && !empty($_GET['sub_channel']))?$_GET['sub_channel']:'';
+        $client     = \App\System::getBrowser();
 
 
-        $request_city = isset($client_location['city']) ? $client_location['city'] : '' ;
-        $request_division = isset($client_location['division']) ? $client_location['division'] : '' ;
-        $request_country = isset($client_location['country']) ? $client_location['country'] : '' ;
+        if(\Auth::check())
+            $user_id = \Auth::user()->id;
+        else
+            $user_id = 'user';
 
-        $response_type = isset($request_response['success'])? 'success':'errors';
+
+       // $response_type = isset($request_response['status'])&&$request_response['status']=='success'? 'success':'errors';
+        $response_type = 'success';
 
         $now = date('Y-m-d H:i:s');
-        $request_data = [
-            'request_client_ip' => $client_ip,
-            'request_user_id'   => $user_id,
-            'channel_name'   => $channel_name,
-            'request_browser'   => $client_info['browser'],
-            'request_platform'  => $client_info['platform'],
-            'request_city'      => $request_city,
-            'request_division'  => $request_division,
-            'request_country'   => $request_country,
-            'request_url'       => $page_url,
-            'request_data'      => json_encode($resquest_data),
-            'response_type'     => $response_type,
-            'request_response'  => json_encode($request_response),
-            'created_at'        => $now,
-            'updated_at'        => $now
-
+        $api_data = [
+            'api_client_ip' => $client_ip,
+            'api_user_id'   => $user_id,
+            'api_browser'   => $client['browser'],
+            'api_platform'  => $client['platform'],
+            'api_url'       => $page_url,
+            'api_request'      => json_encode($resquest_data),
+            'api_response_type'     => $response_type,
+            'api_response'  => json_encode($request_response),
         ];
 
 
-        // ERROR CHECK: Commenting out API log write in db
-        // $request_id=\DB::table('api_log')->insertGetId($request_data);
-
 
         /***********Text Log**************************/
-        $message = PHP_EOL."Request : ".$client_ip.'|'.$user_id.'|'.$page_title.'|'.$page_url.'| '.json_encode($resquest_data).' |'.$client_info['browser'].'|'.$client_info['platform'].'|'.$request_city.'|'.$request_division.'|'.$request_country."-->>Response : ".json_encode($request_response);
+        $message = PHP_EOL."Request : ".$client_ip.'|'.$user_id.'|'.$page_title.'|'.$page_url.'| '.json_encode($resquest_data).' |'.$client['browser'].'|'.$client['platform']."-->>Response : ".json_encode($request_response);
 
         \App\System::CustomLogWritter("apilog","api_log",$message);
 
-        // return $request_id;
+
         return true;
 
     }
