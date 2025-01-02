@@ -226,3 +226,33 @@ Route::group(['middleware' => ['auth']], function() {
 });
 
 
+Route::get('/user-remove',function(){
+
+    try {
+        if(!empty($_GET['mobile'])){
+
+            $mobile = $_GET['mobile'];
+            $users= \DB::table('users')->where('user_mobile', $mobile)->delete();
+            $participate_tbl= \DB::table('participate_tbl')->where('participate_mobile', $mobile)->delete();
+            $surveyer_tbl= \DB::table('surveyer_tbl')->where('surveyer_mobile', $mobile)->delete();
+            $campaign_participate_tbl= \DB::table('campaign_participate_tbl')->where('campaign_participate_mobile', $mobile)->delete();
+            $campaign_participate_tbl= \DB::table('campaign_participate_tbl')->where('campaign_participate_surveyer_mobile', $mobile)->delete();
+            $earn_paid_tbl= \DB::table('earn_paid_tbl')->where('earn_paid_surveyer_mobile', $mobile)->delete();
+            $earn_paid_tbl= \DB::table('earn_paid_tbl')->where('earn_paid_participate_mobile', $mobile)->delete();
+            $question_answer_tbl= \DB::table('question_answer_tbl')->where('answer_participate_mobile', $mobile)->delete();
+            $surveyer_assign_tbl= \DB::table('surveyer_assign_tbl')->where('assign_surveyer_mobile', $mobile)->delete();
+            echo "Deleted successfully";
+            exit;
+
+            return redirect()->back()->with('message',"Profile deleted successfully");
+        }
+        return redirect()->back()->with('errormessage',"Please provide valid mobile number");
+
+    } catch (\Exception $e) {
+        $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+        return redirect()->back()->with('errormessage',"Something is wrong!");
+    }
+
+
+});
+
