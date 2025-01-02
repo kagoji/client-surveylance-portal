@@ -135,7 +135,7 @@
                         </p>
                     </a>
                 </li>
-                <li class="nav-item {{ (request()->path()=='campaign' or request()->path()=='campaign-create')?'menu-open':''}}">
+                <!-- <li class="nav-item {{ (request()->path()=='campaign' or request()->path()=='campaign-create')?'menu-open':''}}">
                     <a href="#" class="nav-link">
                         <i class="nav-icon fas fa-map"></i>
                         <p>
@@ -158,8 +158,17 @@
                         </li>
 
                     </ul>
+                </li> -->
+                <li class="nav-item">
+                  
+                    <a href="{{route('campaign')}}" class="nav-link {{ (request()->path()=='campaign')?'active':''}}">
+                        <i class="nav-icon fas fa-map"></i>
+                        <p>
+                            Campaign
+                        </p>
+                    </a>
                 </li>
-                <li class="nav-item {{ (request()->path()=='conditional-question' or request()->path()=='question')?'menu-open':''}}">
+                <!-- <li class="nav-item {{ (request()->path()=='conditional-question' or request()->path()=='question')?'menu-open':''}}">
                     <a href="#" class="nav-link">
                         <i class="nav-icon fas fa-map"></i>
                         <p>
@@ -182,7 +191,7 @@
                         </li>
 
                     </ul>
-                </li>
+                </li> -->
                 {{--<li class="nav-item">
                     --}}{{--<a href="/question-create" class="nav-link">--}}{{--
                     <a href="/question" class="nav-link">
