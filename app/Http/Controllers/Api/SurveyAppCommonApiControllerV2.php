@@ -21,7 +21,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Validator;
 
-class SurveyAppCommonApiController extends Controller
+class SurveyAppCommonApiControllerV2 extends Controller
 {
     use  APIResponse;
 
@@ -491,7 +491,7 @@ class SurveyAppCommonApiController extends Controller
             if (isset($campaign_check->id))
                 throw new \Exception('You have already completed the survey');
 
-
+            
             #CampaingInfo
             $app_campaign_info = Cache::remember('app_campaign_info_' . $campaign_id, 30, function () use ($campaign_id) {
 

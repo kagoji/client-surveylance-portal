@@ -171,15 +171,16 @@
                                                             <a href="{{route('campaign-edit',$campaign->id)}}" class="dropdown-item">
                                                                 <i class="fa fa-edit"></i> Edit
                                                             </a>
+                                                            
+                                                            @endif
+                                                            <div class="dropdown-divider"></div>
                                                             <a href="{{route('campaign-flow-design',$campaign->id)}}" class="dropdown-item">
                                                                 <i class="fa fa-edit"></i> Flow Design
                                                             </a>
                                                             <a href="{{route('campaign-flow-design-submit',$campaign->id)}}" class="dropdown-item">
                                                                 <i class="fa fa-edit"></i> Q Tree
                                                             </a>
-                                                            @endif
                                                             <div class="dropdown-divider"></div>
-
                                                             @if($campaign->campaign_status == 1)
                                                             <a class="dropdown-item" style="cursor: pointer" onclick="return publishbox('{{$campaign->id}}','1','You Want To Unpublish!')" title="Click for Unpublish">
                                                                 <i class="fa fa-lock"></i> UnPublish
