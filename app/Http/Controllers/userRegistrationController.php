@@ -60,18 +60,19 @@ class userRegistrationController extends Controller
 
     public function updateProfile(Request $request){
         try{
+
+            //dd($request->all());
             $validation = $this->user->updateUserValidation($request);
             if($validation->fails()){
                 return back()->withErrors($validation)->withInput();
             }
-//            return 'kkjkjkj';
             $user = $this->user->updateUser($request);
             return redirect("/view-profile")->with('success', 'Profile Update Successfully');
         } catch (\Exception $e) {
-            dd($e->getMessage());
+         
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
-            return ['status' => false, 'message' => 'Something wrong!!!'];
+            return redirect("/view-profile")->with('err_msg', 'Something wrong!!!');
         }
     }
 
@@ -117,7 +118,7 @@ class userRegistrationController extends Controller
             }
             return redirect("/view-profile")->with('success', 'Profile Updated Successfully');
         } catch (\Exception $e) {
-            dd($e->getMessage());
+         
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -139,7 +140,7 @@ class userRegistrationController extends Controller
                 return back()->with('error_msg', 'OTP Not Match!');
             }
         }catch (\Exception $e) {
-            dd($e->getMessage());
+         
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -191,7 +192,7 @@ class userRegistrationController extends Controller
 
 
         }catch (\Exception $e) {
-            dd($e->getMessage());
+         
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -223,7 +224,7 @@ class userRegistrationController extends Controller
                 return redirect("/otp")->with('error_msg', 'OTP Not Match!');
             }
         }catch (\Exception $e) {
-            dd($e->getMessage());
+         
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -250,7 +251,7 @@ class userRegistrationController extends Controller
             }
 
         }catch (\Exception $e) {
-            dd($e->getMessage());
+         
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -299,7 +300,7 @@ class userRegistrationController extends Controller
                 return back()->with('error_msg', 'Incorrect  password.')->withInput();
             }
         }catch (\Exception $e) {
-            dd($e->getMessage());
+         
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -376,7 +377,7 @@ class userRegistrationController extends Controller
 
 
         }catch (\Exception $e) {
-            dd($e->getMessage());
+         
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -395,7 +396,7 @@ class userRegistrationController extends Controller
                 return back()->with('error_msg', 'OTP Not Match!');
             }
         }catch (\Exception $e) {
-            dd($e->getMessage());
+         
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -435,7 +436,7 @@ class userRegistrationController extends Controller
                 return redirect("/login");
             }
         }catch (\Exception $e) {
-            dd($e->getMessage());
+         
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -470,7 +471,7 @@ class userRegistrationController extends Controller
             }
 
         }catch (\Exception $e) {
-            dd($e->getMessage());
+         
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -495,7 +496,7 @@ class userRegistrationController extends Controller
                 return redirect('/view-profile')->with('errormessage', "Today limit is over, try tomorrow.");
             }
         }catch (\Exception $e) {
-            dd($e->getMessage());
+         
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];

@@ -7,12 +7,13 @@
  */
 namespace App\Repositories;
 
+use Auth;
+use Exception;
+use Validator;
+use App\Model\OTP;
 use App\Model\Client;
 use App\Model\userModel;
-use App\Model\OTP;
 use App\Repositories\Interfaces\userRepositoryInterface;
-use Validator;
-use Auth;
 
 class userRepository implements userRepositoryInterface{
 
@@ -109,7 +110,9 @@ class userRepository implements userRepositoryInterface{
             $user->save();
             return $user;
         } catch (Exception $e) {
-            echo 'Caught exception: ', $e->getMessage(), "\n";
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return false;
         }
     }
 
