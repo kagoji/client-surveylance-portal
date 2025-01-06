@@ -83,7 +83,7 @@
                                                 <div class="col-sm-6 col-xs-12 p-35 pc-40">
                                                     <div class="tabbable">
                                                         <div class="panel-body">
-                                                            <form method="get" action="{{url('/question/campaign/participate/countdown')}}">
+                                                            <form method="get" action="{{url('/question/campaign/participate/countdown')}}" id="report_campaign">
                                                                 <div class="row">
                                                                     <div class="col-md-8">
                                                                         <div class="form-group has-feedback ">
@@ -91,7 +91,7 @@
                                                                                 <strong>Search by Campaign : </strong>
                                                                             </label>
                                                                             <div class="selectWrap">
-                                                                                <select class="form-control search-select" name="search_campaign_id" required>
+                                                                                <select class="form-control search-select search_campaign_id" name="search_campaign_id" required>
                                                                                     <option {{(isset($_GET['search_campaign_id']) && ($_GET['search_campaign_id']==0)) ? 'selected' : ''}} value="">Select Campaign</option>
 
                                                                                     @if(!empty($all_campaign) && count($all_campaign) > 0)
@@ -152,7 +152,7 @@
                                                         <div class="container">
                                                             <div class="row pc-40 report-header" style="justify-content: space-between;">
                                                                 <div class="col-xs-12 pc-40">
-                                                                    <h2 class="Title">{{isset($target_info->campaign_title)? $target_info->campaign_title : ''}} </h2>
+                                                                    <h2 class="Title">{{isset($target_info->campaign_title)? \Illuminate\Support\Str::limit($target_info->campaign_title, 30, '...'): ''}} </h2>
                                                                     <h3 class="secTitle">Survey Results </h3>
                                                                 </div>
                                                                 <div class="row pc-40 float-right" >
@@ -1651,6 +1651,12 @@
 
         $(document).ready(function(){
             $('[data-toggle="tooltip"]').tooltip();
+        });
+
+        $(document).ready(function () {
+            $('.search_campaign_id').on('change', function () {
+                $('#report_campaign').submit();
+            });
         });
 
     </script>
