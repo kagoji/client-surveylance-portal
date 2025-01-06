@@ -2160,6 +2160,7 @@ class QuestionAnswerController extends Controller
                         ->where('question_campaign_id',$_GET['search_campaign_id'])
                         // ->whereNotIn('answer_type',array('audio','text'))
                         // ->whereNotIn('answer_type',array('audio'))
+                        ->where('question_published_status',1)
                         ->get();
 
                     if(!empty($all_question_info)){
