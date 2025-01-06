@@ -100,11 +100,43 @@ class CampaignV2Controller extends Controller
     {
         try{
             $success = $this->campaign->saveCampaign($request);
+            if(Session::has('question_category')){
+                return redirect(route('campaign-question-template-store'));
+            }
             return redirect(route('campaign-question-create',$success->id))->with('success', 'Campaign Create Successfully!');
         }catch (\Exception $e) {
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return redirect(route('campaign-build'))->with('error_msg', $e->getMessage());
+        }
+    }
+
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function questionTempalteStoreInCampaign($campaign_id)
+    {
+        try{
+            
+            if(Session::has('question_category')){
+            
+                $question_category = Session::get('question_category');
+
+                $this->question->importBatchQuestionFromTempalte($campaign_id,$question_category);
+                session()->forget('question_category');
+                return redirect(route('campaign-question-list',$campaign_id))->with('success', 'Template question imported Successfully!');
+            }
+
+            return redirect(route('campaign-question-create',$campaign_id))->with('success', 'Campaign Create Successfully!');
+            
+        }catch (\Exception $e) {
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return back()->with('error_msg', $message);
         }
     }
 
@@ -232,18 +264,30 @@ class CampaignV2Controller extends Controller
                 return back()->with('error_msg', 'Invalid Campaign!');
             }
 
+            if($campaign_detail->campaign_status==1){
+                return back()->with('error_msg', 'Campaign need to be unpublished!');
+            }
+
             if(isset($_GET['campaign_level']) && !empty($_GET['campaign_level'])){
                 $campaign_level = $_GET['campaign_level'];
                 $data['campaign_level']= $campaign_level;
             }
-            //$campaign_id = $campaign_id;
-            //$campaign_id = 428;
-            //$campaign_level = 3;
+
+            if(isset($_GET['action']) && !empty($_GET['action'])&& ($_GET['action']=='redesign')){
+                $action = $_GET['action'];
+                $data['action']= $action;
+            }
+
 
             #CampaignFLow Check
-            $campaign_flow = CampaignFlow::where('conditional_question_campaign_id',$campaign_id)->first();
-            if(isset($campaign_flow->id))
-                return redirect(route('campaign-build-tree-view',$campaign_id))->with('success', 'Campaign flow already exits!');
+            if(!isset($data['action']) || ($data['action'] !='redesign')){
+                $campaign_flow = CampaignFlow::where('conditional_question_campaign_id',$campaign_id)->first();
+                if(isset($campaign_flow->id))
+                    return redirect(route('campaign-build-tree-view',$campaign_id))->with('success', 'Campaign flow already exits!');
+            }
+            
+
+            
             #getAllCampaignQuestion
             $all_question_list = $this->question->getCampaignQuestionListByCampaign($campaign_id);
             #getAllAnsweroption
@@ -309,7 +353,12 @@ class CampaignV2Controller extends Controller
     {
         try{
 
-            //dd($request->all());
+   
+
+            if($request->action=="redesign"){
+                //remove prev design
+                CampaignFlow::where('conditional_question_campaign_id',$campaign_id)->delete();
+            }
 
             $now = date('Y-m-d H:i:s');
             $campaign_id = $request->campaign_id;
@@ -573,7 +622,6 @@ class CampaignV2Controller extends Controller
             $success = $this->campaign->updateCampaignDetail($request);
             return redirect(route('campaign-edit',$campaign_id))->with('success', 'Campaign Updated Successfully!');
         }catch (\Exception $e) {
-            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return redirect(route('campaign'));
@@ -640,239 +688,50 @@ class CampaignV2Controller extends Controller
         }
     }
 
-    /**
-     * Show the form for editing the specified resource.
+  /**
+     * Demo Question Tempalte Page
+     * Show the form for creating a new resource.
      *
-     * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
-    {
 
-        try{
-            $user = Auth::user();
-            $categorys = Category::where('category_status',1)->get();
-            $campaign = Campaign::where('id',$id)->first();
-            $districts = DB::table('districts')->orderBy('district_name')->get();
-            if($user->id != $campaign->campaign_requester_id){
-                return back()->with('error_msg', 'Invalid Campaign!');
-            }
-            $postcodes = Postcode::all();
-            return view('pages/campaign/edit',compact('categorys','campaign','districts','postcodes'));
-        }catch (\Exception $e) {
-            //dd($e->getMessage());
-            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-            \App\System::ErrorLogWrite($message);
-            return ['status' => false, 'message' => 'Something wrong!!!'];
-        }
-    }
+     public function DemoQuestionTempaltePage()
+     {
+         try{
 
-    /**
-     * Update the specified resource in storage.
+            $categories = DB::select(DB::raw("SELECT category_tbl.*,(SELECT COUNT(*) FROM demo_question_tbl
+                      WHERE demo_question_tbl.question_category = category_tbl.id and demo_question_tbl.question_status = 1) AS TOTAL FROM category_tbl"));
+
+            return view('pages/campaign-v2/demo-template',compact('categories'));
+
+         }catch (\Exception $e) {
+             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+             \App\System::ErrorLogWrite($message);
+             return back()->with('error_msg', $message);
+         }
+     }
+
+     /**
+     * Demo Question Modal Ajax
+     * Show the form for creating a new resource.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
-    {
-        try{
 
-//            $district = DB::table('districts')->whereIn('id',$request->campaign_zone)->pluck('district_name')->toArray();
-//            echo '<pre>';
-//            print_r($district);
-//            print_r($request->campaign_postcode);
-//            print_r(implode(",", $district));
-//            exit;
+     public function DemoQuestionModalAjax($question_category)
+     {
+         try{
+                session()->forget('question_category');
+                Session::put('question_category',$question_category);
+                $demo_question_list = DB::table('demo_question_tbl')->where('question_category',$question_category)->where('question_status',1)->get();
+        
+                return view('pages/campaign-v2/demo-template-question-list-modal',compact('demo_question_list'));
 
+         }catch (\Exception $e) {
+             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+             \App\System::ErrorLogWrite($message);
+             return back()->with('error_msg', $message);
+         }
+     }
 
-
-
-
-            $validation = $this->campaign->campaignValidation($request);
-            if($validation->fails()){
-                return back()->withErrors($validation)->withInput();
-            }
-            $success = $this->campaign->updateCampaignDetail($request);
-            return redirect('/campaign')->with('success', 'Campaign Updated Successfully!');
-            return back()->with('success', 'Campaign Updated Successfully!');
-        }catch (\Exception $e) {
-            //dd($e->getMessage());
-            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-            \App\System::ErrorLogWrite($message);
-            return ['status' => false, 'message' => $message];
-        }
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
-    {
-
-        try{
-            $campaign = Campaign::find($id);
-            $campaign->delete();
-            if (isset($campaign)){
-                $question = Question::where('question_campaign_id',$id)->get();
-                if(isset($question) && count($question)>0) {
-                    $questionDelete = Question::where('question_campaign_id', $id)->delete();
-                }
-            }
-            \App\Model\Campaign::SurveyPortalCacheClear();
-            return back()->with('success', 'Campaign Was Deleted Successfully!');
-        }catch (\Exception $e) {
-            //dd($e->getMessage());
-            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-            \App\System::ErrorLogWrite($message);
-            return ['status' => false, 'message' => 'Something wrong!!!'];
-        }
-    }
-
-    public function campaignCreateType()
-    {
-        return view('pages.campaign.index');
-    }
-
-    public function storeCampaign(Request $request)
-    {
-        try{
-//            echo '<pre>';
-//            print_r($request->all());
-//            exit;
-            $success = $this->campaign->saveCampaign($request);
-            if ($request->demo_question==1){
-                session()->forget('last_campaign_id');
-                Session::push('last_campaign_id',$success->id);
-                $demo_question_list_store = DB::table('demo_question_tbl')->where('question_category',$request->campaign_category)->get();
-                $save_question = $this->question->saveBatchQuestion($demo_question_list_store,$success->id,$success->campaign_name);
-            }
-            return $success;
-        }catch (\Exception $e) {
-            //dd($e->getMessage());
-            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-            \App\System::ErrorLogWrite($message);
-            return ['status' => false, 'message' => 'Something wrong!!!'];
-        }
-    }
-    public function searchCampaign(Request $request)
-    {
-        try{
-            $campaigns = $this->campaign->getSelectedCampaignList($request);
-            return view('pages/campaign/campaign',compact('campaigns'));
-        }catch (\Exception $e) {
-            //dd($e->getMessage());
-            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-            \App\System::ErrorLogWrite($message);
-            return ['status' => false, 'message' => 'Something wrong!!!'];
-        }
-    }
-
-    public function demoQuestionModal($id){
-//        echo $id;
-
-        $demo_question_list = DB::table('question_tbl')->where('question_campaign_id',$id)->get();
-
-
-//        echo '<pre>';
-//        print_r($demo_question_list);exit; 
-
-        return view('pages/campaign/question_list_modal',compact('demo_question_list'));
-
-
-    }
-
-    public function getZipCodeByDistrictbk(Request $request)
-    {
-
-        try {
-
-
-            $district_list = [];
-
-            if ($request->district) {
-                $district_list = explode(',', $request->district);
-            }
-
-            $items = Postcode::whereIn('district_name', $district_list)->get();
-
-            ?>
-
-            <div class="form-group formBox">
-                <label class=" col-form-label" for="campaign_postcode"> Police Station </label>
-                <div class="formInput">
-                    <!--<select name="campaign_postcode[]" id="campaign_postcode"  class="form-control" multiple>
-
-
-                        <?php /*
-                            if(count($items)>0){
-                            foreach ($items as $item) { */?>
-                                <option value="<?php /*echo $item->postCode; */?>"><?php /*echo ucfirst($item->postOffice).'('.$item->postCode.')'; */?></option>
-                        <?php /*}
-                            } */?>
-
-                    </select>-->
-                    <select name="campaign_postcode[]" class="form-control " id="campaign_postcode" multiple multiselect-search='true' multiselect-select-all='true' multiselect-max-items='1'>
-                        <?php
-                        if(count($items)>0){
-                            foreach ($items as $item) { ?>
-                                <option value="<?php echo $item->postCode; ?>"><?php echo ucfirst($item->postOffice).'('.$item->postCode.')'; ?></option>
-                            <?php }
-                        } ?>
-                    </select>
-                </div>
-            </div>
-
-            <?php
-
-
-        } catch (\Exception $e) {
-
-            return $e->getMessage();
-        }
-    }
-
-    public function getZipCodeByDistrict(Request $request)
-    {
-
-        try {
-
-
-            $district_list = [];
-
-            if ($request->district) {
-                $district_list = explode(',', $request->district);
-            }
-
-            $items = Postcode::whereIn('district_name', $district_list)->get();
-//            $option_array = array();
-
-
-         /*   */?><!--
-
-             <?php
-/*                        if(count($items)>0){
-                            foreach ($items as $item) { */?>
-                                <?php /*$ops = '<option value="'.$item->postCode.'">'.ucfirst($item->postOffice).'('.$item->postCode.')</option>';
-                                array_push($option_array,$ops);*/?>
-                            <?php /*}
-
-                        } */?>
-
-            --><?php
-/*
-            return $items;*/
-
-
-            return view('pages/campaign/post_office',compact('items'));
-
-
-        } catch (\Exception $e) {
-
-            return $e->getMessage();
-        }
-    }
 }

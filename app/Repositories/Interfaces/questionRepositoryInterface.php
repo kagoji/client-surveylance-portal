@@ -12,4 +12,5 @@ namespace App\Repositories\Interfaces;
 interface questionRepositoryInterface
 {
     public function getCampaignQuestionListByCampaign($campaign);
+    public function importBatchQuestionFromTempalte($campaign_id,$question_category);
 }

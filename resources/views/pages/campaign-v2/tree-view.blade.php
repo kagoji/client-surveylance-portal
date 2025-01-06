@@ -126,8 +126,7 @@
         }
    
 
-        .tree-step-menu-wrap button {
-            float: left;
+        .card-header button {
             padding: 10px 5px;
             font-size: 14px;
             line-height: 1;
@@ -136,9 +135,10 @@
             border: 0;
             border-radius: 0px;
             margin-left: 0;
-            position: absolute;
+            margin: 0 5px;
+            /* position: absolute;
             right: 20px;
-            top: 103px;
+            top: 103px; */
         }
         .caret {
             cursor: pointer;
@@ -271,7 +271,11 @@
                                 </li>
 
                             </ul> -->
-
+                                <div class="card-header text-right">
+                                    <!-- <button class='tree-view-reset-btn' id="resetBtn">Reset</button> -->
+                                      <button class='tree-view-reset-btn' id="flowRedesign">Flow Re-design</button>
+                                      <button class='tree-view-reset-btn' id="resetBtn">Reset</button>
+                                </div>
 
                                 <div class="card-body">
                                 
@@ -283,7 +287,7 @@
                                         <button hidden type="button" class="btn btn-success addnewOption mr-2" id="mydiv" data-myval="20000">Add</button>
                                       
                                       <div class="tree-step-menu-wrap clearfix">
-                                      <button class='tree-view-reset-btn' id="resetBtn">Reset</button>
+                                      
                                       <!-- <button id="resetBtn"><img src="{{asset('assets/img/reset-icon.png')}}" alt="'Reset Icon"/></button> -->
                                         <ul id="myUL">
                                             @php
@@ -336,10 +340,7 @@
                                         </ul>
                                         
                                         </div>
-                                        {{--</div>--}}
-                                        {{--<div class="card-footer clearfix">
-                                            {{ $all_content->links() }}
-                                        </div>--}}
+                                        
 
                                     </div>
 
@@ -373,6 +374,31 @@
                 $("ul.nested.active").removeClass("active");
                 $(".caret.caret-down").removeClass("caret-down");
             });
+
+            //Re-design
+            $("#flowRedesign").click(function () {
+                let campaign_id = $('.campaign_id').val();
+
+
+                swal({
+                    title: "Are you sure?",
+                    text: "Redesigning will overwrite the existing flow design. Are you sure you want to proceed?",
+                    icon: "success",
+                    buttons: [
+                        'No',
+                        'Yes, I am sure!'
+                    ],
+                    dangerMode: true,
+                }).then(function (isConfirm) {
+                    if (isConfirm) {
+                            window.location = "{{route('campaign-flow-design',$campaign_id)}}?campaign_level={{count($exits_array)}}&action=redesign";
+                    } else {
+
+                    }
+                })
+
+            });
+            
         });
 
         function treeLoad() {
@@ -401,7 +427,8 @@
           
 
             $.ajax({
-                url: '/campaign-design/'+campaign_id+'/tree-view/ajax',
+                //url: '/campaign-design/'+campaign_id+'/tree-view/ajax',
+                url: "{{route('campaign-build-tree-view-ajax',$campaign_id)}}",
                 type: "GET",
                 data: {
                     question_id: question_id,

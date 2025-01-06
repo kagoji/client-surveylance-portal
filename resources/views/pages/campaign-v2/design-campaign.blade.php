@@ -48,6 +48,10 @@
                                         </div>
                                         <div class="col-md-4">
                                             <input type="number" class="form-control" name="campaign_level" value="{{isset($campaign_level)?$campaign_level:0}}">
+                                            @if(isset($action))
+                                                <input type="hidden" class="form-control" name="action" value="{{isset($action)?$action:0}}">
+                                            @endif
+                                            
                                         </div>
                                         
                                         <div class="col-md-4 left" style="max-width: inherit !important;">
@@ -82,7 +86,8 @@
                     <form id="question_data" action="{{ route('campaign-flow-design-submit',$campaign_id) }}" method="post" enctype="multipart/form-data">
                         {!! csrf_field() !!}
                         <input type="hidden" name="campaign_id" value="{{$campaign_id}}"/>
-                        <input type="hidden" name="campaign_level" value="{{$campaign_level}}"/>
+                        <input type="hidden" name="campaign_level" value="{{isset($campaign_level)?$campaign_level:0}}"/>
+                        <input type="hidden" name="action" value="{{isset($action)?$action:''}}"/>
                         @if(isset($campaign_level) && $campaign_level>0)
                             @for($i=1;$i<=$campaign_level;$i++)
                             <div class="row justify-content-center"><!-- Level row -->

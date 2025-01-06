@@ -448,7 +448,7 @@ class questionRepository implements questionRepositoryInterface
 
     }
     public function getCampaignQuestionListByCampaign($campaign){
-            $questions = Question::where('question_campaign_id',$campaign)->orderBy('id','DESC')->get();
+            $questions = Question::where('question_campaign_id',$campaign)->orderBy('id','DESC')->where('question_published_status',1)->get();
             return $questions;
     }
 
@@ -488,6 +488,98 @@ class questionRepository implements questionRepositoryInterface
             \App\Model\Campaign::SurveyPortalCacheClear();
         }
         return $question;
+
+    }
+
+    public function importBatchQuestionFromTempalte($campaign_id,$question_category){
+       
+        $campaign = Campaign::find($campaign_id);
+
+        DB::table('question_tbl')->insertUsing(
+            [
+              
+                'question_title',
+                'question_type',
+                'answer_type',
+                'question_campaign_name',
+                'question_campaign_id',
+                'question_position',
+                'question_special',
+                'question_option_1',
+                'question_option_1_image',
+                'question_option_2',
+                'question_option_2_image',
+                'question_option_3',
+                'question_option_3_image',
+                'question_option_4',
+                'question_option_4_image',
+                'question_option_5',
+                'question_option_5_image',
+                'question_option_6',
+                'question_option_6_image',
+                'question_option_7',
+                'question_option_7_image',
+                'question_option_8',
+                'question_option_8_image',
+                'question_option_9',
+                'question_option_9_image',
+                'question_option_10',
+                'question_option_10_image',
+                'question_option_11',
+                'question_option_11_image',
+                'question_description',
+                'question_image',
+                'question_status',
+                'question_created_by',
+                'question_updated_by',
+                'created_at',
+                'updated_at',
+            ],
+            DB::table('demo_question_tbl')
+                ->selectRaw('
+                 
+                    question_title,
+                    question_type,
+                    answer_type,
+                    ? AS question_campaign_name,
+                    ? AS question_campaign_id,
+                    0 AS question_position,
+                    NULL AS question_special,
+                    question_option_1,
+                    question_option_1_image,
+                    question_option_2,
+                    question_option_2_image,
+                    question_option_3,
+                    question_option_3_image,
+                    question_option_4,
+                    question_option_4_image,
+                    question_option_5,
+                    question_option_5_image,
+                    question_option_6,
+                    question_option_6_image,
+                    question_option_7,
+                    question_option_7_image,
+                    question_option_8,
+                    question_option_8_image,
+                    question_option_9,
+                    question_option_9_image,
+                    question_option_10,
+                    question_option_10_image,
+                    question_option_11,
+                    question_option_11_image,
+                    question_description,
+                    question_image,
+                    question_status,
+                    created_by AS question_created_by,
+                    updated_by AS question_updated_by,
+                    created_at,
+                    updated_at
+                ', [$campaign->campaign_name, $campaign->id]) // Passing values as bindings
+                ->where('question_category', $question_category)
+        );
+
+        return true;
+
     }
 
     public function deleteQuestionByCampaign($campaign_id){

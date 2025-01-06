@@ -18,27 +18,27 @@ use Illuminate\Support\Facades\Route;
 //    return view('dashboard');
 //});
 
-    Route::get('/welcome', function () {
-        return view('pages/welcome_user');
-    });
+    // Route::get('/welcome', function () {
+    //     return view('pages/welcome_user');
+    // });
 
 
-    Route::get('/cash-clr', function () {
+//     Route::get('/cash-clr', function () {
 
-        $client = new \GuzzleHttp\Client(['base_uri' => 'http://127.0.0.1:8000/']);
-        $client = new \GuzzleHttp\Client(['base_uri' => 'https://surveylancer.com/']);
-        $res = $client->request('GET', '/portal-cache-clear');
-        return $res->getBody();
+//         $client = new \GuzzleHttp\Client(['base_uri' => 'http://127.0.0.1:8000/']);
+//         $client = new \GuzzleHttp\Client(['base_uri' => 'https://surveylancer.com/']);
+//         $res = $client->request('GET', '/portal-cache-clear');
+//         return $res->getBody();
 
 
-        $client = new \GuzzleHttp\Client();
-        $response = $client->get('https://surveylancer.com/portal-cache-clear');
-//        https://surveylancer.com/portal-cache-clear
-        return $response;
-    });
-    Route::get('/signup', function () {
-        return view('pages/signup');
-    });
+//         $client = new \GuzzleHttp\Client();
+//         $response = $client->get('https://surveylancer.com/portal-cache-clear');
+// //        https://surveylancer.com/portal-cache-clear
+//         return $response;
+//     });
+    // Route::get('/signup', function () {
+    //     return view('pages/signup');
+    // });
     Route::post('/login-submit', 'userLoginController@login');
     Route::get('logout', 'userLoginController@logout');
 //    Route::get('/admin-login', 'userLoginController@adminUser')->name('admin-login');
@@ -87,10 +87,11 @@ Route::group(['middleware' => ['auth']], function() {
 
 
     //campaign
-    Route::resource('/campaign', 'campaignController')->name('*','/campaign');
-    Route::get('/campaign-create', 'campaignController@campaignCreateType')->name('campaign-create');
-    Route::post('/campaign-store', 'campaignController@storeCampaign')->name('campaign-store');
+    /* Route::resource('/campaign', 'campaignController')->name('*','/campaign');
+    //Route::get('/campaign-create', 'campaignController@campaignCreateType')->name('campaign-create');
+    //Route::post('/campaign-store', 'campaignController@storeCampaign')->name('campaign-store');
     Route::get('/campaign-search', 'campaignController@searchCampaign')->name('campaign-search');
+    */
     Route::get('/view-question-modal/{id}', 'campaignController@demoQuestionModal')->name('view-question-modal');
 
     Route::get('/campaign/excel/{campaign_id}',array('as'=>'Campaign Excel' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@CampaignExcelReport'));
@@ -152,12 +153,12 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/all/admin/campaign/participate/question-{question_id}/{option}',array('as'=>'Campaign Wise Participate Count' , 'desc'=>'entry & edit', 'uses' =>'QuestionAnswerController@getCategoryPercentForSingleQuestionAnswer'));
 
     //template
-    Route::get('/template', 'categoryController@index')->name('campaign-create');
+    /*Route::get('/template', 'categoryController@index')->name('campaign-create');
     Route::get('/demo-question-view/{id}', 'categoryController@demoQuestion')->name('edit-profile');
     Route::get('/demo-question-modal/{id}', 'categoryController@demoQuestionModal')->name('demo-question-modal');
     Route::get('/demo-campaign-modal', 'demoCampaignController@demoCampaignModal')->name('edit-profile');
     Route::get('/demo-survey-question-modal/{id}', 'demoCampaignController@demoQuestionModal')->name('demo-survey-question-modal');
-
+    */
     //demo campaign
     Route::get('/demo-campaign-create', 'demoCampaignController@create')->name('demo-campaign-create');
     Route::post('/demo-campaign-store', 'demoCampaignController@store')->name('demo-campaign-store');
@@ -180,7 +181,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::delete('/promotion-delete/{id}', 'promotionPlaneController@promotionDelete')->name('promotion-delete');
 
 
-    #######################V2#################################
+    ####################### V2   #################################
     #CampaignLanding Page
     Route::get('/campaign', 'CampaignV2Controller@index')->name('campaign');
     
@@ -189,6 +190,7 @@ Route::group(['middleware' => ['auth']], function() {
     
     #Campaigncreate Option Page
     Route::get('/campaign-create', 'CampaignV2Controller@campaignCreatOptionPage')->name('campaign-create');
+
 
     #CampaignEdit Page
     Route::get('/campaign/{campaign_id}/edit', 'CampaignV2Controller@campaignEditPage')->name('campaign-edit');
@@ -206,6 +208,9 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/campaign-build/{campaign_id}/question/{question_id}/edit', 'CampaignV2Controller@campaignQuestionEdit')->name('campaign-question-edit');
     Route::post('/campaign-build/{campaign_id}/question/{question_id}/edit', 'CampaignV2Controller@campaignQuestionUpdate')->name('campaign-question-update');
 
+    #Tempalte import
+    Route::get('/campaign-build/{campaign_id}/template/import', 'CampaignV2Controller@questionTempalteStoreInCampaign')->name('campaign-question-template-store');
+
     #Flow-design
     Route::get('/campaign-build/{campaign_id}/flow-design', 'CampaignV2Controller@generateCampaignDesing')->name('campaign-flow-design');
     Route::post('/campaign-build/{campaign_id}/flow-design', 'CampaignV2Controller@designCampaignFlowSubmit')->name('campaign-flow-design-submit');
@@ -218,11 +223,16 @@ Route::group(['middleware' => ['auth']], function() {
 
 
     //Generalize with branch question $campaign_id,$question_id,$level,$branch,$option
-    Route::get('/campaign-designing-by-question', 'DesignCampaignController@generateCampaignDesing')->name('campaign-designing');
-    Route::post('/campaign-designing-by-question', 'DesignCampaignController@designCampaignFlowSubmit')->name('campaign-designing-submit');
-    Route::get('/campaign-design/{campaign_id}/{question_id}/{level}/{branch}/{option}/question', 'DesignCampaignController@generateBranchingOption')->name('campaign-designing');
-    Route::get('/campaign-design/{campaign_id}/tree-view', 'DesignCampaignController@generateCampaignTreeview')->name('campaign-tree-view');
-    Route::get('/campaign-design/{campaign_id}/tree-view/ajax', 'DesignCampaignController@generateCampaignTreeAjaxview')->name('campaign-tree-view');
+    // Route::get('/campaign-designing-by-question', 'DesignCampaignController@generateCampaignDesing')->name('campaign-designing');
+    // Route::post('/campaign-designing-by-question', 'DesignCampaignController@designCampaignFlowSubmit')->name('campaign-designing-submit');
+    // Route::get('/campaign-design/{campaign_id}/{question_id}/{level}/{branch}/{option}/question', 'DesignCampaignController@generateBranchingOption')->name('campaign-designing');
+    // Route::get('/campaign-design/{campaign_id}/tree-view', 'DesignCampaignController@generateCampaignTreeview')->name('campaign-tree-view');
+    // Route::get('/campaign-design/{campaign_id}/tree-view/ajax', 'DesignCampaignController@generateCampaignTreeAjaxview')->name('campaign-tree-view');
+
+    //Tempalte to campaign
+    Route::get('/template', 'CampaignV2Controller@DemoQuestionTempaltePage')->name('campaign-demo-template');
+    Route::get('/template-question-modal/{category_id}', 'CampaignV2Controller@DemoQuestionModalAjax')->name('template-question-modal-ajax');
+
 });
 
 

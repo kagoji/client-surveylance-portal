@@ -171,8 +171,7 @@
                                                             <a href="{{route('campaign-edit',$campaign->id)}}" class="dropdown-item">
                                                                 <i class="fa fa-edit"></i> Edit
                                                             </a>
-                                                            
-                                                            @endif
+
                                                             <div class="dropdown-divider"></div>
                                                             <a href="{{route('campaign-flow-design',$campaign->id)}}" class="dropdown-item">
                                                                 <i class="fa fa-edit"></i> Flow Design
@@ -181,6 +180,10 @@
                                                                 <i class="fa fa-edit"></i> Q Tree
                                                             </a>
                                                             <div class="dropdown-divider"></div>
+                                                            
+                                                            @endif
+                                                            
+                                                            
                                                             @if($campaign->campaign_status == 1)
                                                             <a class="dropdown-item" style="cursor: pointer" onclick="return publishbox('{{$campaign->id}}','1','You Want To Unpublish!')" title="Click for Unpublish">
                                                                 <i class="fa fa-lock"></i> UnPublish
@@ -193,10 +196,11 @@
                                                             @endif
 
                                                             <div class="dropdown-divider"></div>
-
-                                                            <a class="dropdown-item submit" onclick="deleteBox({{$key}})" type="submit">
+                                                            @if($campaign->campaign_status==0)
+                                                            <a class="dropdown-item submit" onclick="###deleteBox({{$key}})" type="submit">
                                                                 <i class="fa fa-trash"></i> Delete
                                                             </a>
+                                                            @endif
                                                         </div>
                                                     </div>
 

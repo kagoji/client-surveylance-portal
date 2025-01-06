@@ -46,19 +46,31 @@ class dashboardController extends Controller
                         ->join('campaign_tbl','campaign_tbl.id','campaign_participate_tbl.participate_campaign_id')
                         ->whereIn('participate_campaign_id', $campaign_ids)
                         ->groupBy('participate_campaign_id','campaign_tbl.campaign_name')->get();
+
+                        
 //
 //              $paichart = array();
 
                 $paichart['label'] = array();
 //                $paichart['data'] = [["Task","Hours per Day"],["Work",11],["Eat",2],["Commute",2],["Watch TV",2],["Sleep",7]];
                 $paichart['data'] = [["Campaign","Total Count"]];
+               
+                foreach ($paichartDatas as $paichartData) {
+                    // Clean the campaign name by removing '&quot;' or other unwanted entities
+                    $campaignName = is_string($paichartData->campaign_name) ? $paichartData->campaign_name : (string)$paichartData->campaign_name;
 
-                foreach ($paichartDatas as $paichartData){
-                    $data_combind = [$paichartData->campaign_name,$paichartData->total];
-                    array_push($paichart['label'], $paichartData->campaign_name);
+                    $campaignName = htmlspecialchars($campaignName, ENT_QUOTES, 'UTF-8');
+                    $cleanedCampaignName = str_replace('&quot;', '', $campaignName);
+                
+                    // Prepare the data to be pushed into the 'data' array
+                    $data_combind = [$cleanedCampaignName, $paichartData->total];
+                    
+                    // Push the cleaned campaign name and data into the 'label' and 'data' arrays
+                    array_push($paichart['label'], $cleanedCampaignName);
                     array_push($paichart['data'], $data_combind);
                 }
-
+                
+                //print_r($paichart);
                 // Bar Chart
 
 
@@ -66,8 +78,8 @@ class dashboardController extends Controller
         $barchartDatas = DB::table('campaign_participate_tbl')->select(DB::raw('count(*) as total'),'participate_campaign_id','campaign_tbl.campaign_name')
             ->join('campaign_tbl','campaign_tbl.id','campaign_participate_tbl.participate_campaign_id')
             ->whereIn('participate_campaign_id', $campaign_ids)
-            ->where('campaign_start_date','<=', $date)
-            ->where('campaign_end_date', '>=', $date)
+            //->where('campaign_start_date','<=', $date)
+            //->where('campaign_end_date', '>=', $date)
             ->groupBy('participate_campaign_id','campaign_tbl.campaign_name')->get();
 //
 //              $barchart = array();
@@ -77,12 +89,25 @@ class dashboardController extends Controller
         $color_array = ['#b87333','silver','gold','blue','green','#e5e4e2'];
         if (count($barchartDatas)>0){
         foreach ($barchartDatas as $barchartData){
-            $data_combind = [$barchartData->campaign_name,$barchartData->total,$color_array[rand(0,5)]];
-            array_push($barchart['label'], $barchartData->campaign_name);
+
+            $campaignName = is_string($barchartData->campaign_name) ? $barchartData->campaign_name : (string)$barchartData->campaign_name;
+
+            $campaignName = htmlspecialchars($campaignName, ENT_QUOTES, 'UTF-8');
+            $cleanedCampaignName = str_replace('&quot;', '', $campaignName);
+
+            $data_combind = [$cleanedCampaignName,$barchartData->total,$color_array[rand(0,5)]];
+            array_push($barchart['label'], $cleanedCampaignName);
             array_push($barchart['data'], $data_combind);
+
+
+            // $data_combind = [$barchartData->campaign_name,$barchartData->total,$color_array[rand(0,5)]];
+            // array_push($barchart['label'], $barchartData->campaign_name);
+            // array_push($barchart['data'], $data_combind);
         }}else{
             $barchart['data'] = [['No Data',0,'red']];
         }
+
+        //dd($barchart);
 
             return view('pages.dashboard.dashboard',compact('data','paichart','barchart'));
 

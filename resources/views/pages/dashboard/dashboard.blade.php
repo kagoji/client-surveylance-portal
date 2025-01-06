@@ -62,7 +62,7 @@
                                                                     <div class="row">
                                                                         <div class="col-md-6 col-sm-12 col-xs-12">
                                                                             <div class="singleBox bgGray br20 p20">
-                                                                                <h5 class="singleBoxSubTitle"><a href="/campaign">Total <br/> Campaign</a></h5>
+                                                                                <h5 class="singleBoxSubTitle"><a href="{{route('campaign')}}">Total <br/> Campaign</a></h5>
                                                                                 <!-- <h5 class="singleBoxSubTitle">Response Rate</h5> -->
                                                                                 <h1 class="singleBoxTitle">{{isset($data['total_campaign_count'])? $data['total_campaign_count'] : 0}}</h1>
                                                                                 <div class="icon">
@@ -149,7 +149,7 @@
         <!-- /.content -->
     </div>
 
-
+{{print_r($barchart['data'])}}
 
 @endsection
 
@@ -157,7 +157,9 @@
 
     <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
     <script type="text/javascript">
-        const Pidatas = '<?php echo json_encode($paichart['data']);?>';
+        const Pidatas = '{{json_encode($paichart['data'])}}';
+
+        console.log(JSON.parse(Pidatas));
         google.charts.load("current", {packages:["corechart"]});
         google.charts.setOnLoadCallback(drawChart);
         function drawChart() {
