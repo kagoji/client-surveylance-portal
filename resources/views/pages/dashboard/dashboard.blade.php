@@ -149,17 +149,24 @@
         <!-- /.content -->
     </div>
 
-{{print_r($barchart['data'])}}
-
 @endsection
 
 @section('js')
 
     <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
     <script type="text/javascript">
-        const Pidatas = '{{json_encode($paichart['data'])}}';
+        var Pidatas = '{{json_encode($paichart['data'])}}';
+        //Function to decode HTML entities
+        function decodeHtmlEntities(str) {
+            const textarea = document.createElement("textarea");
+            textarea.innerHTML = str;
+            return textarea.value;
+        }
 
-        console.log(JSON.parse(Pidatas));
+        // Decode the BarDatas string and parse it as JSON
+        Pidatas = decodeHtmlEntities(Pidatas);
+
+        //console.log(JSON.parse(Pidatas));
         google.charts.load("current", {packages:["corechart"]});
         google.charts.setOnLoadCallback(drawChart);
         function drawChart() {
@@ -177,7 +184,19 @@
 
 
     <script type="text/javascript">
-        var BarDatas = '<?php echo json_encode($barchart['data']);?>';
+       
+        var BarDatas = '{{json_encode($barchart['data'])}}';
+
+        // Function to decode HTML entities
+        function decodeHtmlEntities(str) {
+            const textarea = document.createElement("textarea");
+            textarea.innerHTML = str;
+            return textarea.value;
+        }
+
+        // Decode the BarDatas string and parse it as JSON
+        BarDatas = decodeHtmlEntities(BarDatas);
+
         const AllBarData = JSON.parse(BarDatas);
         AllBarData.splice(0, 0, ["Element", "Total Count", { role: "style" } ]);
         console.log(AllBarData);
