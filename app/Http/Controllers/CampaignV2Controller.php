@@ -576,6 +576,35 @@ class CampaignV2Controller extends Controller
         }
     }
 
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function campaignQuestionDelete($campaign_id,$question_id)
+    {
+        try{
+
+            #permission campaign-question-list
+            $user = Auth::user();
+            $campaign_detail = Campaign::where('id',$campaign_id)->first();
+            if(isset($campaign_detail) && $user->id != $campaign_detail->campaign_requester_id){
+                return redirect(route('campaign-question-list',$campaign_id))->with('error_msg', 'Invalid Campaign!');
+            }
+
+            $question = Question::find($id);
+            $question->delete();
+            \App\Model\Campaign::SurveyPortalCacheClear();
+            return redirect(route('campaign-question-list',$campaign_id))->with('success', 'Question Was Deleted Successfully!');
+        }catch (\Exception $e) {
+            //dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return redirect(route('campaign-question-list',$campaign_id))->with('error_msg', $e->getMessage());
+        }
+    }
+
 
     /**
      * campaignEditPage

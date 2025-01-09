@@ -207,6 +207,7 @@ Route::group(['middleware' => ['auth']], function() {
 
     Route::get('/campaign-build/{campaign_id}/question/{question_id}/edit', 'CampaignV2Controller@campaignQuestionEdit')->name('campaign-question-edit');
     Route::post('/campaign-build/{campaign_id}/question/{question_id}/edit', 'CampaignV2Controller@campaignQuestionUpdate')->name('campaign-question-update');
+    Route::post('/campaign-build/{campaign_id}/question/{question_id}/delete', 'CampaignV2Controller@campaignQuestionDelete')->name('campaign-question-delete');
 
     #Tempalte import
     Route::get('/campaign-build/{campaign_id}/template/import', 'CampaignV2Controller@questionTempalteStoreInCampaign')->name('campaign-question-template-store');

@@ -82,39 +82,8 @@
                                             <td style="color:{{$question->question_published_status==1?'Green':'Red'}} ">{{$question->question_published_status==1?'Publish':'Unpublish'}}</td>
 
                                             <td>
-                                                <form action="/question/{{$question->id}}" id="delete_form_{{$key}}" method="POST">
+                                                <form action="{{route('campaign-question-delete',[$campaign_id,$question->id])}}" id="delete_form_{{$key}}" method="POST">
                                                     @csrf
-                                                    @method('delete')
-
-                                                {{-- <div class="btn-group">
-                                                        <button data-toggle="dropdown" type="button" class="btn-sm btn-purple"><i class="fa fa-wrench"></i> Action</button><button data-toggle="dropdown" class="btn-sm btn-purple dropdown-toggle"><span class="caret"></span></button><ul class="dropdown-menu" role="menu">
-                                                            <a href="/question-edit/{{$question->id}}">
-                                                            <li>
-                                                                    <i class="fa fa-edit "></i> Edit
-                                                            </li>
-                                                            </a>
-
-                                                                @if($question->question_published_status == 0)
-                                                                <a class="btn-publish" onclick="return publishbox('{{$question->id}}?active=0','Do you want to publish the item!')"  title="Click for publish">
-                                                                <li>
-                                                                        <i class="fa fa-lock"></i> Publish
-                                                                </li>
-                                                                </a>
-                                                                @else
-                                                                <a class="btn-publish" onclick="return publishbox('{{$question->id}}?active=1','Do you want to unpublish the item!')" title="Click for unpublish">
-                                                                <li>
-                                                                        <i class="fa fa-unlock"></i> Unpublish
-                                                                </li>
-                                                                </a>
-                                                                @endif
-
-                                                            <li style="cursor: pointer">
-                                                                <a class="submit" type="submit"><i class="fa fa-trash"></i> Delete</a>
-                                                            </li>
-                                                        </ul>
-                                                        --}}{{--<button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Do you want to delete the item?')"><i class="fa fa-trash "></i></button>--}}{{--
-                                                    </div>--}}
-
 
                                                     <div class="nav-item dropdown">
                                                         <a class="nav-link" data-toggle="dropdown" href="#">
@@ -123,7 +92,7 @@
                                                         </a>
                                                         <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
 
-                                                            <a href="/question-edit/{{$question->id}}" class="dropdown-item">
+                                                            <a href="{{route('campaign-question-edit',[$campaign_id,$question->id])}}" class="dropdown-item">
                                                                 <i class="fa fa-edit"></i> Edit
                                                             </a>
 
