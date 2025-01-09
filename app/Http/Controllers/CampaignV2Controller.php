@@ -101,7 +101,7 @@ class CampaignV2Controller extends Controller
         try{
             $success = $this->campaign->saveCampaign($request);
             if(Session::has('question_category')){
-                return redirect(route('campaign-question-template-store'));
+                return redirect(route('campaign-question-template-store',$success->id));
             }
             return redirect(route('campaign-question-create',$success->id))->with('success', 'Campaign Create Successfully!');
         }catch (\Exception $e) {
