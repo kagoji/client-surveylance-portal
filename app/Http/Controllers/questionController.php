@@ -40,7 +40,7 @@ class questionController extends Controller
 //            $questions = array();
             return view('pages.question.question_list', compact('questions','campaigns'));
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -83,7 +83,7 @@ class questionController extends Controller
                 return back()->with('error_msg','please select campaign');
             }
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -130,7 +130,7 @@ class questionController extends Controller
 //            $campaign_detail = Campaign::where('id',$request->question_campaign_id)->first();
 //            return redirect('/question/create/?campaign_category='.$request->question_campaign_id);
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -190,7 +190,7 @@ class questionController extends Controller
 //            $campaign_detail = Campaign::where('id',$request->question_campaign_id)->first();
 //            return redirect('/question/create/?campaign_category='.$request->question_campaign_id);
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -210,7 +210,7 @@ class questionController extends Controller
             $success = $this->question->activeQuestion($id,$current_status);
             return back()->with('success', 'Question Status Update Successfully!');
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -240,7 +240,7 @@ class questionController extends Controller
             $campaign_detail = Campaign::where('id',$question_detail->question_campaign_id)->first();
             return view('pages.question.edit', compact('question_detail','campaign_detail'));
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -292,7 +292,7 @@ class questionController extends Controller
 
 
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -313,7 +313,7 @@ class questionController extends Controller
             \App\Model\Campaign::SurveyPortalCacheClear();
             return back()->with('success', 'Question Was Deleted Successfully!');
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -332,7 +332,7 @@ class questionController extends Controller
             $campaigns = Campaign::where('campaign_requester_id',$user->id)->orderBy('campaign_name','ASC')->get();
             return view('pages.question.campaign', compact('campaigns'));
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -351,7 +351,7 @@ class questionController extends Controller
             }
             return view('pages.question.single_edit', compact('question_detail','campaign_detail'));
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -373,7 +373,7 @@ class questionController extends Controller
 //            return redirect('/question')->with('success', 'Question Update Successfully!');
             return redirect('campaign-question-list/campaign/'.$request->question_campaign_id)->with('success', 'Question Update Successfully!');
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -389,7 +389,7 @@ class questionController extends Controller
 
 //            return $success;
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -413,7 +413,7 @@ class questionController extends Controller
 
             return view('pages.question.question_list_detail', compact('questions','campaigns','campaign_detail'));
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -436,7 +436,7 @@ class questionController extends Controller
 
             return view('pages.question.campaign_question', compact('questions','campaigns','campaign_id'));
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -458,7 +458,7 @@ class questionController extends Controller
 //            $questions = array();
             return view('pages.question.conditional_question_list', compact('questions','campaigns'));
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -493,7 +493,7 @@ class questionController extends Controller
 
                 return view('pages.question.condition_question_list_detail', compact('questions','campaigns','all_content','all_content_map','campaign_detail'));
             }catch (\Exception $e) {
-                dd($e->getMessage());
+                //dd($e->getMessage());
                 $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
                 \App\System::ErrorLogWrite($message);
                 return ['status' => false, 'message' => 'Something wrong!!!'];
@@ -671,7 +671,7 @@ class questionController extends Controller
             $data['question_id'] = $question_id;
             return view('pages.question.conditional_question_edit',$data);
         }catch (\Exception $e) {
-            dd($e->getMessage());
+            //dd($e->getMessage());
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Something wrong!!!'];

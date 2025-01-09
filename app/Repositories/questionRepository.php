@@ -570,11 +570,11 @@ class questionRepository implements questionRepositoryInterface
                     question_description,
                     question_image,
                     question_status,
-                    created_by AS question_created_by,
-                    updated_by AS question_updated_by,
+                    ? AS question_created_by,
+                    ? AS question_updated_by,
                     created_at,
                     updated_at
-                ', [$campaign->campaign_name, $campaign->id]) // Passing values as bindings
+                ', [$campaign->campaign_name, $campaign->id,Auth::user()->id,Auth::user()->id]) // Passing values as bindings
                 ->where('question_category', $question_category)
         );
 
