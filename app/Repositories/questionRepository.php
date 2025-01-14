@@ -263,6 +263,10 @@ class questionRepository implements questionRepositoryInterface
                 #option_check
                 if (isset($request->$options) && !empty($request->$options)) {
                     $question->$options =$request->$options;
+                }else{
+                    if(isset($question->$options) && !empty($question->$options)){
+                        $question->$options ="";
+                    }
                 }
             }
                                                
