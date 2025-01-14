@@ -228,13 +228,13 @@
                                                                 <select class="custom-select" name="answer_type" id="answer_type" required>
                                                                     <option value="">Select</option>
                                                                     <option value="mcq">Question with single answer</option>
-                                                                    <option value="checkbox">Question With multiple answer</option>
+                                                                    <!-- <option value="checkbox">Question With multiple answer</option> -->
                                                                     <option value="rating">Classification according to grade between 1 to 10</option>
                                                                     <option value="dropdown">List Option With Drop-down</option>
-                                                                    <option value="image">Question Option With Image</option>
+                                                                    <!-- <option value="image">Question Option With Image</option> -->
                                                                     <option value="slider">Range Between 1 to 10</option>
                                                                     <option value="emoji">Emoji</option>
-                                                                    <option value="text">Text</option>                                                                 
+                                                                    <!-- <option value="text">Text</option>                                                                  -->
                                                                 </select>
                                                             </div>
                                                         </div>

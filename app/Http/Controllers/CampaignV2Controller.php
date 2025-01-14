@@ -127,8 +127,9 @@ class CampaignV2Controller extends Controller
                 $question_category = Session::get('question_category');
 
                 $this->question->importBatchQuestionFromTempalte($campaign_id,$question_category);
+                $this->question->importCampaignFlow($campaign_id);
                 session()->forget('question_category');
-                return redirect(route('campaign-question-list',$campaign_id))->with('success', 'Template question imported Successfully!');
+                return redirect(route('campaign-build-tree-view',$campaign_id))->with('success', 'Template imported Successfully!');
             }
 
             return redirect(route('campaign-question-create',$campaign_id))->with('success', 'Campaign Create Successfully!');
@@ -593,7 +594,7 @@ class CampaignV2Controller extends Controller
                 return redirect(route('campaign-question-list',$campaign_id))->with('error_msg', 'Invalid Campaign!');
             }
 
-            $question = Question::find($id);
+            $question = Question::find($question_id);
             $question->delete();
             \App\Model\Campaign::SurveyPortalCacheClear();
             return redirect(route('campaign-question-list',$campaign_id))->with('success', 'Question Was Deleted Successfully!');

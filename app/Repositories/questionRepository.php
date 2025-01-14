@@ -11,9 +11,11 @@ use DB;
 use Auth;
 use Request;
 use Exception;
-use App\Model\Campaign;
+use App\System;
 //use App\Repositories\Request;
+use App\Model\Campaign;
 use App\Model\Question;
+use App\Model\CampaignFlow;
 use Illuminate\Support\Facades\Session;
 use App\Repositories\Interfaces\questionRepositoryInterface;
 
@@ -566,7 +568,7 @@ class questionRepository implements questionRepositoryInterface
                     question_option_11_image,
                     question_description,
                     question_image,
-                    question_status,
+                    1 AS question_status,
                     ? AS question_created_by,
                     ? AS question_updated_by,
                     created_at,
@@ -589,6 +591,82 @@ class questionRepository implements questionRepositoryInterface
         $question = Question::where('question_campaign_id' ,$campaign_id)
             ->update(['question_published_status' => 1,'question_status'=>1]);
         \App\Model\Campaign::SurveyPortalCacheClear();
+    }
+
+    public function importCampaignFlow($campaign_id){
+        try {
+
+            $import_campaign_list = DB::table('campaign_tbl as cp')
+                ->leftJoin('campaign_flow_question_tbl as cf', 'cp.id', '=', 'cf.conditional_question_campaign_id')
+                ->where('cp.campaign_status', 1)
+                ->where('cp.id', $campaign_id)
+                ->where('cf.conditional_question_campaign_id', null)
+                ->select('cp.*')
+                ->orderBy('cp.id', 'desc')
+                ->get();
+           // dd($import_campaign_list);
+
+            $total_import = 0;
+            DB::beginTransaction();
+            if (count($import_campaign_list) > 0) {
+               
+                foreach ($import_campaign_list as $key => $campaign) {
+
+                    #GetAllQuestion
+                    $all_question = DB::table('question_tbl')->where('question_campaign_id', $campaign->id)->where('question_status', '1')->orderby('question_position', 'asc')->get();
+
+                    if (count($all_question) > 0) {
+
+                        foreach ($all_question as $level => $question) {
+
+                            #CampaignFlowInsert
+                            $CampaignFlow = new CampaignFlow();
+                            $CampaignFlow->conditional_question_id = $question->id;
+                            $CampaignFlow->conditional_question_campaign_id = $question->question_campaign_id;
+                            $CampaignFlow->conditional_question_campaign_id = $question->question_campaign_id;
+                            $CampaignFlow->conditional_question_level = $level + 1;
+
+                            if ($question->answer_type != 'text') {
+                                //option question
+                                for ($op = 1; $op <= 11; $op++) {
+                                    $options = 'question_option_' . $op;
+                                    $options_col = 'question_for_option_' . $op;
+                                    $options_name = 'name_of_option_' . $op;
+                                    //echo "$Questionary->$options  $op <br>";
+                                    if (isset($question->$options) && !empty($question->$options)) {
+                                        $CampaignFlow->$options_name = $question->$options;
+                                        $CampaignFlow->$options_col = -1;
+                                    }
+                                }
+                            } else {
+                                $CampaignFlow->question_for_option_text = 1;
+                            }
+
+
+                            $CampaignFlow->conditional_question_status = 1;
+                            $CampaignFlow->conditional_question_created_by = 1;
+                            $CampaignFlow->created_at = date('Y-m-d H:i:s');
+                            $CampaignFlow->updated_at = date('Y-m-d H:i:s');
+                            $CampaignFlow->save();
+                        }
+
+                        $total_import++;
+                    }
+                }
+               
+
+            }
+
+            DB::commit();
+
+            return true;
+            
+        } catch (\Exception $e) {
+            DB::rollBack();
+            $message = "Message : " . $e->getMessage() . ", File : " . $e->getFile() . ", Line : " . $e->getLine();
+            System::ErrorLogWrite($message);
+            return false;
+        }
     }
 
 
