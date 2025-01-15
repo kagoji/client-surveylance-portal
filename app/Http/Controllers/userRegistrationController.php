@@ -26,12 +26,12 @@ class userRegistrationController extends Controller
     }
 
     public function registrationUser(){
-//        return 'dsds';
-//        Session::push('url','');
-//        $url =  Session::get('_previous');
-//        Session::push('url',$url['url']);
-//        return Session::get('url');
-        return view('pages.registration');
+        if(Auth::check()){
+            return back()->with('error_msg', 'You Are Login');
+        }else{
+            session()->forget('url');
+            return view('pages.registration');
+        }
     }
 
     public function RegistarUserView(){

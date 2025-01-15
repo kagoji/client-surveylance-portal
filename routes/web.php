@@ -39,7 +39,7 @@ use Illuminate\Support\Facades\Route;
     // Route::get('/signup', function () {
     //     return view('pages/signup');
     // });
-    Route::post('/login-submit', 'userLoginController@login');
+    Route::post('/login-submit', 'userLoginController@login')->name('user-login-submit');
     Route::get('logout', 'userLoginController@logout');
 //    Route::get('/admin-login', 'userLoginController@adminUser')->name('admin-login');
 //    Route::get('/', 'userRegistrationController@registrationUser')->name('/')->middleware(['check_url']);

@@ -37,7 +37,7 @@
                                     <div class="res-alert-wrap"> @include('layouts.msg')</div>
 
                                     <div class="signupForm">
-                                        <form action="/user-insert" autocomplete="off" id="register" method="post" role="form">
+                                        <form action="{{route('user-insert')}}" autocomplete="off" id="register" method="post" role="form">
                                         {!! csrf_field() !!}
                                             <div class="row">
                                                 <div class="col-md-6 col-sm-12 col-xs-12">
@@ -148,7 +148,7 @@
                                                         <button class="btn signupBtn"  type="submit">Sign Up</button>
                                                     </div>
                                                 </div>
-                                                <div class="alreadyHaveAnAccount text-center">All ready have an account? <a href="/login">Sign in</a></div>
+                                                <div class="alreadyHaveAnAccount text-center">All ready have an account? <a href="{{route('login')}}">Sign in</a></div>
                                             </div>
                                         </form>
                                     </div>

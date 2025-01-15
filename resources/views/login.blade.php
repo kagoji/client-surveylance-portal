@@ -30,8 +30,8 @@
                                     <p class="text-center signupPara">Grow your business with a Customer Satisfaction Survey </p>
                                     <div class=""> @include('layouts.msg')</div>
                                     <div class="signupForm">
-                                        {{--<form action="{{ route('login') }}" method="post">--}}
-                                        <form action="/login-submit" method="post"  autocomplete="off">
+                                        {{--<form action="{{ route('user-login-submit') }}" method="post">--}}
+                                        <form action="{{ route('user-login-submit') }}" method="post"  autocomplete="off">
                                             {!! csrf_field() !!}
                                             <div class="row">
                                                 <div class="col-md-12 col-sm-12 col-xs-12">
