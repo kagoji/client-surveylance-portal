@@ -143,8 +143,9 @@
                                             @if($campaign->campaign_status==1)
                                             <td><button class="btn-purple btn-sm" id="linkBtn" onclick="copyUrl('{{$campaign_url}}')">Main Link</button></td>
                                             @else
-                                                {{--<td>No Link</td>--}}
-                                                <td><button class="btn-purple btn-sm" id="linkBtn" onclick="copyUrl('{{$campaign_url}}')">Demo Link</button></td>
+                                                <td>N/A</td>
+                                                <!-- {{--<td>No Link</td>--}} -->
+                                                <!-- <td><button class="btn-purple btn-sm" id="linkBtn" onclick="copyUrl('{{$campaign_url}}')">Demo Link</button></td> -->
                                             @endif
                                             <td>
                                                 <div class="card" style="margin-top: 10px" onclick="getQuestion({{$campaign->id}})">
@@ -298,7 +299,7 @@
 <script>
     function copyUrl(url) {
         // alert(url);
-        const fullUrl = 'https://surveylancer.com/question/'+url;
+        const fullUrl = 'https://surveylancer.com/survey/campaign/question/'+url;
         setTimeout(async()=>
             await window.navigator.clipboard.writeText(fullUrl), 1000);
     }
