@@ -368,10 +368,10 @@
                                                     <div class="col-md-12">
                                                         <!-- checkbox -->
                                                         <div class="form-group">
-                                                            <div class="form-check">
+                                                            <!-- <div class="form-check">
                                                                 <input name="is_conditional_question" {{ $campaign->is_conditional_question == 1 ? 'checked' : '' }} class="form-check-input" value="1" type="checkbox">
                                                                 <label class="form-check-label">Conditional?</label>
-                                                            </div>
+                                                            </div> -->
                                                             <div class="form-check">
                                                                 <input class="form-check-input" {{ $campaign->is_paid_campaign == 1 ? 'checked' : '' }} name="is_paid_campaign" value="1" type="checkbox">
                                                                 <label class="form-check-label">Paid Campaign?</label>

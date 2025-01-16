@@ -322,7 +322,7 @@
                                             </div>
                                         </div>
 
-                                        {{-- <div class="col-md-4 col-sm-6 col-12" id="campaign_postcode_div">
+                                       <div class="col-md-4 col-sm-6 col-12" id="campaign_postcode_div">
                                             <div class="form-group formBox campaign_postcode_div">
                                                 <label class="col-form-label" for="campaign_postcode"> Police Station
                                                 </label>
@@ -334,7 +334,7 @@
                                                     </select>
                                                 </div>
                                             </div>
-                                        </div> --}}
+                                        </div>
 
 
 
@@ -701,18 +701,17 @@
         console.log(postCode.toLocaleString());
 
 
-        var site_url = '{{url(' / ')}}';
+        var site_url = '{{url('/')}}';
         console.log(site_url);
 
 
 
         if (postCode.toLocaleString()) {
             $.ajax({
-                url: site_url + '/get-zip-code-by-district/' + postCode.toLocaleString(),
+                url: site_url + '/get-zip-code-by-district/'+postCode.toLocaleString(),
                 type: "GET",
                 success: function (response) {
                     // console.log(response);
-
 
                     if (response) {
                         document.getElementById('campaign_postcode_div').innerHTML = response;
