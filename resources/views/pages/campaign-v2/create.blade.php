@@ -360,7 +360,7 @@
                                                     required <span style="color: red">*</span></label>
                                                 <div class="formInput">
                                                     <select class="custom-select" onclick="set" name="is_login_required"
-                                                        id="is_login_required" required>
+                                                        id="is_login_required" >
                                                         <option value="0">Login not required</option>
                                                         <option value="1">Login required</option>
                                                     </select>
