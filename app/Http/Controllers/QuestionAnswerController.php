@@ -2319,24 +2319,21 @@ class QuestionAnswerController extends Controller
 
             }
 
-//            echo $target_info->campaign_for;
-//
-        //    echo '<pre>';
-        //    dd($data);
-        //    exit;
+
+            //$data['all_campaign'] =  \App\Campaign::orderBy('campaign_name','DESC')->where('campaign_requester_id',$user->id)->get();
+
+            $data['all_campaign'] = \App\Campaign::orderBy('campaign_tbl.campaign_name','DESC')
+                                    ->leftJoin('question_answer_tbl','campaign_tbl.id','=','question_answer_tbl.answer_campaign_id')
+                                    ->where('campaign_tbl.campaign_requester_id',$user->id)
+                                    ->select('campaign_tbl.*')
+                                    ->get();
 
 
-
-            $data['all_campaign'] =  \App\Campaign::orderBy('campaign_name','ASC')->where('campaign_requester_id',$user->id)->get();
             $data['page_title'] = $this->page_title;
             $data['page_desc'] = $this->page_desc;
             return view('pages.question-answer.countdown2',$data);
 
-        // }catch (\Exception $e){
-        //     $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-        //     \App\System::ErrorLogWrite($message);
-        //     return redirect()->back()->with('errormessage','Something wrong happend');
-        // }
+  
     }
 
 
