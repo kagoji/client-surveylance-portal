@@ -532,7 +532,8 @@ class questionRepository implements questionRepositoryInterface
                 'question_option_11_image',
                 'question_description',
                 'question_image',
-                1,
+                'question_published_status',
+                'question_status',
                 'question_created_by',
                 'question_updated_by',
                 'created_at',
@@ -540,7 +541,6 @@ class questionRepository implements questionRepositoryInterface
             ],
             DB::table('demo_question_tbl')
                 ->selectRaw('
-                 
                     question_title,
                     question_type,
                     answer_type,
@@ -572,7 +572,8 @@ class questionRepository implements questionRepositoryInterface
                     question_option_11_image,
                     question_description,
                     question_image,
-                    1 AS question_status,
+                    1,
+                    1,
                     ? AS question_created_by,
                     ? AS question_updated_by,
                     created_at,
