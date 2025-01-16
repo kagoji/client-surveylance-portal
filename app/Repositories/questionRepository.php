@@ -532,7 +532,7 @@ class questionRepository implements questionRepositoryInterface
                 'question_option_11_image',
                 'question_description',
                 'question_image',
-                'question_status',
+                1,
                 'question_created_by',
                 'question_updated_by',
                 'created_at',
