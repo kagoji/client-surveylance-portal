@@ -197,7 +197,7 @@ class CampaignV2Controller extends Controller
             $session = $this->question->questionSession($success);
 
             if($request->save_question=='save_publish'){
-                $this->publishQuestion($request->question_campaign_id);
+                $this->question->publishQuestionByCampaign($request->question_campaign_id);
                 return redirect(route('campaign-question-list',$campaign_id))->with('success', 'Question Save & Published Successfully!');
             }elseIf($request->save_question=='save_complete'){
                 session()->forget('last_question');
@@ -550,7 +550,7 @@ class CampaignV2Controller extends Controller
             if($request->save_question=='save_publish'){
                 session()->forget('last_question');
                 session()->forget('question_array');
-                $this->publishQuestion($request->question_campaign_id);
+                $this->question->publishQuestionByCampaign($request->question_campaign_id);
                 return redirect(route('campaign-question-list',$campaign_id))->with('success', 'Question Save & Published Successfully!');
             
             }elseIf($request->save_question=='save_complete'){
