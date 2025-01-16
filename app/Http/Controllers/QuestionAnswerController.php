@@ -2325,6 +2325,7 @@ class QuestionAnswerController extends Controller
             $data['all_campaign'] = \App\Campaign::orderBy('campaign_tbl.campaign_name', 'DESC')
                                     ->leftJoin('question_answer_tbl', 'campaign_tbl.id', '=', 'question_answer_tbl.answer_campaign_id')
                                     ->where('campaign_tbl.campaign_requester_id', $user->id)
+                                    ->whereNotNull('question_answer_tbl.answer_campaign_id')
                                     ->select('campaign_tbl.*')
                                     ->groupBy('campaign_tbl.id') // Grouping by the primary key of campaign_tbl
                                     ->get();
