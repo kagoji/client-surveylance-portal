@@ -43,7 +43,7 @@ use Illuminate\Support\Facades\Route;
     Route::get('logout', 'userLoginController@logout');
 //    Route::get('/admin-login', 'userLoginController@adminUser')->name('admin-login');
 //    Route::get('/', 'userRegistrationController@registrationUser')->name('/')->middleware(['check_url']);
-    Route::get('/', 'LoginController@showLoginForm')->name('login')->middleware(['check_url']);
+    Route::get('/', 'Auth\LoginController@showLoginForm')->name('login')->middleware(['check_url']);
     //Route::get('/', 'userRegistrationController@registrationUser')->name('/')->middleware(['check_url']);
     Route::get('/user-registration', 'userRegistrationController@RegistarUserView')->name('user-registration');
     Route::post('/user-insert', 'userRegistrationController@saveRegistarUser')->name('user-insert');
