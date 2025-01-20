@@ -227,7 +227,8 @@
                         </p>
                     </a>
                 </li>--}}
-                <li class="nav-item {{ (request()->path()=='promotion-view' or request()->path()=='promotion')?'menu-open':''}}">
+                <!-- promotion plan off by KF 20/01/2025-->
+                <!-- <li class="nav-item {{ (request()->path()=='promotion-view' or request()->path()=='promotion')?'menu-open':''}}">
                     <a href="#" class="nav-link">
                         <i class="nav-icon fas fa-shopping-cart"></i>
                         <p>
@@ -235,22 +236,22 @@
                             <i class="right fas fa-angle-left"></i>
                         </p>
                     </a>
-                <ul class="nav nav-treeview">
-                    <li class="nav-item">
-                        <a href="/promotion-view" class="nav-link {{ (request()->path()=='promotion-view')?'active':''}}">
-                            <i class="far fa-circle nav-icon"></i>
-                            <p>My Plan</p>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="/promotion" class="nav-link {{ (request()->path()=='promotion')?'active':''}}">
-                            <i class="far fa-circle nav-icon"></i>
-                            <p>Plan Create</p>
-                        </a>
-                    </li>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="/promotion-view" class="nav-link {{ (request()->path()=='promotion-view')?'active':''}}">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>My Plan</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/promotion" class="nav-link {{ (request()->path()=='promotion')?'active':''}}">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Plan Create</p>
+                            </a>
+                        </li>
 
-                </ul>
-                </li>
+                    </ul>
+                </li> -->
 
 
             </ul>
