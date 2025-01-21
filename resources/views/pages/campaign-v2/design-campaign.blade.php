@@ -112,7 +112,7 @@
                                                                 <option value="">Choose Question</option>
                                                                 @if(!empty($all_question_list) && $all_question_list->isNotEmpty())
                                                                     @foreach($all_question_list as $question_list)
-                                                                        <option value="{{ $question_list->id }}_{{$question_list->answer_type}}">{{ $question_list->question_title }}</option>
+                                                                        <option value="{{ $question_list->id }}_{{$question_list->answer_type}}_{{$question_list->question_type}}">{{ $question_list->question_title }}</option>
                                                                     @endforeach
                                                                 @endif
                                                             </select>
@@ -225,6 +225,8 @@
             let parts = question_str.split("_");
             let question_id = parts[0];
             let question_answer_type = parts[1];
+            let question_type = parts[2];
+            console.log("question_type",question_type);
 
             let branchingDiv = `.branching_${level}_${branch}`;
             console.log("branchingDiv",branchingDiv);
@@ -236,63 +238,72 @@
 
             let question_answer_arr = ["mcq","dropdown","emoji"];
 
-            if(question_answer_arr.includes(question_answer_type)){
+            if(question_type.trim()=='single'){
 
-                if(question_id.length > 0 && tgr_action=='add'){
-                    $.ajax({
-                        url: site_url+`/campaign-build/${campaign_id}/${question_id}/${level}/${branch}/${option}/question`, // Replace with your server endpoint
-                        type: 'GET', // or 'GET' depending on your API
-                        
-                        
-                        success: function(response) {
-                            // Handle the response
-                            //console.log("response",response);
-                            console.log("response");
+                if(question_answer_arr.includes(question_answer_type)){
 
-                            if (branch == 0) {
-                                $(branchingDiv).html(response);
-                            } else {
-                                
-                                
-                                if ($(nestBranchingDivSelector).length > 0) {
-                                    console.log('The nestBranchingDiv exists.');
+                    if(question_id.length > 0 && tgr_action=='add'){
+                        $.ajax({
+                            url: site_url+`/campaign-build/${campaign_id}/${question_id}/${level}/${branch}/${option}/question`, // Replace with your server endpoint
+                            type: 'GET', // or 'GET' depending on your API
+                            
+                            
+                            success: function(response) {
+                                // Handle the response
+                                //console.log("response",response);
+                                console.log("response");
+
+                                if (branch == 0) {
+                                    $(branchingDiv).html(response);
                                 } else {
-                                    console.log('The nestBranchingDiv is being created.');
-                                    $(branchingDiv).append(`<div class="${nestBranchingDivClass}"></div>`);
+                                    
+                                    
+                                    if ($(nestBranchingDivSelector).length > 0) {
+                                        console.log('The nestBranchingDiv exists.');
+                                    } else {
+                                        console.log('The nestBranchingDiv is being created.');
+                                        $(branchingDiv).append(`<div class="${nestBranchingDivClass}"></div>`);
+                                    }
+                                    
+                                    // Update the nested div's content
+                                    $(nestBranchingDivSelector).html(response);
                                 }
                                 
-                                // Update the nested div's content
-                                $(nestBranchingDivSelector).html(response);
-                            }
-                            
 
-                            
-                        },
-                        error: function(xhr, status, error) {
-                            // Handle errors
-                            console.error('Error:', error);
-                            $('#response').html('An error occurred while processing your request.');
+                                
+                            },
+                            error: function(xhr, status, error) {
+                                // Handle errors
+                                console.error('Error:', error);
+                                $('#response').html('An error occurred while processing your request.');
+                            }
+                        });
+
+                    }else{
+                        console.log("brnach div clear");
+                        if(tgr_action=="remove"){
+                            if(branch==0){
+                                $(branchingDiv).empty();
+
+                            }else{
+                                $(nestBranchingDivSelector).empty();
+                            }
                         }
-                    });
+                            
+                    }
 
                 }else{
-                    console.log("brnach div clear");
-                    if(tgr_action=="remove"){
-                        if(branch==0){
-                            $(branchingDiv).empty();
-
-                        }else{
-                            $(nestBranchingDivSelector).empty();
-                        }
-                    }
-                        
+                    console.log("branch question not");
+                    $(this).prop('checked', false);
+                    noBranchingmessage()
                 }
-
             }else{
-                console.log("branch question not");
+                console.log(",ulti branch question not");
                 $(this).prop('checked', false);
                 noBranchingmessage()
             }
+
+            
 
             
 
