@@ -32,7 +32,7 @@ class CampaginCreateRequest extends FormRequest
             'campaign_total_cost' => 'required',
             'campaign_for' => 'required',
             'campaign_target_user' => 'required',
-            'is_login_required' => 'required',
+            //'is_login_required' => 'required',
         ];
     }
 

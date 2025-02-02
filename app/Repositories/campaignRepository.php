@@ -110,7 +110,7 @@ class campaignRepository implements campaignRepositoryInterface
             $campaign->campaign_status = 0;
             $campaign->language = isset($request->language)?$request->language:'en';
             $campaign->campaign_description = $request->campaign_description;
-            $campaign->is_login_required = $request->is_login_required;
+            $campaign->is_login_required =  isset($request->is_login_required)?$request->is_login_required:0;         
             $campaign->campaign_image = $file_name;
             $campaign->save();
             \App\Model\Campaign::SurveyPortalCacheClear();

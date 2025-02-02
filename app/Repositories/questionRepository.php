@@ -532,6 +532,7 @@ class questionRepository implements questionRepositoryInterface
                 'question_option_11_image',
                 'question_description',
                 'question_image',
+                'question_published_status',
                 'question_status',
                 'question_created_by',
                 'question_updated_by',
@@ -540,7 +541,6 @@ class questionRepository implements questionRepositoryInterface
             ],
             DB::table('demo_question_tbl')
                 ->selectRaw('
-                 
                     question_title,
                     question_type,
                     answer_type,
@@ -572,7 +572,8 @@ class questionRepository implements questionRepositoryInterface
                     question_option_11_image,
                     question_description,
                     question_image,
-                    1 AS question_status,
+                    1,
+                    1,
                     ? AS question_created_by,
                     ? AS question_updated_by,
                     created_at,
@@ -600,9 +601,11 @@ class questionRepository implements questionRepositoryInterface
     public function importCampaignFlow($campaign_id){
         try {
 
+            System::CustomLogWritter('eventlog','campaign_flow_import',"Campaign: $campaign_id | Import Start");
+
             $import_campaign_list = DB::table('campaign_tbl as cp')
                 ->leftJoin('campaign_flow_question_tbl as cf', 'cp.id', '=', 'cf.conditional_question_campaign_id')
-                ->where('cp.campaign_status', 1)
+                //->where('cp.campaign_status', 1)
                 ->where('cp.id', $campaign_id)
                 ->where('cf.conditional_question_campaign_id', null)
                 ->select('cp.*')
@@ -652,6 +655,8 @@ class questionRepository implements questionRepositoryInterface
                             $CampaignFlow->created_at = date('Y-m-d H:i:s');
                             $CampaignFlow->updated_at = date('Y-m-d H:i:s');
                             $CampaignFlow->save();
+
+                            System::CustomLogWritter('eventlog','campaign_flow_import',"Campaign: $campaign_id | flow: ".json_encode($CampaignFlow));
                         }
 
                         $total_import++;
@@ -663,6 +668,7 @@ class questionRepository implements questionRepositoryInterface
 
             DB::commit();
 
+            System::CustomLogWritter('eventlog','campaign_flow_import',"Campaign: $campaign_id | Import End ");
             return true;
             
         } catch (\Exception $e) {

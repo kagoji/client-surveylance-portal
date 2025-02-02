@@ -322,7 +322,7 @@
                                             </div>
                                         </div>
 
-                                        {{-- <div class="col-md-4 col-sm-6 col-12" id="campaign_postcode_div">
+                                       <div class="col-md-4 col-sm-6 col-12" id="campaign_postcode_div">
                                             <div class="form-group formBox campaign_postcode_div">
                                                 <label class="col-form-label" for="campaign_postcode"> Police Station
                                                 </label>
@@ -334,7 +334,7 @@
                                                     </select>
                                                 </div>
                                             </div>
-                                        </div> --}}
+                                        </div>
 
 
 
@@ -360,7 +360,7 @@
                                                     required <span style="color: red">*</span></label>
                                                 <div class="formInput">
                                                     <select class="custom-select" onclick="set" name="is_login_required"
-                                                        id="is_login_required" required>
+                                                        id="is_login_required" >
                                                         <option value="0">Login not required</option>
                                                         <option value="1">Login required</option>
                                                     </select>
@@ -701,18 +701,17 @@
         console.log(postCode.toLocaleString());
 
 
-        var site_url = '{{url(' / ')}}';
+        var site_url = '{{url('/')}}';
         console.log(site_url);
 
 
 
         if (postCode.toLocaleString()) {
             $.ajax({
-                url: site_url + '/get-zip-code-by-district/' + postCode.toLocaleString(),
+                url: site_url + '/get-zip-code-by-district/'+postCode.toLocaleString(),
                 type: "GET",
                 success: function (response) {
                     // console.log(response);
-
 
                     if (response) {
                         document.getElementById('campaign_postcode_div').innerHTML = response;

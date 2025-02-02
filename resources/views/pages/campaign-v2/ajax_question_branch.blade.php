@@ -50,7 +50,7 @@
                                         <option value="">Choose Question</option>
                                         @if(!empty($all_question_list) && $all_question_list->isNotEmpty())
                                             @foreach($all_question_list as $question_list)
-                                                <option value="{{ $question_list->id }}_{{$question_list->answer_type}}">{{ $question_list->question_title }}</option>
+                                                <option value="{{ $question_list->id }}_{{$question_list->answer_type}}_{{$question_list->question_type}}">{{ $question_list->question_title }}</option>
                                             @endforeach
                                         @endif
                                     </select>
