@@ -33,6 +33,9 @@ class CampaginCreateRequest extends FormRequest
             'campaign_for' => 'required',
             'campaign_target_user' => 'required',
             //'is_login_required' => 'required',
+            'is_login_required' => 'required',
+            'campaign_zone' => ['required_if:is_login_required,1'],
+            'campaign_postcode' => ['required_if:is_login_required,1']
         ];
     }
 
