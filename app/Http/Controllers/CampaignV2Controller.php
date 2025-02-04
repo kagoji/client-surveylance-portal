@@ -67,6 +67,11 @@ class CampaignV2Controller extends Controller
      */
     public function campaignCreatOptionPage()
     {
+        
+        #ClearAll Preve Campaign create Session
+        if (session()->has('question_category')) {
+            session()->forget('question_category');
+        }
         return view('pages/campaign-v2/index');
     }
 
