@@ -237,8 +237,8 @@
                                                 <label class="col-form-label" for="is_login_required"> Login status required <span style="color: red">*</span></label>
                                                 <div class="formInput">
                                                     <select class="custom-select" name="is_login_required" id="is_login_required" required>
-                                                        <option value="{{ old('is_login_required',0) }}" {{ $campaign->is_login_required == 0 ? 'selected' : '' }}>Login not required</option>
-                                                        <option value="{{ old('is_login_required',1) }}" {{ $campaign->is_login_required == 1 ? 'selected' : '' }}>Login required</option>
+                                                        <option value="0" {{ $campaign->is_login_required == 0 ? 'selected' : '' }}>Login not required</option>
+                                                        <option value="1" {{ $campaign->is_login_required == 1 ? 'selected' : '' }}>Login required</option>
                                                     </select>
                                                     @error('is_login_required')
                                                     <div class="alert alert-danger">{{ $message }}</div>
