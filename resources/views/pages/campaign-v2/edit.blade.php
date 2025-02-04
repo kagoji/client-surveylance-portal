@@ -77,6 +77,9 @@
             position: static !important;
             margin-top: 0 !important;
         }
+        #campaign_description{
+            height:120px;
+        }
 
 
 
