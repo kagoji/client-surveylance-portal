@@ -123,8 +123,15 @@ class campaignRepository implements campaignRepositoryInterface
     }
 
     public function getCampaignList(){
+
         $user = Auth::user();
-        $campaign = Campaign::where('campaign_requester_id',$user->id)->orderBy('created_at','DESC')->paginate(15);
+
+        if(isset($_REQUEST['campaign_status']) && ($_REQUEST['campaign_status']==0 || $_REQUEST['campaign_status']==1)){
+            $campaign = Campaign::where('campaign_requester_id',$user->id)->where('campaign_status',$_REQUEST['campaign_status'])->orderBy('created_at','DESC')->paginate(15);
+        }else{
+            $campaign = Campaign::where('campaign_requester_id',$user->id)->orderBy('created_at','DESC')->paginate(15);
+        }
+            
         return $campaign;
     }
     public function getCampaignDropdownList(){
