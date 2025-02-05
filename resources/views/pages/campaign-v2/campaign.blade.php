@@ -74,7 +74,7 @@
                                                 </div>  
                                                 <div class="col-md-4">
                                                     <select class="custom-select campaign_filter" name="campaign_status" id="campaign_status">
-                                                        <option value="">All</option>
+                                                        <option value="-1">All</option>
                                                         <option value="{{ old('campaign_status','1') }}" {{ $status == '1' ? 'selected' : '' }}>Published</option>
                                                         <option value="{{ old('campaign_status','0') }}" {{ $status == '0' ? 'selected' : '' }}>Unpublished</option>
                                                     </select>
