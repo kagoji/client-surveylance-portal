@@ -277,7 +277,7 @@
                                         <div class="col-md-4 col-sm-6 col-12">
                                             <div class="form-group formBox">
                                                 <label class=" col-form-label" for="campaign_zone"> Campaign Zone Detail
-                                                    <span style="color: red">*</span></label>
+                                                    </label>
                                                 <div class="formInput campaign_zone_div">
                                                     {{--<select id="campaign_zone" name="campaign_zone[]"
                                                         onchange="getSubDistrictCodeForProfile()" required="true"
