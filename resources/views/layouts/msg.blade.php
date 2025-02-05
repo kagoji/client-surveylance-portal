@@ -1,5 +1,6 @@
 @if (session()->has('message') || session()->has('status'))
-    <div class="alert alert-success">{{ session()->get('message') }}</div>
+    <div class="alert alert-success" style="background-color: #4C5D45;
+  border-color: #4C5D45;">{{ session()->get('message') }}</div>
 @endif
 
 {{--@if ($errors->count() > 0)
@@ -9,7 +10,8 @@
 @endif--}}
 
 @if(session('success'))
-<div class="alert alert-success alert-dismissible text-success mt-2" role="alert">
+<div class="alert alert-success alert-dismissible text-success mt-2" role="alert" style="background-color: #4C5D45;
+  border-color: #4C5D45;">
     <span class="text-msg" style="color: #ffffff !important">
         <strong><i class="icon fa fa-check"></i> Success!</strong> {{session('success')}}</span>
     <button type="button" class="close" data-dismiss="alert" aria-label="Close">
