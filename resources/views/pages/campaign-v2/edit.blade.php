@@ -271,7 +271,7 @@
 
                                         <div class="form-group row">
                                             <div class="col-md-6">
-                                                <label class=" col-md-6 col-form-label" for="inputSuccess"> Campaign Zone Detail <span style="color: red">*</span></label>
+                                                <label class=" col-md-6 col-form-label" for="inputSuccess"> Campaign Zone Detail </label>
                                                 <div class="formInput campaign_zone_div">
                                                     {{--<input type="text" value="{{ old('campaign_zone',$campaign->campaign_zone) }}" name="campaign_zone" class="form-control " id="campaign_zone" placeholder="Campaign Zone Detail">--}}
 
