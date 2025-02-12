@@ -248,11 +248,11 @@
             let nestBranchingDivClass = `nested_branching_${level}_${branch}_${option}`;
             let nestBranchingDivSelector = `.${nestBranchingDivClass}`;
 
-            let question_answer_arr = ["mcq","dropdown","emoji","text"];
+            let question_answer_arr = ["mcq","dropdown","emoji"];
 
             if(question_type.trim()=='single'){
 
-                if(!question_answer_arr.includes(question_answer_type)){
+                if(question_answer_arr.includes(question_answer_type)){
 
                     if(question_id.length > 0 && tgr_action=='add'){
                         $.ajax({
