@@ -203,7 +203,9 @@
             let level = $(this).data('level');
             let branch = $(this).data('branch');
             let option = $(this).data('option');
+            console.log('switchType',switchType);
             console.log(`Level: ${level}, Branch: ${branch}, Option: ${option}`);
+
             if(switchType=='levelSwitch'){
                 let question = `level_question_${level}_${branch}_${option}`;
             }else{
