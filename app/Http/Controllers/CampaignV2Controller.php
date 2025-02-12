@@ -337,6 +337,8 @@ class CampaignV2Controller extends Controller
             $data['level']= $level;
             $data['branch']= $branch;
             $data['option']= $option;
+            $column = 'question_option_'.$option;
+            $data['option_name']= $Questionary->$column;
 
             return view('pages.campaign-v2.ajax_question_branch',$data);
 
