@@ -4,9 +4,10 @@
             <div class="row">
                 <div class="col-md-12">
                     @if(isset($option)&&($option==0))
-                        <p style="text-align: center; margin-top: 10px">Branch : {{$branch+1}}</p>
+                        <!-- <p style="text-align: center; margin-top: 10px">Branch : {{$branch+1}}</p> -->
+                        <p style="text-align: center; margin-top: 10px">L - {{$level}}</p>
                     @else
-                        <p style="text-align: center; margin-top: 10px">Branch : {{$branch+1}} for Option : {{$option}}</p>
+                        <p style="text-align: center; margin-top: 10px">Branching : {{$branch}} for Level - {{$level}} from Option : {{$option}}</p>
                     @endif
                     
                     <!-- <p style="text-align: center; margin-top: 10px">Branch : {{$branch+1}}</p> -->
