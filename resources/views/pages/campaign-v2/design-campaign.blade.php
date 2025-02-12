@@ -237,6 +237,7 @@
             let question_id = parts[0];
             let question_answer_type = parts[1];
             let question_type = parts[2];
+            console.log("question_answer_type",question_answer_type);
             console.log("question_type",question_type);
 
             let branchingDiv = `.branching_${level}_${branch}`;
@@ -309,7 +310,7 @@
                     noBranchingmessage()
                 }
             }else{
-                console.log("ulti branch question not");
+                console.log("multiple answer branch question not");
                 $(this).prop('checked', false);
                 noBranchingmessage()
             }
