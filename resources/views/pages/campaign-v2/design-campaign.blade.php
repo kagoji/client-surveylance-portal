@@ -128,7 +128,7 @@
                                                         <div class="formInput">
                                                             <div class="custom-control custom-switch custom-switch-off-default custom-switch-on-success">
                                                                 <!-- switch_Campaign_id}}_Level}}_branch}}_option}}-->
-                                                                <input type="checkbox" class="custom-control-input branchswithchCheck" name="customSwitch_{{$campaign_id}}_{{$i}}_0_0" value="1" id="customSwitch_{{$campaign_id}}_{{$i}}_0_0" data-level="{{$i}}" data-branch="0" data-option="0">
+                                                                <input type="checkbox" data-switch="levelSwitch" class="custom-control-input branchswithchCheck" name="customSwitch_{{$campaign_id}}_{{$i}}_0_0" value="1" id="customSwitch_{{$campaign_id}}_{{$i}}_0_0" data-level="{{$i}}" data-branch="0" data-option="0">
                                                                 <label class="custom-control-label" for="customSwitch_{{$campaign_id}}_{{$i}}_0_0">Question  branching with option</label>
 
                                                                 <input type="hidden" name="levelbranchAction[]" value="customSwitch_{{$campaign_id}}_{{$i}}_0_0"/>
@@ -199,12 +199,17 @@
             let site_url = $('.site_url').val();
             let campaign_id = $('.campaign_id').val();
 
+            let switchType = $(this).data('switch');
             let level = $(this).data('level');
             let branch = $(this).data('branch');
             let option = $(this).data('option');
             console.log(`Level: ${level}, Branch: ${branch}, Option: ${option}`);
-
-            let question = `level_question_${level}_${branch}_${option}`;
+            if(switchType=='levelSwitch'){
+                let question = `level_question_${level}_${branch}_${option}`;
+            }else{
+                let question = `branch_question_${level}_${branch}_${option}`;
+            }
+            
             let tgr_action='';
             //Switch check
             if ($(this).is(':checked')) {
