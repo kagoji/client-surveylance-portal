@@ -11,7 +11,7 @@
                     @endif
                     
                     <!-- <p style="text-align: center; margin-top: 10px">Branch : {{$branch+1}}</p> -->
-                    <p style="text-align: center; margin-top: 10px">Question : {{$Questionary->question_title }} ({{isset($option_name)}})</p>
+                    <p style="text-align: center; margin-top: 10px">Question : {{$Questionary->question_title }}</p>
                 </div>
             </div>
               
