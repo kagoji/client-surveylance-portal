@@ -205,14 +205,16 @@
             let option = $(this).data('option');
             console.log('switchType',switchType);
             console.log(`Level: ${level}, Branch: ${branch}, Option: ${option}`);
-            let question='';
-            if(switchType=='levelSwitch'){
-                 question = `level_question_${level}_${branch}_${option}`;
-                 console.log("levelSwitch question",question);
-            }else{
-                 question = `branch_question_${level}_${branch}_${option}`;
-                 console.log("branchSwitch question",question);
-            }
+            // let question='';
+            // if(switchType=='levelSwitch'){
+            //      question = `level_question_${level}_${branch}_${option}`;
+            //      console.log("levelSwitch question",question);
+            // }else{
+            //      question = `branch_question_${level}_${branch}_${option}`;
+            //      console.log("branchSwitch question",question);
+            // }
+
+            let question = `level_question_${level}_${branch}_${option}`;
             
             let tgr_action='';
             //Switch check
@@ -307,7 +309,7 @@
                     noBranchingmessage()
                 }
             }else{
-                console.log(",ulti branch question not");
+                console.log("ulti branch question not");
                 $(this).prop('checked', false);
                 noBranchingmessage()
             }
