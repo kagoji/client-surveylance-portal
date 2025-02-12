@@ -205,11 +205,13 @@
             let option = $(this).data('option');
             console.log('switchType',switchType);
             console.log(`Level: ${level}, Branch: ${branch}, Option: ${option}`);
-
+            let question='';
             if(switchType=='levelSwitch'){
-                let question = `level_question_${level}_${branch}_${option}`;
+                 question = `level_question_${level}_${branch}_${option}`;
+                 console.log("levelSwitch question",question);
             }else{
-                let question = `branch_question_${level}_${branch}_${option}`;
+                 question = `branch_question_${level}_${branch}_${option}`;
+                 console.log("branchSwitch question",question);
             }
             
             let tgr_action='';
