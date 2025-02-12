@@ -236,7 +236,7 @@
             let nestBranchingDivClass = `nested_branching_${level}_${branch}_${option}`;
             let nestBranchingDivSelector = `.${nestBranchingDivClass}`;
 
-            let question_answer_arr = ["mcq","dropdown","emoji"];
+            let question_answer_arr = ["mcq","dropdown","emoji","text"];
 
             if(question_type.trim()=='single'){
 

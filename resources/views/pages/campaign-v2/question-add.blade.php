@@ -234,7 +234,7 @@
                                                                     <!-- <option value="image">Question Option With Image</option> -->
                                                                     <option value="slider">Range Between 1 to 10</option>
                                                                     <option value="emoji">Emoji</option>
-                                                                    <!-- <option value="text">Text</option>                                                                  -->
+                                                                    <option value="text">Text</option>                                                                  -->
                                                                 </select>
                                                             </div>
                                                         </div>

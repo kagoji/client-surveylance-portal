@@ -174,8 +174,8 @@
                                                                     {{--<option value="flash_image" {{ $question_detail->answer_type == 'flash_image' ? 'selected' : '' }}>Flash Image</option>--}}
                                                                     <option value="slider" {{ $question_detail->answer_type == 'slider' ? 'selected' : '' }}>Range Between 1 to 10</option>
                                                                     <option value="emoji" {{ $question_detail->answer_type == 'emoji' ? 'selected' : '' }}>Emoji</option>
-                                                                    <!-- <option value="text" {{ $question_detail->answer_type == 'text' ? 'selected' : '' }}>Text</option>
-                                                                    <option value="audio" {{ $question_detail->answer_type == 'audio' ? 'selected' : '' }}>Audio</option> -->
+                                                                    <option value="text" {{ $question_detail->answer_type == 'text' ? 'selected' : '' }}>Text</option>
+                                                                    <!-- <option value="audio" {{ $question_detail->answer_type == 'audio' ? 'selected' : '' }}>Audio</option> -->
                                                                 </select>
                                                             </div>
                                                         </div>
